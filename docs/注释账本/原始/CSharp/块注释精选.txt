@@ -1,0 +1,609 @@
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftLstViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventGuestDtlViewModel.cs:26:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranParticipantDtlViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranUsrDtlViewModel.cs:25:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:49:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:30:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentPreviewViewModel.cs:19:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Agent/ViewModel/AlterationOfShareDtlViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Agent/ViewModel/AccountRelationshipsAnalysisDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PreferenceOptionsLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Agent/ViewModel/AlterationOfShareLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventAgentDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Agent/ViewModel/AccountRelationshipsAnalysisLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventLstViewModel.cs:39:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1347:        // 3.1 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:44:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PreferenceOptionsDtlViewModel.cs:19:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/AgentPreferenceLstViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:2586:                    /*wType VARCHAR(15), --Value有 LST, ROLLING_DTL, CREDIT_DTL, LST代表本身的數據， DTL代表最近6個月的轉碼詳情， DTL代表最近6個月的批額詳情*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:58:            /*暫時不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2879:            **批額 > IOU > 公U 只有直接授信可以簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3255:                    } else if (1 == 2) /* 2016-0815 改為全部出自己IOU */{
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3388:            * 下線U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3720:                    } else if (1 == 2) /* 2016-0815 改為全部出自己IOU */{
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1176:                    //***tpTime頁面不顯示，不用處理***tpTime.Value = DateTime.UtcNow.AddHours(8);
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1177:                    /****舊版有從首頁搜索進來MarkerDtl，但新版沒有，所以以下Code不用正理***
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1189:                     ****end 舊版*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1205:                    /*舊版 ucRelatedIOU.SelectedIOURefNo = _data.wSPIOURefNo;*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1245:                        //***未加 *** ucAmount.numAmount.Maximum = (double)(((IOUTranResult.wPendingAmount ?? 0) + IOUTranResult.wAmount) / Utils.AmtBase());
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1275:                        //**此舊代碼不用，因為下面已經Hidden,btnDelete.IsEnabled = (IOUTranResult.wTotSetAmt ?? 0) == 0;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1309:                //**tpTime頁面已經隱藏，不用 tpTime.Value = ((vwIOUTran)ddsIOUTran.DataView.CurrentItem).wDate;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1666:                /**背景顏色未處理 gHeader.Background = new SolidColorBrush(Colors.Cyan);**/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayLstViewModel.cs:30:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcTaskSheetLstViewModel.cs:35:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcTravelPackageViewModel.cs:20:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/ucAdditionalExpensesDtlViewModel.cs:61:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcBookingRelatedExpTranLstViewModel.cs:16:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcDocumentLstViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcCRMAgentListViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcDebitDateViewModel.cs:21:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcUpdatedbyViewModel.cs:11:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcTicketCollectionViewModel.cs:17:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/ucAdditionalExpensesLstViewModel.cs:16:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2092:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3346:            **批額 > IOU > 公U 只有直接授信可以簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3763:                    } else if (1 == 2) /* 2016-0815 改為全部出自己IOU */{
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3896:            * 下線U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4268:                    } else if (1 == 2) /* 2016-0815 改為全部出自己IOU */{
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedLstViewModel.cs:25:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/ViewModelLocator.cs:56:       *** Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/ViewModelLocator.cs:91:        ***end         Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:43:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupUploadFileViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:63:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupTaskSheetViewModel.cs:19:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/eVoucherLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetFollowDtlViewModel.cs:19:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:112:            /* 直接用Converter轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:138:            /* 直接用Converter轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:173:            /* 直接用Converter轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:199:            /* 直接用Converter轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:265:                        /* Hard code 18 號為計息日,
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementItemDtlViewModel.cs:43:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:52:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementLotNoDtlViewModel.cs:25:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemSerialDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentLotNoDtlViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:54:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:41:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesLotNoDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentLstViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/WarehouseDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseConfirmQtyDtlViewModel.cs:27:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemCategoryLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V3Result.cs:144:            ******無過期    不用M大數對扣 (月息+股本)****** 
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V3Result.cs:149:                *下線推上線要順扣爆左果D一次        
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V3Result.cs:151:            ******有過期    ******
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V3Result.cs:172:                * U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V3Result.cs:276:            * 下線U額已簽不用對扣 U額, 因為都是上線的               
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockInventoryDetailLstViewModel.cs:47:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockInventoryLstViewModel.cs:35:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/WarehouseLstViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/WarehouseLstViewModel.cs:416:                /*CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingHeliLstResult), "", 0, (sender as Option).Key);
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PopUp/VIPRealTimeWorkPopUpViewModel.cs:31:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemCategoryDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PopUp/VIPServicePopUpViewModel.cs:32:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Service/IVRRepository.cs:21:            /*2018-06-28 上面這個Post List時會報Error: 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Service/IVRRepository.cs:24:            所以改為以下方式*/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V2Result.cs:151:            ******無過期	不用M大數對扣 (月息+股本)******	
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V2Result.cs:156:	            *下線推上線要順扣爆左果D一次		
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V2Result.cs:158:            ******有過期	******
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V2Result.cs:179:                * U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Base/GetAgentSummaryCredit_UpLvl_V2Result.cs:275:            * 下線U額已簽不用對扣 U額, 因為都是上線的				
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/VendorDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemSerialLstViewModel.cs:25:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseLstViewModel.cs:44:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesItemDtlViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/VendorLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemSerialDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemDtlViewModel.cs:34:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:405:        /* 並不需要輸完戶口就搜索
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:44:        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:71:        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:86:        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:91:        public string pType { get; set; } /*可以byUSER,ROWID其中一種,notallownull*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:130:        public string pStatus { get; set; } /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:170:        public string pServicesCategory { get; set; } /*category and subCategory 參考附件*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:173:        public string pServicesSubCategory { get; set; } /*category and subCategory 參考附件*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:182:        public string pStatus { get; set; } /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:188:        public long pRollTranNo { get; set; } /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:476:        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:861:        public string pRollTranNo { get; set; } /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdditionalFeeSetLstViewModel.cs:21:        /* @20200125 - SUNERP-6508 OP#42456,月結加入額外支出 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Agent/GetAgentSummaryCredit_UpLvl_V3Result.cs:151:            ******無過期	不用M大數對扣 (月息+股本)******	
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Agent/GetAgentSummaryCredit_UpLvl_V3Result.cs:156:	            *下線推上線要順扣爆左果D一次		
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Agent/GetAgentSummaryCredit_UpLvl_V3Result.cs:158:            ******有過期	******
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Agent/GetAgentSummaryCredit_UpLvl_V3Result.cs:179:                * U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Agent/GetAgentSummaryCredit_UpLvl_V3Result.cs:275:            * 下線U額已簽不用對扣 U額, 因為都是上線的				
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/PickupServiceDtlViewModel.cs:78:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/TravelAgencyInvoiceDtlViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:423:                /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:440:                /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 end */
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/RoomBookingLstViewModel.cs:41:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UserControls/UcCashTransferViewModel.cs:18:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UserControls/UcPassengerInfoViewModel.cs:51:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdditionalFeeSetDtlViewModel.cs:13:        /* @20200125 - SUNERP-6508 OP#42456,月結加入額外支出 */
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UserControls/ucAdditionalExpensesDtlViewModel.cs:61:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UserControls/UcRelatedCashTransferViewModel.cs:26:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UserControls/UcPassengerInfoLstViewModel.cs:35:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingCheckInDtlViewModel.cs:75:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/FerryTicketsAllotmentViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/AirTicketPassengerInfoLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryLstViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingShowTicketLstViewModel.cs:39:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingVisaApplicationDtlViewModel.cs:64:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/CashTransferLstViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingVisaApplicationLstViewModel.cs:44:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/LeadingServiceLstViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingDtlViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryDtlViewModel.cs:81:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryDtlViewModel.cs:910:                /**********请不要随便修改以下代码的顺序***********/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryDtlViewModel.cs:946:                /**********请不要随便修改以下代码的顺序***********/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/TourGuideDtlViewModel.cs:77:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/Popup/PopupActionByView.xaml.cs:14:            /* 僅為Dev操作時方便，經手人會從App.config自動讀取，有設置以下Key的會自動加上.  
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/TourGuideLstViewModel.cs:41:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingPrivatePlaneDtlViewModel.cs:69:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UpdateFerryHelicopterTicketsCostLstViewModel.cs:34:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/LeadingServiceDtlViewModel.cs:74:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingPrivatePlaneLstViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingRequestAssignViewModel.cs:52:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingRequestDtlViewModel.cs:50:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingRequestDtlViewModel.cs:1104:                /****************不要調換順序****************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/FerryTicketPriceDtlViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Report/GetAgentSummary_ForAgentDataRptResult.cs:143:            ******無過期	不用M大數對扣 (月息+股本)******	
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Report/GetAgentSummary_ForAgentDataRptResult.cs:148:	            *下線推上線要順扣爆左果D一次		
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Report/GetAgentSummary_ForAgentDataRptResult.cs:150:            ******有過期	******
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Report/GetAgentSummary_ForAgentDataRptResult.cs:171:                * U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Extend/Report/GetAgentSummary_ForAgentDataRptResult.cs:267:            * 下線U額已簽不用對扣 U額, 因為都是上線的				
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingHeliDtlViewModel.cs:73:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcTeamMemberListViewModel.cs:22:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/FerryTicketPriceLstViewModel.cs:41:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/UpdateFerryHelicopterTicketsCostDtlViewModel.cs:36:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/ChangeCheckinDateDtlViewModel.cs:47:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingHeliLstViewModel.cs:41:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelAllotmentDailyRecordDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingBase.cs:18:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/AdditionalExpenesInfoDtlViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostDtlViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryTicketsAllotmentViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/AirportLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingCheckInPassengerLstViewModel.cs:35:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterRelativeToLogDtlViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/PickupServiceLstViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/DepartmentTeamLstViewModel.cs:35:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingTravelPackageDtlViewModel.cs:77:                /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterContactDtlViewModel.cs:27:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/ChangeCheckInDateLstViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/EventDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteTicketDtlViewModel.cs:26:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/CashTransferDtlViewModel.cs:57:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/RoomAllotmentDailyRecordDtlViewModel.cs:25:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelPackageTypeLstViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingShowTicketDtlViewModel.cs:71:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/AdditionalExpensesLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PreferenceTypeDtlViewModel.cs:21:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelAllotmentDailyRecordLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:39:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelDailyCheckInRecordLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentNameDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingLstViewModel.cs:39:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherLstViewModel.cs:37:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseSubtypeDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/SpaSettingsDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingAirTicketDtlViewModel.cs:87:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TicketCollectionPointLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftLstViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RestaurantSettingLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/RoomBookingDtlViewModel.cs:68:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/WorkLogLstViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftDtlViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/FerryTicketsAllotmentDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentNameLstViewModel.cs:36:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingTravelPackageLstViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:954:                /* OP#42456,月結加入額外支出 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:969:                /* OP#42456,月結加入額外支出 End */
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1345:                /* OP#42165, [新會籍] 行程積分 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1461:                /* OP#42165, [新會籍] 行程積分 END */
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/CRMLookUpLstViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelDailyCheckInRecordDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseTypeDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingCheckInLstViewModel.cs:43:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingDtlViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingRestaurantLstViewModel.cs:41:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TicketCollectionPointDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftHandoverLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingRequestLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/CasinoCardDtlViewModel.cs:19:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/TravelAgencyInvoiceLstViewModel.cs:34:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/EventLstViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RestaurantSettingDtlViewModel.cs:26:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/PersonTravelDocDtlViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Base/BaseInfo.cs:502:                        //*******從RollsMary取得operateRefNo Start*******
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Base/BaseInfo.cs:512:                        //********從RollsMary取得operateRefNo end*******
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLogBookLstViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1848:            /*用返回的Guid Call SMS
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentStrCounterDtlViewModel.cs:21:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingRestaurantDtlViewModel.cs:58:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:27:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingAirTicketLstViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelAgencyLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/RoomAllotmentDailyRecordLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonTravelDocLstViewModel.cs:30:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:216:                                /* OP#42830 R#7043,客戶業務申請 - Handle New Auth */
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:222:                                /* OP#42830 R#7043,客戶業務申請 - Handle New Auth END */
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseSubTypeLstViewModel.cs:35:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseTypeLstViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TaskSheetTypeLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Settlement/SettlementInfo.cs:1235:         * 参照20150625版本的数据库写的，和GetSettleInstantInfo并不一样
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingLstViewModel.cs:39:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftHandoverDtlViewModel.cs:26:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/Other/API_Other_InsertMAgent_Process.cs:37:                    /* pdx已經停用，所以comment
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/EventCodeLstViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/Other/API_Other_UpdateMAgent_Process.cs:19:                    /* Pbx已經停用
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TaskSheetTypeDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/Utils/RollsMary.UnitTest/Utils/Func.cs:797:                        ** 即係用來 check , 當code update 左, 但 sp 未 update, 某D情況 check 不到, 要用 Func.CompareTypeToStoredProcedureResultSet method check
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/Utils/RollsMary.UnitTest/Utils/Func.cs:807:                       ** 以下情況唔 work 
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShowTicketDtlViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLstViewModel.cs:36:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLogBookDtlViewModel.cs:25:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelAgencyDtlViewModel.cs:29:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Core/CoreInfo.cs:385:                    _rtnList = _dc.ProcessLogin(pRt.pUser, AcsUtils.SHA1(pRt.pPassword), pRt.pCompNo, pRt.pDomain, /*pRt.pDomainGuid,*/ ref _rtn, ref pMsg).ToList();
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShowTicketPriceDtlViewModel.cs:21:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/ToolsBox.SMS/SMSEngine/Lang/Lang1.Designer.cs:6162:        ///*當海外或營運沒有批額，其已簽額亦會於一般借貸結餘扣除。.
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:261:         * 共用COMMAND 會自動CALL PopUp_Check
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:262:         * 其餘需要自己用 Check_ActionCodeProcess
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:264:         * 次序為
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:265:         * 1. Action Code   經手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:267:         * 3. Auth          授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:269:         * 開關設在 mFunction
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:270:         * wChkStaffCard       經手人拍卡   
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:271:         * wChkActionCode      經手人密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:272:         * wChkAuthStaffCard   授權人拍卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:273:         * wChkAuthActionCode  授權人密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:274:         * wChkIVR             AGENT 密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:275:         * ** 如果wChkStaffCard 及 wChkAuthStaffCard 是N 之後所有檢查會跳過
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:280:         * IVR 可以 BYPASS 但會獨立要求授權人 (強制)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:284:         * 經手人 需要與 授權人 為不同人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:288:         * Set_FunctionEvent 對應DB mFunctionEvent
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:289:         * 用作檢查某VALUE 是否符合DB, 如是則顯示 IVR 或 AUTH (前題是mFunction 先開)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:290:         * 系統需要在檢查前加入 Set_FunctionEvent("wAmount","1000000",typeof(int)); 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:294:         * 經手人及授權人每次檢查後會自動入Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:295:         * POPUP 時會帶入_Authorized 用作一次性檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:296:         * (不是跳過而是自動再檢查)
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonLstViewModel.cs:34:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/CRMLookUpDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:42:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintDtlViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelPackageTypeDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingDtlViewModel.cs:33:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShowTicketLstViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonTravelDocDtlViewModel.cs:39:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingHistoryDtlViewModel.cs:27:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQtyWithDtlMappingViewModel.cs:18:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingLstViewModel.cs:30:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:40:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingRemarksDtlViewModel.cs:19:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintFollowDtlViewModel.cs:21:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupExpenseSMSPreviewViewModel.cs:59:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/AdviceLstViewModel.cs:30:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Marker/MarkerInfo.cs:557:        /*comment原因：沒有用到，改為Set_TransferCentre
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupBaseWindowViewModel.cs:34:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/AdviceFollowDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/AdviceDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:832:            **批額 > IOU > 公U 只有直接授信可以簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1213:                } else if (1 == 2) /* 2016-0815 改為全部出自己IOU */{
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupIOURejectSMSPreviewViewModel.cs:20:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupRemarkViewModel.cs:23:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Rolling/RollingInfo.cs:260:                        /**此處為要處理的部分，以下為Sample*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2183:         * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2184:         * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2185:         * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2186:         * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2187:         * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2188:         * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2189:         * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2190:         * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2192:         * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2193:         * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3852:                     * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3853:                     * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3854:                     * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3855:                     * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3856:                     * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3857:                     * POKER額    --CREDITAMTPOKER
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3858:                     * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3859:                     * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3860:                     * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3862:                     * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3863:                     * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4119:                                    /*  1. 當沒有Marker的時候：股本ｘ５％ ＋ 當月未提取月息利息ｘ１００％ + 批額ｘ２％
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7048:                    /* 2021-01-13 OP#42165, [新會籍] 行程積分 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7057:                    /*  2021-01-13 OP#42165, [新會籍] 行程積分   END  */
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9035:                        /*注：查數易有數據，但Popup沒數據，是正常的
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9316:                    /* 2021 - 01 - 13 OP#42165, [新會籍] 行程積分 - PopUP */
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9362:                    /* 2021 - 01 - 13 OP#42165, [新會籍] 行程積分 - PopUP End */
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:226:        //    /* 同樣的Class，不用再判斷tag. comment by simon 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1844:         * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1845:         * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1846:         * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1847:         * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1848:         * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1849:         * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1850:         * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1851:         * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1853:         * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1854:         * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3141:                     * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3142:                     * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3143:                     * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3144:                     * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3145:                     * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3146:                     * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3147:                     * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3148:                     * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3150:                     * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3151:                     * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3372:                                    /*  1. 當沒有Marker的時候：股本ｘ５％ ＋ 當月未提取月息利息ｘ１００％ + 批額ｘ２％
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7651:                        /*注：查數易有數據，但Popup沒數據，是正常的
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryMainViewModel.cs:41:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/UserControls/UcCaptialRollDtlViewModel.cs:15:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:864:            /* OP#35351, R#7091 [新會籍] 在編輯資訊內計算會籍/轉換身份需要在新查易內新增記錄 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:884:            /* OP#35351, R#7091 [新會籍] 在編輯資訊內計算會籍/轉換身份需要在新查易內新增記錄 END */
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/SCMV3Report/ExRTelebWalletTranRemainAmountSCMv3.cs:15:            /*戶口: pAgentCodeIn={0}&pAgentCode={1}
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceV2ViewModel.cs:49:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceManagementViewModel.cs:51:            /*****一定要加***********************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Helper/Converters/StatusStrConverter.cs:7:    /**此converter 已经修改为 OptionConverter**/
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Helper/Converters/LocationCodeToTitleConverter.cs:15:            /*View的Code:
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/KPIReport/ExRptKPIMDAgentYearMthReturnLostRpt.cs:12:     * KPI 週期回頭及流失戶口報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/KPIReport/ExRptCreditRollingRatioRpt.cs:14:         * MD 批額轉碼倍數報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3001:             //* 3. 存卡提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3002:             //* 4. 月息單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3003:             //* 5. 股本提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3004:             //* 6. 凍M提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3005:             //* 7. 凍結提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3006:             //* 8. 轉帳 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3007:             //* 10. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3008:             //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3009:             //* 12. 暫存未取 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3010:             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3011:             //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3013:             //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3015:             //* 77. 還款單數 MAX 15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3016:             //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3017:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3058:            //* 4. 月息單提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3066:            //* 5. 股本提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3074:            //* 6. 凍M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3082:            //* 7. 凍結提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3090:            //* 8. 團M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3114:            //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3127:            //* 12. 暫存/未取 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3135:            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3154:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3185:            //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3193:            //* 77.還款單數不能大於15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3201:            //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3212:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3667:                 *  轉帳 只可能為存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3669:                 *  提款 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3671:                 * 1. 提卡 有CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3672:                 * 2. 提卡 冇CompNo SP自動搵mAgentBal 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3673:                 * 3. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3674:                 * 4. 提 CAPITAL (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3677:                 * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranCurrExchangeViewModel.cs:426:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranCurrExchangeViewModel.cs:430:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/AirportDtlViewModel.cs:28:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/EventCodeDtlViewModel.cs:22:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliLstViewModel.cs:32:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2973:             //* 3. 存卡提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2974:             //* 4. 月息單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2975:             //* 5. 股本提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2976:             //* 6. 凍M提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2977:             //* 7. 凍結提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2978:             //* 8. 轉帳 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2979:             //* 10. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2980:             //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2981:             //* 12. 暫存未取 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2982:             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2983:             //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2985:             //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2987:             //* 77. 還款單數 MAX 15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2988:             //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2989:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3030:            //* 4. 月息單提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3038:            //* 5. 股本提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3046:            //* 6. 凍M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3054:            //* 7. 凍結提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3062:            //* 8. 團M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3086:            //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3099:            //* 12. 暫存/未取 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3107:            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3126:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3142:            //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3150:            //* 77.還款單數不能大於15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3158:            //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3169:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3625:                 *  轉帳 只可能為存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3627:                 *  提款 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3629:                 * 1. 提卡 有CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3630:                 * 2. 提卡 冇CompNo SP自動搵mAgentBal 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3631:                 * 3. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3632:                 * 4. 提 CAPITAL (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3635:                 * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/DepartmentTeamDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterDtlViewModel.cs:38:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteTicketLstViewModel.cs:30:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RelationShipDtlViewModel.cs:23:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/SpaSettingsLstViewModel.cs:31:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranConvertViewModel.cs:406:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:69:             * 3. 提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:70:             * 4. 轉帳 或 還款 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:71:             * 5. 存上不能大過IOU 額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:72:             * 6. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:73:             * 7. 提單額 = 還款額 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:74:             * 8. 沒有存款種類
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:167:            /* ( 提款 | 還款 | 轉帳 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:168:             *    只會有3個CASE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:169:             * 1. 提卡 有CompNO
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:170:             * 2. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:171:             * 3. 提卡 冇CompNo / CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:175:             * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:619:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:657:             * 買入 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:658:             * --同貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:659:             *      --現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:660:             *      存入AGENT > 提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:661:             *      --存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:662:             *      提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:663:             * --不同貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:664:             *      --現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:665:             *      存入AGENT > 提取AGENT <RATE> 存入AGENT >  提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:666:             *      --存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:667:             *      提取AGENT <RATE> 存入AGENT > 提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:669:             * 賣出 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:670:             * --同貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:671:             *      提取AGENT交易碼 > 存入交易碼卡 > 提取交易碼卡 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:672:             * --不同貨幣             *      
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:673:             *      提取AGENT交易碼 > 存入交易碼卡 > 提取交易碼卡 > 存入AGENT > 提取AGENT <RATE> 存入AGENT   
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2970:             //* 3. 存卡提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2971:             //* 4. 月息單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2972:             //* 5. 股本提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2973:             //* 6. 凍M提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2974:             //* 7. 凍結提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2975:             //* 8. 轉帳 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2976:             //* 10. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2977:             //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2978:             //* 12. 暫存未取 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2979:             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2980:             //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2982:             //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2984:             //* 77. 還款單數 MAX 15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2985:             //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2986:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3027:            //* 4. 月息單提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3035:            //* 5. 股本提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3043:            //* 6. 凍M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3051:            //* 7. 凍結提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3059:            //* 8. 團M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3083:            //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3096:            //* 12. 暫存/未取 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3104:            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3123:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3154:            //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3162:            //* 77.還款單數不能大於15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3170:            //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3181:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3635:                 *  轉帳 只可能為存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3637:                 *  提款 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3639:                 * 1. 提卡 有CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3640:                 * 2. 提卡 冇CompNo SP自動搵mAgentBal 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3641:                 * 3. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3642:                 * 4. 提 CAPITAL (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3645:                 * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/ReportInfo.Function.cs:421:            /* --cancel 2015年7月28日15:34:51
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreFundProcessingViewModel.cs:214:        /*一條龍-離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreFundProcessingViewModel.cs:348:            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey /*+ wTips + wCashOut 前離枱已包括*/; }
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeViewModel.cs:227:        /*一條龍-離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeViewModel.cs:359:            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey /*+ wTips + wCashOut 前離枱已包括*/ ; }
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:41:     *  參考Rollex.Views.Rolling.CounterBalV2.xaml.cs
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:140:        /* OldCode: cbChipCode.SelectedValue = AcsShared.LoginInfo.wCurrCode;
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:141:         =wCurrCode 並非Copy錯，舊代碼如此*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:782:             * 要Check頁面是否已經Load ItemSource
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/StoreReport/AtRptChipStore1Report.cs:116:                /* Disabled for OP#21374 Bug: 存卡細數報表顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/StoreReport/AtRptChipStore1Report_NoLineGrp.cs:112:                /* Disabled for OP#21374 Bug: 存卡細數報表顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:41:     *  參考Rollex.Views.Rolling.CounterBalV2.xaml.cs
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:141:        /* OldCode: cbChipCode.SelectedValue = AcsShared.LoginInfo.wCurrCode;
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:142:         =wCurrCode 並非Copy錯，舊代碼如此*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:832:             * 要Check頁面是否已經Load ItemSource
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/StoreReport/ExRptChipStore1.cs:130:                        /* Disabled for OP#21374 Bug: 存卡細數報表顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Func.cs:373:             *          needAmtUnit    'Y' if the quantifier need to add eg: 萬, million(s)
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Func.cs:405:             *          needAmtUnit    'Y' if the quantifier need to add eg: 萬, million(s)
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/SysInfo.cs:646:            string[] _manilaLocationGrp = /*LoginInfo.wManilaLocationGrp*/"".Split(',').ToArray();
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/TelebetReport/ExRtpTelebWalletTranRemainAmount.cs:19:            /*戶口: pAgentCodeIn={0}&pAgentCode={1}
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/MarketingReport/ExRptTeamAchieveData.cs:15:        * MD 組別管理業績數據報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:161:        /*
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:285:        */
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ChangeCompViewModel.cs:158:            SelectedComp = _convertList.Where(q => /*q.wCageCName == LoginInfo.wCageCName &&*/ q.wCompNo == LoginInfo.wCompNo).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/BFReport/ExRptMembershipComplex.cs:133:                        //****刪除 _tempWS.Cells["AV" + _sRow].Value = _item.wAust_Expired_CNY;     //OP#16443 刪除 殺分 澳洲 CNY
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/BFReport/ExRptMembershipComplex.cs:134:                        //***刪除 _tempWS.Cells["AW" + _sRow].Value = _item.wAust_Expired_AUD;      //OP#16443 刪除 殺分 澳洲 AUD
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/SMS/SMSInfo.cs:2156:                                        /*市場部的客人*/) { //OP11668 客人為市場部的客人, 而且系統身份 = 玩家
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/WebApi/WebApiInfo.cs:5762:                    _rtnList = _dc.IPAD_ProcessLogin(pRt.pUser, AcsUtils.SHA1(pRt.pPassword), pRt.pCompNo, pRt.pDomain, /*pRt.pDomainGuid,*/ ref _rtn, ref pMsg).ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:56:             * 1 即將到期        (-2,-1)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:57:             * 2 已到期          (當天以上)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:58:             * 3 約見            (-2 至當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:59:             * 4 跟進日期提示    (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:60:             * 5 方案到期日      (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:54:             * 1 即將到期        (-2,-1)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:55:             * 2 已到期          (當天以上)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:56:             * 3 約見            (-2 至當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:57:             * 4 跟進日期提示    (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:58:             * 5 方案到期日      (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:60:            /*暫時不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Constants/Enum.cs:380:    //  /*因為SMS_OPERATE_xxx舊版有用到，為了舊版可以正常運行，所以RollsMary改為SMS_OPERATE_RM_xxxx
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3584:            OperateTranDtl.wAmount = ((TxtCurSectionOrgCapital ?? 0) + (TxtAddSpecialCapital ?? 0)) *//R#35269 續場加本金的時候同時需要改變結算金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Constants/SMSTemplateType.cs:72:        /*因為SMS_OPERATE_xxx舊版有用到，為了舊版可以正常運行，所以RollsMary改為SMS_OPERATE_RM_xxxx
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Param.cs:90:        /* 轉用 app.config 中設定 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.FlowTests/Info/SCMv3FlowTests.cs:323:            /* Set Change Customer New Password when first time login*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.FlowTests/Info/SCMv3FlowTests.cs:411:            /*交還柴盒*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.FlowTests/Info/SCMv3FlowTests.cs:413:                /*交還柴盒*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.FlowTests/Info/SCMv3FlowTests.cs:488:            /* 在Gunner site , Gunner 替賭客下注$$$萬 */
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:309:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:376:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:386:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:395:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:6572:            /*   #region 大標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:7969:                 * Section 博彩產品 + 投訴/需求  12440
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:8335:                *  過往博彩經驗歷史Title  1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:8336:                *  營運經驗Title 1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:8469:                 *  其他廳轉碼Title   1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:8578:             *  其他賭廳有合作Title   1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:8680:                *  賭廳有借貸額Title   1425
+/root/rollsmary-wpf/RollsMary/ToolsBox/Util/Func.cs:121:             *          needAmtUnit    'Y' if the quantifier need to add eg: 萬, million(s)
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:720:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:792:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:803:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:813:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:823:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:832:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:8473:            /*   #region 大標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:9651:                     * Section 博彩產品   8330
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:9684:                 * Section 博彩產品   8330
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:11612:                 * Section 博彩產品 + 投訴/需求  12440
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:12164:                *  過往博彩經驗歷史Title  1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:12165:                *  營運經驗Title 1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:12297:                 *  其他廳轉碼Title   1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:12405:             *  其他賭廳有合作Title   1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:12506:                *  賭廳有借貸額Title   1425
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:357:        /*Comment原因：沒有用到，改為Set_TransferCentre
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/GiftLstViewModel.cs:27:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/RequestModels/VIP/SetTipsTranRt.cs:43:        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:498:        /*業績 Line1 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:499:       *  1.1 地區分佈   Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/CRMContactTranLstViewModel.cs:24:            /***************** 一定要加 ************************************/
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1859:                                 *第二次取值時為NULL,Fix 2016-10-27
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/OpTelebetMonitoringSMSRt.cs:5:        /* 傳參數ParamIn
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/V3/StartTeleBettingSMSRt.cs:5:        /* 傳參數ParamIn
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/V3/OpTelebetMonitoringSMSRt.cs:5:        /* 傳參數ParamIn
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/V3/SendTelebetSMSRt.cs:5:        /* 傳參數ParamIn
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/V3/ResetPasswordRt.cs:5:        /* 傳參數ParamIn
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/TelebetMonitoringSMSRt.cs:9:        /* 傳參數ParamIn
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/V3/TelebetMonitoringSMSRt.cs:6:        /* 傳參數ParamIn

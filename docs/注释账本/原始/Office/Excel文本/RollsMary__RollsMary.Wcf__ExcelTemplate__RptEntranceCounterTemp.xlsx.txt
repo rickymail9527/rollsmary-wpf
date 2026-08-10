@@ -1,0 +1,15 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	輸嬴數
+A2	公司：
+F2	列印日期：
+A3	戶口號碼
+B3	客人名稱
+C3	本金備註
+D3	離枱備註
+E3	客人特徵
+F3	開始時間
+G3	離枱時間
+H3	輸嬴數(萬)
+I3	狀態

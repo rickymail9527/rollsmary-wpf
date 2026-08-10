@@ -1,0 +1,384 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:24:            //for Check SmartApi重覆 start
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:39:            //end for check SmartApi重覆
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:96:            //for Check SmartApi重覆 start
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:107:            //end for check SmartApi重覆
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:153:            //for Check SmartApi重覆 start
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:164:            //end for check SmartApi重覆
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/API_Utils.cs:487:                //修改爲NLog
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SUNPBX_Process.cs:29:                    //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SUNAPP_Process.cs:28:                            //AGENT 會有電話, 授權人要pass null
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SUNAPP_Process.cs:30:                                //取得tel
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SUNAPP_Process.cs:31:                                //格式telCode : 86,853
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SUNAPP_Process.cs:87:                        //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_NotifyUrl_Process.cs:28:                    //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SMS_Process.cs:67:                        //電話有問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:13:            //先Check一下QueueInfo裏面是否已經Done,如果是，則不執行
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:16:                //考慮修改為從New Table裏面Check.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:34:            //首先會到各自的keyType function找ApiName，如果找到，則run
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:35:            //去掉這個Log，因為在之前已經加了一次,  LogUtil.Log(LogType.Debug, pData);
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:104:            //如果沒找到，再從所有的function 找.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:107:            //    //如果都沒找到，則Call RestApi
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:134:            //2018-07-11 OP#20440,READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS这个wProcsType要不斷call，真正完成的時候才AddQueProcsDone
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:139:            //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:140:            //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:147:            //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:148:            //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:149:            string[] _retryProcsType = { "ZONEDAYCUTOFF", "RECAL_CHIPTRAN_FOR_INT" };//重試ProcsType
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:150:            int _retryCount = 5;//重試次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:152:            int _delayTime = 5000;//重試間隔,單位是毫秒
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:163:                            //OP#27076, 營運SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:821:                            //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:891:                            //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:925:                    case "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS"://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:944:                    case "TELEBET_WALLET_CUST_FUND_OUT_SMS": //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:987:                            QueueInfo.AddQueProcsDone(pData.RowID);//這裡才算真正的完成，才Add進去
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1050:                            //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1328:                    case "SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1346:                    case "SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS"://R#54743, OP#23490, [API+SP] 電投戶口至代理錢包
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1364:                    case "SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS"://R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1382:                    case "SCMV3_TELB_AGENT_DAILY_SUM_SMS"://R#52773, OP#23490, 每日電投總結(代理戶口)（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1401:                    case "SCMV3_TELEBET_EXCHANGE": // R#55392, OP#19874  ExchangeData加上Queue處理發SMS    
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1411:                    case "SCMV3_EASYBET_AGENT_DAILY_SMS"://R#54663,OP#23490, 好E投戶口日結(代理戶口)（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1457:                            //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1480:                    case "SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS"://R#55694,OP#23490,[SP] 好E投戶口日結 SMS (SUNPEOPLE)（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1515:                    case "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1533:                    case "SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS"://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投退點) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1551:                    case "SCMV3_TELEBET_CHANGE_ZONE_SMS"://R#55695, OP#23490, 轉場的入場/離場SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1575:                    case "SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1623:                    case "AGENTPROFILECREDITSET_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1643:                    case "AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS"://R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1695:                    case "AGENTACCOUNTTYPE_G_SMS"://R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1934:                bool _isNeedUpdateQueProcs = true;//默認需要update eQueProcs
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1945:                                //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1971:                        case "RECAL_CHIPTRAN_FOR_INT"://OP#38520,凍結存款現金回贈處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1972:                            _isNeedUpdateQueProcs = false; //這個不需要update QueProcs，因為ProcessQueProcs這個Function裡面已經有處理了
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:1988:                    } else if (_errorException != null) {//沒error就不update了
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:2232:              // Update Expense (CRM) (即出)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SUN_POKER_Process.cs:29:                    //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_SCSMS_Process.cs:30:                    //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:50:                                //可負數卡Send Email
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:52:                                    //可負數卡Send Email
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:89:                                pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:98:                                _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:119:                                pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:128:                                _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:137:                            //SMS - 可負數帳戶監控 SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:146:                                    pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_CFAgentProcess.cs:156:                                    _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/API_Lucky_Draw_Process.cs:29:                    //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:12:    //Trace: Queue Load Data信息，e.g.Load了eApiLog多少条Record.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:13:    //Debug: 每次执行一条Record 前Log一次(為了方便Check問題，Debug是包含了Info, Warn, Fatal)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:14:    //Info: Record 更新成功的Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:15:    //Warn: Record更新失败的Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:16:    //Error:有异常的Error Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:17:    //Fatal:成功后再重复Call的Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/LogUtil.cs:24:                //為了方便Check問題，Debug是包含了Info, Warn, Fatal
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/Api_CRM_Trip_Process.cs:11:                // _apiLog.wQueryStr 保存的是BookingType
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueType.cs:66:        /// DBJOB 回贈
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueType.cs:146:        /// SMS_MTHINT 存款回贈
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueType.cs:151:        /// SMS_SUN_MTHINT 存款回贈
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:10:        //讀取Db Timer,所以keyType都通過一個Timer一次過讀取數據，然後按keyType再劃分Sub Task.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:12:        //隔多少秒從db讀取一次Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:14:        //最大啓動線程數量
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:17:        //當每一個Task數據超過這值，而且有未完成的sub Task時，將會保留數據到下一個Timer
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:21:        //上一次還沒分配完全的數據，會在下一次時再分配
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:25:        //Inclusive，Exclusive用于設置僅啓動Cali(KeyType=8)，或Smart api(KeyType=9)的，或除了8&9之外的KeyType
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:26:        //僅啓動某些Task,e.g.8/9， 從App.config讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:28:        //開啓除了某些Task之外的Task,從App.config讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:30:        //是否開啟QueProcs
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:32:        //開啟task去獲取一定時候后需要發CRMTrip的SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:34:        //當前svc的時間，每次Get Data時取得DateTime.Now
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:36:        //上一次Get Data的時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:44:        //2018-08-22改為從 dbo.mQueProcsGroup 讀取 eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:50:        //執行次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:56:            //初始Variable
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:58:            //開啓Timer Get Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:75:        /// 初始Variable
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:89:            //2018-08-22改為從 dbo.mQueProcsGroup 讀取 __queProcsNewThreadTypes = QueueUtil.GetAppConfigValue("QueProcsNewThreadTypes");
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:104:            //取得maxSubThreads
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:111:            //2018-08-22改為從 dbo.mQueProcsGroup 讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:120:        /// 每隔10s Get一次Data，然後按wQueueType分類，安排Sub Task處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:133:                //第一次啓動svc時，__currDateTime爲NULL，會Get所有Data，後續會過濾掉前一次的.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:137:                //從db取得數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:156:                            //按wKeyType分類
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:159:                                //每個wKeyType安排Sub Task處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:165:                                //有部份wQueueType沒Get到時
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:179:                                //沒有Get到Data時
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:216:                        //QueProcs eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程，
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:217:                        //除了在__quePpocsNewThreadTypeList新開wProcsType，別的部份只開一個Task
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:218:                        //2018.8.16 (#R51018 QUEUE PROCESS 分GROUP 開THREAD) 將__quePpocsNewThreadTypeList修改成了_quePpocsNewGroupCodeLst新開wGroupCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:230:                        //別的部份 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:235:                        //按Db Job分類
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:244:                        //沒有Get到Data時的處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:285:        /// 每個wQueueType安排Sub Task處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:296:                //取得需要開啓Task數量，pQueueType=CALI_API,SMARTAPI  Only開一個，其他開10個(默認)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:300:                //每個sub task分配的Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:304:                //未完成的Task數量
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:307:                //根據目前Task的狀態，判斷需要開多少Task, 以及每個Task需要多少Data, 以及需要保留多少Data，用于下次使用
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:318:                //全部未完成Log下
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:327:                //合併上一次保留的Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:335:                //合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:341:                //排序
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:348:                //需要增加Task的數量
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:350:                //數據總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:352:                //每個SubTask的數量
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:363:                //分配Data給Sub task,
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:364:                //按優先級，for each分配給每個sub task，以使每個sub task首先處理的都是按優先順序的
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:369:                    //每個sub task
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:378:                        //分配后，Remove
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:401:                //分配后剩下的，保留到下一次的數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:414:                //用剛才分配好的Data, 執行SubTask
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:448:        /// 處理Task Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:455:                //Loop 處理 Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:539:        /// 記錄運行時間過長的Data 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:546:                    //超過20分鐘Log Warn
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:557:        /// 記錄運行時間過長的Data 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:564:                    //超過20分鐘Warn Log
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Queue.cs:574:        /// 取得最大Sub Task,  CALI_API,SMARTAPI 默認Only開一個Task
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:599:                            //行程
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:601:                            //起飛時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:603:                            //乘客姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:611:                            //行程：
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:613:                            //去程起飛時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:615:                            //回程起飛時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:617:                            //乘客姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:625:                                //起飛時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1030:        //OP#16177 生日訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1051:        //OP#47843,Rollex Set到eQueProcs后要在RollsMary發開戶訊息，Logic用RollsMary的Logic
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1079:        //OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1214:        //OP#20207   OPSMAN 營運總匯SMS 6/29
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1224:        ///2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1236:        ///   2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1248:        //OP#20440,OPSMAN SMS 的發送次序調整
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1471:        //2018-09-07 OP#21797,營運電投轉枱追蹤訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1798:        //新會籍一次性SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1817:        //部門酒店訂房 SMS 通知
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1846:        //R#55392, OP#19874  ExchangeData加上Queue處理發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1859:            //2019-01-28 2019-01-28下一行未實現（要處理）， 要改爲從__info.GetTransferAllTra取
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1881:                        }//存卡, 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1883:                            //只是測試一下SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER SettleInstant的情況
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1894:                                        //BPlay 結算同agent 存取會以一條訊息出 所以Type B不用同TranType
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1898:                                        //if (_tmpResult.wIsInternal == "N") {  //ref EXEC [spq].[GetTransferAllTran] '20171108185723780_3400_TBE' < 內部數唔平,引致SMS 出現問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1914:                            // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1927:                            // 2019-01-28下一行未實現（要處理）， 要改爲從GetSysTableValue_ByItemCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1941:                        // 2019-01-28下一行未實現（要處理） 這行要確認一下
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1950:                        // 2019-01-28下一行未實現（要處理） 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:1976:                if (!string.IsNullOrEmpty(_SMSType)) {  //2019-01-28 下一行未實現（要處理）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2067:        //R#56862,OP#26103,PitShift場面截更要call api:api/v3/common/zoneDayCutOff,通知SCM
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2078:        /// OP#27076, 營運SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2084:            string _reqSendSMS = "Y";// RollsMary直接用"Y",不用看那一支FLAG 了...可能ROLLEX 還有用...改了有錯 // SysInfo.GetLoginInfoCtrlParam("IS_OPERATESMS_SEND_BY_PLACE", LoginInfo.wLineGrp);//
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2086:                                     // Send SMS for 確認開場, 確認加彩, 確認離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2093:                    if (pSeqNo == 1) //第一場用SMS_OPERATE_RM_OPEN，因為場內開局是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2095:                    else if (pSeqNo > 1) //第二場開始的開場用SMS_OPERATE_RM_OPENCONT，因為場內開局是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2100:                    if (pSeqNo == 1) //第一場用SMS_OPERATE_RM_CLOSE，因為場內離場是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2102:                    else if (pSeqNo > 1) //第二場開始的離場用SMS_OPERATE_RM_OPENCONT，因為場內離場是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2108:                    //wSeqNo還沒設置    pData.wSeqNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2131:                // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2132:                // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2133:                // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2137:                ////修改佔成局數會有變化, 所以需要發離場SMS.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2138:                ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2145:                //如果是修改佔成的l離場，直接用開場的template
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2161:                //加彩SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2176:                //如果是修改佔成的開場，直接用開場的template
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/ApiUtil.cs:30:        /// 因為會multi thread call，避免不同的thread Call的時間同時，加了5個不同的Deplay Time(平均1 sec)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueUtil.cs:201:        /// 用於Check是否重覆Call了SmartApi
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueUtil.cs:218:        //用於Check是否重覆Call了PostDataToRESTSimple
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueUtil.cs:253:        /// svc有Error時，Send Email信息給admin
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueUtil.cs:274:        /// svc有Error時，Send Email信息給admin
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueUtil.cs:287:                //QueProcs 去掉muli thread
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueInfo.cs:12:        /// 已經Done的加入這個位置，避免重覆處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Helper/QueueInfo.cs:22:                //string _msg =  string.Format("ApiLog重覆Call, pRowID={0}, {1}", pRowID, pResponse);
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/Other/API_Other_UpdateCreditTranShare_Process.cs:62:                        //        "cr.mo@suncity-group.com", "股本變動", _body);
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Api_Cali_Utils.cs:19:        /// 對CaliApi返回的結果進行處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Api_Cali_Utils.cs:55:                                //舊代碼 mAgent _agent = pDb.mAgent.Where(c => c.RowID == _apiLog.wReferRID).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Api_Cali_Utils.cs:91:                    //舊代碼 eCompShift _compShift = pDb.eCompShifts.Where(c => c.wCompNo == pCompNo && c.wCageCodeIn == pCageCodeIn).OrderByDescending(c => c.wDate).ThenByDescending(c => c.wShift).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Api_Cali_Utils.cs:109:                        //舊代碼 mSettlePeriod _settlePeriod = pDb.mSettlePeriods.Where(c => c.wCompNo == pCompNo && c.wStartDate <= _compShift.wDate && c.wEndDate >= _compShift.wDate).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Api_Cali_Utils.cs:154:                    //舊代碼 mAgent _agent = pDb.mAgent.Where(c => c.wAgentCodeIn == _upLvlAgentCodeIn && c.wLineGrp == _lineGrp).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Api_Cali_Utils.cs:179:                        //舊代碼  _agent = pDb.mAgent.Where(c => c.wAgentCodeIn == _upLvlAgentCodeIn).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Extend/GetApiLogQueueResult.cs:23:        /// 僅用于Check數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Extend/GetApiLogQueueResult.cs:27:        /// 用于標記是同一次Get到的Record
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/ApiCaliParamModel.cs:3:    /// 用于Create Post Data與 Result再Post新的Data之間傳遞變量
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:32:        // 轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:169:        // 積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:223:        // 消費數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:238:        // 卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:241:        // 前累欠費
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:274:                    // 消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:296:                    // 卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:301:                    // 前累欠費
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModel.cs:323:        // 全球結算後積分結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Extend/GetQueProcsResult.cs:9:        /// 僅用于Check數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Extend/GetQueProcsResult.cs:13:        /// 用于標記是同一次Get到的Record
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_Expense_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_SpecialIOUTran_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_SpecialIOUTran_Process.cs:23:                    //舊代碼 vwSpecialIOUTran _specIOUTran = pDb.vwSpecialIOUTrans.Where(c => c.RowID == _apiLog.wReferRID).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_CapitalTran_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/OpsTotalWinLossRollingDateParamModel.cs:5:    /// 用于OP#20207 OPSMAN 營運總匯SMS 6/29  [spa].[SetProcessOpsTotalWinLossRollingByDateSMS]的@pXML 參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_PlaceShift_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModelV3.cs:12:        //消費數
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Model/DailyExpModelV3.cs:22:        //積分結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_CustomerPhoto_Process.cs:16:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_CompShift_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:32:        //因為SMSInfo也是放在類裡面的，所以QueueInfo跟住先
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:108:        ///改為Rollsmary db connectionstring 2017-4-24
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:866:        /// 取得DeialCodeList，電話以逗號隔開, e.g. 86,886 ;  pTelList, e.g. 87654321,87654322
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1048:                        //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1052:                        //OP#16177 生日訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1124:                        //OP#19874  以下8行代碼為新增加的變量
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1547:                                if (pRt.pResult == "ACCOUNTTYPE_UPV2SMS") {//戶口升級
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1553:                                } else if (pRt.pResult == "ACCOUNTTYPE_NEARLYDOWNV2SMS") {//戶口即將降級
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1561:                                pRt.pActionDt = _AccountTypeUpDownV2Model.wActionDt;//需要定時發送
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1586:                                    default://大部分情況下應該都是4-9層的，所以用於默認
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1595:                            //OP#16177 生日訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1644:                                if (_isEnable_SMS_Welcome_V2 == "Y") {//2018-03-12 R#45388，OP#16177 新開戶及新會籍SMS的 新開戶訊息部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1698:                            case SMSTemplateType.SMS_WELCOME_LVL4TO9://2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1712:                            case SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1719:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1728:                            case SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1735:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1757:                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE://2018-07-23 OP#20576,會計開戶條件，特批開戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1802:                                //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1880:                            //OP#18743 [SUNPEOPLE] 提醒客戶生日訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1889:                                //跟進組別/人員
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:1950:                                    wTelbCustomerID = _telbCust.wTelbCustomerNumID,//登入名稱改為數字顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2217:                            case SMSTemplateType.SMS_SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT://R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2221:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2229:                            case SMSTemplateType.SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2233:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2241:                            case SMSTemplateType.SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET://R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2245:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2278:                            //R#55392, OP#19874  ExchangeData加上Queue處理發SMS（Type為SMS_CAPITAL SMS_IOU||SMS_IOURTN SMS_BPLAY_SETTLEPROCESS SMS_CUSTSTORE SMS_SCMV3_CUSTSTORE為新加的內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2621:                            case SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT://R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(買點)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2634:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2642:                            case SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT://R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(買點)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2655:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2663:                            case SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE://R#55695, OP#23490, 轉場的入場/離場SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2668:                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2692:                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentProfileConditionSetCredit.wShareAgentCodeIn, "", "Y").ToList();//發給股東的MD和VIP主跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2724:                                if (pRt.pIsSendVIPFollow == "Y") {//單獨發給VIP的格式和MD,GROUPID不同
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2725:                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//發給VIP主跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2727:                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給MD主跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2728:                                    if (!string.IsNullOrEmpty(_agentAccountType_G.wMDFollowStaffCName)) {//如果沒有的話，不需要發給GROUPID:=bw6d3
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2729:                                        ManageSMSTypeList.Add(_smsType);//發給GROUPID
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2802:                        //只發送Agent & Customer, 不發送上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2803:                        //包管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2843:                            //因為電投用發送客人,使用客人語言GEN MSG
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2847:                                //Get 電投客人 的電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2880:                            //如果戶口人語言不是中文, 沒有中文語言MSG, 要GEN 中文 系統顯示用, SET _rtnStrList[0] 為中文
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2888:                                //R#55392, OP#19874  ExchangeData加上Queue處理發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2925:                            //發送給AGNET 及 CUSTOMER
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2936:                                //  幸運星 - 電投客人不需要收AGENT 開戶SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2946:                                    //SMS_SCMV3_TELB_RESENDPW || SMS_SCMV3_TELB_EXIT 只send 客人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2965:                                        //發送給AGNET 及 CUSTOMER
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2968:                                        //只發送給 CUSTOMER
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2977:                                    //_rtnSMSList Popup SMS 顯示已發送的SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:2989:                            //發送管理層, 只有中文, 不分語言 _rtnStrList[0] 已是中文
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3017:                                //SEARCH SMS 有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3020:                                //如有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3022:                                    //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3054:                                    //_rtnSMSList Popup SMS 顯示已發送的SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3070:                            //只SEND給電投客人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3145:                                //SMSTemplateType.SMS_ACCOUNTTYPE比較特別，因為內容跟wWrittenLang有關係，所以這裡特殊處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3257:                            //如沒有上線使用中文語言
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3261:                            //loop 所有上線語言
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3265:                            //loop 上線以生成SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3307:                                        //一定係下至上兩層, _SMSIOUResult 下線, _IOU 上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3309:                                            //hanled spqGetSMSBPlayShareTelLst returns unstable, 股東時有時無 下線&自己 的佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3365:                                    //加入訊息到 _smsMessage
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3373:                                    //loop上線之戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3376:                                    //如果戶口人語言不是中文, 沒有中文語言MSG, 要GEN 中文 系統顯示用
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3439:                                    // 更改戶口電話時加發信息給舊電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3453:                                    //如果不是股東組, 公司(share group) 就需要收到SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3458:                                        ////如果ROLLING CASH 沒有欠MARKER, 又沒有佔成B單, 不發送, 除level3
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3492:                                    //管理層, 只收取LEVEL 3 的上線SMS 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3520:                                            //SEARCH SMS 有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3523:                                            //如有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3525:                                                //管理層電話, 如果有2個管理層, 會所以管理層及電話以一個header 生成
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3665:            //Special for AA1 不收RollingCash & TableRoll SMS, Status 會轉做新加入R = Request Not Send
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3807:                    // Gen 月結 Try Run -- Skip Gen MonthEnd, schedule Gen完MonthEnd已再行
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3940:        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:3972:        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4010:                // 港幣(共通)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4025:                // 港幣(不共通)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4033:                // 人民幣(共通)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4048:                // 人民幣(不共通)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4056:                // 披索
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4071:                // 澳洲積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4328:                        //公司和櫃檯暫時用10，需要改過來2017-09-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4363:                                //SEARCH SMS 有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4366:                                //如有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4368:                                    //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4389:                                    //2017-12-25 放到下面一起call了
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4393:                                //版面：OP#15350 2017-12-25
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4394:                                //MD客戶的行程訊息在發送時要轉一份給戶口目前的跟進人 (sunpoeple sms)(要包含所有跟進人, 不分department)
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:4395:                                //這個可以看一下[spa].[SetSMSDtl], @pSMSProvider = 'SUNPPL_ID' 這個位置, NAME = mUsr - ADACCOUNT
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5170:        //2018-07-03 OP#20207   OPSMAN 營運總匯SMS 6/29
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5189:                        //取Period &  匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5271:        //2018-07-10 OP#20440,OPSMAN SMS 的發送次序調整
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5541:                        //股東, 管理層，來貨人, 注：目前股東&管理層從Db取得的數據是一樣的
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5584:                                //營運管理的管理層出碼本金跟著來貨人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5592:                                _OpsManWrittenLang = _agent.wWrittenLang;//為了send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5662:                        //只發送Agent & Customer, 不發送上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5663:                        //包管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5671:                        //上線FLOW: Send agent, 上線, 管理層 SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5675:                        //營運管理訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5711:                                            _OpsManTel = _tel;//為了send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5722:                                            if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5725:                                                //2017-08-17 預覽需要顯示到
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5745:                        //loop 上線以生成SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5750:                                if (_opTel.wOperateCompRID == 999999 || string.IsNullOrEmpty(_opTel.wAgentCodeIn) || //沒戶口的管理層不需要發給股東
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5752:                                    ((pRt.pSMSType == SMSTemplateType.SMS_OPERATE_RM_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_OPERATE_RM_CLOSECONT) && pRt.pIsUpdateRatio == true && _opTel.wType != "S")//要求修改佔成時的離場，來貨人不需要收，Task #26335
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5763:                                // S is 股東 ,I is 交貨人
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5769:                                //股東
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5774:                                    //R#41059,OP#11281營運新食貨公司獨立處理場次, 從修改佔成開始算場次 2017-12-28
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5780:                                    if (_OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Count() > 0) {//R#38527 2017-10-13佔成公司的股東總轉碼和總上下數需要跟單個公司修改佔成開始算
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5788:                                        //2020-1-7 R#61966,OP#27923 營運新增及修改問題，股東的SMS有修改佔成或者是新加入的公司，金額和場次全部Reset，佔成不變的公司，不發離場和開場訊息，如果有加彩，發加彩訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5802:                                    //先Check是否需要發送
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5807:                                    //來貨人  
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5810:                                    //先Check是否需要發送
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5827:                                //注： 股東S,  SMS_OPERATE_SETTLE_CU不發送.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5852:                                //加入訊息到 _smsMessage
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5860:                                //loop上線之戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5863:                                //如果戶口人語言不是中文, 沒有中文語言MSG, 要GEN 中文 系統顯示用
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5896:                                //股東不發給戶口的電話了,直接發給營運公司股東上填的電話 2017-03-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5914:                                //股東不發給戶口的電話了,直接發給營運公司股東上填的電話 2017-03-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5944:                                //管理層, 只收取LEVEL 3 的上線SMS 
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5971:                                        //SEARCH SMS 有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5980:                                                                                                                                                 //如有管理層
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:5982:                                            //管理層電話, 如果有2個管理層, 會所以管理層及電話以一個header 生成
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6005:                                                //2017-08-17 預覽需要顯示到
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6033:                        //Begin send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6036:                            _OperateCustAdminStatus.wIsOpsMan = "Y";//2017-11-15 R#39820,營運管理層訊息發送到OpsMAN（營運幫SunPeople）
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6037:                            if (_OpsManTel.wIsManagement != "Y") { //表示前面不需要髮給管理層,但是需要髮給OPSMAN,所以需要重新Get管理層的訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6040:                                    //暫時隻有下面的几個Field需要賦值
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6083:                                if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6086:                                    //2017-08-17 預覽需要顯示到
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6101:                        //Begin 2018-07-04 OP#20377,營運管理層報數實時用新格式 #19876 發送到group,不需要發加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6125:        /// 更新SMSOperateCustStatus在RollsMary的Db
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6140:                //mCustomer  R#32100 轉mCustomer table到RollsMary_Operate 20170531
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6149:                //mLookup 用回RollsMary_Operate裡面的mLookUp
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6153:                //mLookup 用回RollsMary_Operate裡面的mLookUp
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6178:                    //mCustomer  R#32100 轉mCustomer table到RollsMary_Operate 20170531
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6189:                    //mLookup 用回RollsMary_Operate裡面的mLookUp
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6227:                        //mCustomer R#32100 轉mCustomer table到RollsMary_Operate @2017-5-25
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6241:                            // string pCustomerCName = _SMSOp.wCustomerCName; // R#32100 轉mCustomer table到RollsMary_Operate @2017-5-25 //_valueList.Where(s => s.wKey == _SMSOp.wCustomerRID.ToString() && s.wTableName == "mCustomer").Select(c => c.wValue).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6271:                                        if (o.rowID == 999999) continue;//rowID为99999不用替换
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6316:            //Special for AA1 不收RollingCash & TableRoll SMS, Status 會轉做新加入R = Request Not Send
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6416:                    //获取 CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6421:                    //根据CompNo获取LocationGrp ,RoomId,SmsStaffCage                           
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6429:                    _m.Add(new WS_OP.OpTableCodeKeyModel() { wTableName = "mMuti", wKey = string.Empty });//mMuti表示多個表，它來識別
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6452:                        //1.傳入sp前將SMS_OPERATE_RM_xxxx改為SMS_OPERATE_xxx，因為會從mUsrSMSGroup取數據(裏面只有SMS_OPERATE_xxx),
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Infos/QueueInfo.cs:6453:                        //2.Data 因為SMS_OPERATE_xxx舊版有用到，為了舊版可以正常運行，所以RollsMary data[mSMSLexL1, mSMSLexL2,mSMSLexL3]改為SMS_OPERATE_RM_xxxx
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_SettlePeriod_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_SettlePeriod_Process.cs:23:                    //舊代碼  mSettlePeriod _settlePeriod = pDb.mSettlePeriods.Where(c => c.RowID == _apiLog.wReferRID).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_Customer_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_RollTran_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_ExpTran_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_ChipTran_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_CustWinLossTran_Process.cs:15:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_Agent_Process.cs:16:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_IOUTran_Process.cs:13:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_RollTranDtl_Process.cs:15:            //用于保存subMsg等信息, 用于HandleCaliResponseResult處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_RollTranDtl_Process.cs:38:                            //舊代碼  eRollTran _rollTran = pDb.eRollTran.Where(c => c.wTranNo == _apiRollTranDtl.wTranNo).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/CaliApi/API_Cali_RollTranDtl_Process.cs:47:                            //舊代碼 List<eRollTranDtlRatio> _rollRatioList = pDb.eRollTranDtlRatios.Where(c => c.wReferRID == _apiRollTranDtl.RowID).ToList();

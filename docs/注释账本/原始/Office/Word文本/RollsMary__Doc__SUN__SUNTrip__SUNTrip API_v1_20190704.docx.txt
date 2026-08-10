@@ -1,0 +1,780 @@
+酒店訂房
+ API for suntrip
+1.1
+SetHotelRequest
+ 
+ 
+生成
+部門
+酒店訂單
+SetHotelRequest
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/
+ApiSUNTrip/v1/SetHotelRequest
+Parameter(s)
+agentCodeIn
+戶口
+ 
+(
+string, 
+not null)
+hotelRid
+酒店
+(bigint, not null)
+roomRid
+房間類型
+(bigint, null)
+bigBedCount
+大床
+房數
+(int, >= 0)
+twinBedCount
+雙床
+房數
+(int, >= 0)
+setRoomCount
+套房
+房數
+(int, >= 0)
+setRoomCount2
+套房
+2
+房數
+(int, >= 0)
+setRoomCount3
+套房
+3
+房數
+(int, >= 0)
+ 
+注
+:
+ 
+所有房數之和
+必須
+ 
+>
+ 
+0
+startDate
+入住日期
+(string, not null)
+endDate
+退房日期
+(string, not null)
+ 
+注
+:
+ 
+入住
+日期
+ > 
+退房
+日期
+remark
+備註
+(
+string, null
+)
+Return
+code
+Message code
+.
+message
+Return message
+result
+Ref Example
+Example
+Param:
+ 
+{
+"agentCodeIn": "
+1000010180
+",
+"hotelRid": 10000000001030,
+"roomRid": 0,
+"bigBedCount": 1,
+"twinBedCount": 0,
+"setRoomCount": 0,
+"setRoomCount2": 0,
+"setRoomCount3": 1,
+"startDate": "2019-07-04",
+"endDate": "2019-07-10",
+"remark": "Test"
+}
+-------------------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 10000000010568,
+        "requestNo": "T00001589"
+    },
+    "code": 0,
+    "message": ""
+}
+1.
+2
+SearchAvailableHotelRoom
+  
+可用
+酒店房間搜尋
+SearchAvailableHotelRoom
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/
+ApiSUNTrip/v1/
+SearchAvailableHotelRoom
+Parameter(s)
+adultCount
+入住人數
+(
+int, not null, > 0
+)
+roomCount
+需求房數
+(int, not null, > 0)
+checkInDate
+入住日期
+(string, not null)
+checkOutDate
+退房日期
+(string, not null)
+ 
+注
+:
+ 
+入住
+日期
+ > 
+退房
+日期
+region
+地區
+(string, not null)
+hotelRid
+酒店
+(bigint, null)
+Return
+code
+Message code.
+message
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"adultCount": 1,
+"roomCount": 2,
+"checkInDate": "2019-07-03",
+"checkOutDate": "2019-07-04",
+"region": "CN",
+"hotelRid": 0
+}
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "hotelRid": 10000000001046,
+            "room": [
+                {
+                    "roomRid": 10000000001059,
+                    "isAvailable": "Y"
+                },
+                {
+                    "roomRid": 10000000001108,
+                    "isAvailable": "Y"
+                },
+                {
+                    "roomRid": 10000000001117,
+                    "isAvailable": "Y"
+                }
+            ]
+        }
+    ],
+    "code": 0,
+    "message": ""
+}
+1.
+3
+GetHotelRoomPrice
+Lst
+  
+同步
+S
+unTrip
+酒店、房間、價格
+GetHotelRoomPriceLst
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/
+ApiSUNTrip/v1/
+GetHotelRoomPriceLst
+Parameter(s)
+region
+地區
+(string, null)
+hotelRid
+酒店
+(bigint, null)
+roomRid
+房間
+(bigint, null)
+Return
+code
+Message code.
+message
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"region": "CN",
+"hotelRid": 0,
+"roomRid": 0
+}
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "hotelRid": 10000000001046,
+            "hotelCode": "L11",
+            "hotelName_tw": "
+牛欄山酒店
+",
+            "hotelName_en": "L",
+            "hotelName_jp": "A",
+            "hotelName_th": "B",
+            "hotelName_kr": "C",
+            "region": "CN-
+中國
+",
+            "location": "ZHU-
+珠海
+",
+            "currency": "HKD",
+            "address": "gz",
+            "sorting": 1634,
+            "wifi": "Y",
+            "xbr": "N",
+            "xbrDesc": "",
+            "remark": "1",
+            "smsRemark": "2",
+            "cscounter": "N",
+            "focounter": "Y",
+            "cscounterDesc": "",
+            "focounterDesc": "",
+            "nameRequired": "N",
+            "idNoRequired": "N",
+            "bdateRequired": "N",
+            "idRequired": "N",
+            "room": [
+                {
+                    "roomRid": 10000000001059,
+                    "roomCode": "4632",
+                    "roomType_tw": "
+大床房
+",
+                    "roomType_en": "",
+                    "roomType_jp": "",
+                    "roomType_th": "",
+                    "roomType_kr": "",
+                    "noOfRoomPerId": 1,
+                    "personLimit": 1,
+                    "bedType": {
+                        "code": "KING_BED",
+                        "zh_tw": "
+大床
+",
+                        "en": "King Bed"
+                    },
+                    "breakfast": "N",
+                    "bedAddOn": "N",
+                    "roomSize": 0,
+                    "allOpenDeposit": 0,
+                    "allLockDeposit": 0,
+                    "isFreeMinibar": "N",
+                    "isLockMinibar": "Y",
+                    "isSmoke": "N",
+                    "isNotSmoke": "N",
+                    "roomShortDescription": {
+                        "zh_tw": "",
+                        "en": ""
+                    },
+                    "roomCDescription": {
+                        "zh_tw": "",
+                        "en": ""
+                    },
+                    "tnc": {
+                        "zh_tw": "",
+                        "en": ""
+                    },
+                    "roomPrice": [
+                        {
+                            "roomPriceRid": 10000000001133,
+                            "type": "normal",
+                            "dateFrom": "2019-07-03",
+                            "dateTo": "9999-12-31",
+                            "currency": "HKD",
+                            "monday": 1800,
+                            "tuesday": 1800,
+                            "wednesday": 1800,
+                            "thursday": 1800,
+                            "friday": 1800,
+                            "saturday": 1800,
+                            "sunday": 1800
+                        }
+                    ]
+                },
+                {
+                    "roomRid": 10000000001108,
+                    "roomCode": "6816",
+                    "roomType_tw": "
+標準房
+(
+無窗
+)",
+                    "roomType_en": "",
+                    "roomType_jp": "",
+                    "roomType_th": "",
+                    "roomType_kr": "",
+                    "noOfRoomPerId": 1,
+                    "personLimit": 1,
+                    "bedType": {
+                        "code": "TWO_SINGLE_BEDS",
+                        "zh_tw": "
+雙床
+",
+                        "en": "Two Single Beds"
+                    },
+                    "breakfast": "N",
+                    "bedAddOn": "N",
+                    "roomSize": 0,
+                    "allOpenDeposit": 0,
+                    "allLockDeposit": 0,
+                    "isFreeMinibar": "N",
+                    "isLockMinibar": "Y",
+                    "isSmoke": "N",
+                    "isNotSmoke": "N",
+                    "roomShortDescription": {
+                        "zh_tw": "",
+                        "en": ""
+                    },
+                    "roomCDescription": {
+                        "zh_tw": "",
+                        "en": ""
+                    },
+                    "tnc": {
+                        "zh_tw": "",
+                        "en": ""
+                    },
+                    "roomPrice": null
+                },
+                {
+                    "roomRid": 10000000001117,
+                    "roomCode": "0227",
+                    "roomType_tw": "
+海景套房
+",
+                    "roomType_en": "",
+                    "roomType_jp": "",
+                    "roomType_th": "",
+                    "roomType_kr": "",
+                    "noOfRoomPerId": 2,
+                    "personLimit": 2,
+                    "bedType": {
+                        "code": "KING_BED",
+                        "zh_tw": "
+大床
+",
+                        "en": "King Bed"
+                    },
+                    "breakfast": "N",
+                    "bedAddOn": "N",
+                    "roomSize": 1,
+                    "allOpenDeposit": 1,
+                    "allLockDeposit": 1,
+                    "isFreeMinibar": "Y",
+                    "isLockMinibar": "Y",
+                    "isSmoke": "Y",
+                    "isNotSmoke": "Y",
+                    "roomShortDescription": {
+                        "zh_tw": "1",
+                        "en": "2"
+                    },
+                    "roomCDescription": {
+                        "zh_tw": "3",
+                        "en": "3"
+                    },
+                    "tnc": {
+                        "zh_tw": "5",
+                        "en": "6"
+                    },
+                    "roomPrice": [
+                        {
+                            "roomPriceRid": 10000000001125,
+                            "type": "normal",
+                            "dateFrom": "2018-02-27",
+                            "dateTo": "9999-12-31",
+                            "currency": "HKD",
+                            "monday": 880,
+                            "tuesday": 880,
+                            "wednesday": 880,
+                            "thursday": 880,
+                            "friday": 980,
+                            "saturday": 980,
+                            "sunday": 980
+                        },
+                        {
+                            "roomPriceRid": 10000000001131,
+                            "type": "normal",
+                            "dateFrom": "2019-02-22",
+                            "dateTo": "9999-12-31",
+                            "currency": "HKD",
+                            "monday": 502,
+                            "tuesday": 500,
+                            "wednesday": 500,
+                            "thursday": 500,
+                            "friday": 650,
+                            "saturday": 650,
+                            "sunday": 500
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "hotelRid": 10000000001051,
+            "hotelCode": "75123",
+            "hotelName_tw": "
+威斯丁酒店
+",
+            "hotelName_en": "",
+            "hotelName_jp": "",
+            "hotelName_th": "",
+            "hotelName_kr": "",
+            "region": "CN-
+中國
+",
+            "location": "ZHU-
+珠海
+",
+            "currency": "CNY",
+            "address": null,
+            "sorting": 1637,
+            "wifi": "N",
+            "xbr": "Y",
+            "xbrDesc": "h",
+            "remark": null,
+            "smsRemark": null,
+            "cscounter": "N",
+            "focounter": "Y",
+            "cscounterDesc": "h",
+            "focounterDesc": "h",
+            "nameRequired": "Y",
+            "idNoRequired": "Y",
+            "bdateRequired": "Y",
+            "idRequired": "Y",
+            "room": null
+        }
+    ],
+    "code": 0,
+    "message": ""
+}
+1.
+4
+SetBookingHotel
+  
+生成酒店、房間訂單（狀態
+=
+完成）
+SetBookingHotel
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/
+ApiSUNTrip/v1/
+SetBookingHotel
+Parameter(s)
+hotelRid
+酒店
+(
+bigint, not null)
+agentCodeIn
+戶口
+(
+string, not null
+)
+paymentMethod
+付款方式
+(
+string, not null
+)
+checkInDate
+入住日期
+(string, not null)
+checkOutDate
+退房日期
+(string, not null)
+ 
+注
+:
+ 
+入住
+日期
+ > 
+退房
+日期
+bedType
+床類
+(string, not null)
+room
+房間
+(array, not null
+, 
+Ref Example
+)
+Return
+code
+Message code.
+message
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"hotelRid": 10000000001046,
+"agentCodeIn": "1000010180",
+"paymentMethod": "DA",
+"checkInDate": "2019-07-03",
+"checkOutDate": "2019-07-04",
+"bedType": "KING_BED",
+"room": [
+{
+"roomRid": 10000000001059,
+"checkInDate": "2019-07-03",
+"checkOutDate": "2019-07-04",
+"currency": "HKD",
+"totalAmount": 0,
+"needBreakfastFlag": "",
+"totalBreakfastCharge": 0,
+"needExtraBedFlag": "",
+"totalExtraBedCharge": 0,
+"bedType": "KING_BED",
+"allowSmoking": "",
+"allowRoomExpense": "",
+"getRoomKey": "FO"
+}
+]
+} 
+-------------------------------------------------
+Return:
+{
+    "result": {
+        "hotelBookingRid": 10000000027755,
+        "hotelBookingNo": "H0013842",
+        "room": [
+            {
+                "roomBookingRid": 10000000027756,
+                "roomBookingNo": "H0013842-001",
+                "password": "603637"
+            }
+        ]
+    },
+    "code": 0,
+    "message": ""
+}
+1.
+5
+Sync
+HotelRoomPrice
+  
+Sync
+酒店、房間
+、價格
+SetBookingHotel
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+Parameter(s)
+Ref Example
+Return
+code
+Message code.
+Example
+1
+、酒店
+Param:
+ 
+{
+    "token": "",
+    "timestamp": "2019-07-04 08:40:29.2720171",
+    "type": "hotel",
+    "hotel": [
+        {
+            "hotelRid": 10000000001058,
+            "hotelCode": "1dryf",
+            "location": "MAC-
+澳門區
+",
+            "region": "MFM-
+澳門
+",
+            "currrency": "HKD",
+            "address": "",
+            "sorting": 1638,
+            "wifi": "Y",
+            "xbr": "N",
+            "xbrDesc": "",
+            "remark": "",
+            "smsRemark": "",
+            "cscounter": "Y",
+            "focounter": "N",
+            "cscounterDesc": "",
+            "focounterDesc": "",
+            "nameRequired": "N",
+            "idNoRequired": "N",
+            "bdateRequired": "N",
+            "idRequired": "N",
+            "hotelName_tw": "
+測試
+Test",
+            "hotelName_en": "",
+            "hotelName_jp": "",
+            "hotelName_th": "",
+            "hotelName_kr": ""
+        }
+    ],
+    "room": null,
+    "roomPrice": null
+}
+-------------------------------------------------
+Return:
+{
+    "code": 0,
+    "result": null
+}
+2
+、房間
+Param:
+ 
+{
+    "token": "",
+    "timestamp": "2019-07-04 08:38:03.5336785",
+    "type": "room",
+    "hotel": null,
+    "room": [
+        {
+            "roomRid": 10000000001117,
+            "hotelRid": 10000000001046,
+            "roomCode": "0227",
+            "roomType_tw": "
+海景套房
+",
+            "roomType_en": "",
+            "roomType_jp": "",
+            "roomType_th": "",
+            "roomType_kr": "",
+            "noOfRoomPerId": 1,
+            "personLimit": 2,
+            "bedType": {
+                "code": "KING_BED",
+                "en": "King Bed",
+                "zh_tw": "King Bed"
+            },
+            "breakfast": "N",
+            "bedAddOn": "N",
+            "roomSize": 1,
+            "allOpenDeposit": 1,
+            "allLockDeposit": 1,
+            "isFreeMinibar": "Y",
+            "isLockMinibar": "Y",
+            "isSmoke": "Y",
+            "isNotSmoke": "Y",
+            "roomShortDescription": {
+                "en": "2",
+                "zh_tw": "1"
+            },
+            "roomDescription": {
+                "en": "3",
+                "zh_tw": "3"
+            },
+            "tnc": {
+                "en": "6",
+                "zh_tw": "5"
+            }
+        }
+    ],
+    "roomPrice": null
+}
+-------------------------------------------------
+Return:
+{
+    "code": 0,
+    "result": null
+}
+3
+、房間價格
+Param:
+ 
+{
+    "token": "",
+    "timestamp": "2019-07-04 08:39:53.0859472",
+    "type": "price",
+    "hotel": null,
+    "room": null,
+    "roomPrice": [
+        {
+            "roomPriceRid": 10000000001133,
+            "roomRid": 10000000001059,
+            "type": "normal",
+            "dateFrom": "2019-07-03",
+            "dateTo": "9999-12-31",
+            "currency": "HKD",
+            "monday": 2000,
+            "tuesday": 1800,
+            "wednesday": 1800,
+            "thursday": 1800,
+            "friday": 1800,
+            "saturday": 1800,
+            "sunday": 1800
+        }
+    ]
+}
+-------------------------------------------------
+Return:
+{
+    "code": 0,
+    "result": null
+}

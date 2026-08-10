@@ -1,0 +1,20 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet1.xml
+A1	代理臨時批額報表
+A2	戶口:
+H2	開始日期:
+A3	貨幣:
+H3	結束日期:
+A4	狀態:
+H4	列印地點:
+H5	列印日期:
+A8	代理名稱
+B8	貨幣
+C8	公司名稱
+D8	開始日期
+E8	結束日期
+F8	狀態
+G8	U可簽額(萬)
+H8	停M / 公U
+I8	經手人
+J8	備註

@@ -1,0 +1,4 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OP/WebServices/Operate.asmx.cs:12:    /// 用於營運管理Operate(RollsMary.Data) Call  RollsMary db
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OP/WebServices/Operate.asmx.cs:13:    /// 因為 RollsMary_Operate db放到跟RollsMary db不同的Db 服務器，
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OP/WebServices/Operate.asmx.cs:14:    /// 兩者之間不能直接訪問, Operate可以通過Service(IIS)的方式訪問 RollsMary db.
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OP/WebServices/Operate.asmx.cs:308:            // OP#2323 增加參數@pCompNo 20170324

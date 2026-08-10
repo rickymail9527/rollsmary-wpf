@@ -1,0 +1,22 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateWS.asmx.cs:20:    /// 這個是RollsMary_Operate call App
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateWS.asmx.cs:346:                //這裡缺少調用報表ActiveReport
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateDS.cs:51:        //掛貨列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateDS.cs:68:        //執行掛貨
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateDS.cs:73:        //客人投注記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateDS.cs:78:        //公司上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/WebServices/OperateDS.cs:83:        //來貨人列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:75:                    //将中文字符转为10进制整数，然后转为16进制unicode字符
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:203:        //            // 存碼查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:206:        //            // 卡交易接口, 禮品卡更新區號和手提號碼接口, 代理修改密碼接口, 代理卡號修改接口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:207:        //            // 遊澳卡系統記錄 (交易編號)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:209:        //            // 佣金總數查詢, X線Z線傭金查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:215:        //            // 食額查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:378:        // 卡號關聯, 飛房按需同步接口, 佣金消費, 同步已被消費食額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:384:        // 存碼查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:389:        // 卡交易接口, 禮品卡更新區號和手提號碼接口, 代理修改密碼接口, 代理卡號修改接口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:390:        private string _txID;      // 遊澳卡系統記錄此筆卡消費的ID號(交易編號), 做參考記錄之用
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:392:        // 佣金總數查詢, VV線XX線ZZ線傭金查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:395:        // 食額查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:456:        VOIDMARKER_ROLE,                // Super Role 在不同更可Void回M, 正常只可Void本更
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:458:        SETTLE_AUTH_DEPT_ROLE,          // 出糧時檢查用戶是否中央帳房
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpWS/Helpers/Util.cs:459:        POPUP_AGENTINFOLITE             // Popup 查數易

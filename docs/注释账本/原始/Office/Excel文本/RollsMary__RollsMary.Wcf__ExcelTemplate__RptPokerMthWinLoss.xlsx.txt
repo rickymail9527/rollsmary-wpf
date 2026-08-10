@@ -1,0 +1,10 @@
+## xl/worksheets/sheet1.xml
+A1	Poker 上下數月結總表
+D2	列印地點:
+D3	列印日期:
+A7	公司
+B7	戶口號碼
+C7	中文名稱
+D7	上(萬)
+E7	下(萬)
+F7	總數(萬)

@@ -1,0 +1,80 @@
+1
+.
+3
+   
+API KPI Marker List
+GetAgentMarker
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+GetAgentMarker
+Parameter(s)
+userId
+10000000010060
+yearMth
+201511
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ ApiSUNMD/v1/
+ 
+GetAgentMarker
+Param:
+{
+"usrid": 10000000010060,
+"yearMth": "201511"
+}
+-------------------------------------------------
+Return:
+{
+    
+"Marker": [
+        {
+            "wAgentCodeIn": "1000031235",
+            "wAgentCode_Display": "(AA) 001
+組
+ 9999",
+            "wAgentCName": "
+戶口姓名
+AA9999",
+            "wAgentNickName": "12334",
+            "wRefNo": "A151306",
+            "wAmou
+nt": 150000,
+            "wAmountHKD": 150000,
+            "wCurrCode": "HKD",
+            "wCurMthSetAmt": 0,
+            "wCurMthSetAmtHKD": 0,
+            "wOutStandingAmt": 150000,
+            "wOutStandingAmtHKD": 150000,
+            "wCheckOutDateTime": "2015-11-19T20:42:53.3542047",
+            "wLatestReturnDateTime": null,
+            "wStatus": "O",
+            "wIsCurMthIOU": "Y",
+            "wIsCurMthRTN": "N"
+        }
+,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}

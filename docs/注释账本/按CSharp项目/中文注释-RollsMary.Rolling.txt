@@ -1,0 +1,348 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CustChipTranTBShiftViewModel.cs:10:    /// 本更電投存卡數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/Service/RollingRepository.cs:617:        /// 櫃數表V2 ->金額  Get/Save
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/Service/RollingRepository.cs:634:        /// 櫃數表V2 -> ListView轉碼列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/Service/RollingRepository.cs:651:        /// 櫃數表V2 -> 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/Service/RollingRepository.cs:696:        /// 櫃數表V2-->晚更及非B櫃數表 保存(SelectedShift == "3" && CounterBalV2Rt.pShowType != "B")
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:64:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:87:                    //_UcAgentVM.IsShowAgentRemark = false; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:136:                        IsEnableHiddenPlay = true; // 20210930,所有戶口適用 // UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y'//OP#44927,保密玩只限有"直接授信" LABEL戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:151:                //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 增加紅色文字提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:154:                //2020-02-19 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:254:        //現金 + 現金碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:336:        //本金金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:377:        //轉碼金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:420:        //總本金 比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:461:        //總轉碼 比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:875:                //    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1346:        //綜合理財
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1382:        //存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1414:        //借貸單  
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1450:        //凍結存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1486:        //轉碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1534:        //轉碼明細
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1541:        //轉碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1603:        //資金來源
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1630:        //貨幣還原
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1635:        //轉碼比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1639:        //水錢K錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:1643:        //關聯戶口LOG
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2155:                        //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2158:                        IsEnableHiddenPlay = false;//OP#44927[保密玩], disable update after insert
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2169:                            wIsHiddenPlay = 'N';//OP#44927,保密玩reset
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2170:                            IsEnableHiddenPlay = true; // 20210930,所有戶口適用 //UcAgentVM.AgentData != null ? UcAgentVM.AgentData.wIsDirectCreditAcc == 'Y' : false;//OP#44927,保密玩只限有"直接授信" LABEL戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2194:            //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 保存彈出提示框  
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2253:                //轉碼後SAVE LOG
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2401:            //戶口必填
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2410:            //出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2416:            //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2422:            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2428:            //轉碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2434:            //轉碼數 不等於0
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2440:            //OP#40127 一條龍開數時需要輸入出碼人與證件號碼才能SAVE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2452:            //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2460:            //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2468:            //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2476:            //資金來源 為空
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2482:            //泥碼不能與其他來源同時操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2489:            //省市
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2492:                if (_provinceCode == "" && // 無入
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2493:                    UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2514:            //一配一
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2557:            //是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2786:                    //轉碼後SAVE LOG
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2839:            //存卡/借貸/貸金來源
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2842:            //存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2845:            //轉碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2848:            //轉碼比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:2981:                    //左手邊LIST
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3040:                    //資金來源
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3335:                        //OP#40822 [單場單次] 移除一條龍開數時自動選取PROGRAM
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3580:            IsEnableHiddenPlay = false;//OP#44927,保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3595:            //未轉碼--------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3625:            //如果CHECK 到有舊M 未清同指定線組, 所有轉碼為 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3631:            //ROUNDING 不同貨幣需要調整致整數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3632:            //食數要順序對扣 I > CI > C > S > MI
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3640:            //如果有DIFF 轉碼要調整
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3662:            //已轉碼 + 未轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3681:            //本金 已轉碼 + 未轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3983:        /// 退上月碼...
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:3984:        /// 只有截數至帳房3號會出現
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:4256:            //OP#40822 [單場單次] 移除一條龍開數時自動選取PROGRAM
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:4367:            //戶口必填
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:4614:        //2020-02-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:4618:                //記錄有提示的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:4662:        /// 記錄現時的戶口是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterDtlViewModel.cs:4679:        /// Check是否黑名單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollTranMgmLstViewModel.cs:470:                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterListViewModel.cs:56:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterListViewModel.cs:66:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterListViewModel.cs:85:                    //編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterListViewModel.cs:89:                    //相關編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterListViewModel.cs:92:                    //出碼人
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingCenterListViewModel.cs:98:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollTranTBLstViewModel.cs:150:            //Load新頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:580:                //OP#24155，轉碼時，符合設定需要顯示提示,2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:583:                //OP#30229 20190625 帪房轉碼電話通知 界面加红色文字提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:586:                //OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1041:                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1198:                        //2019-02-23 OP#25666 加上EC， NEB兩個籌碼處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1202:                        //    //2019-03-29 OP#26437,越南場館的籌碼需要使用HKDCNYB
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1206:                        //2019-04-10  道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1209:                        // 道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1922:                        //2019-04-10  道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:1946:                        //道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2356:                if (_provinceCode == "" && // 無入
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2357:                    UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2358:                    wOperateRefNo == "" && // 唔係營運數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2359:                    wForeignRefNo == "" && // 唔係海外數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2360:                    wSessionID == -1 && // 唔係電投數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2369:            ////OP#24155，出碼時，符合設定需要提示,2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2377:            //OP#30229 R#59372 20190617 帪房出碼電話通知 保存符合設定彈出確認框（判斷條件還沒確定）
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2379:                || (IsBeforeMarkerNotify && ParamIn.bFlowCd == "BPlay")  //2019-06-25 B數流程轉碼時根據個人化設定顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2380:                || (IsBeforeMarkerNotify && !IsFlow)          //2019-06-25 賬房轉碼時根據個人化設定顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2451:                //2018-09-04 OP#20576,會計開戶條件，開戶條件不達標，不可以轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2453:                    //這裡只能選擇同步，因為如果用異步的話，會提前set IOURecordSelected = null;數據會不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2493:                //2019-03-28 OP#26437 優化2,3道具碼修改 卡卡灣 帳房轉碼 電投碼/新好E投碼 生成的轉碼數 都要入電投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2503:                //2019-04-10  道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2756:                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2797:                                    pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType,//2019-02-19 OP#25666 Feature [SCM] 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2901:                //2018-09-04 OP#20576,會計開戶條件，開戶條件不達標，不可以轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:2903:                    //這裡只能選擇同步，因為如果用異步的話，會提前set IOURecordSelected = null;數據會不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:3328:                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:3369:                                    pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType,//--2019-02-19 OP#25666 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel.cs:3384:                                _pRt_SCMv3_PropsChip.pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType;//--2019-02-19 OP#25666 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:607:                            //    //2019-3-27 預設所有ROW 都是打開的
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:625:                                    //2019-3-27 預設所有ROW 都是打開的
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:732:                                    //2019-3-27 預設所有ROW 都是打開的
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:741:                                    //2019-3-27 預設所有ROW 都是打開的
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:877:                                    // Call 一條龍
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:881:                                    //Call B數管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:1643:                    //綜合理財
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/PitRequestLstViewModel.cs:1650:                    //綜合出糧管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/Model/RollingModel.cs:57:        //2019-02-19 OP#25666 Feature [SCM] 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/Model/RollingModel.cs:58:        //要Call阿fung的API， 傳過去
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollingViewModel.cs:815:                //2018-09-04 OP#20576,會計開戶條件，開戶條件不達標，不可以轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:24:    /// 櫃數表V2
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:38:        //OldCode tips 舊代碼簡要
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:41:     *  參考Rollex.Views.Rolling.CounterBalV2.xaml.cs
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:100:        ////時間    
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:114:        ////公司 ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:132:        ////選擇的更期
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:139:        //選擇的籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:148:        //            //舊代碼這一句未加上 (SPanel1.Visibility == System.Windows.Visibility.Visible) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:165:                    //時間， 公司，更期，籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:220:                //2019-09-11 OP#26300,加入櫃數表切換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:238:            //切換沒權限時，還原選擇的櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:249:        //貨幣 是否可以修改IsEnabled
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:263:        //選擇的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:275:                        //未完成 OldCode:LoadChipTranBShift(dpSystemDate.SelectedDate, _shiftNo, __pxCompNo, false, "AGENT");
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:278:                    //未完成OldCode:LoadAuditData();
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:286:        // 金額  Get/Save 參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:294:        //金额
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:301:        //轉碼List
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:317:        //櫃數表V2 -> 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:320:        //櫃數表V2 -> 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:326:        //頁面顯示的diff金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:333:        //B數櫃數表不顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:342:        //好E投櫃數表不顯示 2018-08-13 OP#20985 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:350:        //是否以卡號分開
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:367:        //公司Summary總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:374:        //公司Summary所有CurrCode總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:415:        //本更存卡數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:422:        //本更電投存卡數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:461:        //系統日期 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:467:        //列印日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:482:        //搜索之后才能看到经手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:553:            //重設SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:581:            //非B數 三更時要保存BalAudit
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:607:        //買碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:610:        //查看本更存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:613:        //查看 本更電投存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:616:        //列印三更結算表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:619:        //本月買碼表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:622:        //列印轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:625:        //以卡號分類Command
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:630:        //本月、本日、本更
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:721:                //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:782:             * 要Check頁面是否已經Load ItemSource
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:790:            //初始化/重設SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:794:        //用於Check & LoadData
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:831:        // Load /Update 櫃數表金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:835:                //Fix 新版&舊版不一致的問題，因為可能的原因就是參數沒有SearchPanel沒有Set值之前就Load Data了.
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:880:                    //將萬 轉為金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:890:                    //本廳Marker不用GetValueMultiBase，舊代碼沒有乘
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:900:                        //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:903:                        //    //2018-08-13 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:906:                        //    //2019-01-13 電投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:919:                        //設置頁面屬性參考OldCode-> _lo_Completed
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:925:                            _spvm.wText1 = CounterBalV3Result.rLineGrp;//改成SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:927:                                //舊代碼這部分已經直接轉為頁面控制是否顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:928:                                //根據VisHiddenIsBShowType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:930:                            //轉碼列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:951:        // Load 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:953:            // For Hidden 第三更 每日日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:955:            try {  //2018-08-13 B數 & 好E投 不顯示日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:958:                    //原來用於控件顯示兩個Button其中之一，改為Save時判斷，
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:994:        //Load 轉碼List
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1134:            //非B數三更時要保存 BalAudit
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1146:            //  未找到_rt.p = base.UpdateUserRid ?? 0;
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1251:        //顯示Agent信息  //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1262:        //重置SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1274:                    //這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1284:        //公司Summary總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1328:                _CompRt.pLineGrp = LoginInfo.wLineGrp;//2017-05-08 R#30371 傳LoginInfo的wLineGrp
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1362:        //PropertyChanged沒有效果，暫時不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1379:        //金額變動時，重新計算對比
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1384:        //買碼Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1398:                    //2018-08-13 OP#20985 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1410:        //查看本更存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1415:        //查看本更電投存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1420:        //本月買碼表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1435:        //Print三更結算表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1442:        //Print 轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1449:        //Print 轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1459:                //舊代碼，幷非copy錯：    _pwCurrCode = cbChipCode.SelectedValue.ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1479:        //Print 本月、本日、本更轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1498:        // 計算對比金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1499:        //舊代碼:CalTot
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1620:                    //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:1628:                //舊代碼這一句未加上 (SPanel1.Visibility == System.Windows.Visibility.Visible) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCenterChipIViewModel.cs:86:            // OP#30229 20190626 離場存單/取現 電話通知 符合條件時  保存彈出提示框
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCenterChipIViewModel.cs:370:                                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:24:    /// 櫃數表V2
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:38:        //OldCode tips 舊代碼簡要
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:41:     *  參考Rollex.Views.Rolling.CounterBalV2.xaml.cs
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:101:        ////時間    
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:115:        ////公司 ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:133:        ////選擇的更期
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:140:        //選擇的籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:149:        //            //舊代碼這一句未加上 (SPanel1.Visibility == System.Windows.Visibility.Visible) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:166:                    //時間， 公司，更期，籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:221:                //2019-09-11 OP#26300,加入櫃數表切換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:239:            //切換沒權限時，還原選擇的櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:250:        //貨幣 是否可以修改IsEnabled
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:264:        //選擇的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:276:                        //未完成 OldCode:LoadChipTranBShift(dpSystemDate.SelectedDate, _shiftNo, __pxCompNo, false, "AGENT");
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:279:                    //未完成OldCode:LoadAuditData();
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:287:        // 金額  Get/Save 參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:295:        //金额
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:302:        //轉碼List
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:318:        //櫃數表V2 -> 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:321:        //櫃數表V2 -> 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:327:        //頁面顯示的diff金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:334:        //B數櫃數表不顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:343:        //好E投櫃數表不顯示 2018-08-13 OP#20985 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:351:        //是否以卡號分開
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:368:        //公司Summary總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:375:        //公司Summary所有CurrCode總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:416:        //本更存卡數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:423:        //本更電投存卡數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:462:        //系統日期 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:468:        //列印日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:483:        //搜索之后才能看到经手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:554:            //重設SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:582:            //非B數 三更時要保存BalAudit
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:608:        //買碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:611:        //查看本更存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:614:        //查看 本更電投存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:617:        //列印三更結算表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:620:        //本月買碼表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:623:        //列印轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:626:        //以卡號分類Command
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:631:        //本月、本日、本更
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:664:                //2018-08-13 OP#20985 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:771:                //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:832:             * 要Check頁面是否已經Load ItemSource
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:840:            //初始化/重設SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:844:        //用於Check & LoadData
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:881:        // Load /Update 櫃數表金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:885:                //Fix 新版&舊版不一致的問題，因為可能的原因就是參數沒有SearchPanel沒有Set值之前就Load Data了.
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:930:                    //將萬 轉為金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:940:                    //本廳Marker不用GetValueMultiBase，舊代碼沒有乘
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:950:                        //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:953:                        //    //2018-08-13 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:956:                        //    //2019-01-13 電投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:969:                        //設置頁面屬性參考OldCode-> _lo_Completed
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:975:                            _spvm.wText1 = CounterBalV3Result.rLineGrp;//改成SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:977:                                //舊代碼這部分已經直接轉為頁面控制是否顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:978:                                //根據VisHiddenIsBShowType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:980:                            //轉碼列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1001:        // Load 帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1003:            // For Hidden 第三更 每日日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1005:            try {  //2018-08-13 B數 & 好E投 不顯示日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1008:                    //原來用於控件顯示兩個Button其中之一，改為Save時判斷，
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1044:        //Load 轉碼List
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1184:            //非B數三更時要保存 BalAudit
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1196:            //  未找到_rt.p = base.UpdateUserRid ?? 0;
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1301:        //顯示Agent信息  //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1312:        //重置SearchPanel
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1328:                    //這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1334:                    //2019-03-19  Mary問題PART8.docx->1.    預設tick住e城碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1346:        //公司Summary總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1390:                _CompRt.pLineGrp = LoginInfo.wLineGrp;//2017-05-08 R#30371 傳LoginInfo的wLineGrp
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1424:        //PropertyChanged沒有效果，暫時不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1441:        //金額變動時，重新計算對比
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1446:        //買碼Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1460:                    //2018-08-13 OP#20985 好E投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1472:        //查看本更存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1477:        //查看本更電投存卡數Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1482:        //本月買碼表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1497:        //Print三更結算表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1504:        //Print 轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1511:        //Print 轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1521:                //舊代碼，幷非copy錯：    _pwCurrCode = cbChipCode.SelectedValue.ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1541:        //Print 本月、本日、本更轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1560:        // 計算對比金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1561:        //舊代碼:CalTot
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1682:                    //2019-02-23，EAB和TAB一樣，現在統一為EAB，sp中的TAB暫時沒去除
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:1690:                //舊代碼這一句未加上 (SPanel1.Visibility == System.Windows.Visibility.Visible) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:572:                //OP#24155，轉碼時，符合設定需要顯示提示,2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:575:                //OP#30229 20190625 帪房轉碼電話通知 界面加红色文字提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:578:                //OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1033:                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1190:                        //2019-02-23 OP#25666 加上EC， NEB兩個籌碼處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1194:                        //    //2019-03-29 OP#26437,越南場館的籌碼需要使用HKDCNYB
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1198:                        //2019-04-10  道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1201:                        // 道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1897:                        //2019-04-10  道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:1921:                        //道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2331:                if (_provinceCode == "" && // 無入
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2332:                    UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2333:                    wOperateRefNo == "" && // 唔係營運數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2334:                    wForeignRefNo == "" && // 唔係海外數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2335:                    wSessionID == -1 && // 唔係電投數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2344:            ////OP#24155，出碼時，符合設定需要提示,2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2352:            //OP#30229 R#59372 20190617 帪房出碼電話通知 保存符合設定彈出確認框（判斷條件還沒確定）
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2354:                || (IsBeforeMarkerNotify && ParamIn.bFlowCd == "BPlay")  //2019-06-25 B數流程轉碼時根據個人化設定顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2355:                || (IsBeforeMarkerNotify && !IsFlow)          //2019-06-25 賬房轉碼時根據個人化設定顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2426:                //2018-09-04 OP#20576,會計開戶條件，開戶條件不達標，不可以轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2428:                    //這裡只能選擇同步，因為如果用異步的話，會提前set IOURecordSelected = null;數據會不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2468:                //2019-03-28 OP#26437 優化2,3道具碼修改 卡卡灣 帳房轉碼 電投碼/新好E投碼 生成的轉碼數 都要入電投櫃數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2478:                //2019-04-10  道具碼flow, showtype都設置為BE
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2731:                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2772:                                    pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType,//2019-02-19 OP#25666 Feature [SCM] 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2876:                //2018-09-04 OP#20576,會計開戶條件，開戶條件不達標，不可以轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:2878:                    //這裡只能選擇同步，因為如果用異步的話，會提前set IOURecordSelected = null;數據會不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:3303:                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:3344:                                    pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType,//--2019-02-19 OP#25666 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterRollingViewModel_DICJ.cs:3359:                                _pRt_SCMv3_PropsChip.pEPlayType = ((Model.RollingModel)ParamIn).wEPlayType;//--2019-02-19 OP#25666 因聯盟E城後晨麗只有一隻籌碼(E城碼)玩好E投及電投所以要在道具碼管理中加入(遊戲類)方便分開2個不同的遊戲 ePropsChipTran add wEPlayType
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCenterPokerViewModel.cs:354:                            //        //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/OperationCounterBalViewModel.cs:68:                    //時間， 公司，更期，籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/OperationCounterBalViewModel.cs:145:        //搜索之后才能看到经手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreFundProcessingDtlViewModel.cs:79:                        //取得轉碼總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreFundProcessingDtlViewModel.cs:197:            //2019-03-30 一條龍 ,如果 離台泥碼(退碼數) > 轉碼數, 出一個負數提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeViewModel.cs:207:                        //2021 - 02 - 03，OP#40521,[黑名單]新增優化
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeViewModel.cs:603:                //回M 唔會存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeViewModel.cs:805:        //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeDtlViewModel.cs:78:                        //取得轉碼總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCentreExchangeDtlViewModel.cs:196:            //2019-03-30 一條龍 ,如果 離台泥碼(退碼數) > 轉碼數, 出一個負數提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingTransferCentreViewModel.cs:59:                    //取得轉碼總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingTransferCentreViewModel.cs:190:            //2019-03-30 一條龍 ,如果 離台泥碼(退碼數) > 轉碼數, 出一個負數提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingTransferCentreViewModel.cs:225:            //提款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingTransferCentreViewModel.cs:232:            //必需要有一行記錄作檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingTransferCentreViewModel.cs:233:            //存款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/BuyChipDtlViewModel.cs:141:            Set_CommandEnable(CommandLst.DelCommand, false);//Menu上的刪除按鈕要不可用
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/BuyChipDtlViewModel.cs:185:                    //初始化CheckCurrCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/BuyChipDtlViewModel.cs:204:                            // IsShowTypeBPlay = true; // 2018-08-13  好E投詳情 不用顯示 連同b櫃的 都hidden 
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCenterICRViewModel.cs:121:            // OP#30229 20190626 離場存單/取現 電話通知 符合條件時 保存需彈出提示框
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/Popup/PopupRollingCenterICRViewModel.cs:530:                                    //方法裏有close

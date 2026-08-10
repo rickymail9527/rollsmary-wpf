@@ -1,0 +1,329 @@
+Get Caller Info
+Get Call in Caller Info
+URL format
+{API_Service_URL}/V1/get_caller_info
+Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+dial_Code
+S
+tring
+86
+Dial Code
+te
+l
+S
+tring
+87654321
+Telephone No
+l
+icense_
+key
+S
+tring
+“007h934ad8-0df32-0g47-ab093trfd7564”
+License Key
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+GetCallerInfoDataLst
+[
+   {
+      
+"
+type
+": "
+agent
+"
+,
+      "
+tel_no
+": "
+85312345678
+"
+,
+      
+"agent_code": "(AA) 001組 9999"
+,
+"agent_cname": 
+"測試7788"
+,
+"agent_identity": 
+" [股東] | [戶主] "
+,
+"agent_identityRemark": "test123",
+"staff_name": 
+""
+,
+      
+"
+staff_extno
+"
+:
+""
+,
+"
+staff_position
+ "
+:
+""
+"
+staff_Dept
+"
+:
+""
+"sex": "M",
+"spoken_lang": "
+廣東話
+",
+      "record_count": 1
+    }”
+]
+[
+   {
+      
+"
+type
+": "
+staff
+"
+,
+      "
+tel_no
+": "
+85312345678
+"
+,
+      
+"agent_code": ""
+,
+"agent_cname": 
+""
+,
+"agent_Identity": 
+""
+,
+"agent_IdentityRemark": "",
+"staff_name":
+"
+泰臣
+"
+,
+      
+"
+staff_extno
+"
+:
+"
+1333
+"
+,
+"
+staff_position
+ "
+:
+"
+ IT 
+Manager
+ "
+"
+staff_Dept
+"
+:
+"
+IT Department
+"
+"sex": "M",
+"spoken_lang": "
+廣東話
+",
+      "record_count": 1
+    }”
+]
+Action data list
+t
+ype
+ –
+ 類型
+ (agent/staff)
+tel_no – 
+電話號碼
+a
+gent_code
+ 
+–
+代理編號
+agent_
+c
+name 
+–
+ 代理名稱
+agent_identity
+ - 
+身份
+agent_identity
+R
+emark
+ - 
+身份備註
+ 
+staff_name
+ 
+–
+員工名稱
+staff_extno-
+ 
+電話內線
+staff_position- 
+職稱
+staff_dept- 
+部門
+sex- 
+性別
+spoken_lang- 
+語言
+record_count 
+–
+ 資料項數
+wCode
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+wMsg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+S
+et 
+App SIP
+Set App SIP For Agent
+URL format
+{API_Service_URL}/V1/
+ 
+set_app_sip
+Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+data
+object
+{
+   "agent_codein": "1000010180",
+   "dial_code": "86",
+   "tel": "123456",
+  
+ 
+"app_code": "aa12345678",
+   "sip_number": "123456789"
+}
+agent_codein
+-戶口
+dial_code
+-區號
+tel-電話
+app_code-AppCode
+sip_number-SIPNumber
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+code
+“
+0
+”
+, 
+“
+50001
+”
+,
+”
+51002
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “
+Invalid parameter(s)
+”
+,
+”No record found”
+Result corresponding message
+Case(s): 
+“” -- Success ”

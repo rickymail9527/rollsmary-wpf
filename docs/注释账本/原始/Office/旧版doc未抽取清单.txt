@@ -1,0 +1,62 @@
+RollsMary/Doc/CISCO/SC_APISpecification(v1.1).doc
+RollsMary/Doc/CISCO/SC_APISpecification(v1.2).doc
+RollsMary/Doc/OP_TasksDoc/OP#11093/OP#11093_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#15894/OP#15894_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#16056/OP#16056_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#16079/OP#16079_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#16132/OP#16132_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#20576/OP#20576_deploy注意事項.doc
+RollsMary/Doc/OP_TasksDoc/OP#21797/OP#21797_deploy注意事項.doc
+RollsMary/Doc/OP_TasksDoc/OP#23496/R#52778/R#52778_deploy注意事項.doc
+RollsMary/Doc/OP_TasksDoc/OP#24422/OP#24422_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#24801/OP#24801_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#24903/OP#24903_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#25066/OP#25066_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#25373/OP#25373_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#25379/OP#25379_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#26411/OP#26411_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#29655/OP#29655_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30229/OP#30229_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30418/OP#30418_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30680/R#59991_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30769/OP#30769_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31167/R#63450_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31457/OP#31457_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31790/OP#31790_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31878/R#60557_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31884/OP#31884_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31933/R#61731_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#32202/R#61843_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#32467/OP#32467_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#32722/R#61340_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#33835/R#62873_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#33889/R#63448_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34339/R#63677_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34362/OP#34362_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34369/OP#34369_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34381/R#63629/Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34381/R#63631/Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34700/OP#34700_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35022/OP#35022_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35030/OP#35030_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35063/OP#35063_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35095/OP#35095_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35277/OP#35277_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35293/OP#35293_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35483/OP#35483_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35622/OP#35622_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35685/OP#35685_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35687/OP#35687_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35774/OP#35774_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#36266/OP#36266_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38401/OP#38401_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38618/OP#38618_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38752/OP#38752_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38809/OP#38809_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#39500/OP#39500_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#4997/OP#4997_Result.doc
+RollsMary/Doc/V Line/SmartSoft Push API v1.38.doc
+RollsMary/Doc/即出_月結/InstantSettle_Test_Flow.doc
+RollsMary/OP Tasks/OP#32688/OP#32688_Result.doc
+
+# .doc binary format not extracted; open manually or convert to docx

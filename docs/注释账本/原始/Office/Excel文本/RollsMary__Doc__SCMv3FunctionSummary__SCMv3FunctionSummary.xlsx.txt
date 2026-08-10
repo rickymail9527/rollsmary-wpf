@@ -1,0 +1,556 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	Index
+B1	Page
+C1	Wcf Data Name
+D1	Function
+E1	Desc &  Ref main table
+F1	Function Param
+G1	DataBase
+H1	SP
+I1	SP Desc
+J1	SP Param
+A2	1
+B2	系統->道具碼管理
+C2	TelebetInfo
+D2	GetPropsChipTran
+E2	道具碼管理列表獲取數據ePropsChipTran
+F2	{"pCompno":0,"pCageCodeIn":"","pDate":"2019-04-12T09:48:34.7010246+08:00","pShift":"1","pChipCode":"TB","pCurrCode":"PHP","bSort":null,"bPageNum":1,"bPageSize":20}
+G2	RollsMary
+H2	spq.GetPropsChipTran
+I2	獲取道具碼管理列表數據
+J2	EXEC  [spq].[GetPropsChipTran] @pCompNo = 34, @pCageCodeIn = '3400000001', @pDate = '2019-04-04', @pShift = '1', @pChipCode = 'EC', @pCurrCode = 'PHP'
+A3	2
+B3	系統->道具碼管理->新增->保存
+C3	TelebetInfo
+D3	SetPropsChipTran
+E3	道具碼保存到 ePropsChipTran
+F3	{"pData":{"RowID":-1,"wCompNo":34,"wCageCodeIn":"3400000001","wCageCName":null,"wEPlayType":"TB","wType":"TELEBET_CHIP","wDate":"2015-06-25T00:00:00","wCurDateTime":"2019-04-12T10:37:10.0862177+08:00","wShift":"3","wTranType":"CR","wChipCode":"EC","wCurrCode":"HKD","wAmount":20000.0,"wRollTranRid":0,"wResponseStatus":"I","wRemark":"","wUpdBy":1000001432,"wUpdByCName":null,"wUpdDt":"2019-04-12T10:37:10.0862177+08:00"},"pUpdateBy":1000001432,"bMainCompNo":34,"bCageCodeIn":"3400000001","bActionType":"I"}
+G3	RollsMary
+H3	spa.SetPropsChipTran
+I3	保存道具碼
+J3	DECLARE @sErrCode INT, @sErrMsg  NVARCHAR(200),@sReturnRID  INT;
+EXEC [spa].[SetPropsChipTran] @pXML = N'<DataSet><Record RowID="-1" wCompNo="34" wCageCodeIn="3400000001" wEPlayType="TB" wType="TELEBET_CHIP" wDate="2015-06-25 00:00:00.000000" wCurDateTime="2019-04-12 10:37:10.086217" wShift="3" wTranType="CR" wChipCode="EC" wCurrCode="HKD" wAmount="20000" wRollTranRid="0" wResponseStatus="I" wRemark="" wUpdBy="1000001432" wUpdDt="2019-04-12 10:37:10.086217"/></DataSet>', 
+@pActionType = 'I', @pMainCompNo = 34, @pNonceToken = NULL, @pUpdBy = 1000001432, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT, @pReturnRID = @sReturnRID OUTPUT
+A4	3
+B4	系統->道具碼管理->新增->保存->綜合理財->保存
+C4	BaseInfo
+D4	SetTransferCentre
+E4	綜合理財保存 eChipTran
+F4	{
+ "pTransferModel": {
+  "wMainCompNo": 34,
+  "wMainCageCodeIn": "3400000001",
+  "wMainCounter": "1",
+  "wCompNo": 34,
+  "wCageCodeIn": "3400000001",
+  "wCounter": "1",
+  "wUpdBy": 1000000000,
+  "wAuthBy": 0,
+  "wDepositor": "1號",
+  "wCustomerRid": 16000000010004,
+  "wIDNo": "",
+  "wFuncCd": "FINANCIAL_CENTRE",
+  "wAgentCodeIn": "1000049328",
+  "wSearchOverSea": "N",
+  "wRemark": "",
+  "wSMSRemark": "[提取 (AA) 001組 99911 人造人1號 金額(萬) 2 港幣]\r\n",
+  "wCheckGuid": "Y",
+  "wCanVoid": "Y",
+  "wRateBase": "D",
+  "wType": "",
+  "pSendSMS": true,
+  "wWithStore": "N",
+  "wWinFirst": "N",
+  "wSelfTransfer": "N",
+  "wDiffCurrRtnMRate": "N",
+  "wHardCodeFlow1": "N",
+  "wSkipSpecialIOU": "N",
+  "wCRMSkipIVR": "N",
+  "wRollingAgentCodeIn": null,
+  "wRollingBatchGuid": null,
+  "wRollingCentreRefNo": null,
+  "wRollingCentrePlayType": null,
+  "wRequestRID": 0,
+  "wRequestSkipIVR": "N",
+  "TransferDtl": [{
+   "RunData": "Y",
+   "TranID": 1,
+   "DtlID": 1,
+   "wTranSeq": 1,
+   "RowID": 0,
+   "wAgentCodeIn": "1000049328",
+   "wTransferTranType": 0,
+   "wTransferType": 1,
+   "wType": "B",
+   "wCompNo": 0,
+   "wCageCodeIn": "",
+   "wCounter": "",
+   "wAmount": 20000.0000,
+   "wPenalty": 0.0,
+   "wCurrCode": "HKD",
+   "wFxRate": 1.000000,
+   "wFxRateToHKD": 1.000000,
+   "wRefNo": "",
+   "wRemark": "",
+   "wSysRemark": "[提取 (AA) 001組 99911 人造人1號 金額(萬) 2 港幣]\r\n",
+   "ChipDtl": {
+    "wStoreType": "",
+    "wIOURefNo": null,
+    "wTtlAmt": 0.0,
+    "DtlID": 1
+   },
+   "IOUDtl": null,
+   "CapitalDtl": null,
+   "IOUSourceDtl": null,
+   "ChipMapping": null
+  }, {
+   "RunData": "Y",
+   "TranID": 1,
+   "DtlID": 2,
+   "wTranSeq": 2,
+   "RowID": 0,
+   "wAgentCodeIn": "1000049328",
+   "wTransferTranType": 1,
+   "wTransferType": 0,
+   "wType": "CASH",
+   "wCompNo": 34,
+   "wCageCodeIn": "3400000001",
+   "wCounter": "1",
+   "wAmount": 20000.0000,
+   "wPenalty": 0.0,
+   "wCurrCode": "HKD",
+   "wFxRate": 1.000000,
+   "wFxRateToHKD": 1.000000,
+   "wRefNo": "",
+   "wRemark": "",
+   "wSysRemark": "[提取 (AA) 001組 99911 人造人1號 金額(萬) 2 港幣]\r\n",
+   "ChipDtl": {
+    "wStoreType": "STORE_C",
+    "wIOURefNo": null,
+    "wTtlAmt": 0.0,
+    "DtlID": 2
+   },
+   "IOUDtl": null,
+   "CapitalDtl": null,
+   "IOUSourceDtl": null,
+   "ChipMapping": null
+  }],
+  "RollingDtl": null
+ },
+ "pTryRun": "N",
+ "pGUID": "20190412104037644_3400_STC",
+ "pTransferModelExtend": {
+  "wEasybetData": null,
+  "wTelebetWalletRowID": 0,
+  "FlowCd": "PropsChip",
+  "TelebetTranDtlRowID": 0,
+  "ActionType": null,
+  "FinancialTranType": null,
+  "BPlayRefRowID": 0,
+  "BPlayRefNo": null,
+  "PokerTranCentreRowID": 0,
+  "RecType": null
+ }
+}
+G4	RollsMary
+H4	spa.SetTransferCentre
+I4	綜合理財保存
+J4	DECLARE @sErrCode INT,@sErrMsg NVARCHAR(200),@sGUID VARCHAR(30) = '20190412104037644_3400_STC'
+EXEC [spa].[SetTransferCentre] @pXML = N'<DataSet><ChipTranDtl wStoreType="" wTtlAmt="0" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1000049328" wTransferTranType="FROM" wTransferType="CHIP" wType="B" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="20000.0000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="" wRemark="" wSysRemark="[提取 (AA) 001組 99911 人造人1號 金額(萬) 2 港幣]&#x0D;&#x0A;"/><ChipTranDtl wStoreType="STORE_C" wTtlAmt="0" DtlID="2"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="1000049328" wTransferTranType="TO" wTransferType="CASH" wType="CASH" wCompNo="34" wCageCodeIn="3400000001" wCounter="1" wAmount="20000.0000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="" wRemark="" wSysRemark="[提取 (AA) 001組 99911 人造人1號 金額(萬) 2 港幣]&#x0D;&#x0A;"/><TransferModel wMainCompNo="34" wMainCageCodeIn="3400000001" wMainCounter="1" wCompNo="34" wCageCodeIn="3400000001" wCounter="1" wUpdBy="1000000000" wAuthBy="0" wDepositor="1號" wCustomerRid="16000000010004" wIDNo="" wFuncCd="FINANCIAL_CENTRE" wAgentCodeIn="1000049328" wSearchOverSea="N" wRemark="" wSMSRemark="[提取 (AA) 001組 99911 人造人1號 金額(萬) 2 港幣]&#x0D;&#x0A;" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wRequestRID="0" wRequestSkipIVR="N"/></DataSet>', 
+@pTryRun = 'N', @pNonceToken = NULL, @pRtnTable = 'Y', @pGUID = @sGUID OUTPUT, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT
+A5	4
+B5	系統->道具碼管理->新增->保存->綜合理財->保存
+C5	StoreInfo
+D5	SetPropsChipTran
+E5	綁定結合理財的Guid到ePropsChipTran.wChipTranRid & Update wResponseStatus I-->O
+A6	5
+B6	系統->道具碼管理->新增->保存->綜合理財->保存->賬房轉碼->保存
+C6	RollingInfo
+D6	ERollTranRecordInsertXML
+E6	賬房轉碼保存 eRollTran, eRollTranDtl
+F6	{"pData":[{"RowID":0,"wCompNo":34,"wCageCodeIn":"3400000001","wTranNo":"0","wSeqNo":1,"wDate":"2015-06-25T00:00:00","wShift":"3","wRollDateTime":"2019-04-12T11:34:51.407194Z","wCashType":"N","wRolling":20000.0000,"wDailyBal":0.0,"wMthBal":0.0,"wRemark":"","wSetType":"KEY","wUpdBy":1000001432,"wUpdDt":"2019-04-12T11:34:51.407194Z","wPrtPage":0,"wPrtRow":0,"wYear":null,"wMonth":null,"wIOURefNo":"","wCardCode":"B","wPeriodCodeIn":"39_201506_00","wCurrCode":"HKD","wCounter":"1","wAgentStaffName":"","wRollTranRolling":45000.0000,"wAgentCodeIn":"1000049328","wAgentCode":"001組 99911","wInDateTime":null,"wOutDateTime":null,"wAgentCode_Old":null,"wAgentCode_Src":null,"wCName":"人造人1號","wAgentCode_Display":null,"wLineGrp":"A","wSort1":null,"wSort2":null,"wSort3":null,"wCageCName":"晨麗2","wCashAmt":20000.0000,"wCapitalAmt":0.0,"wIOUAmt":0.0,"wCIOUAmt":0.0,"wMIOUAmt":0.0,"wCashRatioAmt":null,"wCapitalRatioAmt":null,"wIOURatioAmt":null,"wCIOURatioAmt":null,"wMIOURatioAmt":0.0,"wCashRatio":null,"wCapitalRatio":null,"wIOURatio":null,"wCIOURatio":null,"wMIOURatio":null,"wUpdCName":null,"wChipCode":"EC","wIsMthInterestRoll":"N","wIsLocalCapital":"N","wRefNoOperate":"","wRefNoForeign":"","wRefNoBPlay":"","wSettleInstantTranNo":"","wCageDailyBal":null,"wPlayType":"TEL","wCustType":"N","wTelbSessionID":null,"wCageMthBal":null,"wAuthBy":0,"wRollSource":"","wGuid":"20190412112726898_3400_CRL","wShowType":"BE","wSettleCurrCode":"HKD","wPlaceUpdBy":0,"wPassShowTypeCheck":"Y","wIsSkipNation":"N","wIsKeyType":true,"wIsEditTotal":false,"wRefTranNo":null,"wTranType":null}],"pCompNo":34,"pNationModel":{"wAgentCodeIn":null,"wNationality":null,"wProvinceCode":null,"wCountyCode":null,"wCityCode":null,"wUpdBy":0,"wAuthBy":0,"wUpdDt":"0001-01-01T00:00:00","wActionType":null,"wRollCompNo":0,"wRollTranDtlRID":0},"bMainCompNo":34}
+G6	RollsMary
+H6	spa.eRollTranRecordInsertXML_OP
+I6	賬房轉碼保存
+J6	DECLARE @sErrCode INT,
+        @sErrMsg NVARCHAR(200),
+  @sRtnCode INT = 0,
+  @sRollTranDtlRID bigint = 0,
+  @sRollTranRID bigint = 0,
+  @sNewTran int = 0
+EXEC [spa].[eRollTranRecordInsertXML_OP] @pSessionInfo = '', @pRtnCode = @sRtnCode OUTPUT, @pErrMessage = @sErrCode OUTPUT, @pIsReturnUpdatedData = 'Y', @pRowCompNo = 34, 
+     @pVwRollTranDtlXML = N'<DataSet><Record RowID="0" wCompNo="34" wCageCodeIn="3400000001" wTranNo="0" wSeqNo="1" wDate="2015-06-25 00:00:00.000000" wShift="3" wRollDateTime="2019-04-12 11:34:51.407194" wCashType="N" wRolling="20000.0000" wDailyBal="0" wMthBal="0" wRemark="" wSetType="KEY" wUpdBy="1000001432" wUpdDt="2019-04-12 11:34:51.407194" wPrtPage="0" wPrtRow="0" wIOURefNo="" wCardCode="B" wPeriodCodeIn="39_201506_00" wCurrCode="HKD" wCounter="1" wAgentStaffName="" wRollTranRolling="45000.0000" wAgentCodeIn="1000049328" wAgentCode="001組 99911" wCName="人造人1號" wLineGrp="A" wCageCName="晨麗2" wCashAmt="20000.0000" wCapitalAmt="0" wIOUAmt="0" wCIOUAmt="0" wMIOUAmt="0" wMIOURatioAmt="0" wChipCode="EC" wIsMthInterestRoll="N" wIsLocalCapital="N" wRefNoOperate="" wRefNoForeign="" wRefNoBPlay="" wSettleInstantTranNo="" wPlayType="TEL" wCustType="N" wAuthBy="0" wRollSource="" wGuid="20190412112726898_3400_CRL" wShowType="BE" wSettleCurrCode="HKD" wPlaceUpdBy="0" wPassShowTypeCheck="Y" wIsSkipNation="N" wIsKeyType="True" wIsEditTotal="False"/></DataSet>', 
+  @pOperateTranDtlXML = NULL, @pRollTranDtlRID = @sRollTranDtlRID OUTPUT, @pRollTranRID = @sRollTranRID OUTPUT, @pNewTran = @sNewTran OUTPUT
+A7	6
+B7	電投->SCMv3出碼確認
+C7	TelebetInfo
+D7	GetTelebetTranFundInRequest
+E7	出碼確認列表取得數據 TelebetTran, TelebetTranDtl
+F7	{"pCompNo":34,"pCageCodeIn":"3400000001"}
+G7	SUNERP
+H7	spq.GetTelebetTranFundInRequest
+I7	取得出碼確認列表數據
+J7	EXEC [spq].[GetTelebetTranFundInRequest] @pCompNo = 34, @pCageCodeIn = '3400000001'
+A8	7
+B8	電投->SCMv3出碼確認->不批准
+C8	TelebetInfo
+D8	CallFundInComplete
+E8	出碼確認不批准 Update TelebetTran(ResponseStatus / SysStatus /SysStage)
+F8	{"pAdmissionId":10010363,"pMmemberLogin":"AF10000-111","pFundInOutId":10010363,"pExternalFundInOutId":34000000010349,"pIsApproved":false,"pAmount":20000.0000,"pIsUpdateSysStatus":true,"pUpdBy":1000001432}
+G8	SUNERP
+H8	spa.SetTeleBetApprovalAfterCallApiFundInComplete
+I8	不批准出碼
+J8	DECLARE @sErrCode INT,@sErrMsg NVARCHAR(200)
+EXEC [spa].[SetTeleBetApprovalAfterCallApiFundInComplete] @pTelebetTranDtlRID = 34000000010349, @pIsApproval = 'N', @pIsApiSuccess = 'N', @pIsUpdateSysStatus = 'Y', @pUpdBy = 1000001432, @pMainCompNo = null, @pTestMode = 0, @pNonceToken = null, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT
+A9	8
+B9	電投->SCMv3出碼確認->確認->保存
+C9	TelebetInfo
+D9	SetProcessTelebetTranPlayTypeInfo
+E9	出碼確認保存 AdmissionID和營運單的關聯表 
+TelebetTranPlayTypeInfo
+F9	{"pData":[{"RowID":0,"AdmissionID":10010363,"PlayType":"OPERATE","RefNo":"YTA100246","SysStatus":"O","RecordState":"I"}],"pIsCallOperationMonitorTableApi":false,"bMainCompNo":34}
+G9	SUNERP
+H9	spa.SetProcessTelebetTranPlayTypeInfo
+I9	保存AdmissionID和營運單的關聯表
+J9	DECLARE @sErrCode INT,@sErrMsg NVARCHAR(200)
+EXEC [spa].[SetProcessTelebetTranPlayTypeInfo] @pXML = N'<DataSet><Record RowID="0" AdmissionID="10010363" PlayType="OPERATE" "RefNo":"YTA100246" SysStatus="O" RecordState="I"/></DataSet>', 
+     @pMainCompNo = 34, @pTestMode = 0, @pNonceToken = null, @pReturnResultSet = 'N', @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT
+A10	9
+B10	電投->SCMv3出碼確認->A數確認->出M->綜合借貸->保存
+C10	BaseInfo
+D10	SetTransferCentre
+E10	綜合借貸保存 eIOUTran
+F10	{"pTransferModel":{"wMainCompNo":34,"wMainCageCodeIn":"3400000001","wMainCounter":"1","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wUpdBy":1000001432,"wAuthBy":null,"wDepositor":"Hello","wCustomerRid":3300020375,"wIDNo":"","wFuncCd":"MARKERDTLV2","wAgentCodeIn":"","wSearchOverSea":"N","wRemark":null,"wSMSRemark":null,"wCheckGuid":"Y","wCanVoid":"Y","wRateBase":"D","wType":"","pSendSMS":true,"wWithStore":"N","wWinFirst":"N","wSelfTransfer":"N","wDiffCurrRtnMRate":"N","wHardCodeFlow1":"N","wSkipSpecialIOU":"N","wCRMSkipIVR":"N","wRollingAgentCodeIn":null,"wRollingBatchGuid":"20190409123208993_3400_TBT","wRollingCentreRefNo":"10010363","wRollingCentrePlayType":"E","wRequestRID":0,"wRequestSkipIVR":"N","TransferDtl":[{"RunData":"Y","TranID":1,"DtlID":1,"wTranSeq":1,"RowID":-1,"wAgentCodeIn":"1000010271","wTransferTranType":0,"wTransferType":2,"wType":"IOU","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":null,"wRemark":null,"wSysRemark":" [入場編號:10010363]","ChipDtl":null,"IOUDtl":{"wReturnType":null,"wTranType":"CIO","wAgentCodeInRoll":"1000010271","wBadDebt":"N","wBPlayRefNo":null,"wConditionType":"NORMAL","wCreditDay":25,"wPenaltyRate":1.0000,"wOperateRefNo":null,"wForeignTourNo":null,"wOrgDate":"2015-06-25T00:00:00","wSettleCurrCode":null,"wFxRateHKD":1.216545,"wAmountForeign":20000.0000,"wForeignRefNo":null,"wSite":null,"wBetLocation":null,"wCheckOutDateTime":null,"wTelbSessionID":null,"wTelebetRid":0,"wTelebetSessionID":0,"wRollSource":"CIO","wIOUContractNo":"0701-LANCM-001","wCashIOUContractNo":"","wRateType":"D","wHoldStoreRate":0.0,"wMaxIOUHoldAmt":0.0,"wCreditAgentCodeIn":"1000010271","wSourceCurrCode":"CNY","wSourceFxRate":1.0,"wIOUDialRID":0.0,"DtlID":1},"CapitalDtl":null,"IOUSourceDtl":[{"wRefRID":1,"wAmount":20000.0000,"wIOUSource":"CIO","wIOUContractNo":"0701-LANCM-001","wCashIOUContractNo":"","wMaxIOUHoldAmt":0.0,"wCreditAgentCodeIn":"1000010271","DtlID":1}],"ChipMapping":null},{"RunData":"Y","TranID":1,"DtlID":2,"wTranSeq":2,"RowID":0,"wAgentCodeIn":"1000010271","wTransferTranType":1,"wTransferType":0,"wType":"","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":0.0,"wRefNo":"","wRemark":null,"wSysRemark":" [入場編號:10010363]","ChipDtl":null,"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null}],"RollingDtl":null},"pTryRun":"Y","pGUID":"20190412142340551_3400_STC","pTransferModelExtend":{"wEasybetData":null,"wTelebetWalletRowID":0,"FlowCd":"SCMv3_APlay","TelebetTranDtlRowID":34000000010349,"ActionType":"MARKER","FinancialTranType":null,"BPlayRefRowID":0,"BPlayRefNo":null,"PokerTranCentreRowID":0,"RecType":null}}
+G10	RollsMary
+H10	spa.SetTransferCentre
+I10	綜合借貸保存
+J10	DECLARE @sErrCode INT,@sErrMsg NVARCHAR(200),@sGUID VARCHAR(30) = '20190412142340551_3400_STC'
+EXEC [spa].[SetTransferCentre] @pXML = N'<DataSet><IOUTranDtl wTranType="CIO" wAgentCodeInRoll="1000010271" wBadDebt="N" wConditionType="NORMAL" wCreditDay="25" wPenaltyRate="1.0000" wOrgDate="2015-06-25 00:00:00.000000" wFxRateHKD="1.216545" wAmountForeign="20000.0000" wTelebetRid="0" wTelebetSessionID="0" wRollSource="CIO" wIOUContractNo="0701-LANCM-001" wCashIOUContractNo="" wRateType="D" wHoldStoreRate="0" wMaxIOUHoldAmt="0" wCreditAgentCodeIn="1000010271" wSourceCurrCode="CNY" wSourceFxRate="1" wIOUDialRID="0" DtlID="1"/><IOUTranSourceDtl wRefRID="1" wAmount="20000.0000" wIOUSource="CIO" wIOUContractNo="0701-LANCM-001" wCashIOUContractNo="" wMaxIOUHoldAmt="0" wCreditAgentCodeIn="1000010271" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="-1" wAgentCodeIn="1000010271" wTransferTranType="FROM" wTransferType="IOU" wType="IOU" wCompNo="34" wCageCodeIn="3400000001" wCounter="1" wAmount="20000.0000" wPenalty="0" wCurrCode="CNY" wFxRate="1.216545" wFxRateToHKD="1.216545" wSysRemark=" [入場編號:10010363]"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="1000010271" wTransferTranType="TO" wTransferType="CASH" wType="" wCompNo="34" wCageCodeIn="3400000001" wCounter="1" wAmount="20000.0000" wPenalty="0" wCurrCode="CNY" wFxRate="1.216545" wFxRateToHKD="0" wRefNo="" wSysRemark=" [入場編號:10010363]"/><TransferModel wMainCompNo="34" wMainCageCodeIn="3400000001" wMainCounter="1" wCompNo="34" wCageCodeIn="3400000001" wCounter="1" wUpdBy="1000001432" wDepositor="Hello" wCustomerRid="3300020375" wIDNo="" wFuncCd="MARKERDTLV2" wAgentCodeIn="" wSearchOverSea="N" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wRollingBatchGuid="20190409123208993_3400_TBT" wRollingCentreRefNo="10010363" wRollingCentrePlayType="E" wRequestRID="0" wRequestSkipIVR="N"/></DataSet>', 
+@pTryRun = 'N', @pNonceToken = NULL, @pRtnTable = 'Y', @pGUID = @sGUID OUTPUT, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT
+A11	10
+B11	電投->SCMv3出碼確認->A數確認->出M->綜合借貸->保存
+C11	BaseInfo
+D11	SetProcessTelebetTranDtlFundInRef
+E11	綁定綜合借貸Guid, TelebetTranDtlRowID到關聯表
+TelebetTranDtlFundInRef
+F11	{"pLst":[{"RowID":0,"AdmissionID":10010363,"TelebetTranDtlRID":34000000010349,"ActionType":"MARKER","UUID":"20190412144527043_3400_STC","UpdBy":1000000000,"UpdDT":"2019-04-12T14:46:00.0281616+08:00","RecordState":"I"}]}
+G11	SUNERP
+H11	spa.SetProcessTelebetTranDtlFundInRef
+I11	保存TelebetTranDtlRowID關聯表
+J11	DECLARE @sErrCode INT,@sErrMsg NVARCHAR(200)
+EXEC [spa].[SetProcessTelebetTranDtlFundInRef] @pXML = N'<DataSet><Record RowID="0" AdmissionID="10010363" TelebetTranDtlRID="34000000010349" ActionType="MARKER" UUID="20190412142340551_3400_STC" UpdBy="1000000000" UpdDT="2019-04-12 14:39:00.478164" RecordState="I"/></DataSet>', 
+     @pMainCompNo = NULL, @pTestMode = 0, @pNonceToken = '', @pReturnResultSet = 'N', @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT
+A12	11
+B12	電投->SCMv3出碼確認->A數確認->出M->綜合借貸->保存->綜合理財->保存
+C12	BaseInfo
+D12	SetTransferCentre
+E12	綜合理財保存 eChipTran
+F12	{"pTransferModel":{"wMainCompNo":34,"wMainCageCodeIn":"3400000001","wMainCounter":"1","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wUpdBy":1000001432,"wAuthBy":null,"wDepositor":"戶口姓名AA1","wCustomerRid":34000000010015,"wIDNo":"","wFuncCd":"FINANCIAL_CENTRE","wAgentCodeIn":"3000028169","wSearchOverSea":"N","wRemark":"(AF) 070組 1 出碼確認存入","wSMSRemark":"[存入 好E投分卡 好E投分卡 金額(萬) 2 人民幣 存C]","wCheckGuid":"Y","wCanVoid":"Y","wRateBase":"D","wType":"","pSendSMS":true,"wWithStore":"N","wWinFirst":"N","wSelfTransfer":"N","wDiffCurrRtnMRate":"N","wHardCodeFlow1":"N","wSkipSpecialIOU":"N","wCRMSkipIVR":"N","wRollingAgentCodeIn":null,"wRollingBatchGuid":"20190409123208993_3400_TBT","wRollingCentreRefNo":"10010363","wRollingCentrePlayType":"E","wRequestRID":0,"wRequestSkipIVR":"N","TransferDtl":[{"RunData":"Y","TranID":1,"DtlID":1,"wTranSeq":1,"RowID":0,"wAgentCodeIn":"3000028169","wTransferTranType":0,"wTransferType":0,"wType":"CASH","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"(AF) 070組 1 出碼確認存入","wSysRemark":"[存入 好E投分卡 好E投分卡 金額(萬) 2 人民幣 存C] [入場編號:10010363]","ChipDtl":{"wStoreType":"STORE_C","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":1},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null},{"RunData":"Y","TranID":1,"DtlID":2,"wTranSeq":2,"RowID":0,"wAgentCodeIn":"3000028169","wTransferTranType":1,"wTransferType":1,"wType":"B","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"(AF) 070組 1 出碼確認存入","wSysRemark":"[存入 好E投分卡 好E投分卡 金額(萬) 2 人民幣 存C] [入場編號:10010363]","ChipDtl":{"wStoreType":"STORE_C","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":2},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null}],"RollingDtl":null},"pTryRun":"Y","pGUID":"20190412150347054_3400_STC","pTransferModelExtend":{"wEasybetData":null,"wTelebetWalletRowID":0,"FlowCd":"SCMv3_APlay","TelebetTranDtlRowID":34000000010349,"ActionType":"CHIPB","FinancialTranType":null,"BPlayRefRowID":0,"BPlayRefNo":null,"PokerTranCentreRowID":0,"RecType":null}}
+G12	RollsMary
+A13	12
+B13	電投->SCMv3出碼確認->A數確認->出M->綜合借貸->保存->綜合理財->保存
+C13	BaseInfo
+D13	SetProcessTelebetTranDtlFundInRef
+E13	綁定綜合理財的Guid &TelebetTranDtlRowID到關聯表
+TelebetTranDtlFundInRef
+F13	{"pLst":[{"RowID":0,"AdmissionID":10010363,"TelebetTranDtlRID":34000000010349,"ActionType":"MARKER","UUID":"20190412144527043_3400_STC","UpdBy":1000000000,"UpdDT":"2019-04-12T14:46:00.0281616+08:00","RecordState":"I"}]}
+G13	SUNERP
+A14	13
+B14	電投->SCMv3出碼確認->A數確認->卡錢->綜合理財->保存
+C14	BaseInfo
+D14	SetTransferCentre
+E14	綜合理財保存 eChipTran
+F14	{"pTransferModel":{"wMainCompNo":34,"wMainCageCodeIn":"3400000001","wMainCounter":"1","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wUpdBy":1000001432,"wAuthBy":null,"wDepositor":"戶口姓名AA11","wCustomerRid":10000000010759,"wIDNo":"","wFuncCd":"FINANCIAL_CENTRE","wAgentCodeIn":"1000010182","wSearchOverSea":"N","wRemark":"(AA) 001組 11 出碼確認存入","wSMSRemark":"10萬 人民幣轉帳至[好E投分卡好E投分卡]","wCheckGuid":"Y","wCanVoid":"N","wRateBase":"D","wType":"","pSendSMS":true,"wWithStore":"N","wWinFirst":"N","wSelfTransfer":"N","wDiffCurrRtnMRate":"N","wHardCodeFlow1":"N","wSkipSpecialIOU":"N","wCRMSkipIVR":"N","wRollingAgentCodeIn":null,"wRollingBatchGuid":"20190402181849273_3400_TBT","wRollingCentreRefNo":"100003051","wRollingCentrePlayType":"E","wRequestRID":0,"wRequestSkipIVR":"N","TransferDtl":[{"RunData":"Y","TranID":1,"DtlID":1,"wTranSeq":1,"RowID":0,"wAgentCodeIn":"1000010182","wTransferTranType":0,"wTransferType":1,"wType":"B","wCompNo":0,"wCageCodeIn":"","wCounter":"","wAmount":100000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"(AA) 001組 11 出碼確認存入","wSysRemark":"10萬 人民幣轉帳至[好E投分卡好E投分卡]\r\n從[(AA) 001組 11 戶口姓名AA11]轉入 [入場編號:100003051]","ChipDtl":{"wStoreType":"","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":1},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null},{"RunData":"Y","TranID":1,"DtlID":2,"wTranSeq":2,"RowID":0,"wAgentCodeIn":"3000028169","wTransferTranType":1,"wTransferType":1,"wType":"B","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":100000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"","wSysRemark":"10萬 人民幣轉帳至[好E投分卡好E投分卡]\r\n從[(AA) 001組 11 戶口姓名AA11]轉入 [入場編號:100003051]","ChipDtl":{"wStoreType":"STORE_C","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":2},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null}],"RollingDtl":null},"pTryRun":"Y","pGUID":"20190412152729003_3400_STC","pTransferModelExtend":{"wEasybetData":null,"wTelebetWalletRowID":0,"FlowCd":"SCMv3_APlay","TelebetTranDtlRowID":34000000010330,"ActionType":"CHIPB","FinancialTranType":null,"BPlayRefRowID":0,"BPlayRefNo":null,"PokerTranCentreRowID":0,"RecType":null}}
+G14	RollsMary
+A15	14
+B15	電投->SCMv3出碼確認->A數確認->卡錢->綜合理財->保存
+C15	BaseInfo
+D15	SetProcessTelebetTranDtlFundInRef
+E15	綁定綜合理財的Guid &TelebetTranDtlRowID到關聯表
+TelebetTranDtlFundInRef
+F15	{"pLst":[{"RowID":0,"AdmissionID":10010363,"TelebetTranDtlRID":34000000010349,"ActionType":"MARKER","UUID":"20190412144527043_3400_STC","UpdBy":1000000000,"UpdDT":"2019-04-12T14:46:00.0281616+08:00","RecordState":"I"}]}
+G15	SUNERP
+A16	15
+B16	電投->SCMv3出碼確認->B數確認->B數管理->保存
+C16	BaseInfo
+D16	SetBPlay
+E16	B數單保存
+F16	{"pBPlayTranDtl_Lst":[{"RowID":3320,"wBPlayTranRID":3182,"wBPlayType":"FT","wSeqNo":1,"wCompNo":34,"wCageCodeIn":"3400000001","wCurDateTime":"2019-04-09T12:32:57.059564","wDate":"2015-06-25T00:00:00","wShift":"3","wGunterID":null,"wPeriodCodeIn":"34_201506_00","wGameSite":34,"wGameSiteTax":0.0,"wAgentCodeIn":"1000010271","wRollTranNo":"0","wCommType":"1","wCommRate":0.0,"wTableName":"","wPlayType":"TEL","wRemark":"","wStatusPlace":"2","wStatusBPlay":"1","wStatusSMS":"0","wCapital":20000.0000,"wCapitalTemp":0.0000,"wCapitalTempSMS":0.0000,"wCapitalCurrCode":"CNY","wCapitalFxRate":1.0,"wCustAmount":null,"wCustCurrCode":"CNY","wCustFxRate":1.000000,"wSettleCurrCode":"CNY","wAmount":20000.0000,"wRolling":0.0,"wWinLoss":-20000.0000,"wUpdBy":1000000000,"wUpdDt":"2019-04-12T15:27:02.6372982","wStartBy":null,"wEndBy":null,"wSendAgentSMS":"N","wOpenBalance":null,"wOpenBalanceRemark":null,"wMainDailySeqNo":null,"wGunterLogin":null,"wGunterPassword":null,"wExternalAgentCodeName":null,"wFollowStaff":null,"wCapitalFxRateDiv":1.000000,"wCustFxRateDiv":1.000000,"wCapitalTempRemark":null,"wCustToCompFxRate":1.000000,"wCustToCompFxRateDiv":1.000000,"wCapitalToCompFxRate":1.000000,"wCapitalToCompFxRateDiv":1.000000,"wOnTableCapitalAmt":0.0000,"wChipCode":"EC","wAgentCode":"070組 1","wAgentCode_Display":"(AF) 070組 1","wAgentCName":"戶口姓名AF1","wUpdByCName":"系統","wUpdEName":"System","wStartByCName":null,"wEndByCName":null,"wCurrCode":"CNY","wCountryCode":null,"wCustomerRID":3300020375,"wCustCName":"Hello","wCustExtID":null,"wCustExtName":null,"wCustomerName_Mix":"Hello","wTotalCurRolling":0.0000,"wTotalCurWinLoss":-20000.0000,"wLastSeqCapital":20000.0000,"wLastSeqCustCurrency":"CNY","wLastSeqCapitalCurrency":"CNY","wLastSeqCustFxRate":1.0000000000000000000,"wLastSeqCapitalFxRate":1.0000000000000,"wLastSeqCommRate":0.0,"wLastSeqCustCurrencyCName":"人民幣","wLastSeqCapitalCurrencyCName":"人民幣","wRefNo":"BTA01363","wCompCommRate":0.0000,"wCompDrinkRate":0.0000,"wCompDiscountRebateRate":0.0000,"wEndDate":null,"wLastSeqNo":1,"wGameSiteName":"晨麗2","wHaveStaff":1,"wIsAdminMode":"N","wDrinkRate":0.0,"wDiscountRebateRate":0.0,"wAddCustType":"N","wCapitalType":"C","wExpense":0.0,"wCashOut":0.0,"wCreditDay":0.0,"wAirTicketRebate":0.0,"wTableCheckOutAmt":0.0000,"wCustType":"N","wCapLimit":"N","wGuarantor":"","wExchangeStatus":"N","wCapLimitAmt":0.0000,"wForeignType":"N","wForeignCommRate":0.0000,"wIsSecretPlay":"N","wIsMaxIOU":"N","wStoreLocal":0.0000,"wLocalFxRate":0.000000,"wMaxIOUHoldAmt":0.0,"wIsStoreLocal":"N","wLastBPlayTranDtlRID":3320,"wAuthBy":0,"wTips":0.0000,"wBPlayCashAmt":0.0000,"wRollAmount":20000.0,"wTelbSessionID":"","wRollTranYearMth":null,"wTelebetRid":null,"wTelebetSessionID":null,"wExchangeCurrCode":"CNY","wIOURtnDigit":-2,"wRollSource":"","wIsDiffRate":"N","wTelebetTranDtlRowID":null,"wRateType":"D","wSourceCurrCode":"CNY","wCnt":1,"wRewardCommRate":0.0,"wIsTelebetTranV3":"Y","wIsOneTime":false,"wTelbOrgRolling":0.0,"wTelbRowId":0,"wShowBtnContinue":"N","wShowBtnGameStartSMS":"N","wGameStatus":"2","wCapitalHKD":2.0,"wRealCapitalHKD":20000.0,"wMaxIOUHoldAmtTemp":0.0}],"pBPlayTranAgent_Lst":[],"pBPlayTranDtlInOut_Lst":[],"pBPlayModelExtend":{"pTelebetTranDtlRowID":34000000010349,"pFlowCd":"SCMv3_BPlay"},"bMainCompNo":34}
+G16	RollsMary
+A17	16
+B17	電投->SCMv3出碼確認->B數確認->B數管理->保存
+C17	BPlayInfo
+D17	SetProcessTelebetTranPlayTypeInfo
+E17	更新關聯表
+F17	{"pLst":[{"RowID":0,"AdmissionID":10010363,"TelebetTranDtlRID":34000000010349,"ActionType":"MARKER","UUID":"20190412144527043_3400_STC","UpdBy":1000000000,"UpdDT":"2019-04-12T14:46:00.0281616+08:00","RecordState":"I"}]}
+G17	SUNERP
+A18	17
+B18	電投->SCMv3出碼確認->B數確認->B數管理->保存->綜合理財->保存
+C18	BaseInfo
+D18	SetTransferCentre
+E18	綜合理財保存 eChipTran
+F18	{"pTransferModel":{"wMainCompNo":34,"wMainCageCodeIn":"3400000001","wMainCounter":"1","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wUpdBy":1000001432,"wAuthBy":null,"wDepositor":"戶口姓名AA11","wCustomerRid":10000000010759,"wIDNo":"","wFuncCd":"FINANCIAL_CENTRE","wAgentCodeIn":"1000010182","wSearchOverSea":"N","wRemark":"(AA) 001組 11 出碼確認存入","wSMSRemark":"10萬 人民幣轉帳至[好E投分卡好E投分卡]","wCheckGuid":"Y","wCanVoid":"N","wRateBase":"D","wType":"","pSendSMS":true,"wWithStore":"N","wWinFirst":"N","wSelfTransfer":"N","wDiffCurrRtnMRate":"N","wHardCodeFlow1":"N","wSkipSpecialIOU":"N","wCRMSkipIVR":"N","wRollingAgentCodeIn":null,"wRollingBatchGuid":"20190402181849273_3400_TBT","wRollingCentreRefNo":"100003051","wRollingCentrePlayType":"E","wRequestRID":0,"wRequestSkipIVR":"N","TransferDtl":[{"RunData":"Y","TranID":1,"DtlID":1,"wTranSeq":1,"RowID":0,"wAgentCodeIn":"1000010182","wTransferTranType":0,"wTransferType":1,"wType":"B","wCompNo":0,"wCageCodeIn":"","wCounter":"","wAmount":100000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"(AA) 001組 11 出碼確認存入","wSysRemark":"10萬 人民幣轉帳至[好E投分卡好E投分卡]\r\n從[(AA) 001組 11 戶口姓名AA11]轉入 [入場編號:100003051]","ChipDtl":{"wStoreType":"","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":1},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null},{"RunData":"Y","TranID":1,"DtlID":2,"wTranSeq":2,"RowID":0,"wAgentCodeIn":"3000028169","wTransferTranType":1,"wTransferType":1,"wType":"B","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":100000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"","wSysRemark":"10萬 人民幣轉帳至[好E投分卡好E投分卡]\r\n從[(AA) 001組 11 戶口姓名AA11]轉入 [入場編號:100003051]","ChipDtl":{"wStoreType":"STORE_C","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":2},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null}],"RollingDtl":null},"pTryRun":"Y","pGUID":"20190412152729003_3400_STC","pTransferModelExtend":{"wEasybetData":null,"wTelebetWalletRowID":0,"FlowCd":"SCMv3_APlay","TelebetTranDtlRowID":34000000010330,"ActionType":"CHIPB","FinancialTranType":null,"BPlayRefRowID":0,"BPlayRefNo":null,"PokerTranCentreRowID":0,"RecType":null}}
+G18	RollsMary
+A19	18
+B19	電投->SCMv3出碼確認->B數確認->B數管理->保存->綜合理財->保存
+C19	BaseInfo
+D19	SetChipTranMapping
+E19	更新關聯表
+F19	{"pData":[{"RowID":0,"wChipTranRid":34000000010535,"wType":"BPLAY","wRefRid":3182,"wRefNo":"BTA01363","RecordState":"I","DtlID":0},{"RowID":0,"wChipTranRid":34000000010536,"wType":"BPLAY","wRefRid":3182,"wRefNo":"BTA01363","RecordState":"I","DtlID":0}],"bMainCompNo":34}
+G19	RollsMary
+A20	19
+B20	電投->好E投櫃數表
+C20	RollingInfo
+D20	GetCounterRollInfoV2
+E20	轉碼列表獲取數據
+F20	{"pCompNo":34,"pCageCodeIn":"3400000001","pDate":"2015-06-25T00:00:00","pShift":"3","pLineGrp":"","pGroupByCardCode":"Y","pCounterChipCode":"EC","pShowType":"EAB","bMainCompNo":34}
+G20	RollsMary
+A21	20
+B21	電投->好E投櫃數表
+C21	RollingInfo
+D21	GetCounterBalV3_RollingAmt
+E21	查詢本月轉碼數，本日轉碼數，本更轉碼數
+F21	{"pCompNo":34,"pCageCodeIn":"3400000001","pDate":"2015-06-25T00:00:00","pShift":"3","pLineGrp":"","pShowType":"EAB","pCounterChipCode":"EC","pRangeType":"MONTH"}
+G21	RollsMary
+A22	21
+B22	電投->好E投櫃數表->買碼
+C22	RollingInfo
+D22	GetCounterBalDtl
+E22	買碼獲取記錄
+F22	{"wTranNo":"3400010012","wItemCode":"BUYCHIP","wChipCode":"EC"}
+G22	RollsMary
+A23	22
+B23	電投->好E投櫃數表->買碼->保存
+C23	RollingInfo
+D23	SetCounterBalDtl
+E23	保存買碼
+F23	{"pData":{"RowID":0,"wCompNo":34,"wCageCodeIn":"3400000001","wTranNo":"3400010012","wCurDateTime":"2019-04-12T17:00:01.2850952Z","wItemCode":"BUYCHIP","wChipCode":"EC","wAmount":50000.0,"wUpdBy":1000001432,"wUpdDt":"2019-04-12T17:00:01.2860952Z","wPeriodCodeIn":"39_201506_00","wRemark":"test","wCurrCode":null,"wFxRate":null},"bMainCompNo":34}
+G23	RollsMary
+A24	23
+B24	電投->好E投櫃數表->列印三更結算表
+C24	ReportInfo
+D24	GetRptCounterBalV2
+E24	列印三更結算表
+F24	{"pCompanies":"34","pCageCodeIn":"3400000001","pDate":"2015-06-20","pLineGrp":"","pIsAllLine":"T","pIsViewAll":"T","pCurrCode":"EB","pShowType":"EAB"}
+G24	RollsMary
+A25	24
+B25	電投->好E投櫃數表->列印轉碼細數表
+C25	ReportInfo
+D25	GetRollingListDtlV2
+E25	列印轉碼細數表
+F25	{"pAgentCodeIn":"10216541","pShowSubLevel":"","pCompNo":"34","pCageCodeIn":"340000001","pShiftDate":"","pShift":"","pFDate":"2018-08-08"
+,"pTDate":"2018-08-09","pIncludeOthLineGrp":"","pYearMth":"","pLineGrp":"","pGroupByCardCode":"","pShowTour":"","pLocationGrp":"","pCounterChipCode":"","pShowType":""}
+G25	RollsMary
+A26	25
+B26	電投->好E投櫃數表->本月買碼表
+C26	RollingInfo
+D26	GetCounterBalDetails
+E26	列印轉碼細數表
+F26	{"pLineGrp":"","pCompNo":34,"pCageCodeIn":"3400000001","pYearMth":"201506","pCounterChipCode":"EC","pShowType":"EAB"}
+G26	RollsMary
+A27	26
+B27	好E投錢包管理V3
+C27	TelebetInfo
+D27	GetTelebetWalletTranList
+E27	獲取錢包列表數據
+F27	{"pAgentCodeIn":null,"pTranType":null,"pActionType":null,"pStoreType":null,"pCapitalType":null,"pSysStatus":"","pCurrCode":"","pRatio":-1.0,"pCompNo":34,"pCageCodeIn":"3400000001","pBeginDt":"2019-04-02T11:00:27","pEndDt":"2019-04-12T19:01:46.6100276+08:00","pLineGrp":"","bPageNum":1,"bPageSize":20}
+G27	SUNERP
+A28	27
+B28	好E投錢包管理V3->修改
+C28	StoreInfo
+D28	GetTelebetWalletTranByRowID
+E28	獲取修改的數據
+F28	{"pRowID":10000000011356}
+G28	SUNERP
+A29	28
+B29	好E投錢包管理V3->保存(存點/卡錢)
+C29	StoreInfo
+D29	SetProcessTelebetWalletTran
+E29	保存好E投錢包記錄
+F29	{"pData":[{"RowID":0,"CompNo":34,"CageCodeIn":"3400000001","CageDate":"2015-06-25T00:00:00","CageShift":"3","PitDate":"0001-01-01T00:00:00","CrtTimestamp":"2019-04-12T18:11:03.0458539Z","AgentCodeIn":"1000010180","AgentCode_Display":null,"AgentCode":null,"AgentCName":null,"TranType":"CS","ActionType":"CASH_IN","StoreType":"CAPITAL","CapitalType":"CHIPB","CurrCode":"CNY","Ratio":50.0000,"Amount":20000.0,"AmountC":0.0,"AmountS":0.0,"AmountI":0.0,"AmountCI":0.0,"AmountMI":0.0,"SysStatus":"O","Remark":"dds","UUID":"","UUIDChipB":"","UUIDMarker":"","UpdBy":1000000000,"AuthBy":0,"UpdDT":"2019-04-12T18:11:50.8235867Z","TelebetTranDtlRID":null,"RecordState":"I"}],"bMainCompNo":34}
+G29	SUNERP
+A30	29
+B30	好E投錢包管理V3->保存(存點/卡錢)->綜合理財
+C30	BaseInfo
+D30	SetTransferCentre
+E30	綜合理財保存
+F30	{"pTransferModel":{"wMainCompNo":34,"wMainCageCodeIn":"3400000001","wMainCounter":"1","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wUpdBy":1000001432,"wAuthBy":null,"wDepositor":"戶口姓名AA1","wCustomerRid":34000000010015,"wIDNo":"","wFuncCd":"FINANCIAL_CENTRE","wAgentCodeIn":"3000028169","wSearchOverSea":"N","wRemark":"(AF) 070組 1 出碼確認存入","wSMSRemark":"[存入 好E投分卡 好E投分卡 金額(萬) 2 人民幣 存C]","wCheckGuid":"Y","wCanVoid":"Y","wRateBase":"D","wType":"","pSendSMS":true,"wWithStore":"N","wWinFirst":"N","wSelfTransfer":"N","wDiffCurrRtnMRate":"N","wHardCodeFlow1":"N","wSkipSpecialIOU":"N","wCRMSkipIVR":"N","wRollingAgentCodeIn":null,"wRollingBatchGuid":"20190409123208993_3400_TBT","wRollingCentreRefNo":"10010363","wRollingCentrePlayType":"E","wRequestRID":0,"wRequestSkipIVR":"N","TransferDtl":[{"RunData":"Y","TranID":1,"DtlID":1,"wTranSeq":1,"RowID":0,"wAgentCodeIn":"3000028169","wTransferTranType":0,"wTransferType":0,"wType":"CASH","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"(AF) 070組 1 出碼確認存入","wSysRemark":"[存入 好E投分卡 好E投分卡 金額(萬) 2 人民幣 存C] [入場編號:10010363]","ChipDtl":{"wStoreType":"STORE_C","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":1},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null},{"RunData":"Y","TranID":1,"DtlID":2,"wTranSeq":2,"RowID":0,"wAgentCodeIn":"3000028169","wTransferTranType":1,"wTransferType":1,"wType":"B","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":"","wRemark":"(AF) 070組 1 出碼確認存入","wSysRemark":"[存入 好E投分卡 好E投分卡 金額(萬) 2 人民幣 存C] [入場編號:10010363]","ChipDtl":{"wStoreType":"STORE_C","wIOURefNo":null,"wTtlAmt":0.0,"DtlID":2},"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null}],"RollingDtl":null},"pTryRun":"Y","pGUID":"20190412150347054_3400_STC","pTransferModelExtend":{"wEasybetData":null,"wTelebetWalletRowID":0,"FlowCd":"SCMv3_APlay","TelebetTranDtlRowID":34000000010349,"ActionType":"CHIPB","FinancialTranType":null,"BPlayRefRowID":0,"BPlayRefNo":null,"PokerTranCentreRowID":0,"RecType":null}}
+G30	RollsMary
+A31	30
+B31	好E投錢包管理V3->保存(存點/卡錢)->綜合理財
+C31	StoreInfo
+D31	SetProcessTelebetWalletTran
+E31	更新錢包記錄
+F31	{"pData":[{"RowID":0,"CompNo":34,"CageCodeIn":"3400000001","CageDate":"2015-06-25T00:00:00","CageShift":"3","PitDate":"0001-01-01T00:00:00","CrtTimestamp":"2019-04-12T18:11:03.0458539Z","AgentCodeIn":"1000010180","AgentCode_Display":null,"AgentCode":null,"AgentCName":null,"TranType":"CS","ActionType":"CASH_IN","StoreType":"CAPITAL","CapitalType":"CHIPB","CurrCode":"CNY","Ratio":50.0000,"Amount":20000.0,"AmountC":0.0,"AmountS":0.0,"AmountI":0.0,"AmountCI":0.0,"AmountMI":0.0,"SysStatus":"O","Remark":"dds","UUID":"","UUIDChipB":"","UUIDMarker":"","UpdBy":1000000000,"AuthBy":0,"UpdDT":"2019-04-12T18:11:50.8235867Z","TelebetTranDtlRID":null,"RecordState":"I"}],"bMainCompNo":34}
+G31	SUNERP
+A32	31
+B32	好E投錢包管理V3->保存(存點/出M)
+C32	StoreInfo
+D32	SetProcessTelebetWalletTran
+E32	保存好E投錢包記錄
+F32	{"pData":[{"RowID":0,"CompNo":34,"CageCodeIn":"3400000001","CageDate":"2015-06-25T00:00:00","CageShift":"3","PitDate":"0001-01-01T00:00:00","CrtTimestamp":"2019-04-12T18:11:03.0458539Z","AgentCodeIn":"1000010180","AgentCode_Display":null,"AgentCode":null,"AgentCName":null,"TranType":"CS","ActionType":"CASH_IN","StoreType":"CAPITAL","CapitalType":"CHIPB","CurrCode":"CNY","Ratio":50.0000,"Amount":20000.0,"AmountC":0.0,"AmountS":0.0,"AmountI":0.0,"AmountCI":0.0,"AmountMI":0.0,"SysStatus":"O","Remark":"dds","UUID":"","UUIDChipB":"","UUIDMarker":"","UpdBy":1000000000,"AuthBy":0,"UpdDT":"2019-04-12T18:11:50.8235867Z","TelebetTranDtlRID":null,"RecordState":"I"}],"bMainCompNo":34}
+G32	SUNERP
+A33	32
+B33	好E投錢包管理V3->保存(存點/出M)->綜合借貸
+C33	BaseInfo
+D33	SetTransferCentre
+E33	綜合借貸保存
+F33	{"pTransferModel":{"wMainCompNo":34,"wMainCageCodeIn":"3400000001","wMainCounter":"1","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wUpdBy":1000001432,"wAuthBy":null,"wDepositor":"Hello","wCustomerRid":3300020375,"wIDNo":"","wFuncCd":"MARKERDTLV2","wAgentCodeIn":"","wSearchOverSea":"N","wRemark":null,"wSMSRemark":null,"wCheckGuid":"Y","wCanVoid":"Y","wRateBase":"D","wType":"","pSendSMS":true,"wWithStore":"N","wWinFirst":"N","wSelfTransfer":"N","wDiffCurrRtnMRate":"N","wHardCodeFlow1":"N","wSkipSpecialIOU":"N","wCRMSkipIVR":"N","wRollingAgentCodeIn":null,"wRollingBatchGuid":"20190409123208993_3400_TBT","wRollingCentreRefNo":"10010363","wRollingCentrePlayType":"E","wRequestRID":0,"wRequestSkipIVR":"N","TransferDtl":[{"RunData":"Y","TranID":1,"DtlID":1,"wTranSeq":1,"RowID":-1,"wAgentCodeIn":"1000010271","wTransferTranType":0,"wTransferType":2,"wType":"IOU","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":1.216545,"wRefNo":null,"wRemark":null,"wSysRemark":" [入場編號:10010363]","ChipDtl":null,"IOUDtl":{"wReturnType":null,"wTranType":"CIO","wAgentCodeInRoll":"1000010271","wBadDebt":"N","wBPlayRefNo":null,"wConditionType":"NORMAL","wCreditDay":25,"wPenaltyRate":1.0000,"wOperateRefNo":null,"wForeignTourNo":null,"wOrgDate":"2015-06-25T00:00:00","wSettleCurrCode":null,"wFxRateHKD":1.216545,"wAmountForeign":20000.0000,"wForeignRefNo":null,"wSite":null,"wBetLocation":null,"wCheckOutDateTime":null,"wTelbSessionID":null,"wTelebetRid":0,"wTelebetSessionID":0,"wRollSource":"CIO","wIOUContractNo":"0701-LANCM-001","wCashIOUContractNo":"","wRateType":"D","wHoldStoreRate":0.0,"wMaxIOUHoldAmt":0.0,"wCreditAgentCodeIn":"1000010271","wSourceCurrCode":"CNY","wSourceFxRate":1.0,"wIOUDialRID":0.0,"DtlID":1},"CapitalDtl":null,"IOUSourceDtl":[{"wRefRID":1,"wAmount":20000.0000,"wIOUSource":"CIO","wIOUContractNo":"0701-LANCM-001","wCashIOUContractNo":"","wMaxIOUHoldAmt":0.0,"wCreditAgentCodeIn":"1000010271","DtlID":1}],"ChipMapping":null},{"RunData":"Y","TranID":1,"DtlID":2,"wTranSeq":2,"RowID":0,"wAgentCodeIn":"1000010271","wTransferTranType":1,"wTransferType":0,"wType":"","wCompNo":34,"wCageCodeIn":"3400000001","wCounter":"1","wAmount":20000.0000,"wPenalty":0.0,"wCurrCode":"CNY","wFxRate":1.216545,"wFxRateToHKD":0.0,"wRefNo":"","wRemark":null,"wSysRemark":" [入場編號:10010363]","ChipDtl":null,"IOUDtl":null,"CapitalDtl":null,"IOUSourceDtl":null,"ChipMapping":null}],"RollingDtl":null},"pTryRun":"Y","pGUID":"20190412142340551_3400_STC","pTransferModelExtend":{"wEasybetData":null,"wTelebetWalletRowID":0,"FlowCd":"SCMv3_APlay","TelebetTranDtlRowID":34000000010349,"ActionType":"MARKER","FinancialTranType":null,"BPlayRefRowID":0,"BPlayRefNo":null,"PokerTranCentreRowID":0,"RecType":null}}
+G33	RollsMary
+A34	33
+B34	好E投錢包管理V3->保存(存點/出M)->綜合借貸
+C34	StoreInfo
+D34	SetProcessTelebetWalletTran
+E34	更新錢包記錄
+F34	{"pData":[{"RowID":0,"CompNo":34,"CageCodeIn":"3400000001","CageDate":"2015-06-25T00:00:00","CageShift":"3","PitDate":"0001-01-01T00:00:00","CrtTimestamp":"2019-04-12T18:11:03.0458539Z","AgentCodeIn":"1000010180","AgentCode_Display":null,"AgentCode":null,"AgentCName":null,"TranType":"CS","ActionType":"CASH_IN","StoreType":"CAPITAL","CapitalType":"CHIPB","CurrCode":"CNY","Ratio":50.0000,"Amount":20000.0,"AmountC":0.0,"AmountS":0.0,"AmountI":0.0,"AmountCI":0.0,"AmountMI":0.0,"SysStatus":"O","Remark":"dds","UUID":"","UUIDChipB":"","UUIDMarker":"","UpdBy":1000000000,"AuthBy":0,"UpdDT":"2019-04-12T18:11:50.8235867Z","TelebetTranDtlRID":null,"RecordState":"I"}],"bMainCompNo":34}
+G34	SUNERP
+A35	34
+B35	好E投錢包管理V3->保存(提點)
+C35	TelebetInfo
+D35	SetTelebetWalletCashout
+E35	提點保存
+F35	{"pData":[{"RowID":0,"CompNo":34,"CageCodeIn":"3400000001","CageDate":"2015-06-25T00:00:00","CageShift":"3","PitDate":"0001-01-01T00:00:00","CrtTimestamp":"2019-04-12T18:31:38.7395316Z","AgentCodeIn":"1000010180","AgentCode_Display":null,"AgentCode":null,"AgentCName":null,"TranType":"CR","ActionType":"CASH_OUT","StoreType":"CAPITAL","CapitalType":"","CurrCode":"CNY","Ratio":50.0000,"Amount":20000.0,"AmountC":0.0,"AmountS":0.0,"AmountI":0.0,"AmountCI":0.0,"AmountMI":0.0,"SysStatus":"O","Remark":"sddgd","UUID":"","UUIDChipB":"","UUIDMarker":"","UpdBy":1000000000,"AuthBy":0,"UpdDT":"2019-04-12T18:32:37.579897Z","TelebetTranDtlRID":null,"RecordState":"I"}],"pUpdBy":1000000000,"pAuthBy":0,"pTryRun":"N","bMainCompNo":34,"bMainCageCodeIn":"3400000001","bMainCounter":"1"}
+G35	SUNERP
+A36	35
+B36	電投->電投客人管理
+C36	TelebetInfo
+D36	GetCustomerTelb
+E36	取得電投客人管理列表數據
+F36	{"pAgentCodeIn":null,"pStatus":" ","pCustCName":"","pTelbCustomerID":"AA1","pUserLineGrp":"","pTelbSMS":"","bPageNum":1,"bPageSize":20,"bDelayTime":0,"bIsOperateNewDbFlow":false}
+G36	RollsMary
+H36	spq.GetCustomerTelb
+I36	取得電投客人管理列表數據
+J36	EXEC [spq].[GetCustomerTelb] @pAgentCodeIn = NULL, @pStatus ='', @pCustCName =N'', @pTelbCustomerID = AA1, @pUserLineGrp = '', @pTelbSMS = '',@pSort = NULL, @pPageNum = 1, @pPageSize = 20
+A37	36
+B37	電投->電投客人管理->新增
+C37	TelebetInfo
+D37	SetCustomer
+E37	新增電投客人
+F37	{"pCustomerData":[{"RowID":-
+1,"wCompNo":10,"wCageCodeIn":"1000000001","wAgentCodeIn":"1000010244","wCustCName":"戶口姓名
+AA9","wCustEName":null,"wNickName":null,"wFeatureRemark":null,"wLikeRemark":null,"wAddress":null,"wOccupation":
+null,"wPost":null,"wSex":null,"wBirthDate":null,"wBirthNationality":null,"wIDType":null,"wIDNationality":null,"
+wStatus":"A","wType":null,"wUpdBy":1000001432,"wUpdDt":"2019-04-
+12T11:28:01.9605518Z","wIDNo":null,"wEliteCodeIn":null,"wGroup":null,"wImportRid":null,"wIsTelbet":"Y","wTelbCu
+stomerID":null,"wTelbPw":null,"wTelbSMS":"+862000003","wTelbCreditType":"CREDIT","wTelbCredit":null,"wTelbExpir
+eDate":null,"wTelbCurrCode":"CNY","wTelbWrittenLang":"HKG","wAgentCode_Old":null,"wIsSetCustomerID":"Y","wIsSet
+Password":"Y","wIsSetShadowPw":"Y","wGameOpUserId":null,"wTelbBPlayRatio":0.0,"wTelbCustomerNumID":null,"wTelbS
+hadowLoginID":null,"wTelbShadowLoginPw":null,"wCreateDateTime":null,"wTelbNotifyAgent":"NO_NEED","wIsSysTelbPw"
+:"Y","wUpLvlCustomerRid":0,"wTelbAcctVer":1,"wPlatform":"SCM"}],"pUsrSMSGroupSetData":
+[{"RowID":0,"wSMSGrp":"SMS_GRP_TELEBET","wAgentCodeIn":null,"wCustomerRid":null,"wOutputType":"SMS_UO","wStatus
+":"A","wSeq":0,"RecordState":"I"},
+{"RowID":0,"wSMSGrp":"SMS_GRP_TELEBET","wAgentCodeIn":null,"wCustomerRid":null,"wOutputType":"APP_UO","wStatus"
+:"A","wSeq":0,"RecordState":"I"},
+{"RowID":0,"wSMSGrp":"SMS_GRP_TELEBET","wAgentCodeIn":null,"wCustomerRid":null,"wOutputType":"SMS_UO","wStatus"
+:"A","wSeq":0,"RecordState":"I"},
+{"RowID":0,"wSMSGrp":"SMS_GRP_TELEBET","wAgentCodeIn":null,"wCustomerRid":null,"wOutputType":"APP_UO","wStatus"
+:"A","wSeq":0,"RecordState":"I"}],"pUsrSMSTel_ByUserData":[{"RowID":0,"wAgentCodeIn":null,"wCustomerRid":-
+1,"wType":"CUST","wUserLineGrp":null,"wDialCode":"86","wTel":"2000003","wSMSGrp":"SMS_GRP_TELEBET","wManageLvlA
+gentCodeIn":null,"wSeq":0,"wCountryCode":"CHN","RecordState":"I"}],"bMainCompNo":10,"bDelayTime":0,"bActionType
+":"I","bIsOperateNewDbFlow":false}
+G37	RollsMary
+H37	spa.SetCustomer
+I37	新增電投客人
+J37	declare @p5 bigint ,
+@p6 int ,
+@p7 nvarchar(200);
+EXEC [spa].[SetCustomer] @pXML = N'<DataSet><Record RowID="-1" wCompNo="10" wCageCodeIn="1000000001" wAgentCodeIn="1000010244" wCustCName="戶口姓名AA9" wStatus="A" wUpdBy="1000001432" wUpdDt="2019-04-12 11:32:23.581515" wIsTelbet="Y" wTelbPw="E+WkwyitmHXofBM5+eV6NA==" wTelbSMS="+862000003" wTelbCreditType="CREDIT" wTelbCurrCode="CNY" wTelbWrittenLang="HKG" wIsSetCustomerID="Y" wIsSetPassword="Y" wIsSetShadowPw="Y" wTelbBPlayRatio="0" wTelbShadowLoginPw="vgJZLYez3Ak0F7HVd0h+Sg==" wTelbNotifyAgent="NO_NEED" wIsSysTelbPw="Y" wUpLvlCustomerRid="0" wTelbAcctVer="1" wPlatform="SCM"/><DataSet><UsrSMSGroupSetRecord RowID="0" wSMSGrp="SMS_GRP_TELEBET" wOutputType="SMS_UO" wStatus="A" wSeq="0" RecordState="I"/><UsrSMSGroupSetRecord RowID="0" wSMSGrp="SMS_GRP_TELEBET" wOutputType="APP_UO" wStatus="A" wSeq="0" RecordState="I"/><UsrSMSGroupSetRecord RowID="0" wSMSGrp="SMS_GRP_TELEBET" wOutputType="SMS_UO" wStatus="A" wSeq="0" RecordState="I"/><UsrSMSGroupSetRecord RowID="0" wSMSGrp="SMS_GRP_TELEBET" wOutputType="APP_UO" wStatus="A" wSeq="0" RecordState="I"/></DataSet><DataSet><UsrSMSTelRecord RowID="0" wCustomerRid="-1" wType="CUST" wDialCode="86" wTel="2000003" wSMSGrp="SMS_GRP_TELEBET" wSeq="0" wCountryCode="CHN" RecordState="I"/></DataSet></DataSet>', 
+@pActionType = 'I', @pMainCompNo = 10, @pNonceToken = NULL, @pRtnTable = 'Y', @pRtnRowID = @p5 OUTPUT, @pErrCode = @p6 OUTPUT, @pErrMsg = @p7 OUTPUT
+A38	37
+B38	電投->電投記錄管理V3
+C38	TelebetInfo
+D38	GetTelebetTranList
+E38	取得電投記錄管理V3列表數據
+F38	{"pCustCName":"","pTelbCustomerID":"","pLocation":"philippines","pCompNo":34,"pCageCodeIn":"3400000001","pAdmissionID":0,"pFmDate":"2019-04-02T11:00:27","pToDate":"2019-04-12T12:59:00.0678294+08:00","pAgentCodeIn":null,"pSysStage":"","pTelbTranVer":0,"bSort":"","bPageNum":1,"bPageSize":20,"bDelayTime":0,"bIsOperateNewDbFlow":false}
+G38	SUNERP
+H38	spq.GetTelebetTranList
+I38	取得電投記錄管理V3列表數據
+J38	EXEC [spq].[GetTelebetTranList] @pCustCName = N'', @pTelbCustomerID = '', @pLocation = 'philippines', @pCompNo = 34, @pCageCodeIn = '3400000001', @pAdmissionID = 0, @pFmDate = '2019-04-02 11:00:27', @pToDate = '2019-04-12 12:59:00.0678294', @pAgentCodeIn = NULL, @pSysStage = '', @pTelbTranVer = 0, @pPageNum = 1, @pPageSize = 20, @pSort = ''
+A39	38
+B39	電投->電投記錄管理V3->電投記錄詳情
+C39	TelebetInfo
+D39	GetTelebetTranDtlLst_ByAdmissionID
+E39	取得電投記錄詳情
+F39	{"pAdmissionID":10010357,"bPageNum":1,"bPageSize":20,"bDelayTime":0,"bIsOperateNewDbFlow":false}
+G39	SUNERP
+H39	spq.GetTelebetTranDtlLst_ByAdmissionID
+I39	取得電投記錄詳情
+J39	EXEC [spq].[GetTelebetTranDtlLst_ByAdmissionID] @pAdmissionID = 10010357
+A40	39
+B40	電投->電投記錄管理V3->電投記錄玩法
+C40	TelebetInfo
+D40	GetTelebetTranPlayTypeInfoList
+E40	取得電投記錄玩法類型信息
+F40	{"pAdmissionID":10010359,"bPageNum":1,"bPageSize":20,"bDelayTime":0,"bIsOperateNewDbFlow":false}
+G40	SUNERP
+H40	spq.GetTelebetTranPlayTypeInfoList
+I40	取得電投記錄玩法類型信息
+J40	EXEC [spq].[GetTelebetTranPlayTypeInfoList] @pAdmissionID = 10010359
+A41	40
+B41	電投->電投記錄管理V3->電投記錄玩法保存
+C41	TelebetInfo
+D41	SetProcessTelebetTranPlayTypeInfo
+E41	保存電投記錄玩法類型信息
+F41	{"pData":[{"RowID":34000000010070,"AdmissionID":10010361,"PlayType":"BPLAY","RefNo":"BTA01362","SysStatus":"O","RecordState":"U"}],"pIsCallOperationMonitorTableApi":false,"bTraceID":null,"bMainCompNo":10,"bDelayTime":0,"bIsOperateNewDbFlow":false}
+G41	SUNERP
+H41	spa.SetProcessTelebetTranPlayTypeInfo
+I41	保存電投記錄玩法類型信息
+J41	declare @p5 int
+set @p5=0
+declare @p6 nvarchar(200)
+set @p6=N''
+EXEC  [spa].[SetProcessTelebetTranPlayTypeInfo] @pXML = N'<DataSet><Record RowID="34000000010070" AdmissionID="10010361" PlayType="BPLAY" RefNo="BTA01362" SysStatus="O" RecordState="U"/></DataSet>', @pMainCompNo = 10, @pTestMode = 0, @pNonceToken = NULL, @pReturnResultSet = 'N', @pErrCode = @p5 OUTPUT, @pErrMsg = @p6 OUTPUT
+A42	41
+B42	電投->電投記錄管理V3->重新嘗試
+C42	TelebetInfo
+D42	RetryTeleBetApprovalFundInComplete
+E42	重新嘗試(這裡RowID為0,_teleBetApprovalFundInCompleteResult為NULL,並沒有調用對應保存的API和SP)
+F42	{"pTelebetTranDtlRowID":0,"bDelayTime":0,bIsOperateNewDbFlow":false}
+G42	SUNERP
+H42	spq.TetTelebetApprovalFundInCompleteByRowID  spa.RetryTeleBetApprovalFundInComplete
+A43	42
+B43	電投->電投記錄管理V3->顯示B數管理後保存
+C43	BPlayInfo
+D43	SetBPlay
+E43	保存B數管理信息
+F43	{"pBPlayTranDtl_Lst":[{"RowID":3318,"wBPlayTranRID":3180,"wBPlayType":"FT","wSeqNo":1,"wCompNo":34,"wCageCodeIn":"3400000001","wCurDateTime":"2019-04-07T21:39:42.483602","wDate":"2015-06-25T00:00:00","wShift":"3","wGunterID":null,"wPeriodCodeIn":"34_201506_00","wGameSite":34,"wGameSiteTax":0.0,"wAgentCodeIn":"1000010271","wRollTranNo":"0","wCommType":"1","wCommRate":0.0,"wTableName":"","wPlayType":"TEL","wRemark":"","wStatusPlace":"2","wStatusBPlay":"1","wStatusSMS":"0","wCapital":20000.0000,"wCapitalTemp":0.0000,"wCapitalTempSMS":0.0000,"wCapitalCurrCode":"CNY","wCapitalFxRate":1.0,"wCustAmount":null,"wCustCurrCode":"CNY","wCustFxRate":1.000000,"wSettleCurrCode":"CNY","wAmount":20000.0000,"wRolling":0.0,"wWinLoss":-20000.0000,"wUpdBy":1000000000,"wUpdDt":"2019-04-12T15:22:41.6063183","wStartBy":null,"wEndBy":null,"wSendAgentSMS":"N","wOpenBalance":null,"wOpenBalanceRemark":null,"wMainDailySeqNo":null,"wGunterLogin":null,"wGunterPassword":null,"wExternalAgentCodeName":null,"wFollowStaff":null,"wCapitalFxRateDiv":1.000000,"wCustFxRateDiv":1.000000,"wCapitalTempRemark":null,"wCustToCompFxRate":1.000000,"wCustToCompFxRateDiv":1.000000,"wCapitalToCompFxRate":1.000000,"wCapitalToCompFxRateDiv":1.000000,"wOnTableCapitalAmt":0.0000,"wChipCode":"EC","wAgentCode":"070組 1","wAgentCode_Display":"(AF) 070組 1","wAgentCName":"戶口姓名AF1","wUpdByCName":"系統","wUpdEName":"System","wStartByCName":null,"wEndByCName":null,"wCurrCode":"CNY","wCountryCode":null,"wCustomerRID":3300020375,"wCustCName":"Hello","wCustExtID":null,"wCustExtName":null,"wCustomerName_Mix":"Hello","wTotalCurRolling":0.0000,"wTotalCurWinLoss":-20000.0000,"wLastSeqCapital":20000.0000,"wLastSeqCustCurrency":"CNY","wLastSeqCapitalCurrency":"CNY","wLastSeqCustFxRate":1.0000000000000000000,"wLastSeqCapitalFxRate":1.0000000000000,"wLastSeqCommRate":0.0,"wLastSeqCustCurrencyCName":"人民幣","wLastSeqCapitalCurrencyCName":"人民幣","wRefNo":"BTA01361","wCompCommRate":0.0000,"wCompDrinkRate":0.0000,"wCompDiscountRebateRate":0.0000,"wEndDate":null,"wLastSeqNo":1,"wGameSiteName":"晨麗2","wHaveStaff":1,"wIsAdminMode":"N","wDrinkRate":0.0,"wDiscountRebateRate":0.0,"wAddCustType":"N","wCapitalType":"S","wExpense":0.0,"wCashOut":0.0,"wCreditDay":0.0,"wAirTicketRebate":0.0,"wTableCheckOutAmt":0.0000,"wCustType":"N","wCapLimit":"N","wGuarantor":"","wExchangeStatus":"N","wCapLimitAmt":0.0000,"wForeignType":"N","wForeignCommRate":0.0000,"wIsSecretPlay":"N","wIsMaxIOU":"N","wStoreLocal":0.0000,"wLocalFxRate":0.000000,"wMaxIOUHoldAmt":0.0,"wIsStoreLocal":"N","wLastBPlayTranDtlRID":3318,"wAuthBy":0,"wTips":0.0000,"wBPlayCashAmt":0.0000,"wRollAmount":20000.0,"wTelbSessionID":"","wRollTranYearMth":null,"wTelebetRid":null,"wTelebetSessionID":null,"wExchangeCurrCode":"CNY","wIOURtnDigit":-2,"wRollSource":"","wIsDiffRate":"N","wTelebetTranDtlRowID":null,"wRateType":"D","wSourceCurrCode":"CNY","wCnt":1,"wRewardCommRate":0.0,"wIsTelebetTranV3":"Y","wIsOneTime":false,"wTelbOrgRolling":0.0,"wTelbRowId":0,"wShowBtnContinue":"N","wShowBtnGameStartSMS":"N","wGameStatus":"2","wCapitalHKD":2.0,"wRealCapitalHKD":20000.0,"wMaxIOUHoldAmtTemp":0.0}],"pBPlayTranAgent_Lst":[],"pBPlayTranDtlInOut_Lst":[],"pBPlayModelExtend":null,"bMainCompNo":10,,"bDelayTime":0,"bIsOperateNewDbFlow":false}
+G43	RollsMary
+H43	spa.SetBPlay
+I43	保存B數管理信息
+J43	declare @p5 int, @p6 nvarchar(200)
+EXEC [spa].[SetBPlay] @pXMLBPlayTranDtl = N'<DataSet><Record RowID="0" wBPlayTranRID="0" wBPlayType="FT" wSeqNo="1" wCompNo="35" wCageCodeIn="3500000001" wCurDateTime="2019-04-12 15:55:01.621142" wDate="2019-04-12 15:55:01.621142" wShift="2" wPeriodCodeIn="35_201410_00" wGameSite="35" wGameSiteTax="0" wAgentCodeIn="1000048718" wRollTranNo="0" wCommType="1" wCommRate="0.7000" wTableName="" wPlayType="LIVE" wRemark="" wStatusPlace="1" wStatusBPlay="2" wStatusSMS="0" wCapital="1000000" wCapitalTemp="0" wCapitalTempSMS="0" wCapitalCurrCode="KRW" wCapitalFxRate="1" wCustCurrCode="KRW" wCustFxRate="1" wSettleCurrCode="KRW" wAmount="1000000" wRolling="0" wWinLoss="-1000000" wUpdBy="1000000000" wUpdDt="0001-01-01 00:00:00.000000" wSendAgentSMS="N" wCapitalFxRateDiv="1" wCustFxRateDiv="1" wCustToCompFxRate="1" wCustToCompFxRateDiv="1" wCapitalToCompFxRate="1" wCapitalToCompFxRateDiv="1" wOnTableCapitalAmt="1000000" wChipCode="KRW" wCurrCode="KRW" wCustomerRID="31000000010022" wCustCName="試完又試" wLastSeqCapital="0" wLastSeqCommRate="0" wCompCommRate="0" wCompDrinkRate="0" wCompDiscountRebateRate="0" wLastSeqNo="0" wHaveStaff="0" wIsAdminMode="N" wDrinkRate="0" wDiscountRebateRate="0" wAddCustType="Y" wCapitalType="I" wExpense="0" wCashOut="0" wCreditDay="0" wAirTicketRebate="0" wTableCheckOutAmt="0" wCustType="N" wCapLimit="N" wGuarantor="" wExchangeStatus="N" wCapLimitAmt="0" wForeignType="Y" wForeignCommRate="0.7000" wIsSecretPlay="Y" wIsMaxIOU="N" wStoreLocal="0" wLocalFxRate="0" wMaxIOUHoldAmt="0" wIsStoreLocal="N" wLastBPlayTranDtlRID="0" wAuthBy="0" wTips="0" wRollAmount="1000000" wTelbSessionID="" wExchangeCurrCode="CNY" wIOURtnDigit="-2" wRollSource="" wIsDiffRate="N" wRateType="M" wSourceCurrCode="CNY" wRewardCommRate="0" wIsOneTime="False" wTelbOrgRolling="0" wTelbRowId="0" wShowBtnContinue="N" wShowBtnGameStartSMS="Y" wGameStatus="2" wCapitalHKD="100" wRealCapitalHKD="1000000" wMaxIOUHoldAmtTemp="0"/></DataSet>',
+ @pXMLBPlayTranAgentLst = N'<DataSet><Record RowID="0" wBPlayTranRID="0" wAgentCodeIn="" wRatio="0" wShareRatio="0" wCommRate="0" wCName="公司" wParticipantType="COMP" wParticipantName="公司" wAgentCode="" wAgentCode_Display="" RecordState="I" CanDel="False"/><Record RowID="0" wBPlayTranRID="0" wAgentCodeIn="" wRatio="0" wShareRatio="0" wCommRate="0" wCName="營運" wParticipantType="Operate" wParticipantName="營運" wAgentCode="" wAgentCode_Display="" RecordState="I" CanDel="False"/><Record RowID="0" wBPlayTranRID="0" wAgentCodeIn="1000048718" wRatio="0" wShareRatio="0" wCommRate="0" wCName="jacky1" wParticipantType="" wParticipantName="" wAgentCode="(AA) 001組 9811" wAgentCode_Display="(AA) 001組 9811" RecordState="I" CanDel="False"/><Record RowID="0" wBPlayTranRID="0" wAgentCodeIn="1000010180" wRatio="50" wShareRatio="0" wCommRate="0" wCName="戶口姓名AA1" wParticipantType="" wParticipantName="" wAgentCode="001組 1" wAgentCode_Display="(AA) 001組 1" RecordState="I" CanDel="False"/></DataSet>', 
+ @pXMLBPlayTranDtlInOut = N'<DataSet/>', @pMainCompNo = 35, @pNonceToken = NULL, @pErrCode = @p5 OUTPUT, @pErrMsg = @p6 OUTPUT
+A44	43
+B44	電投->電投記錄管理V3->顯示B數管理後更新
+E44	顯示B數管理後更新
+A45	43
+B45	電投->電投記錄管理V3->B數管理->綜合借貸保存
+C45	BaseInfo
+D45	SetTransferCentre
+E45	綜合借貸保存
+G45	RollsMary
+H45	spa.SetTransferCentre
+A46	44
+B46	電投->電投記錄管理V3->B數管理->賬房轉碼->保存
+C46	RollingInfo
+D46	ERollTranRecordInsertXML
+E46	賬房轉碼保存
+F46	{"pData":[{"RowID":0,"wCompNo":34,"wCageCodeIn":"3400000001","wTranNo":"0","wSeqNo":1,"wDate":"2015-06-25T00:00:00","wShift":"3","wRollDateTime":"2019-04-12T19:06:02.6680749Z","wCashType":"N","wRolling":10000.0000,"wDailyBal":0.0,"wMthBal":0.0,"wRemark":"公司U#C000090-BR","wSetType":"KEY","wUpdBy":1000001432,"wUpdDt":"2019-04-12T19:06:02.6680749Z","wPrtPage":0,"wPrtRow":0,"wYear":null,"wMonth":null,"wIOURefNo":"C000090-BR","wCardCode":"BRX","wPeriodCodeIn":"39_201506_00","wCurrCode":"CNY","wCounter":"1","wAgentStaffName":"Hello","wRollTranRolling":46000.0000,"wAgentCodeIn":"1000010271","wAgentCode":"070組 1","wInDateTime":null,"wOutDateTime":null,"wAgentCode_Old":null,"wAgentCode_Src":null,"wCName":"戶口姓名AF1","wAgentCode_Display":null,"wLineGrp":"A","wSort1":null,"wSort2":null,"wSort3":null,"wCageCName":"晨麗2","wCashAmt":0.0,"wCapitalAmt":0.0,"wIOUAmt":0.0,"wCIOUAmt":10000.0000,"wMIOUAmt":0.0,"wCashRatioAmt":null,"wCapitalRatioAmt":null,"wIOURatioAmt":null,"wCIOURatioAmt":null,"wMIOURatioAmt":0.0,"wCashRatio":null,"wCapitalRatio":null,"wIOURatio":null,"wCIOURatio":null,"wMIOURatio":null,"wUpdCName":null,"wChipCode":"EC","wIsMthInterestRoll":"N","wIsLocalCapital":"N","wRefNoOperate":"","wRefNoForeign":"","wRefNoBPlay":"BTA01360","wSettleInstantTranNo":"","wCageDailyBal":null,"wPlayType":"TEL","wCustType":"N","wTelbSessionID":null,"wCageMthBal":null,"wAuthBy":0,"wRollSource":"CIO","wGuid":"20190412190552928_1000_BRL","wShowType":"B","wSettleCurrCode":"CNY","wPlaceUpdBy":0,"wPassShowTypeCheck":"N","wIsSkipNation":"N","wIsKeyType":true,"wIsEditTotal":false,"wRefTranNo":null,"wTranType":null}],"pCompNo":34,"pNationModel":{"wAgentCodeIn":null,"wNationality":null,"wProvinceCode":null,"wCountyCode":null,"wCityCode":null,"wUpdBy":0,"wAuthBy":0,"wUpdDt":"0001-01-01T00:00:00","wActionType":null,"wRollCompNo":0,"wRollTranDtlRID":0},"bDelayTime":0,"bUserLineGrp":"A","bIsOperateNewDbFlow":false}
+G46	RollsMary
+H46	spa.eRollTranRecordInsertXML_OP
+A47	45
+B47	電投->電投記錄管理V3->B數管理->綜合理財保存
+C47	BaseInfo
+D47	SetTransferCentre
+E47	綜合理財保存
+G47	RollsMary
+A48	46
+B48	電投->電投記錄管理V3->交易
+C48	TelebetInfo
+D48	SCMv3_ActionTelebetExchange
+E48	電投記錄管理V3交易
+G48	RollsMary
+H48	telb.SCMv3_ActionTelebetExchange

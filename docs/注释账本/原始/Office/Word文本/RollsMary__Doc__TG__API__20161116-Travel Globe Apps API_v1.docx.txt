@@ -1,0 +1,404 @@
+TRAVEL GLOBE
+ APPS INNOVATION
+Rollex Web Service API
+ Specification
+L
+ast update: 
+16
+ 
+Nov 
+2016
+V
+ersion: 
+1
+Get Agent Balance
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+TG
+/
+{version_id}
+/
+GetAgentBal
+Parameter(s)
+version_id
+v1  (current version no.)
+AgentId
+Agent ID
+Return
+Amount
+Total amount in HKD
+Example
+Return:
+{
+ 
+  
+"data": [
+    
+    
+{
+      
+    
+"Amount": -183617339.4491
+    
+    
+}
+  
+  
+],
+"w
+MsgNo
+": 
+0
+,
+"wSuccess":true,
+"
+wMsg
+": ""
+"wMachineName": "
+xxxxxx
+"
+}
+1.2 Set Expense Transfer
+SetExpTransfer
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+api
+TG
+/
+{version_id}
+/
+SetExpTransfer
+/{
+d
+ata}
+Parameter(s)
+version_id
+v1
+  (
+current version no.)
+license_key
+9cca66dc-7539-40b0-b2e2-e980c5402a5e
+ 
+SetExpTransfer
+{
+wAgentCodeIn
+,
+wAmount
+,
+wCurrCode
+,
+wCompNo
+,
+wDesc
+,wGUID
+}
+wAgentCodeIn
+agentcodein
+wAmount
+消費金額
+-
+正數為扣消費
+-
+負數為回贈
+wCurrCode
+貨幣
+wCompNo
+場館編號
+D
+efault 10
+wDesc
+備註
+wGUID
+GUID
+Return
+wMsg
+Return message
+Example
+Request URI:
+http:/
+{api_domain}
+/apiTG/v1/SetExpTransfer/?pData={"license_key":"1000010180abcd","data":[{"wAgentCodeIn":"1000010120","wAmount":"132456","wCurrCode":"HKD","wCompNo":"10","wDesc":"dhajdjnkana","wGUID":"12345679321"}]}
+ 
+-------------------------------------------------
+Return:
+"data" : 
+{
+"
+w
+MsgNo
+": 
+0
+,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "Success",
+    "
+wMachineName
+": "
+xxxxxx
+"
+} 
+1.
+3
+ 
+Set 
+Request ID
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+TG
+/
+{version_id}
+/
+Set
+RequestID
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+license_key
+9cca66dc-7539-40b0-b2e2-e980c5402a5e
+ 
+Set
+RequestID
+{
+wAgentCodeIn
+,
+wAmount
+,
+wCurrCode
+,
+wCompNo
+,
+wDesc
+,wGUID
+}
+wAgentCodeIn
+agentcodein
+wAmount
+消費金額
+-
+正數為扣消費
+-
+負數為回贈
+wCurrCode
+貨幣
+wCompNo
+場館編號
+D
+efault 10
+wDesc
+備註
+wGUID
+GUID
+Return
+wMsg
+Return message
+Example
+Request URI:
+http:/
+{api_domain}
+/apiTG/v1/Set
+RequestID
+/?pData={"license_key":"1000010180abcd","data":[{"wAgentCodeIn":"1000010120","wAmount":"132456","wCurrCode":"HKD","wCompNo":"10","wDesc":"dhajdjnkana","wGUID":"12345679321"}]}
+ 
+-------------------------------------------------
+Return:
+"data" : 
+{
+"
+w
+RequestID
+": 
+12345
+,
+"
+w
+MsgNo
+": 
+0
+,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "Success",
+    "
+wMachineName
+": "
+xxxxxx
+"
+} 
+1.
+4
+ Set 
+and Verify All Passwords
+SetVerifyAllPass
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+TG
+/
+{version_id}
+/
+SetVerifyAllPass
+ 
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+license_key
+9cca66dc-7539-40b0-b2e2-e980c5402a5e
+ 
+SetVerifyAllPass
+{
+w
+RequestID
+,
+wOneTimePassword
+,
+w
+IVRPassword
+}
+wRequestID
+Request ID
+wOneTimePassword
+Customer will get one time Password by SMS
+wIVRPassword
+A
+gent’
+s IVR Code
+Return
+wMsg
+Return message
+Example
+Request URI:
+http:/
+{api_domain}
+/apiTG/v1/Set
+VerifyAllPass
+/?pData=
+{"license_key":"9cca66dc-7539-40b0-b2e2-e980c5402a5e","data":[{"wRequestID":"17","wOneTimePassword":"546914", "wIVRPassword":"u1LMyWGzTuDjOd0w=="}]}
+-------------------------------------------------
+Return:
+{
+  "
+wStatus
+": "OK",
+  "
+wStatusMsg
+": "Expense 
+Transfered
+",
+  "
+wMsgNo
+": 0,
+  "
+wSuccess
+": true,
+  "
+wMsg
+": "Success",
+  "
+wMachineName
+": "
+xxxxxxx
+"
+}
+ 
+Message 
+No
+Description
+0
+No Error
+1
+Missing parameter: AgentId
+2
+Missing All parameters
+3
+Agent Not Found
+4
+Missing parameter: license_key
+5
+Not Record to update
+101
+License Key Not Found
+102
+記錄不能多於一條
+103
+現時餘額
+:HKD #,##0 
+不足以扣減
+ 
+交易
+:HKD #,##0
+104
+對方
+GUID
+已存在
+:
+ 
+xxxxxxx
+110
+Missing One Time Password
+111
+Missing IVR Password
+1
+12
+RequestID
+ Not Found
+113
+Already Checked and Valid before
+114
+Verify Time-Out
+115
+已超過核對錯誤次數
+121
+IVR and One Time Password Fail
+122
+IVR, One Time Password Fail and Over Retry Limit
+123
+IVR Password Fail
+124
+One Time Password Fail and Over Retry Limit
+125
+One Time Password Fail
+999
+Not 
+expected Error
+Others
+Depend 
+on
+ Case

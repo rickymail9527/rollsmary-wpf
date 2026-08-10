@@ -1,0 +1,67 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouLstViewModel.cs:57:                    //票單編號， 地區， 週期， 單號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/CompExpShareLstViewModel.cs:146:                    //沒有搜尋條件Filter, 所以不用加SearchStr_Org Check
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/Model/Extend/GetVouDtlListResult.cs:5:    /// 會計->票單查詢List
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ChartOfAccViewModel.cs:315:                if (OldSelectedLevelRowID > 0 && Lv0Lst != null) {//查找上一個選中的節點，使得其visible為false
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ChartOfAccDtlViewModel.cs:74:            UcChartOfAccVM.GlCoaResult.wRecordState = 0;//這個popup只有新增的保存功能
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/MiscDtlViewModel.cs:435:                        // 客人數/員工數     or 單一 Item                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/MiscDtlViewModel.cs:453:                        // 已扣過期M(歸股東) / 扣過期M(歸公司)  ........
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/Popup/ActionVouImageViewModel.cs:162:                    //圖片用的是Extend wImageByteArray，通知不了頁面，所以用了以下方法.
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/BalanceSheetViewModel.cs:48:                    //在加載SearchPanel之前要先加載數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/BalanceSheetViewModel.cs:55:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/BalanceSheetViewModel.cs:57:                    //會計年度
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/BalanceSheetViewModel.cs:59:                    //會計週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/BalanceSheetViewModel.cs:208:            //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/BalanceSheetViewModel.cs:211:            //會計週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/DepartmentDtlViewModel.cs:133:            //由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:50:                    //在加載SearchPanel之前要先加載數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:58:                    //地區和公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:60:                    //部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:62:                    //會計年度
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:64:                    //會計週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:245:            //地區和公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossStandardViewModel.cs:249:            //會計週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/DepartmentLstViewModel.cs:20:    /// 會計 > 部門設定
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/DepartmentLstViewModel.cs:214:                //由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/FxRateDtlViewModel.cs:112:        //兩個combo的數據源和SelectedItem沒綁定
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlLstEnquiryViewModel.cs:71:            //Run_Base_Command(CommandLst.SearchCommand); 这个已經放到LoadParamData()裡面了
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlLstEnquiryViewModel.cs:125:                    //註冊週期改變事件
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlLstEnquiryViewModel.cs:221:                    //由此來決定是否有權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:48:                    //在加載SearchPanel之前要先加載數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:55:                    //地區和公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:57:                    //部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:59:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:61:                    //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:63:                    //會計年度
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:65:                    //會計週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:254:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:257:                    //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:316:            //地區和公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:320:            //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:323:            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/ProfitAndLossViewModel.cs:326:            //會計週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:594:                    SelectedFxMasterResult = FxMasterLstResult.FirstOrDefault();//先獲取第一項，再排序
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:661:                        //股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:683:                        //月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:705:                        //賭場CREDIT
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:727:                        //貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:749:                        //大薄(客戶)
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:771:                        //大薄(内部)
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:793:                        //存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:815:                        //現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:837:                        //現金碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:859:                        //泥碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:881:                        //外館碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:903:                        //本票
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:925:                        //掛數
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:972:            //這裡是編輯圖片的時候要彈窗，現在不確定是寫到彈窗還是寫在這裡，sp:GetGlVouImageList
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1110:                        SelectedVouDtlResult = _newResult;//默认选择最后一个
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1116:                            _newResult.wCurrRate = _last.wCurrRate;//為了及時改變wVouAmtMain,所以要在PropertyChanged後面賦值
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1120:                            SelectedVouDtlResult = _newResult;//默认选择最后一个
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1122:                            SelectedVouDtlResult = _last;//默认选择最后一个
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1314:                //這裡缺少DebitAmt獲取焦點的判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1363:                    _longUpDown.Focus();//LongUpDown獲取焦點有問題，這個一直是false,TextBox可以，所以這個先hold住
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1642:                        AutoGenerate(_vd);//這里要看一下 _vd 是否在彈窗裡面修改了
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1860:                    //这里是删除所有的VouDlt里面的信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1900:                if (GlVouImageListResult != null && GlVouImageListResult.Count != 0) {//圖片要加更新時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1910:                //圖片部分記得處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Accounting/ViewModel/VouDtlViewModel.cs:1953:                            ReloadAndCheckSumDataGrid();//點擊確定的時候公司要跟著變

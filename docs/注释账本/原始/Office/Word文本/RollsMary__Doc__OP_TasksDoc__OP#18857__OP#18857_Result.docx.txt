@@ -1,0 +1,8 @@
+OP#18857 Result
+Feature
+ 
+[CRM BAR] 
+殺數率改名成為
+ [
+歷史殺數率
+]

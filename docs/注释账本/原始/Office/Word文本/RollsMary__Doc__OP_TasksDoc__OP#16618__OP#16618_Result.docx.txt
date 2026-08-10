@@ -1,0 +1,13 @@
+API : /ApiSUNMD/v1/GetAgentActivityByDate 
+修改
+shortRemark 
+內容
+http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/v1/GetAgentActivityByDate
+{     "agentList":[  
+      {  
+         "agentCodeIn":"1000031235"
+      }
+   ],
+   "fmDate":"2017-03-13",
+   "toDate":"2018-12-16"
+}

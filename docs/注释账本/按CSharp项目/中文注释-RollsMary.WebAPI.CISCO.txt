@@ -1,0 +1,1 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/Controllers/V1/MainController.cs:72:                    // 昆哥搞既電話系統, 如果係昆哥 call A&J 來既 call, 要跳過eTelRequest

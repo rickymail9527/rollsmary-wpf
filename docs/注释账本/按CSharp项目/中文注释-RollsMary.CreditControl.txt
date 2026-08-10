@@ -1,0 +1,208 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:60:        //<!--聯絡記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:105:        //<!--方案及約見紀錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:112:        //<!--通報機制-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:119:        //<!--利息問題-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:126:        //<!--評估及意見-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:310:            //    Load_MarkerTypeC_Summary(pAgentCodeIn); // 現碼還M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:311:            //    Load_MarkerTypeM_Summary(pAgentCodeIn); // M還M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:315:                Load_MarkerTypeC_Summary(pAgentCodeIn); // 現碼還M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:319:                Load_MarkerTypeM_Summary(pAgentCodeIn); // M還M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:323:                Load_MarkerTypeT_Summary(pAgentCodeIn); // M還M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:327:                Load_ContactHistory(pAgentCodeIn); // 聯絡記錄 & 方案及約見紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:328:                Load_NoticeHistory(pAgentCodeIn); // 通報紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:329:                Load_PenaltyProblemHistory(pAgentCodeIn); // 利息問題
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:330:                Load_Assess(pAgentCodeIn); // 評估及意見
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:341:                    //MarkerTabTypeC_Header = Convert.ToDecimal(Func.GetValueByBase(CreditControlMarkerTypeC_Summary.FirstOrDefault().wTtlOutStanding)).ToString("###億####.#萬;-###億####.#萬");
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:363:                    //MarkerTabTypeM_Header = Convert.ToDecimal(Func.GetValueByBase(CreditControlMarkerTypeM_Summary.FirstOrDefault().wTtlOutStanding)).ToString("###億####.#萬;-###億####.#萬");
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:392:        // 聯絡記錄 & 方案及約見紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:407:                    //記錄原本方案到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:419:        // 通報紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:430:        // 利息問題
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:440:        // 評估及意見
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:866:        //                //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:868:        //                    //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:878:        //                //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditTabItemViewModel.cs:880:        //                    //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CCAgentAssetsRecordViewModel.cs:69:        //<!--資產-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/AgentProfileCefCCViewModel.cs:46:                //OP#30680 股東下線設定 RollsMary版(信貸): /AgentProfileCredit
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactV2ViewModel.cs:100:        //<!--聯絡人-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactV2ViewModel.cs:104:        //<!--貸款-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactV2ViewModel.cs:108:        //<!--資產-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactV2ViewModel.cs:112:        //<!--聯絡記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactV2ViewModel.cs:116:        //<!--還款記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactV2ViewModel.cs:297:                        //記錄原本方案到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactViewModel.cs:101:        //<!--聯絡人-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactViewModel.cs:105:        //<!--貸款-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactViewModel.cs:109:        //<!--資產-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactViewModel.cs:113:        //<!--聯絡記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactViewModel.cs:117:        //<!--還款記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlContactViewModel.cs:306:                        //記錄原本方案到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:54:             * 1 即將到期        (-2,-1)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:55:             * 2 已到期          (當天以上)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:56:             * 3 約見            (-2 至當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:57:             * 4 跟進日期提示    (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:58:             * 5 方案到期日      (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:236:                    // 標籤
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:247:                    // 聯絡方式
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:257:                    // 接聽狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:275:                    //組別
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:287:                    //跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:299:                    // 關注戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:308:                    // 群組
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:317:                    // 專案
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:326:                    // 小額
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:335:                    // HOLD佣出M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:344:                    // 不顯示HOLD佣
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:353:                    // 有方案
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:362:                    // 無方案
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:371:                    // 額度屆滿
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:380:                    // 首次批額簽碼過期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:389:                    // 未通報戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:398:                    // 顯示所有(包括壞賬及凍結)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:407:                    // 只顯示壞賬
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:416:                    // 只顯示凍結
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:425:                    // 只有利息戶口顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:434:                    // 停息
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:443:                    // 已過期單
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:452:                    // 扣除凍結數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:461:                    //欠消費  OP#18519, 加顯示欠消費數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:470:                    //HOLD佣出M & 不顯示HOLD佣
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:480:                    //只有利息戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:490:                    //不達標次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:499:                    //失聯次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:508:                    //失聯天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:517:                    //約見逹標次數 USE
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:526:                    //約見次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:535:                    //過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:544:                    //無還款天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:553:                    //過期數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:562:                    //罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:571:                    //約見狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:581:                    //約見日期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:592:                    //跟進日期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:603:                    //方案到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:614:                    //過期單比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:623:                    //過期數比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:632:                    //批額過期日數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:828:        // 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:1099:                    pLineGrp = LoginInfo.wLineGrp,//2017-05-18 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:1100:                    pArrearage = (__spvm.wCheckBox20 ?? "").FirstOrDefault(), //2018-07-10 OP#18519, 信用監控V2及報表加顯示消費數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:1234:                pLineGrp = LoginInfo.wLineGrp,//2017-05-18 R#30577 加上wLineGrp處理           
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstV2ViewModel.cs:1410:                        //2018-06-07 版面每次SAVE後都要User refresh一下，User當然可以不refresh
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:641:        //<!--信貸額概況 CreditStatus--> For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:791:        // 不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:795:        // 沒有方案
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:799:        // 60天無回款
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:803:        // 約見不成功
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:807:        // 建議停M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:811:        // 停M
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:815:        // 失聯
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:819:        // 黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:823:        // 資產處理中
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:827:        // 分期還款
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:831:        // 額度屆滿
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:835:        // HOLD佣
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:839:        // 月息綑綁
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:843:        // 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:847:        // 小額
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:851:        // 達標
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:867:        //<!--信貸額概況 CreditStatus V2-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:942:        //<!--資產-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:969:        //轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:976:        // 聯絡人
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:984:        // 貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:991:        //// 還款記錄 
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1033:        // 借貸追蹤
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1423:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1427:                //還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1432:                // 批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1436:                // 轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1440:                // 聯絡資料
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:1444:                // 數據分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2065:                // 借貸追蹤
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2067:                // 轉碼分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2069:                // 還款分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2071:                // 簽碼及批額分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2073:                // 約見分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2075:                // 聯絡分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2502:                    //無回應類型比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2513:                    //回應比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2521:                    //有回應比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2549:                        //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2551:                            //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2560:                        //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2562:                            //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2571:                        //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2573:                            //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2582:                        //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2584:                            //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2674:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2676:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2758:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2760:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2762:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2876:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2884:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2945:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2957:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2969:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:2980:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3123:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3138:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3153:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3168:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3796:                // Call 信貸監控-約見內容
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3808:                // Call 信貸監控-評估及意見
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3820:                // Call 信貸監控-利息問題
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3832:                // Call 信貸監控-通報機制
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3844:                // Call 信貸監控-臨時額
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3892:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3913:                // 批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3927:                // 轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3932:                // 聯絡資料
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:3937:                // 數據分析
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4042:            public int wExpireCount { get; set; } //所有過期次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4043:            public int wLstThreeMthExpireCount { get; set; }//三個月過期次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4044:            public string wExpireProportion { get; set; }//所有過期比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4045:            public string wLstThreeMthProportion { get; set; }//三個月過期比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4046:            public string wAvgExpireDayProportion { get; set; }//平均所有過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4047:            public string wAvgLstThreeMthDayProportion { get; set; }//平均三個月過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4048:            public string wAvgExpireAmtProportion { get; set; }//平均所有過期金額比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4049:            public string wAvgLstThreeMthAntProportion { get; set; }//平均三個月過期金額比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4050:            public int wMixExpireDay { get; set; }//所有最長天期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4051:            public int wLstThreeMixExpireDay { get; set; }//三個月最長天期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4052:            public int wLstMarkerDay { get; set; }//有額度而無用的天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/UserControls/CreditControlDtlViewModel.cs:4053:            //最後開工時間及金額
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/Popup/PopupAgentSummaryListViewModel.cs:87:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/Popup/PopupCreditControlStoreListViewModel.cs:78:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:56:             * 1 即將到期        (-2,-1)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:57:             * 2 已到期          (當天以上)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:58:             * 3 約見            (-2 至當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:59:             * 4 跟進日期提示    (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:60:             * 5 方案到期日      (當天)
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:180:                    //不達標次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:189:                    //失聯次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:198:                    //約見次數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:207:                    //過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:216:                    //無還款天數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:225:                    //過期數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:234:                    //罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:243:                    //約見狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:253:                    //約見日期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:264:                    //跟進日期
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:275:                    //方案到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:286:                    //過期單比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:295:                    //過期數比例
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:304:                    //批額過期日數
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:571:        //<!--聯絡人-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:599:        //<!--貸款-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:603:        //<!--資產-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:607:        //<!--聯絡記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:611:        //<!--評估及意見-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:615:        //<!--還款記錄-->
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:619:        // 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:1117:                pLineGrp = LoginInfo.wLineGrp//2017-05-18 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:1211:                    pLineGrp = LoginInfo.wLineGrp//2017-05-18 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:1555:                        //介面有RECORD
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/CreditControlLstViewModel.cs:1557:                            //相同AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.CreditControl/ViewModel/Popup/PopupCreditControlListViewModel.cs:90:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出

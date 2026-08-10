@@ -1,0 +1,55 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Helper/XMPPHelper.cs:19:        /// 默認登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Helper/XMPPHelper.cs:67:            //openfire create chatroom 用小写的
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Helper/XMPPHelper.cs:77:        /// 创建XMPP用户
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Helper/XMPPHelper.cs:79:        /// <param name="userid">建议用Mary的UserID</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Helper/XMPPHelper.cs:80:        /// <param name="password">密码</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:64:        ///   Looks up a localized string similar to 重連.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:73:        ///   Looks up a localized string similar to 發送.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:82:        ///   Looks up a localized string similar to 上載圖片.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:91:        ///   Looks up a localized string similar to 圖片太大.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:100:        ///   Looks up a localized string similar to 重連失敗.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:109:        ///   Looks up a localized string similar to 訊息未能發送，戶口已在另一台裝置登入。是否需要重连？.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:118:        ///   Looks up a localized string similar to {0} (第{1}次重連).
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:127:        ///   Looks up a localized string similar to 複製.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:136:        ///   Looks up a localized string similar to 刪除圖片.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:145:        ///   Looks up a localized string similar to 下載.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:154:        ///   Looks up a localized string similar to 放大.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:163:        ///   Looks up a localized string similar to 離線.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:172:        ///   Looks up a localized string similar to 連線.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:181:        ///   Looks up a localized string similar to [圖片].
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Resources/Lang.Designer.cs:190:        ///   Looks up a localized string similar to 引用.
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:18:        /// 收到讯息时，包括群组讯息
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:22:        /// 收到群组讯息时
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:26:        ///// 收到群组图片时
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:30:        ///// 新用户进入群组时
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:34:        /// 用户离开群组时
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:38:        /// 用户断线
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:42:        /// 用户断线
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:46:        /// 错误
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:50:        ///// 有邀请时
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:93:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:148:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:281:        ///// 创建聊天室并且进入
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:284:        ///// <param name="nickname">聊天室里使用的昵称</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:295:        /// 邀请一人加入聊天室，只能创建聊天室的人邀请
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:309:        /// 邀请多人加入聊天室，只能创建聊天室的人邀请
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:326:        /// 进入聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:328:        /// <param name="nickname">聊天室里使用的昵称</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:344:        /// 离开现有聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:369:        /// 单对单发信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:371:        /// <param name="recepient">收件人userid</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:372:        /// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:384:        /// 进入聊天室后，发群组讯息
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:386:        /// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:463:                //进入房间有错误的话
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:474:            //用户离开chatroom
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:137:            //发现没在房间的话，重新进入一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:153:            //Title = String.Format("{0} ({1})", __initTitle, "重連中");
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:156:            //重連功能
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:175:                    //重新load 對話記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:403:        //        Message = str,//"<FlowDocument PagePadding=\"5,0,5,0\" AllowDrop=\"True\" xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"><Paragraph><Run xml:lang=\"zh-cn\">所的发生地方</Run></Paragraph><Paragraph><Run xml:lang=\"zh-cn\">发送到</Run></Paragraph><Paragraph><Run xml:lang=\"zh-cn\">2412</Run></Paragraph></FlowDocument>",
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:434:                    //重新load 對話記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:470:            //目前只有一图对应一讯息
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:535:        //        return __xmpp.EditMessage(LoginInfo.wUserId, oldMessage, "此消息已被删除");
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:543:            //判断是不是同一房间
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/ViewModel/WeChatWindowViewModel.cs:545:                //使用agsXMPP类库后需要调用UI线程

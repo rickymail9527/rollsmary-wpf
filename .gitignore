@@ -148,3 +148,17 @@ graphify-out/
 docs/系统演练/清单/gha-artifacts/
 __pycache__/
 *.pyc
+
+# reasonix local (do not commit secrets / machine state)
+.reasonix/
+.tmp-mcp/
+.env
+.env.*
+!.env.example
+
+# security P0: local drill/deploy secrets (never commit)
+**/DbConfigForAll.drill.config
+**/DBConfigForAll.drill.config
+**/secrets.local.config
+**/App.Drill.local.config
+docs/系统演练/配置/secrets.local.config

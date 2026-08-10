@@ -1,0 +1,21 @@
+2018-0
+6
+-
+06
+ OP
+#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  
+所有
+Booking
+的
+remark
+加入“要求同事”
+B
+ranch: 
+[
+Production
+]
+效果如下：
+1.19
+    
+GetAgentScheduleByDate
+http://localhost/RollsMary.WebAPI.SUN/apiSUNCRM/v1/GetAgentScheduleByDate?agent_codein=1000010180&from_date=2017-09-01&to_date=2017-10-01&token=&user_id=

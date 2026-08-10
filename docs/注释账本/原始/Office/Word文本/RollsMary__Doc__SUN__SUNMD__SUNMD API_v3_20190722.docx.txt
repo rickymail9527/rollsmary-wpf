@@ -1,0 +1,185 @@
+投訴
+/
+意見
+/
+需求
+1
+.1
+ 
+ GetComplaintRequestList  
+投訴
+/
+意見
+/
+需求
+記錄
+GetComplaintRequestList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{domain}
+/ApiSUNMD/v3/GetComplaintRequestList
+Parameter(s)
+adAccount
+mUs
+r
+.wADAccount
+（
+string, 
+not null
+）
+type
+NEWEST/COMPLAINT/ADVICE/REQUEST
+(
+string, 
+not null)
+keyword
+搜索關鍵字
+(
+string, 
+allow null)
+status
+記錄狀態
+(
+string, 
+allow null
+)
+pageNum
+頁碼
+(
+int, 
+not null
+)
+pageSize
+每頁大小
+(
+int, 
+not null
+)
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"adAccount": "terry.wong",
+"type": "NEWEST",
+"keyword": "",
+"status": "",
+"pageSize": 20,
+"pageNum" : 1
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": {
+        "count": {
+            "complaint": null,
+            "advice": null,
+            "request": null
+        },
+        "record": [
+            {
+                "rowid": 99000000010205,
+                "type": "COMPLAINT",
+                "logRid": 10000000010836,
+                "recordNo": "CAS0001205",
+                "title": "1234",
+                "remark": "12",
+                "newStatus": "UNTREATED",
+                "oldStatus": "UNTREATED",
+                "crtDt": "2019-05-01 00:20:32.5408667",
+                "updDt": "2019-07-22 15:49:03.9564882",
+                "updUsrId": "66666603",
+                "updUsrCName": "
+菜醬
+",
+                "isNew": "Y",
+                "agentCodeIn": "1600042492",
+                "agentCodeDisplay": "(AAAAAV) 691
+組
+ 9788",
+                "agentCName": "
+朱濱
+",
+                "nickname": "
+朱總
+",
+                "mdBossCName": "",
+                "mdBossNickName": "",
+                "agentLevel": "
+尊華
+-
+尊華會
+",
+                "agentLevelBgColor": "#c3ccd4",
+                "agentLevelFontColor": "#ffffff",
+                "agentType": "
+二線批額玩家
+",
+                "agentTypeBgColor": "#39d1db",
+                "agentTypeFontColor": "#fefefe",
+                "agentIdentity": null
+            },
+            {
+                "rowid": 99000000010253,
+                "type": "COMPLAINT",
+                "logRid": 10000000010832,
+                "recordNo": "CAS0001253",
+                "title": "test",
+                "remark": "test",
+                "newStatus": "UNTREATED",
+                "oldStatus": "",
+                "crtDt": "2019-07-22 15:36:36.7177198",
+                "updDt": "2019-07-22 15:37:06.9654289",
+                "updUsrId": "01080076",
+                "updUsrCName": "
+莫志華
+",
+                "isNew": "Y",
+                "agentCodeIn": "4000029818",
+                "agentCodeDisplay": "(ZU) 208
+組
+ 88",
+                "agentCName": "
+林秉文
+",
+                "nickname": "
+林董
+",
+                "mdBossCName": "
+張飛
+",
+                "mdBossNickName": "
+燕人
+",
+                "agentLevel": "
+尊皇
+-
+股東
+",
+                "agentLevelBgColor": "#9d492e",
+                "agentLevelFontColor": "#ffffff",
+                "agentType": "
+股東
+",
+                "agentTypeBgColor": "#b9a46d",
+                "agentTypeFontColor": "#fefefe",
+                "agentIdentity": null
+            }
+        ]
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}

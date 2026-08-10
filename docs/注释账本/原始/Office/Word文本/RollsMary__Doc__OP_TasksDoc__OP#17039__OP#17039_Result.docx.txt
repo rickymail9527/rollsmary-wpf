@@ -1,0 +1,12 @@
+OP#1
+7039
+ 
+API:apisuncrm/V1/GetAgentListForSMS return加入折算港幣結餘
+Branch:
+ [
+GZ-LittleTasks
+]
+Result:
+修改后 
+運行出來的效果 如下:
+1.

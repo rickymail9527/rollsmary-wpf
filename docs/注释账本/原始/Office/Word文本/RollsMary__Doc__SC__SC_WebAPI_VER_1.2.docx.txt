@@ -1,0 +1,3048 @@
+SC
+ API
+ Specification
+L
+ast update: 
+2018-
+04
+-1
+0
+V
+ersion: 
+1
+Init
+Version 1.1
+Added 
+1.
+1d 
+Set 
+Request ID for 
+SyncExpense
+Added 
+4.1 Sync Expense
+V
+ersion 1.2
+Modify 4.1 Sync Expense, Added column voucherNo
+1.
+1
+a
+ 
+Set 
+Request ID
+ for 
+Expense Transfer
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Set
+RequestID
+/{data}
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+license_key
+9cca66dc-7539-40b0-b2e2-e980c5402a5e
+Set
+RequestID
+{
+wAgentCodeIn
+,
+wAmount
+,
+wCurrCode
+,
+wCompNo
+,
+wDesc
+,wGUID}
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+TG
+sys_function
+SETEXPTRANSFER
+guid
+G
+uid
+D
+ial_code
+Dial Code
+tel
+T
+elephone no.
+TG_SetExpTransfer_Data
+wAgentCodeIn
+agentcodein
+wAmount
+消費金額
+-
+正數為扣消費
+-
+負數為回贈
+wCurrCode
+貨幣
+wCompNo
+場館編號
+D
+efault 10
+wDesc
+備註
+wGUID
+GUID
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/SetRequestID/?pData={"license_key":"
+9cca66dc-7539-40b0-b2e2-e980c5402a5e
+",  
+"agentcodein":"9000013335", 
+"agentcodein_auth":"1000035769", "sys_source":"TG", "sys_function":"SETEXPTRANSFER", "guid":"1521"  ,
+"dial_code":"852", "tel":"66663300",
+"TG_SetExpTransfer_Data":[{"wAgentCodeIn":"9000013335","wAmount":"1","wCurrCode":"HKD","wCompNo":"10","wDesc":"Testing","wGUID":"1521"}]}
+-------------------------------------------------
+Return:
+"data" : 
+{
+"w
+RequestID
+": 
+12345
+,
+"w
+MsgNo
+": 
+0
+,
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "
+xxxxxx
+"
+}
+1.
+1b
+ 
+Set 
+Request ID for 
+Transfer
+ Center
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Set
+RequestID
+/{data}
+Parameter(s)
+version_id
+v1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+ 
+Set
+RequestID
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUN
+sys_function
+SETTRANSFER
+CENT
+RE
+guid
+G
+uid
+d
+ial_code
+Dial Code
+tel
+T
+elephone no.
+SUN_SetTransferCentre_Data
+wAgentCodeIn
+agentcodein
+w
+CName
+Agent Name
+wAgentCodeIn_Auth
+Authorizer
+wCName_Auth
+Authorizer Name
+wCurrCode
+貨幣
+wAmount
+金額
+Sub_Data
+w
+AgentCodeIn
+Agent Code In
+w
+CName
+Name
+wCurrCode
+Currency
+w
+Amuont
+金額
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/SetRequestID/?pData={"license_key":"
+cc944270-fa49-404b-b602-1473f6e117dd
+",
+,
+ "sys_source":"SUN",
+ "sys_function":"SETTRANSFERCENTR
+E
+",
+ "agentcodein":"1000010180",
+ "agentcodein_auth":"1000044076", 
+ "dial_code":"852",
+ "tel":"66663300",
+ "guid":"0010",
+ "SUN_SetTransferCentre_Data":[
+  {"wAgentCodeIn":"1000010180",
+  "wCName":"
+周焯华
+",
+  "wAgentCodeIn_auth":"1000044076",
+  "wCName_auth":"
+華哥
+",
+  "wCurrCode":"HKD",  "wAmount":10000,  "Sub_Data":[
+   {"wAgentCodeIn":"1000010291",
+ 
+  "wCName":"
+施閩
+",
+   "wCurrCode":"HKD",   "wAmount":10000   }   ]   }  ]
+}
+Return:
+"data" : 
+{
+"w
+RequestID
+": 
+12345
+,
+"w
+MsgNo
+": 
+0
+,    "wSuccess": true,    "wMsg": "Success",
+    "wMachineName": "
+xxxxxx
+"
+} 
+1.
+1c
+ 
+Set 
+Request ID for 
+Set IVR
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Set
+RequestID
+/{data}
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+Set
+RequestID
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUN
+sys_function
+SET
+IVR
+guid
+G
+uid
+d
+ial_code
+Dial Code
+tel
+T
+elephone no.
+SUN_Set
+IVR
+_Data
+wAgentCodeIn
+agentcodein
+w
+IVR_Old
+Old Encrypted Key string
+wIVR_New
+New Encrypted Key string
+wIVR_Conifrm
+Confirm New Encrypted Key string
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/SetRequestID
+ /?pData={
+ "license_key":"
+cc944270-fa49-404b-b602-1473f6e117dd
+",
+ "sys_source":"SUN",
+ "sys_function":"SETIVR",
+ "agentcodein":"1000048718",
+ "agentcodein_auth":"1000048720",
+  "dial_code":"852",
+ "tel":"66663300",
+ "guid":"00002", 
+ "SUN_SetIVR_Data":[
+  {"wAgentCodeIn":"1000048720",
+  "wIVR_Old":"Iua7J4zoeQDhnUHATmas7WYKQJqg%3D",
+  "wIVR_New":"RNrqElaRsAWyl%2MffH3as4FVT0QoGzs%3D",
+  "wIVR_Confirm":" RNrqElaRsAWyl%2MffH3as4FVT0QoGzs%3D "  
+  }
+  ]  
+}
+Return:
+"data" : 
+{
+"w
+RequestID
+": 
+12345
+,
+"w
+MsgNo
+": 
+0
+,    "wSuccess": true,    "wMsg": "Success",
+    "wMachineName": "
+xxxxxx
+"
+} 
+1.
+1d
+ 
+Set 
+Request ID for 
+SyncExpense
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Set
+RequestID
+/{data}
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+Set
+RequestID
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUNTRIP
+sys_function
+SYNC_EXPENSE
+guid
+G
+uid
+d
+ial_code
+Dial Code
+tel
+T
+elephone no.
+SunTrip_SyncExpense_Data
+acsRowId
+Rollsmary 
+相關記錄的惟一碼
+0, 
+視為新增記錄
+非
+0, 
+視為修改記
+錄
+dataSource
+資料來源
+ SUNTRIP/SUNTRAVEL
+compNo
+消費場
+館
+agentCodeIn
+戶口內部編
+號
+customerName
+消費客人姓
+名
+debitDate
+扣數日
+期
+expenseDatetime
+消費日
+期
+type
+消費類型
+, 
+只能是以下其一
+LIMO
+HOTEL
+PLANE
+HELICOPTER
+PRIVATE PLANE
+SHOW
+RESTAURANT
+FERRY
+YACHT
+LEADING
+PICKUP
+TOUR GUIDE
+VISA
+PACKAGE
+unit
+數
+量
+unitPrice
+單
+價
+voucherNo
+單號碼
+referenceNo
+必需提供
+,
+ 
+參照編號
+, 
+用於兩個系統對
+數
+, 
+修改記錄的話必需提供並與
+acsRowId
+脗
+合
+debitAmount
+需要扣除戶口的金
+額
+expenseAmount
+消費金
+額
+remark
+備
+註
+expCategory
+消費分類
+, 
+只能是以下其一
+DINE
+ENTERTAINMENT
+OTHER
+SHOPPING
+STAY
+TRAVEL
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/SetRequestID
+ /?pData={
+ "license_key":"
+cc944270-fa49-404b-b602-1473f6e117dd
+",
+ "sys_source":"
+SUNTRIP
+",
+ "sys_function":"
+SYNC
+_
+EXPENSE
+",
+ "agentcodein":"1000048718",
+ "agentcodein_auth":"1000048720",
+  "dial_code":"852",
+ "tel":"66663300",
+ "guid":"00002", 
+ "
+SunTrip_SyncExpense_Data
+":[
+  {
+ "acsRowId": 0,
+"dataSource": "SUNTRIP",
+"compNo": 10,
+"agentCodeIn": "123456789",
+"customerName": "Chen Siu Siu",
+"debitDate": "2018-03-01",
+"expenseDatetime": "2018-03-01 12:34:56",
+"type": "HELICOPTER",
+"unit": 2,
+"unitPrice": 1000,
+"
+voucherNo
+": "
+135748
+",
+"referenceNo": "suntripOrderNo eg. 10000000123",
+"debitAmount": 2000,
+"expenseAmount": 2000,
+"remark": "[
+確認
+] 2018-03-01 
+直昇機票由澳門港澳碼頭
+ > 
+香港上環碼頭
+ 2
+張
+, 
+客人
+ : 
+陳小小
+, 
+陳小明
+",
+"expCategory": "TRAVEL"
+  }
+  ]  
+}
+Return:
+"data" : 
+{
+"w
+RequestID
+": 
+12345
+,
+"w
+MsgNo
+": 
+0
+,    "wSuccess": true,    "wMsg": "Success",
+    "wMachineName": "
+xxxxxx
+"
+} 
+1.
+2
+ Set 
+and Verify All Passwords
+SetVerifyAllPass
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+SetVerifyAllPass
+ /{data}
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+license_key
+TG    License: 
+9cca66dc-7539-40b0-b2e2-e980c5402a5e
+SUN License: 
+cc944270-fa49-404b-b602-1473f6e117dd
+SetVerifyAllPass
+{
+w
+RequestID
+,
+wOneTimePassword
+,
+w
+IVRPassword
+}
+S
+ys_source
+TG / SUN
+S
+ys_function
+CHECKING
+wRequestID
+Request ID
+ 
+wOneTimePassword
+Customer will get one time Password by SMS
+ (encrypted)
+wIVRPassword
+A
+gent’
+s IVR Code
+ (encrypted)
+Return
+wMsg
+Return message
+Example
+Request URI:
+http:/
+{api_domain}
+/apiSC/v1/SetVerifyAllPass/?pData={ 
+ "license_key":
+"
+cc944270-fa49-404b-b602-1473f6e117dd
+", 
+ "sys_source":"SUN",  "sys_function":"CHECKING", 
+ "wRequestID":"99000000010014",  
+"wOneTimePassword":"Jc4O8dJyYQqi7Qo4R%2Bnfs%3D",  
+"wIVRPassword":"KWZSw3MUYInKJATmas7WYKQJqg%3D" 
+}
+ 
+-------------------------------------------------
+Return:
+{
+  "wStatus": "OK",
+  "wStatusMsg": "Expense Transfered",
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "Success",
+  "wMachineName": "
+xxxxxxx
+"
+}
+ 
+1.
+4
+ 
+Get Request ID Remain Time
+SetVerifyAllPass
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetRequestIDRemainTime
+/{data}
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+RequestID
+Request ID 
+Return
+wMsg
+Return message
+Example
+Request URI:
+http:/
+{api_domain}
+/apiSC/v1/
+GetRequestIDRemainTime
+/?pData={ 
+ 
+"RequestID":"99000000010092"
+}
+ -------------------------------------------------
+Return:
+{
+  "RemainTime": 0,
+    "wMsgNo": 6,
+    "wSuccess": true,
+    "wMsg": "Expired",
+    "wMachineName": "xxxxxxxxxxxx"
+} 
+2.1
+ 
+Get Service Counter (CRM)
+ 
+服務櫃台
+GetServiceCounter
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetServiceCounter
+Parameter(s)
+version_id
+v1  (current version no.)
+{Raw Data}
+wName
+null/e
+mpty
+ 
+S
+tring
+ 
+= Select All
+ e.g. 
+{"w
+Name
+": null}
+Return
+data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[
+wServiceCounterR
+id
+,
+wCode
+,
+wName
+,
+wSeqNo
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetServiceCounter
+Raw Data
+{"
+wName
+":
+ 
+"
+MGM 33
+" 
+}
+Return
+{
+  "data": [
+    {
+      "wServiceCounterRid": 10000000010003,
+      "wName": "MGM 33",
+      "wSeqNo": 3
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.2
+ 
+Get RollsMary Department
+GetDepartment
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetDepartment
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+wCode
+wLangCd
+null/
+e
+mpty
+ 
+S
+tring
+ 
+= Select All
+ e.g. 
+{"w
+Code
+": null}
+zh-tw = 
+*
+繁中
+, en-gb = 
+英文
+  *
+if no pass 
+default
+ =zh-tw
+Return
+data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[
+wCode
+wName
+wSeqNo
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+Get
+Department
+Raw Data
+{"
+w
+Code
+":
+ 
+null
+ 
+}
+Return
+{
+  "data": [
+    {
+      "wCode": "24H",
+      "wName": "24
+小時熱線部
+",
+      "wSeqNo": 27
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.
+3
+ 
+Get 
+RollsMary User List
+Get
+UserList
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Get
+UserList
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+wADAccount
+wLangCd
+null/e
+mpty
+ 
+S
+tring
+ 
+= Select All
+ e.g. 
+{"
+wADAccount
+": null}
+zh-tw = 
+*
+繁中
+, en-gb = 
+英文
+  *
+if no pass default =zh-tw
+Return
+data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[w
+UsrRid
+w
+ADAccount
+wName
+wDept
+Cd
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+ Get
+UserList
+Raw Data
+{"wADAccount":"32190"}
+Return
+{
+  "data": [
+    {
+      "wUsrRid": 10000000019749,
+      "wADAccount": "32190",
+      "wName": "
+莉測試
+",
+      "wDeptCd": "CAGE"
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.
+4
+ 
+G
+et Group Advice 
+And
+ Requirement
+ 
+Type 
+(CRM)
+GetAdviceType
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetAdviceType
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+wLangCd
+zh-tw = 
+*
+繁中
+, en-gb = 
+英文
+  *
+if no pass default =zh-tw
+Return
+Type_data
+SubType_data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[
+wTypeCode,
+ wTypeName,
+ 
+SubType_data
+: [
+  
+{
+          wSubTypeCode,
+         wSubTypeName
+        }
+ ]
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetAdviceType
+Raw Data
+{"LangCd":"zh-TW"}
+Return
+{
+  
+"Type_data": [
+    {
+      "wTypeCode": "01",
+      "wTypeName": "
+意見
+",
+      "SubType_data": [
+       
+        {
+          "wSubTypeCode": "0112",
+          "wSubTypeName": "
+其他
+"
+        }
+      ]
+    }
+ 
+],
+"wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.
+5
+ 
+G
+et 
+Task Sheet Type List (CRM)
+GetTaskSheetType
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetTaskSheetType
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+wDepartmentCode
+wLangCd
+null/e
+mpty
+ 
+S
+tring
+ 
+= Select All
+ e.g. 
+{"
+wDepartmentCode
+": null}
+zh-tw = 
+*
+繁中
+, en-gb = 
+英文
+  *
+if no pass default =zh-tw
+Return
+Type_data
+SubType_data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[
+wTypeCode,
+ wTypeName,
+ wDepartmentCode,
+ wDepartmentName,
+SubType_data
+: [
+  
+{
+          wSubTypeCode,
+         wSubTypeName
+        }
+ ]
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetTaskSheetType
+Raw Data
+{"wDepartmentCode":"ROOM"}
+Return
+{
+  "Type_data": [
+    {
+      "wTypeCode": "001",
+      "wTypeName": "
+水舞間
+",
+      "wDepartmentCode": "ROOM",
+      "wDepartmentName": "
+客戶服務部
+",
+      "SubType_data": [
+        {
+          "wSubTypeCode": "001128",
+          "wSubTypeName": "
+訂票
+"
+        },       
+        {
+          "wSubTypeCode": "001130",
+          "wSubTypeName": "
+取票
+"
+        }
+      ]
+    }
+]
+ 
+,
+ 
+"wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.
+6
+ 
+G
+et 
+Company List (CRM)
+GetCompanyList
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetCompanyList
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+wLangCd
+zh-tw = 
+*
+繁中
+, en-gb = 
+英文
+  *
+if no pass default =zh-tw
+Return
+data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[w
+CompNo
+w
+Name
+w
+SortSeq
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetCompanyList 
+Raw Data
+{"wLangCd":"zh-TW"}
+Return
+{
+  "data": [
+   {
+      "wCompNo": 10,
+      "wName": "
+星際
+",
+      "wSortSeq": 10
+    },
+    {
+      "wCompNo": 62,
+      "wName": "
+撲克王
+",
+      "wSortSeq": 20
+    },
+    {
+      "wCompNo": 40,
+      "wName": "
+新葡京
+",
+      "wSortSeq": 30
+    }
+ ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.
+7
+ 
+G
+et
+ Complaint 
+Type 
+and Channel 
+(CRM)
+GetComplaintTypeAndChannel
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetComplaintTypeAndChannel
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+wLangCd
+zh-tw = 
+*
+繁中
+, en-gb = 
+英文
+  *if no pass default =zh-tw
+Return
+data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[w
+Type
+w
+Code
+wName]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+** 
+“
+COMPLAINT_CATEGORY
+”
+ = Complaint Type , 
+ 
+“
+COMPLAINT_FROM
+”
+ = C
+omplaint Channel
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetComplaintTypeAndChannel
+Raw Data
+{"wLangCd":"zh-TW"}
+Return
+{
+  
+"data": [
+    {
+      "wType": "COMPLAINT_CATEGORY",
+      "wCode": "BOOKING",
+      "wName": "
+訂務
+"
+    },
+    {
+      "wType": "COMPLAINT_CATEGORY",
+      "wCode": "CASINO",
+      "wName": "
+賭廳
+"
+    },
+    {
+      "wType": "COMPLAINT_CATEGORY",
+      "wCode": "OTHER",
+      "wName": "
+其他
+"
+    },
+    {
+      "wType": "COMPLAINT_FROM",
+      "wCode": "COMMENT",
+      "wName": "
+意見箱
+"
+    },
+    {
+      "wType": "COMPLAINT_FROM",
+      "wCode": "HOTLINE",
+      "wName": "
+熱線
+"
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+xxxx-PC
+"
+}
+2.8
+ 
+Get Group 
+Advice
+ 
+And
+ 
+Requiremen
+t (CRM) 
+取集團意見及需求
+GetGrpAdviceAndReq
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetGrpAdviceAndReq
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+R
+owID
+Must input
+ and long type
+Return
+Advice_Req_Data
+TaskSheet_Data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[{…..}]
+[{…..}]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetGrpAdviceAndReq
+Raw Data
+{"RowID":"99000000010056"}
+Return
+{
+  "Advice_Req_Data": [
+    {
+      "RowID": 99000000010056,
+      "wAim": "TTX015434667403",
+      "wDate": "2017-08-17T00:00:00",
+      "wIsHighPriority": "N",
+      "wAgentCodeIn": "1000010180",
+      "wReceivedDeptCd": "CAGE",
+      "wReceivedBy": 100000010010,
+      "wType": "01",
+      "wSubType": "0102",
+      "wContent": "Hello World",
+      "wAdviceStatus": "OPEN"
+    }
+  ],
+  "TaskSheet_Data": [
+    {
+      "RowID": 99000000010000,
+      "wCounterRid": 0,
+      "wDeptCd": "CAGE",
+      "wDate": "2017-07-18T00:00:00",
+      "wTaskType": "",
+      "wSubTaskType": "",
+      "wRelateAgentCodeIn": "",
+      "wIsInhouse": "N",
+      "wContent": "TEST TASK Sheet",
+      "wRemark": "Task Sheet Remark",
+      "wFollowUpBy": 1000000000,
+      "wUpdBy": 100000001,
+      "wTaskSheetStatus": "P"
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "
+PCxxxxxx
+"
+}
+2.9 Get Complaint And Follow (CRM) 
+取
+投訴及跟
+進
+GetComplaintAndFollow
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetComplaintAndFollow
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+R
+owID
+Must input
+ and long type
+Return
+Advice_Req_Data
+TaskSheet_Data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[{…..}]
+[{…..}]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetComplaintAndFollow
+Raw Data
+{"RowID":"99000000010007"}
+Return
+{
+  "Complaint_Data": [
+    {
+      "RowID": 99000000010024,
+      "wTranDt": "2017-09-25T00:00:00",
+      "wAgentCodeIn": "1000010180",
+      "wComplainantName": "
+老闆
+!!!!",
+      "wComplainantNickname": "",
+      "wComplainantTitle": "
+戶主
+",
+      "wComplainantTel": "853-54545412465423",
+      "wType": "CASINO",
+      "wChannel": "COMMENT",
+      "wReceivedBy": 1000000281,
+      
+"wReceivedDeptCd": "IT",
+      "wReceivedLocation": "",
+      "wComplaintBy": 0,
+      
+"wComplainDeptCd": "FRONT",
+      "wComplainLocation": "",
+      "wComplainCompNo": 0,
+      "wContent": "",
+      "wComplaintStatus": "A",
+      "wCancelRemark": "",
+      
+"wUpdBy": 1000000281
+    }
+  ],
+  "Follow_Data": [
+    {
+      "RowID": 99000000010025,
+      "wTranDt": "2017-09-29T20:29:15.1027455",
+      "wFollowBy": 1000000281,
+      
+"wFollowDeptCd": "FRONT",
+      "wContent": "TEST ABC",
+      "wSolveContent": "Test BBC",
+      "wPreventContent": "Test DDC",
+      "wStatus": "A",
+      
+"wUpdBy": 1000000281
+    }
+  ],
+ "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "OK",
+  "wMachineName": "PCxxxx"
+}
+3
+.1
+ 
+Set Group 
+Advice
+ 
+And
+ 
+Requiremen
+t (CRM) 
+集團意見及需求
+SetGrpAdviceAndReq
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+SetGrpAdviceAndReq
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+{Raw Data}
+Advice
+_Req_Data
+RowI
+D
+N
+ull or empty
+ string
+ 
+=
+New Reord
+ else for update
+wAim
+Subject
+ (
+not allow empty)
+wIsHighPriority
+(Y=
+Yes,
+ N
+=No)
+wDate
+日期
+wAgentCodeIn
+agentcodein
+戶口
+wReceivedDeptCd
+收集部門
+wReceivedBy
+收集員工
+wType
+類型
+wSubType
+副類型
+wContent
+內容
+wAdviceStatus
+狀態
+ 
+  
+CANCEL
+ 
+    
+= 
+已取消
+CLOSE
+    
+  
+=
+ 
+處理完成
+INPROGRESS
+ = 
+處理中
+OPEN
+ 
+      
+= 
+等待處理
+REJECT
+ 
+    
+= 
+已被否決
+TaskSheet_Data
+RowI
+D
+N
+ull or empty
+ string
+ 
+=
+New Reord
+ else for update
+wCounterRid
+Service Couner:
+ not allow empty
+wDeptCd
+部門
+not allow
+ empty
+wDate
+日期
+not allow
+ null
+wTaskType
+not allow empty
+ string
+wSubTaskType
+A
+llow empty string
+wAgentCodeIn
+agentcodein
+戶口
+wFollowUpBy
+員工
+wIsInhouse
+(Y=
+Yes,
+ N
+=No)
+wContent
+業務內容
+wRemark
+備註
+wTaskSheetStatus
+工作日誌狀態
+ 
+C
+  
+=
+ 
+完成
+CL
+ 
+=
+ 
+取消
+P
+  
+=
+ 
+跟進中
+Return
+data
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[
+wDataSetName
+wRefRowID
+wResponseType
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+SetGrpAdviceAndReq
+Raw Data
+{
+"pUpdBy" : 0,
+"Advice_Req_Data":[{
+"RowID":"99000000010056",   
+"wAim":"TTX015434667403",   
+"wDate":"2017-08-17",    
+"wIsHighPriority":"N",    
+ 
+"wAgentCodeIn":"1000010180",    
+"wReceivedDeptCd":"CAGE",    
+"wReceivedBy":"100000010010" ,  
+"wType" : "01",    
+"wSubType":"0102" ,   
+"wContent":"Hello World",    
+"wAdviceStatus":"OPEN"   
+}],   
+"TaskSheet_Data":[{
+ "RowID":"0",
+     
+"wCounterRid":"10000000010001"
+,
+     "wDeptCd":"CAGE",
+     "wDate":"2017-07-17",
+     "wTaskType":"",
+     "wSubTaskType":"",
+     "wRelateAgentCodeIn":"",
+     "wIsInhouse":"N",
+     "wContent":"TEST TASK Sheet",
+     "wRemark":"Task Sheet Remark",
+     "wFollowUpBy":"1000000000",
+     "wUpdBy":"1000000000",
+     "wTaskSheetStatus":"P"
+}]
+}
+Return
+{
+  "data": [
+    {
+      "wDataSetName": "Advice_Req_Data",
+      "wRefRowID": 99000000010056,
+      "wResponseType": "UPDATED"
+    },
+    {
+      "wDataSetName": "TaskSheet_Data",
+      "wRefRowID": 99000000010000,
+      "wResponseType": "INSERTED"
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "Success",
+  "wMachineName": "xxxx-PC"
+}
+3
+.2
+ 
+Set Complaint
+ And Follow
+ (CRM) 
+投訴
+及跟進
+記
+錄
+SetComplaintAndFollow
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Set
+Complaint
+AndFollow
+Parameter(s)
+version_id
+v1 (current version no.)
+{Raw Data}
+Complaint
+_Data
+RowI
+D
+N
+ull or empty
+ string
+ 
+=
+New Reord
+ else for update
+wTranDt
+投訴
+日期
+wAgentCodeIn
+agentcodein
+戶口
+wComplainantName
+投訴人
+wComplainantNickname
+暱稱
+wComplainantTitle
+身份
+wComplainantTel
+電話
+wType
+類型
+wChannel
+來源
+wReceivedBy
+接收
+員工
+w
+ReceivedDeptCd
+接收部
+門
+wReceivedLocation
+接收地點
+wComplainBy
+投訴職員
+w
+Comp
+lainDeptCd
+投訴
+部門
+wComplainLocation
+投訴地點
+wComplainCompNo
+投訴場館
+wContent
+內容
+w
+UpdBy
+經手人
+wComplaintStatus
+狀態
+   
+CANCEL
+ 
+  
+ 
+=
+ 
+取消
+RESOLVED
+ 
+ 
+=
+ 
+已解決
+PROGRESS
+ 
+ 
+=
+ 
+跟進中
+UNTREATED
+ 
+= 
+待處理
+wCancelRemark
+取消
+原因
+ 
+if 
+wComplaintStatus
+=”CANCEL” Not allow Empty
+Follow
+_Data
+RowID
+N
+ull or empty
+ string
+ 
+=
+New Reord
+ else for update
+wTranDt
+日期
+not allow
+ null
+wFollowBy
+跟進
+員工
+wFollowDeptCd
+跟
+進
+部門
+wContent
+調查
+內容
+`
+wSolveDt
+解決時間
+wSolveContent
+解決
+內容
+wPreventContent
+預防方案
+w
+UpdBy
+經手人
+w
+Status
+狀態
+ 
+A
+ 
+=
+ 
+有效
+T
+ 
+=
+ 
+中止
+Return
+d
+ata
+[]
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+[
+{
+wDataSetName
+wRefRowID
+wResponseType
+}
+]
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+SetComplaintAndFollow
+Raw Data
+{"Complaint_Data":[{
+"RowID":"99000000010024",   
+"wTranDt":"2017-09-25",    
+"wAgentCodeIn":"1000010180",
+"wComplainantName":"
+老闆
+!!!!",
+"wComplainantNickname":"",
+"wComplainantTitle":"
+戶主
+",
+"wComplainantTel":"853-54545412465423",
+"wType":"CASINO",
+"wChannel":"COMMENT",
+"wReceivedBy":"1000000281", 
+"wReceivedDeptCd":"IT",
+ 
+"wReceivedLocation":"",
+"wComplainBy":"0", 
+"wComplainDeptCd":"FRONT",
+ 
+"wComplainLocation":"",
+"wcomplainCompNo":"0",
+"wContent":"",
+"wComplaintStatus":"UNTREATED",   
+"wCancelRemark":"",
+"wUpdBy":"1000000281"
+}],   
+"Follow_Data":[{
+ "RowID":"99000000010025",
+     "wTranDt":"2017-09-25",
+     "wFollowBy":"1000000281",
+     
+"wFollowDeptCd":"FRONT",
+     "wContent":"TEST ABC",
+     "wSolveContent":"Test BBC",
+     "wPreventContent":"Test DDC",
+     "wStatus":"A",
+     
+"wUpdBy":"1000000281"
+}]
+}
+Return
+{
+  "data": [
+    {
+      "wDataSetName": "Complaint_Data",
+      "wRefRowID": 99000000010007,
+      "wResponseType": "UPDATED"
+    },
+    {
+      "wDataSetName": "Follow_Data",
+      "wRefRowID": 99000000010017,
+      "wResponseType": "INSERTED"
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": "Success",
+  "wMachineName": "
+ xxxx-PC"
+}
+3.
+3
+ 
+Get Company Performance Info
+ 
+狀元排名報表
+GetCompPerformanceInfo
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+ 
+GetCompPerformanceInfo
+Parameter(s)
+version_id
+v1 (current version no.)
+{Raw Data}
+wData
+wRowNum 
+排位
+wRollTableCompNo
+平均每枱轉碼
+ - 
+館號
+wRollTableAmt
+平均每枱轉碼
+ - 
+值
+wRollTablePercen
+t
+平均每枱轉碼
+ - 
+與上月比較
+wRoll_CCompNo
+現金轉碼
+ - 
+館號
+wRoll_CAmt
+現金轉碼
+ - 
+值
+wRoll_CPercent
+現金轉碼
+ - 
+與上月比較
+wDailyInPlaceTimeCompNo
+每日賭房使用時數
+ - 
+館號
+wDailyInPlaceT
+imeAmt
+每日賭房使用時數
+ - 
+值
+wDailyInPlaceTimePercent
+每日賭房使用時數
+ - 
+與上月比較
+wAvgWorkingHourCompNo
+每次開工時數
+(
+小時
+) - 
+館號
+wAvgWorkingHourAmt
+每次開工時數
+(
+小時
+) - 
+值
+wAvgWorkingHourPercent 
+每次開工時數
+(
+小時
+) - 
+與上月比較
+wAgentCntCompNo
+獨立戶口
+(
+個
+) - 
+館號
+wAgentCntAmt
+獨立戶口
+(
+個
+) - 
+值
+wAgentCntPercent
+獨立戶口
+(
+個
+) - 
+與上月比較
+wRollTranCntCompNo
+館次
+(
+次
+) - 
+館號
+wRollTranCntAmt
+館次
+(
+次
+) - 
+值
+wRollTranCntPercent
+館次
+(
+次
+) - 
+與上月比較
+wWinLossCompNo 
+殺數率
+(%) - 
+館號
+wWinLossAmt
+殺數率
+(%) - 
+值
+wWinLossPercent
+殺數率
+(%) - 
+與上月比較
+wRollCNYCompNo
+人民幣轉碼
+ - 
+館號
+wRollCNYAmt
+人民幣轉碼
+ - 
+值
+wRollCNYPercent
+人民幣轉碼
+ - 
+與上月比較
+wAgentCntCNYCompNo
+人民幣獨立戶口
+(
+個
+) - 
+館號
+wAgentCntCNYAmt
+人民幣獨立戶口
+(
+個
+) - 
+值
+wAgentCntCNYPercent
+人民幣獨立戶口
+(
+個
+) - 
+與上月比較
+wRollTranCntCNYCompNo 
+人民幣館次
+(
+次
+) - 
+館號
+wRollTranCntCNYAmt,
+人民幣館次
+(
+次
+) - 
+值
+wRollTranCntCNYPercent
+人民幣館次
+(
+次
+) - 
+與上月比較
+wBookingCntCompNo
+代訂服務
+(
+次數
+) - 
+館號
+wBookingCntAmt
+代訂服務
+(
+次數
+) - 
+值
+wBookingCntPercent
+代訂服務
+(
+次數
+) - 
+與上月比較
+Return
+data[]
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+<data>
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+ 
+GetCompPerformanceInfo
+?year_month=201510
+Return
+{
+    "wMsgNo": 0,
+    "wData": [
+        {
+            "wRowNum": 1,
+            "wRollTableCompNo": 10,
+            "wRollTableAmt": 23666.6667,
+            "wRollTablePercent": 100,
+            "wRoll_CCompNo": 10,
+            "wRoll_CAmt": 201000,
+            "wRoll_CPercent": 100,
+            "wDailyInPlaceTimeCompNo": 10,
+            "wDailyInPlaceTimeAmt": 54.75,
+            "wDailyInPlaceTimePercent": 100,
+            "wAvgWorkingHourCompNo": 10,
+            "wAvgWorkingHourAmt": 219,
+            "wAvgWorkingHourPercent": 100,
+            "wAgentCntCompNo": 10,
+            "wAgentCntAmt": 6,
+            "wAgentCntPercent": 100,
+            "wRollTranCntCompNo": 10,
+            "wRollTranCntAmt": 6,
+            "wRollTranCntPercent": 100,
+            "wWinLossCompNo": 10,
+            "wWinLossAmt": 0,
+            "wWinLossPercent": 0,
+            "wRollCNYCompNo": 10,
+            "wRollCNYAmt": 0,
+            "wRollCNYPercent": 0,
+            "wAgentCntCNYCompNo": 10,
+            "wAgentCntCNYAmt": 0,
+            "wAgentCntCNYPercent": 0,
+            "wRollTranCntCNYCompNo": 10,
+            "wRollTranCntCNYAmt": 0,
+            "wRollTranCntCNYPercent": 0,
+            "wBookingCntCompNo": 10,
+            "wBookingCntAmt": 0,
+            "wBookingCntPercent": 0
+        }
+    ],
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC102"
+}
+3.
+4
+ 
+Get Company Performance Info Overview 
+各館
+ - 
+業績概要
+GetCompPerformanceInfoOverview
+Method
+P
+ost
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetCompPerformanceInfoOverview
+Parameter(s)
+version_id
+v1 (current version no.)
+{Raw Data}
+wData
+wRowNum
+排位
+wCompNo
+館
+wLocation
+地區
+wRolling
+本月累計轉碼
+wRollingLastMth
+上月累計轉碼
+wRollingPercent
+比上月同期升跌幅
+wTargetAmt
+餘下平均每天目標
+wWinLoss
+全廳殺數
+wWinLossRatio
+殺率%
+Return
+data[]
+wMsgNo
+wSuccess
+wMsg
+wMachineName
+<data>
+Message No (refer table)
+“
+true
+”
+ or 
+“
+false
+”
+Message Descript
+i
+on
+IIS server name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+ 
+GetCompPerformanceInfoOverview
+?year_month=201510
+Return
+{
+    "wMsgNo": 0,
+    "wData": [
+        {
+            "wRowNum": 1,
+            "wLocation": "macau",
+            "wCompNo": 10,
+            "wRolling": 213000,
+            "wWinLoss": 0,
+            "wWinLossRatio": 0,
+            "wRollingLastMth": 0,
+            "wRollingPercent": 100,
+            "wTargetAmt": 0
+        }
+    ],
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC102"
+}
+4.1
+ Sync Expense
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+SyncExpense
+Parameter(s)
+operation
+操作類型
+INSERT
+UPDATE
+REFUND
+acsRowId
+Rollsmary 
+相關記錄的惟一碼
+0, 
+視為新增記錄
+非
+0, 
+視為修改記
+錄
+dataSource
+資料來源
+ SUNTRIP/SUNTRAVEL
+compNo
+消費場
+館
+agentCodeIn
+戶口內部編
+號
+customerName
+消費客人姓
+名
+debitDate
+扣數日
+期
+expenseDatetime
+消費日
+期
+type
+消費類型
+, 
+只能是以下其一
+LIMO
+HOTEL
+PLANE
+HELICOPTER
+PRIVATE PLANE
+SHOW
+RESTAURANT
+FERRY
+YACHT
+LEADING
+PICKUP
+TOUR GUIDE
+VISA
+PACKAGE
+unit
+數
+量
+unitPrice
+單
+價
+voucherNo
+單號碼
+referenceNo
+必需提供
+,
+ 
+參照編號
+, 
+用於兩個系統對
+數
+, 
+修改記錄的話必需提供並與
+acsRowId
+脗
+合
+debitAmount
+需要扣除戶口的金
+額
+expenseAmount
+消費金
+額
+remark
+備
+註
+expCategory
+消費分類
+, 
+只能是以下其一
+DINE
+ENTERTAINMENT
+OTHER
+SHOPPING
+STAY
+TRAVEL
+refund
+AcsRowId
+Rollsmary 
+相關記錄的惟一碼
+, 
+如果為非
+ 0, 
+debitAmount 
+必需為原本消費金額的乘
+ -1 
+值
+Return
+wAcsRowId
+Rollsmary 
+相關記錄的惟一
+碼
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+SyncExpense
+Param:
+{
+"operation
+"
+: 
+"
+INSERT
+"
+,
+"acsRowId": 0,
+"dataSource": "SUNTRIP",
+"compNo": 10,
+"agentCodeIn": "123456789",
+"customerName": "Chen Siu Siu",
+"debitDate": "2018-03-01",
+"expenseDatetime": "2018-03-01 12:34:56",
+"type": "HELICOPTER",
+"unit": 2,
+"unitPrice": 1000,
+"
+voucherNo
+": "
+02314689
+",
+"referenceNo": "suntripOrderNo eg. 10000000123",
+"debitAmount": 2000,
+"expenseAmount": 2000,
+"remark": "[
+確認
+] 2018-03-01 
+直昇機票由澳門港澳碼頭
+ > 
+香港上環碼頭
+ 2
+張
+, 
+客人
+ : 
+陳小小
+, 
+陳小明
+",
+"expCategory": "TRAVEL" ,
+"
+refund
+AcsRowId
+"
+: 0
+}
+ 
+Return:
+{
+    "
+ wAcsRowId
+ ": 
+16564621687
+,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+Message 
+No
+Description
+0
+No Error
+1
+Missing parameter: AgentId
+2
+Missing All parameters
+3
+Agent Not Found
+4
+Missing parameter: license_key
+5
+Not Record to update
+6
+Missing parameter: sys_source
+7
+Missing parameter: sys_function
+8
+Parameter: sys_source and sys_function not match
+9
+Missing parameter: wRequestID
+10
+Missing parameter: wOneTimePassword
+11
+Missing parameter: wIVRPassword
+12
+Authorized Agent Not Found
+13
+No relation between Agent and Authorizer
+101
+License Key Not Found
+102
+記錄不能多於一條
+103
+現時餘額
+:HKD #,##0 
+不足以扣減
+ 
+交易
+:HKD #,##0
+104
+對方
+GUID
+已存在
+:
+ xxxxxxx
+110
+Missing One Time Password
+111
+Missing IVR Password
+1
+12
+RequestID Not Found
+113
+Already Checked and Valid before
+114
+Verify Time-Out
+115
+已超過核對錯誤次數
+121
+IVR and One Time Password Fail
+122
+IVR, One Time Password Fail and Over Retry Limit
+123
+IVR Password Fail
+124
+One Time Password Fail and Over Retry Limit
+125
+One Time Password Fail
+126
+RequestID Closed'
+127
+Over Reset times - One Time Password
+128
+RequestID Not For  XXX' System API
+200
+Account Suspended 
+Due to
+ over password 
+verification
+ failed times within time period
+301
+CRM - Missing Advice_Req_Data
+302
+CRM - Not allow more than one row for Advice_Req_Data
+303
+CRM - Missing wAgentCodeIn
+304
+Received Staff Not Found
+305
+Received Department Not Found
+306
+System Status is terminated
+307
+Follow List not in detail of Complaint Data
+308
+Transaction Not found
+309
+Missing Complaint_Data
+310
+Missing Advice_Req_Data
+311
+Invalid 
+Advice 
+Status Code
+312
+Invalid Complaint Status Code
+313
+Invalid Task Sheet Status Code
+314
+Invalid Y/N - {field
+ 
+name}
+315
+Invalid A/T - {field name}
+316
+Complaint - 
+Updated Staff Not Found
+317
+Follow - Updated Staff Not Found
+318
+Received Department Not Found
+319
+Complaint Department Not Found
+320
+Follow Department Not Found
+321
+Received Staff Not Found
+322
+Complaint Staff Not Found
+323
+CRM - Missing 
+Received 
+Department Code for Received Staff
+324
+CRM - Missing 
+Complaint 
+Department Code for Complaint Staff
+325
+CRM - Missing 
+Follow up 
+Department Code for Follow Staff
+998
+Unexpected Error: No record return
+999
+Not 
+expected Error
+Others
+Depend on Case
+Encrypt
+ion
+publicKey = 
+"BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw=="
+public
+ 
+string
+ Encrypt(
+string
+ publicKey,
+string
+ plainText) {
+            
+CspParameters
+ cspParams = 
+new
+ 
+CspParameters
+ 
+{ ProviderType
+ = 24 };
+            
+RSACryptoServiceProvider
+ rsaProvider = 
+new
+ 
+RSACryptoServiceProvider
+(cspParams);
+            rsaProvider.ImportCspBlob(
+Convert
+.FromBase64String(publicKey));
+            
+byte
+[] plainBytes = 
+Encoding
+.UTF8.GetBytes(plainText);
+            
+byte
+[
+] encryptedBytes = rsaProvider.Encrypt(plainBytes, 
+false
+);
+            
+return
+ 
+Convert
+.ToBase64String(encryptedBytes);
+}

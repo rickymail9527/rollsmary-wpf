@@ -1,0 +1,42 @@
+## xl/worksheets/sheet1.xml
+C7	澳門宋玉生廣場263號中土大廈16樓I座
+Alameda Dr.Carlos D’Assumpcao No.263, 16Andar I Edif.China Civil Plaza Macau
+phone: +853 88911988 fax: +853 2872 2983 mobile: +853 6380 8866
+C9	收據 Receipt
+D11	客人姓名：
+H11	[Guest Name]
+T11	日期 ：
+X11	[Print Date]
+D12	Customer name：
+T12	Date ：
+D14	聯絡電話：
+H14	[Guest Phone]
+T14	發票單號 ：
+X14	[Receipt No]
+D15	Tel. no.：
+T15	Invoice no. ：
+C17	日期
+F17	服務類型
+I17	編號
+L17	服務內容
+U17	數量
+W17	單價
+Y17	金額
+C18	Date
+F18	Type
+I18	Ref. no.
+L18	Content
+U18	Quantity
+W18	Price
+Y18	Amount ([Currency Type])
+C23	總額：
+Y23	[Total Amount]
+U25	付款方式
+Y25	總額
+U26	[Pay Method]
+Y26	[Currency Type] [Total Amount]
+Y29	公司印
+D30	經手人：
+F30	[Create User]
+D33	批準人：
+F33	[Update User]

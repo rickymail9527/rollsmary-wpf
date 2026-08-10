@@ -1,0 +1,2720 @@
+1
+.
+1
+   
+Agent
+ 
+f
+ollows
+ 
+List
+GetAgentFollowList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+GetAgentFollowList
+Parameter(s)
+userId
+01080015
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUNMD
+/v1/
+ 
+GetAgentFollowList
+Param
+:
+{
+"
+userId
+": "
+01080015
+"
+}
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "
+agentCodeIn
+": "1000049270",
+            "
+agentCodeDisplay
+": "(AA) 001
+組
+ 0109",
+            "
+agentCName
+": "
+戶口姓名
+AA0109"
+        }
+    ],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+2
+   
+Check
+ a
+ccess
+ r
+ight
+CheckAccessRightByUser
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+CheckAccessRightByUser
+Parameter(s)
+userId
+01080015
+checklist
+[]
+“
+agentCodeIn
+”
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Return 
+2 Lists
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUNMD
+/v1/
+CheckAccessRightByUser
+Param
+:
+{  
+   "userId":"
+01080015
+",
+   "
+checkList
+":[  
+      {  
+         "agentCodeIn":"1000010180"
+      },
+      {  
+         "agentCodeIn":"1000010181"
+      }
+   ]
+}
+-------------------------------------------------
+Return:
+{
+    "result": {
+        "
+accessList
+": [
+            {
+                "
+agentCodeIn
+": "1000010180"
+            },
+            {
+                "
+agentCodeIn
+": "1000010181"
+            }
+        ],
+        "
+denyList
+": 
+[]
+    },
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+3
+   
+Agent
+ 
+MD
+ 
+Info
+GetAgentMDInfo
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+GetAgentMDInfo
+Parameter(s)
+agentList
+[]
+"
+agentCodeIn
+"
+startDatetime
+start from
+endDatetime
+end at
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUNMD
+/v1/
+GetAgentMDInfo
+Param
+:
+{  
+   "
+agentList
+":[  
+      {  
+         "agentCodeIn":"1000029724"
+      },
+      {  
+         "agentCodeIn":"1000010180"
+      }
+   ],
+   "startDatetime":"2017-01-01 00:00:00", 
+   "endDatetime":"2018-01-01 00:00:00"
+}}
+ 
+-------------------------------------------------
+Return:
+{
+    "result": {
+        "
+activityList
+": [
+            {
+                "
+rowid
+": 10004,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-01T00:00:00",
+                "
+endDatetime
+": "2017-01-01T00:00:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10006,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10007,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10008,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10009,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10010,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010005,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010006,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10011,
+                "
+agentCodeIn
+": "1000029724",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "reminder": "N",
+                "
+reminderDatetime
+": "2017-02-01T00:00:00",
+                "
+tripRowid
+": 10003,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010000,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010001,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010002,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010003,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010004,
+                "
+agentCodeIn
+": "1000010180",
+                "location": "
+macau
+",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            }
+        ],
+        "
+tripList
+": [
+            {
+                "
+rowid
+": 99000000010005,
+                "
+agentCodeIn
+": "1000010180",
+                "
+startDatetime
+": "2017-01-01T00:00:00",
+                "
+endDatetime
+": "2017-01-10T00:00:00",
+                "title": "Testing Trip 1",
+                "type": "GAMING",
+                "location": "
+macau
+",
+                "
+createdBy
+": "
+david.tsang
+"
+            }
+        ],
+        "
+eventList
+": [
+            {
+                "
+rowid
+": 10000,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-01T00:00:00",
+                "
+endDatetime
+": "2017-01-01T00:00:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10005,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10006,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10007,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10008,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10009,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 0,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 10010,
+                "
+agentCodeIn
+": "1000029724",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T00:10:00",
+                "
+endDatetime
+": "2017-01-02T00:20:00",
+                "title": "test event",
+                "remark": "",
+                "location": "
+starworld
+ 5F",
+                "reminder": "N",
+                "
+reminderDatetime
+": "2017-02-01T00:00:00",
+                "
+tripRowid
+": 10003,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010000,
+                "
+agentCodeIn
+": "1000010180",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "title": "test event",
+                "remark": "test event detail",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010001,
+                "
+agentCodeIn
+": "1000010180",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "title": "test event",
+                "remark": "test event detail",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010002,
+                "
+agentCodeIn
+": "1000010180",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "title": "test event",
+                "remark": "test event detail",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010003,
+                "
+agentCodeIn
+": "1000010180",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "title": "test event",
+                "remark": "test event detail",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010004,
+                "
+agentCodeIn
+": "1000010180",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "title": "test event",
+                "remark": "test event detail",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            },
+            {
+                "
+rowid
+": 99000000010005,
+                "
+agentCodeIn
+": "1000010180",
+                "
+wholeDay
+": "N",
+                "
+startDatetime
+": "2017-01-02T10:00:00",
+                "
+endDatetime
+": "2017-01-02T10:10:00",
+                "title": "test event",
+                "remark": "test event detail",
+                "location": "
+starworld
+ 5F",
+                "reminder": "Y",
+                "
+reminderDatetime
+": "2017-01-01T00:00:00",
+                "
+tripRowid
+": 99000000010005,
+                "category": "FB"
+            }
+        ]
+    },
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+4
+   
+Set
+ 
+Trip
+SetTrip
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/SetTrip
+Parameter(s)
+tripRowid
+0 if new
+agentCodeIn
+startDatetime
+Trip start from
+endDatetime
+Trip end at
+title
+Trip title
+type
+TRAVEL / GAMING
+location
+e.g. 
+macau
+/manila/
+philippines
+requestUserId
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Return 
+tripRowid
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUNMD
+/v1/
+SetTrip
+[From Body]
+Param
+:
+{
+"
+tripRowid
+": 123456789,
+"
+agentCodeIn
+": "1000029724",
+"
+startDatetime
+": "2017-01-01 00:00:00",
+"
+endDatetime
+": "2017-01-01 00:00:00",
+"title": "test title",
+"type": "GAMING",
+"location": "
+macau
+",
+"
+requestUserId
+": "01080015"
+}
+ 
+-------------------------------------------------
+Return:
+{
+"
+wMsgNo
+": 0,
+"
+wSuccess
+": true,
+"
+wMsg
+": "
+xxxxxxxxxx
+",
+"result": {
+"
+tripRowid
+": 123456789
+}
+}
+1.
+5
+   
+Set
+ 
+Trip
+ 
+Event
+SetTripEvent
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/SetTripEvent
+Parameter(s)
+eventRowid
+0 if new
+agentCodeIn
+wholeDay
+Y/N
+startDatetime
+Event start from
+endDatetime
+Event end from
+title
+Event title
+remark
+Event remark
+location
+Free Text (NVARCHAR(500))
+reminder
+Y/N
+reminderDatetime
+tripRowid
+Trip 
+RowId
+ which the event should belong to
+requestUserId
+category
+"DINE" = 
+食
+"STAY" = 
+住
+"TRAVEL" = 
+行
+"SHOPPING" = 
+購
+"ENTERTAINMENT" = 
+樂
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Return 
+eventRowid
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ApiSUNMD/v1/SetTripEvent
+[From Body]
+Param
+:
+{
+"
+eventRowid
+": 123456789,
+"
+agentCodeIn
+": "1000029724",
+"
+wholeDay
+": "N",
+"
+startDatetime
+": "2017-01-01 00:00:00",
+"
+endDatetime
+": "2017-01-01 00:00:00",
+"title": "test event",
+"remark": "test event detail",
+"location": "
+starworld
+ 5F",
+"reminder": "Y",
+"
+reminderDatetime
+": "2017-01-01 00:00:00",
+"
+tripRowid
+": 123456789,
+"
+requestUserId
+": "01080015",
+"category": "DINE"
+}
+-------------------------------------------------
+Return:
+{
+"
+wMsgNo
+": 0,
+"
+wSuccess
+": true,
+"
+wMsg
+": "
+xxxxxxxxxx
+",
+"result": {
+"
+eventRowid
+": 123456789
+}
+}
+1.
+6
+   
+Edit
+ 
+Activity
+EditActivity
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/EditActivity
+Parameter(s)
+activityRowid
+reminder
+Y/N
+reminderDatetime
+tripRowid
+Trip 
+RowId
+ which the activity should belong to
+requestUserId
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Request URI:
+http://{api_domain}/
+ApiSUNMD/v1/EditActivity
+[From Body]
+Param
+:
+{
+"
+activityRowid
+": 123456789,
+"reminder": "Y",
+"
+reminderDatetime
+": "2017-01-01 00:00:00",
+"
+tripRowid
+": 123456789,
+"
+requestUserId
+": "01080015"
+}
+ -------------------------------------------------
+Return:
+{
+"
+wMsgNo
+": 0,
+"
+wSuccess
+": true,
+"
+wMsg
+": "
+xxxxxxxxxx
+"
+}
+1.7
+   
+Get
+ 
+Rolling
+ 
+Sum
+mary Report
+GetRptRollingSum
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/GetRptRollingSum
+Parameter(s)
+startDate
+Date Range of Rolling Record
+endDate
+Date Range of Rolling Record
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http://{api_domain}/
+ApiSUNMD/v1/GetRptRollingSum
+[From Body]
+Param
+:
+{  
+   "startDate":"2017-03-01 00:00:00", 
+   "endDate":"2017-04-01 00:00:00"
+}
+ -------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "
+wAgentType
+": "",
+            "
+wCompNo
+": 41,
+            "
+wDate
+": "2017-03-02T00:00:00",
+            "
+wAgentCode_Display
+": "(AA) 001
+組
+ 0109",
+            "
+wBetType
+": "TEL",
+            "
+wType
+": "A",
+            "
+wCashRollingHKD
+": 105375.3,
+            "
+wTotalRollingHKD
+": 136987.89,
+            "
+wCreditRollingHKD
+": 31612.59,
+            "
+wWinLossHKD
+": 0
+        },
+        {
+            "
+wAgentType
+": "GAMBLERS",
+            "
+wCompNo
+": 41,
+            "
+wDate
+": "2017-03-02T00:00:00",
+            "
+wAgentCode_Display
+": "(AA) 001
+組
+ 444",
+            "
+wBetType
+": "LIVE",
+            "
+wType
+": "A",
+            "
+wCashRollingHKD
+": 1406653.72,
+            "
+wTotalRollingHKD
+": 1406653.72,
+            "
+wCreditRollingHKD
+": 0,
+            "
+wWinLossHKD
+": 0
+        }
+    ],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1.8
+   
+Get
+ 
+Agent
+ 
+Activity
+ 
+By
+ 
+Date
+GetRptRollingSum
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/GetRptRollingSum
+Parameter(s)
+agentList
+[]
+"
+agentCodeIn
+"
+fmDate
+Start date time of request
+toDate
+End date time of request
+Return
+result
+Ref Example
+Example
+Request URI:
+http://{api_domain} 
+/
+ApiSUNMD
+/V1/
+GetAgentActivityByDate
+[From Body]
+Param
+:
+{  
+   "
+agentList
+":[  
+      {  
+         "agentCodeIn":"5000029704"
+      }
+   ],
+   "fmDate":"2012-12-13",
+   "toDate":"2012-12-16"
+}
+ -------------------------------------------------
+Return:
+{
+    "
+agentList
+": [
+        {
+            "
+agentCodeIn
+": "5000029704",
+            "
+agentCodeDisplay
+": "(AA) 001
+組
+ 2569",
+            "
+agentCName
+": "
+戶口姓名
+AA2569 (Agent Nick NameAA2569)",
+            "
+agentMDBossCName
+": "",
+            "
+isOnfloor
+": "N",
+            
+"
+tripList
+": [{
+"
+rowid
+": 99000000010010,
+"
+startDatetime
+": "2017-12-02T00:00:00",
+"
+endDatetime
+": "2017-12-10T23:59:59",
+"title": "Testing Trip by Terry",
+"type": "GAMING",
+"location": "
+macau
+",
+"
+createdBy
+": "
+terry.wong
+"
+}],
+            "
+taskList
+": [
+                {
+                    "
+activityRowId
+": null,
+                    "
+isFullControlBySunpeople
+": "N",
+                    "reminder": null,
+                    "
+reminderDatetime
+": null,
+                    "
+categoryType
+": "GAMING",
+                    "
+categoryDetailType
+": "IN",
+                    "date": "2012-12-12T00:00:00",
+                    "
+startDatetime
+": "2012-12-12T23:52:52.76",
+                    "
+endDatetime
+": "2012-12-13T01:54:29.77",
+                    "
+wholeDay
+": "N",
+                    "
+regionList
+": [
+                        {
+                            "region": "MFM"
+                        }
+                    ],
+                    "
+categoryName
+": "
+進場
+",
+                    "
+locationName
+": "
+四季
+",
+                    "
+shortRemark
+": "[
+rollsmary_capital
+] : 0.0000\n [
+rollsmary_win
+]
+：
+92.00HKD\n[
+rollsmary_rolling
+] : 417.00HKD\n",
+                    "remark": "
+客人：邢總
+\n
+本場身份：
+\n
+本金
+ : \n
+離檯
+ : \n
+上下數：
+92.00HKD\n
+轉碼
+ : 417.00HKD\n",
+                    "status": "
+離場
+",
+                    "
+tripRowId
+": null,
+                    "
+tripName
+": ""
+                },
+                {
+                    "
+activityRowId
+": null,
+                    "
+isFullControlBySunpeople
+": "N",
+                    "reminder": null,
+                    "
+reminderDatetime
+": null,
+                    "
+categoryType
+": "GAMING",
+                    "
+categoryDetailType
+": "IN",
+                    "date": "2012-12-13T00:00:00",
+                    "
+startDatetime
+": "2012-12-13T20:59:25.91",
+                    "
+endDatetime
+": "2012-12-14T02:43:17.09",
+                    "
+wholeDay
+": "N",
+                    "
+regionList
+": [
+                        {
+                            "region": "MFM"
+                        }
+                    ],
+                    "
+categoryName
+": "
+進場
+",
+                    "
+locationName
+": "
+四季
+",
+                    "
+shortRemark
+": "[
+rollsmary_capital
+] : 0.0000\n [
+rollsmary_win
+]
+：
+13.00HKD\n[
+rollsmary_rolling
+] : 1221.00HKD\n",
+                    "remark": "
+客人：刑总
+\n
+本場身份：
+\n
+本金
+ : \n
+離檯
+ : \n
+上下數：
+13.00HKD\n
+轉碼
+ : 1221.00HKD\n",
+                    "status": "
+離場
+",
+                    "
+tripRowId
+": null,
+                    "
+tripName
+": ""
+                },
+                {
+                    "
+activityRowId
+": null,
+                    "
+isFullControlBySunpeople
+": "N",
+                    "reminder": null,
+                    "
+reminderDatetime
+": null,
+                    "
+categoryType
+": "GAMING",
+                    "
+categoryDetailType
+": "IN",
+                    "date": "2012-12-14T00:00:00",
+                    "
+startDatetime
+": "2012-12-14T21:32:19.01",
+                    "
+endDatetime
+": "2012-12-15T01:06:22.19",
+                    "
+wholeDay
+": "N",
+                    "
+regionList
+": [
+                        {
+                            "region": "MFM"
+                        }
+                    ],
+                    "
+categoryName
+": "
+進場
+",
+                    "
+locationName
+": "
+四季
+",
+                    "
+shortRemark
+": "[
+rollsmary_capital
+] : 0.0000\n [
+rollsmary_win
+]
+：
+181.00HKD\n[
+rollsmary_rolling
+] : 516.00HKD\n",
+                    "remark": "
+客人：邢總
+\n
+本場身份：
+\n
+本金
+ : \n
+離檯
+ : \n
+上下數：
+181.00HKD\n
+轉碼
+ : 516.00HKD\n",
+                    "status": "
+離場
+",
+                    "
+tripRowId
+": null,
+                    "
+tripName
+": ""
+                }
+            ]
+        }
+    ]
+}
+2.1
+   
+Get
+ Current Active Rolling
+GetCurActiveRollTran
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+GetCurActiveRollTran
+Parameter(s)
+agentCodeIn
+1000049272
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http://{api_domain}/ApiSUNMD/v1/GetCurActiveRollTran
+[From Body]
+Param
+:
+{  
+   "
+agentCodeIn
+": "
+1000049272
+"
+}
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "10000000010112",
+            "
+wInDateTime
+": "2016-01-05T10:41:52.803",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 10,
+            "
+wCompCName
+": "
+星際
+",
+            "
+wRollingKey
+": 310000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "10000000010113",
+            "
+wInDateTime
+": "2016-01-05T11:00:28.76",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 10,
+            "
+wCompCName
+": "
+星際
+",
+            "
+wRollingKey
+": 120000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "10000000010658",
+            "
+wInDateTime
+": "2017-06-14T09:58:48.457",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 10,
+            "
+wCompCName
+": "
+星際
+",
+            "
+wRollingKey
+": 100000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "1000281085",
+            "
+wInDateTime
+": "2015-10-12T11:48:31.633",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 10,
+            "
+wCompCName
+": "
+星際
+",
+            "
+wRollingKey
+": 310000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "26000000010078",
+            "
+wInDateTime
+": "2017-04-28T17:34:15.377",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 26,
+            "
+wCompCName
+": "
+凱旋門
+1",
+            "
+wRollingKey
+": 500000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "2600028915",
+            "
+wInDateTime
+": "2015-11-18T15:35:28.39",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 26,
+            "
+wCompCName
+": "
+凱旋門
+1",
+            "
+wRollingKey
+": 1200000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "2600028917",
+            "
+wInDateTime
+": "2015-11-20T17:06:00.13",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 26,
+            "
+wCompCName
+": "
+凱旋門
+1",
+            "
+wRollingKey
+": 160000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "27000000010018",
+            "
+wInDateTime
+": "2016-04-21T10:58:10.32",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 27,
+            "
+wCompCName
+": "
+新濠影匯
+",
+            "
+wRollingKey
+": 250000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "33000000010011",
+            "
+wInDateTime
+": "2016-01-01T19:08:58.687",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 33,
+            "
+wCompCName
+": "
+晨麗
+1",
+            "
+wRollingKey
+": 100000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "36000000010001",
+            "
+wInDateTime
+": "2015-12-10T23:23:40.987",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 36,
+            "
+wCompCName
+": "COD1",
+            "
+wRollingKey
+": 100000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "5000228126",
+            "
+wInDateTime
+": "2015-11-30T15:12:47.257",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 50,
+            "
+wCompCName
+": "
+威尼斯人
+",
+            "
+wRollingKey
+": 100000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        },
+        {
+            "
+wAgentCodeIn
+": "1000049272",
+            "
+wRollTranNo
+": "5000228128",
+            "
+wInDateTime
+": "2015-11-30T15:15:47.01",
+            "
+wOutDateTime
+": null,
+            "
+wCompNo
+": 50,
+            "
+wCompCName
+": "
+威尼斯人
+",
+            "
+wRollingKey
+": 150000,
+            "
+wTotalRolling
+": 0,
+            "
+wWinLoss
+": 0
+        }
+    ],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+2.2
+   
+Get
+ 
+MD Contact Note Option List
+GetCurActiveRollTran
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/GetMDContactNoteOptionList
+Parameter(s)
+N/A
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Followby
+MD Contact Follow Option List
+OnSiteby
+MD Contact 
+On Site 
+Option List
+Example
+Request URI:
+http://{api_domain}/
+ApiSUNMD/v1/GetMDContactNoteOptionList
+-------------------------------------------------
+Return:
+{
+    "
+Followby
+": [
+        {
+            "
+RowID
+": 32175,
+            "
+wType
+": "MD_IDENTITY",
+            "
+wCode
+": "AGENT",
+            "
+wTitle
+": "
+戶主
+"
+        },
+        {
+            "
+RowID
+": 32172,
+            "
+wType
+": "MD_SWITCHEDCOMM",
+            "
+wCode
+": "SEND_CARDS",
+            "
+wTitle
+": "
+派卡片
+"
+        },
+        {
+            "
+RowID
+": 32171,
+            "
+wType
+": "MD_SWITCHEDCOMM",
+            "
+wCode
+": "WECHAT",
+            "
+wTitle
+": "
+微信
+WeCHAT
+"
+        },
+        {
+            "
+RowID
+": 32173,
+            "
+wType
+": "MD_SWITCHEDCOMM",
+            "
+wCode
+": "WECHAT_AND_SENDCARDS",
+            "
+wTitle
+": "
+微信
++
+派卡片
+"
+        }
+    ],
+    "
+OnSiteby
+": [
+        {
+            "
+RowID
+": 32175,
+            "
+wType
+": "MD_IDENTITY",
+            "
+wCode
+": "AGENT",
+            "
+wTitle
+": "
+戶主
+"
+        },
+        {
+            "
+RowID
+": 32161,
+            "
+wType
+": "MD_VISFATOR",
+            "
+wCode
+": "BOOKIN_TRAFFIC",
+            "
+wTitle
+": "
+預約進場
+(
+安排交通
+)"
+        },
+        {
+            "
+RowID
+": 32162,
+            "
+wType
+": "MD_VISFATOR",
+            "
+wCode
+": "COMETO_AU_OWN",
+            "
+wTitle
+": "
+自行來澳
+"
+        },
+        {
+            "
+RowID
+": 32163,
+            "
+wType
+": "MD_VISFATOR",
+            "
+wCode
+": "TOPROMOTE_PREF",
+            "
+wTitle
+": "
+獲邀優惠推廣
+"
+        }
+    ],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": false,
+    "
+wMsg
+": null
+}
+2.3
+   
+Get MD Contact Notes 
+By
+ 
+RowID
+GetMDContactNotesByRowID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/GetMDContactNotesByRowID
+Parameter(s)
+rollTranNo
+MD Contact Note
+ 
+RollTranNo
+rowID
+MD Contact Note
+ 
+RowID
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http://{api_domain}/
+ApiSUNMD/v1/EditActivity
+[From Body]
+Param
+:
+{  
+   "
+rollTranNo
+": 0,
+   "rowID":"99000000010010"
+}
+ -------------------------------------------------
+Return:
+{
+    "result": {
+        "
+RowID
+": 99000000010010,
+        "
+wAgentCodeIn
+": "1000049272",
+        "
+wRollTranNo
+": null,
+        "
+wInDateTime
+": "2016-01-05T10:41:52.803",
+        "
+wOutDateTime
+": null,
+        "
+wCompNo
+": 10,
+        "
+wCompCName
+": "
+星際
+",
+        "
+wRollingKey
+": 310000,
+        "
+wTotalRolling
+": 0,
+        "
+wWinLoss
+": 0,
+        "
+wAgentType
+": "",
+        "
+wContactRemark
+": "123",
+        "
+wOnSiteContactBy
+": 70000000010000,
+        "
+wOnSiteContactByCName
+": "Alex",
+        "
+wFollowBy
+": 1000000000,
+        "
+wFollowByCName
+": "
+系統
+",
+        "
+wUpdBy
+": 70000000010000,
+        "
+wUpdByCName
+": "Alex",
+        "
+wUpdDt
+": "2017-11-28T19:03:24.4891466",
+        "
+wOnSiteRemark
+": "Test New",
+        "
+wMDContactNoteDtl
+": [
+            {
+                "
+RowID
+": 99000000010127,
+                "
+wMDContactNotesRid
+": 99000000010010,
+                "
+wCategory
+": "MD_SERCOUNTER",
+                "
+wOption
+": "PRESENT_GIFT",
+                "
+wValue
+": "Y"
+            }
+        ]
+    },
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+2.4
+   
+Set
+ 
+MD
+ 
+Contact
+ 
+Note
+SetProcessMDContactNotes
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+SetProcessMDContactNotes
+Parameter(s)
+wMDContactNote
+MD Contact Note Data
+wMDContactNoteDtl
+Option Selected
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http://{api_domain}/
+ApiSUNMD/v1/EditActivity
+[From Body]
+Param
+:
+{  
+   "
+wMDContactNote
+": {
+        "
+RowID
+": 0,
+        "
+wRollTranNo
+": "10000000010111",
+        "
+wContactRemark
+": "",
+        "
+wOnSiteContactBy
+": 70000000010000,
+        "
+wFollowBy
+": 0,
+        "
+wUpdBy
+": 70000000010000,
+    
+    "
+wOnSiteRemark
+": "Test New"
+   },
+   "
+wMDContactNoteDtl
+": 
+   
+[
+            {
+                "
+wCategory
+": "MD_SERCOUNTER",
+                "
+wOption
+": "PRESENT_GIFT",
+                "
+wValue
+": "N"
+            }
+    ]
+}
+ -------------------------------------------------
+Return:
+{
+    "result": {
+        "
+eventRowid
+": 99000000010004
+    },
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}

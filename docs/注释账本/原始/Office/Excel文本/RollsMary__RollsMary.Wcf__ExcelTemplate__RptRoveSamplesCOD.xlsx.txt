@@ -1,0 +1,159 @@
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet1.xml
+C2	ROVE Ref No.
+X2	Melco Crown Gaming (Macau)Limited
+C3	參照號碼:
+H3	PCD-00
+S3	/
+T3	14
+C4	Date
+H4	(DD / MM/YYYY )
+X4	新濠博亞博彩(澳門)股份有限公司
+C5	製作日期:            /
+K5	/
+N5	/
+C8	Casino
+X8	ROVE – High Value Operation Report巨额交易報告書
+C9	娛樂場:
+H9	City of Dreams
+C10	Hall/Cashier
+C11	廳/出納處:
+J11	新濠太陽城
+B14	1.     Reporting entity
+B15	参與實體
+C16	Name of entity
+C17	實體名稱:
+I17	Melco Crown Gaming (Macau) Limited
+C18	Name of the reporter
+AO18	Signature
+C19	報告書製作人姓名
+AO19	簽名:
+C20	Telephone
+B21	28283456
+C21	電話:
+B25	2.Identification
+B26	身份資料
+C27	Name(s) used
+AE27	Sex (M/F)
+C30	使用之姓名:
+AE30	性別(男/女)
+AN30	男
+AS30	女
+BR30	0
+BS30	0
+C31	BI/BIR number and Passport:
+AE31	Nationality
+C32	身分證/居民身分證及護照編號:
+AE32	國籍:
+C33	Date of birth      (DD / MM/YYYY )
+AE33	Place of birth
+C34	出生日期:
+L34	/
+O34	/
+AE34	地點:
+C35	住址 :
+C37	Profession or business:  (Tick one box & fill where appropriate)
+C39	職業或業務性質:
+G41	博彩中介人合作人
+AR41	商人
+AX41	行業:
+BR41	0
+BS41	0
+G44	專業人士                          行業:_________________
+R44	行業 :
+AR44	管理層
+AX44	行業:
+BR44	0
+BS44	0
+G47	受僱
+R47	行業 :
+AR47	其他
+AW47	請注明:
+BR47	0
+BS47	0
+C50	Documents used for checking the identification
+C52	用作核對身份資料之文件:
+R52	澳門居民身份證
+AF52	香港居民身份證
+AT52	中國居民身份證
+BR52	0
+BS52	0
+BT52	0
+R54	護照
+AF54	通行證 / 簽證
+AT54	其他國家居民身份證
+BR54	0
+BS54	0
+BT54	0
+B62	3. Operation
+B63	交易
+C64	Amount involved
+AE64	Date of operation
+C67	牽涉金額:  $
+AE67	交易日期:
+AO67	/
+AU67	/
+C68	Origin of the amounts :
+P68	商業往來得益
+AD68	投資得益
+AP68	薪金
+AZ68	儲蓄
+BR68	0
+BS68	0
+BT68	0
+BU68	0
+C70	款項來源:
+P70	贏得資金
+AD70	借貸(Marker)
+AP70	其他
+BR70	0
+BS70	0
+BT70	0
+C72	(如報多於一個交易類別, 請在以上注明其交易類別)
+B74	4. Description (Detailed information. Attach new sheet of paper if necessary)
+B75	說明 (請詳細列明 , 如有需要可附加紙頁)
+E78	A
+G78	以現金購買現金碼
+S78	$
+AO78	K
+AQ78	以現金碼換現金
+BA78	$
+BR79	0
+BS79	0
+E81	B
+G81	以現金購買泥碼
+S81	$
+AO81	L
+AQ81	以泥碼換現金
+BA81	$
+BR82	0
+BS82	0
+E84	D
+G84	存入現金/支票/外館碼
+S84	$
+AO84	N
+AQ84	提取現金/外館碼
+BA84	$
+BR85	0
+BS85	0
+C87	本金/嬴得資金
+AO87	O
+AQ87	支付佣金
+BA87	$
+BS88	0
+E90	E
+G90	贖回marker
+S90	$
+AO90	P
+AQ90	借marker
+BA90	$
+BR92	0
+BS92	0
+C94	(現金  /  泥碼 / 現金碼)
+AO94	Q
+AQ94	提取賭枱嬴得資金
+BA94	$
+BS96	0
+C98	Signature of Compliance Officer
+C100	負責跟進和協調的職員的簽名:

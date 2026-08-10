@@ -1,0 +1,86 @@
+164:/root/rollsmary-wpf/RollsMary/RollsMary_Operate.Db/spq/Stored Procedures/GetOperateTranStaff.sql:12:			-- 因為分DB,  wFollowByCName要從RollsMary取得，即SELECT wCName FROM RollsMary.dbo.mUsr WHERE RowID = wFollowBy
+1090:/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetBookingHeliLst.sql:9:--扣數櫃台 (default by login user, allow multiple choice)
+1553:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserPrivateLoginPassword.sql:115:				-- 密碼跟電話號碼 不跟電話+AGENT
+1951:/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAdditionalExpensesBooking.sql:158:                --LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid --要求同事
+2342:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:197:		--AppsLoginStatus不存在記錄，需要Insert一條
+2343:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:244:			--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+2344:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:245:			--1.入錯密碼5次，  鎖15分鐘
+2345:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:246:			--2.再入錯密碼3次，鎖30分鐘
+2346:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:247:			--3.再入錯密碼2次，鎖45分鐘
+2347:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:248:			--4.再入錯密碼1次，鎖60分鐘
+2348:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:249:			--5.再入錯密碼1次，鎖75分鐘
+2349:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:250:			--6.再入錯密碼1次，鎖90分鐘
+2350:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:251:			--7.其後再入錯密發1次，上次之時間再加15分鐘
+2351:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:258:			--輸入登陸密碼錯誤5次 (Total 5次)，鎖15分鐘，
+2352:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:259:			--再入錯密碼3次 (Total 8次)，鎖30分鐘
+2353:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:260:			--再入錯密碼2次 (Total 10次)，鎖45分鐘
+2354:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:261:			--再入錯密碼1次 (Total 11次)，鎖60分鐘
+2355:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:262:			--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+2356:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:336:			--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+2357:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:337:			--1.入錯密碼5次，  鎖15分鐘
+2358:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:338:			--2.再入錯密碼3次，鎖30分鐘
+2359:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:339:			--3.再入錯密碼2次，鎖45分鐘
+2360:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:340:			--4.再入錯密碼1次，鎖60分鐘
+2361:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:341:			--5.再入錯密碼1次，鎖75分鐘
+2362:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:342:			--6.再入錯密碼1次，鎖90分鐘
+2363:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:343:			--7.其後再入錯密發1次，上次之時間再加15分鐘
+2364:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:346:			--輸入登陸密碼錯誤5次，鎖15分鐘，
+2365:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:347:			--再入錯密碼3次 (Total 8次)，鎖30分鐘
+2366:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:348:			--再入錯密碼2次 (Total 10次)，鎖45分鐘
+2367:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:349:			--再入錯密碼1次 (Total 11次)，鎖60分鐘
+2368:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:350:			--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+2624:/root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/spqGetTelbCustLogin.sql:231:				-- 一次性客人成功LOGIN 當入場
+4825:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserLoginPassword.sql:106:				-- 密碼跟電話號碼 不跟電話+AGENT
+5143:/root/rollsmary-wpf/RollsMary/Rollex.Db/spq/Stored Procedures/GetLoginInfo.sql:303:	-- Get Place Date (場面截更日)
+5505:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentPrivateLoginPassword.sql:107:				-- 密碼跟電話號碼 不跟電話+AGENT
+5625:/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaff.sql:16:			-- 因為分DB,  wFollowByCName要從RollsMary取得，即SELECT wCName FROM RollsMary.dbo.mUsr WHERE RowID = wFollowBy
+6720:/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180828_xiaozhen_Delete_mUsrSMSGroup.sql:1:--不需要發送到AGNET 
+6721:/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetDocumentByRowID.sql:25:	--    要通過WebApi從RollsMary取出 wCName LEFT JOIN mUsr s ON doc.wUpdBy = s.RowID
+9253:/root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/ProcessLogin.sql:76:		-- Check 外線 Setting 
+9254:/root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/ProcessLogin.sql:78:			-- wHaveCounter ([1]- Have Counter, [-1]- No Counter but need to login and check agent info, [0]- No Counter And no need to login [use to copy 佣金設定Setting], [-2] - No Counter but belong to other line group)
+11635:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:202:		--AppsLoginStatus不存在記錄，需要Insert一條
+11636:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:249:				--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+11637:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:250:				--1.入錯密碼5次，  鎖15分鐘
+11638:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:251:				--2.再入錯密碼3次，鎖30分鐘
+11639:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:252:				--3.再入錯密碼2次，鎖45分鐘
+11640:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:253:				--4.再入錯密碼1次，鎖60分鐘
+11641:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:254:				--5.再入錯密碼1次，鎖75分鐘
+11642:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:255:				--6.再入錯密碼1次，鎖90分鐘
+11643:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:256:				--7.其後再入錯密發1次，上次之時間再加15分鐘
+11644:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:263:				--輸入登陸密碼錯誤5次 (Total 5次)，鎖15分鐘，
+11645:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:264:				--再入錯密碼3次 (Total 8次)，鎖30分鐘
+11646:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:265:				--再入錯密碼2次 (Total 10次)，鎖45分鐘
+11647:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:266:				--再入錯密碼1次 (Total 11次)，鎖60分鐘
+11648:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:267:				--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+11649:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:341:			--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+11650:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:342:			--1.入錯密碼5次，  鎖15分鐘
+11651:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:343:			--2.再入錯密碼3次，鎖30分鐘
+11652:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:344:			--3.再入錯密碼2次，鎖45分鐘
+11653:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:345:			--4.再入錯密碼1次，鎖60分鐘
+11654:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:346:			--5.再入錯密碼1次，鎖75分鐘
+11655:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:347:			--6.再入錯密碼1次，鎖90分鐘
+11656:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:348:			--7.其後再入錯密發1次，上次之時間再加15分鐘
+11657:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:351:			--輸入登陸密碼錯誤5次，鎖15分鐘，
+11658:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:352:			--再入錯密碼3次 (Total 8次)，鎖30分鐘
+11659:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:353:			--再入錯密碼2次 (Total 10次)，鎖45分鐘
+11660:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:354:			--再入錯密碼1次 (Total 11次)，鎖60分鐘
+11661:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:355:			--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+12351:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetTelbCustLogin.sql:274:				-- 一次性客人成功LOGIN 當入場
+12681:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetWinLoss_PLACE.sql:416:			-- 跟返Login果個, 睇返XML pass入黎
+12716:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginPassword.sql:109:				-- 密碼跟電話號碼 不跟電話+AGENT
+13624:/root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetTelbCustLogin.sql:270:				-- 一次性客人成功LOGIN 當入場
+13630:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetPitRequestApiAction.sql:28:--	  @pJson			NVARCHAR(MAX) =  N'[{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"DEPOSIT","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"","SeqNo":"1","ImportRID":100,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020029,"AppointmentCode":"R2Y7H7","Title":"存款標題","AppointmentContent":"存款","CurrCode":"HKD","Amt":40000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":101,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020030,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":102,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":0,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"CancelReason":"","LoginAppAgentCodeIn":"","UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"}]',
+14207:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SetPitRequestApiAction.sql:25:--	  @pJson			NVARCHAR(MAX) =  N'[{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"DEPOSIT","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"","SeqNo":"1","ImportRID":100,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020029,"AppointmentCode":"R2Y7H7","Title":"存款標題","AppointmentContent":"存款","CurrCode":"HKD","Amt":40000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":101,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020030,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":102,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":0,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"CancelReason":"","LoginAppAgentCodeIn":"","UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"}]',
+15643:/root/rollsmary-wpf/RollsMary/Rollex.Db/spq/Stored Procedures/GetTelbCustLogin.sql:274:				-- 一次性客人成功LOGIN 當入場
+16504:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:82:		-- Check 外線 Setting 
+16505:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:84:			-- wHaveCounter ([1]- Have Counter, [-1]- No Counter but need to login and check agent info, [0]- No Counter And no need to login [use to copy 佣金設定Setting], [-2] - No Counter but belong to other line group)
+19057:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetWinLoss_PLACE_Offline_Sync.sql:327:			-- 跟返Login果個, 睇返XML pass入黎
+19087:/root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetLoginInfo.sql:271:    -- Get Place Date (場面截更日)
+20275:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:310:	-- Get Place Date (場面截更日)
+25113:/root/rollsmary-wpf/DB-Source Control/CrmDB/Stored Procedures/spq.GetBookingHeliLst.sql:13:--扣數櫃台 (default by login user, allow multiple choice)
+25123:/root/rollsmary-wpf/DB-Source Control/CrmDB/Stored Procedures/spq.GetSMSAdditionalExpensesBooking.sql:163:                --LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid --要求同事
+29181:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:275:    -- Get Place Date (場面截更日)
+30591:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetWinLoss_PLACE.sql:414:			-- 跟返Login果個, 睇返XML pass入黎
+31933:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUNMD_SetTripEvent.sql:89:							  -- LEFT JOIN dbo.mUsr AS mu ON mu.wUsrId = sdsstd.wUsrId  --OP#15450 參考V2的[apiSet].[SUNMD_SetTrip]
+31934:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUNMD_SetTripEvent.sql:129:							  --LEFT JOIN dbo.mUsr AS mu ON mu.wUsrId = sdsstd.wUsrId --OP#15450 參考V2的[apiSet].[SUNMD_SetTrip]
+31958:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelbCustLogin.sql:300:				-- 一次性客人成功LOGIN 當入場

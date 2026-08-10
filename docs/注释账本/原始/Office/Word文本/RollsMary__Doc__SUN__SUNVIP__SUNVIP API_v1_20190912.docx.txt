@@ -1,0 +1,2511 @@
+水錢系統
+1.1
+GetTipsOptionList
+一個
+option list 
+的
+API for 
+水錢系統
+GetTipsOptionList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ 
+ApiSUNVIP 
+/v1/
+GetTipsOptionList
+Parameter(s)
+No Input parameter needed
+Return
+currency
+List of currency
+paymentMethod
+List of payment method
+region
+List of 
+Region
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+ 
+No Input parameter needed
+-------------------------------------------------
+Return:
+{
+    "currency": [
+        {
+            "code": "MOP",
+            "name": "MOP-
+澳門幣
+-Pataca",
+            "sorting": 1
+        },
+        {
+            "code": "HKD",
+            "name": "HKD-
+香港幣
+-Hong Kong Dollar",
+            "sorting": 2
+        }
+    
+],
+"paymentMethod": [
+        {
+            "code": "CASH",
+            "name": "
+現金
+",
+            "sorting": 1
+        },
+        {
+            "code": "ALIPAY",
+            "name": "
+支付寶
+",
+            "sorting": 2
+        }
+    ],
+"region": [
+        {
+            "code": "AU",
+            "name": "
+澳洲
+",
+            "sorting": 1
+        },
+        {
+            "code": "CBD",
+            "name": "
+柬埔寨
+",
+            "sorting": 2
+        }
+],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1
+.2
+   
+SetTipsTran
+建立
+/
+修改水錢單記錄
+SetTipsTran
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ 
+ApiSUNVIP 
+/v1/
+SetTipsTran
+Parameter(s)
+rowid
+99000000010013
+ (
+null 
+為
+ new record, not null 
+情況是
+update
+原有
+record
+)
+location
+HKG
+agentList
+{
+"agentCodeIn": "1000000001"
+}, 
+{
+"agentCodeIn": "1000000003"
+}
+staffList
+{
+"usrId": 1000000262
+}, {
+"usrId": 1000000263
+}
+currencyCode
+MOP
+amount
+5000
+paymentMethod
+CASH
+managerRemark
+小丁
+, 
+小強會到賬房存
+5000MOP
+managerUsrId
+1000000262
+updUsrId
+1000000262
+status
+O
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"rowid": 99000000010013,  /*null 
+為
+ new record, not null 
+情況是
+update
+原有
+record*/
+"location": "HKG",
+"agentList": [{
+"agentCodeIn": "1000000001"
+}, {
+"agentCodeIn": "1000000003"
+}],
+"staffList": [{
+"usrId": 1000000262
+}, {
+"usrId": 1000000263
+}],
+"currencyCode": "MOP",
+"amount": 5000,
+"paymentMethod": "CASH",
+"managerRemark": "
+小丁
+, 
+小強會到賬房存
+5000MOP",
+"managerUsrId": 1000000262,
+"updUsrId": 1000000262,
+"status": "O"
+}
+ 
+-------------------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 99000000010013
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1
+.
+3
+   
+SetTipsTran_AfterDeposit 
+針對水錢單記錄做更新存錢記錄
+S
+etTipsTran_AfterDeposit
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ 
+ApiSUNVIP 
+/v1/
+SetTipsTran_AfterDeposit
+Parameter(s)
+rowid
+99000000010009
+refInvoiceNo
+#1234567
+refCurrencyCode
+HKD
+refAmount
+4854
+depositorRemark
+5000MOP
+水錢
+, 
+節算後為
+ 4854HKD
+depositorUsrId
+1000000244
+updUsrId
+1000000244
+status
+C
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"rowid": 99000000010013,
+"refInvoiceNo": "#1234567",
+"refCurrencyCode": "HKD",
+"refAmount": 4854,
+"depositorRemark": "5000MOP
+水錢
+, 
+節算後為
+ 4854HKD",
+"depositorUsrId": 1000000244,
+"updUsrId": 1000000244,
+"status": "C"
+}
+-------------------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 99000000010013
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1.
+4
+   
+GetTipsTranFilter (By User get 
+相關水錢單記錄
+)
+GetTipsTranFilter
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+ 
+GetTipsTranFilter
+Parameter(s)
+usrId
+1000000124
+fromDate
+2015-05-01
+toDate
+2019-05-31
+status
+O
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"usrId": 1000000124, 
+"fromDate": "2015-05-01", 
+"toDate": "2019-05-31",  
+"status": "O"
+}
+ 
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "rowid": 99000000010014,
+            "location": "MFM",
+            "locationName": "
+澳門
+",
+            "agentList": [
+                {
+                    "agentCodeIn": "1000000001",
+                    "agentCodeDisplay": "
+過數卡
+",
+                    "name": "
+戶口姓名過數卡
+",
+                    "nickName": "Agent Nick Name
+過數卡
+"
+                },
+                {
+                    "agentCodeIn": "1000000003",
+                    "agentCodeDisplay": "KEEPER",
+                    "name": "
+戶口姓名
+KEEPER",
+                    "nickName": "Agent Nick NameKEEPER"
+                }
+            ],
+            "staffList": [
+                {
+                    "usrId": 1000000262,
+                    "usrCName": "
+李卓顏
+Aa2288",
+                    "usrEName": ""
+                },
+                {
+                    "usrId": 1000000263,
+                    "usrCName": "
+甘子杰
+",
+                    "usrEName": ""
+                },
+                {
+                    "usrId": 1000000264,
+                    "usrCName": "
+伍麗萍
+",
+                    "usrEName": "NG LAI PENG"
+                }
+            ],
+            "currencyCode": "MOP",
+            "amount": 5000,
+            "paymentMethod": "
+現金
+",
+            "managerRemark": "
+小丁
+, 
+小強會到賬房存
+5000MOP",
+            "managerUsrId": 1000000124,
+            "managerCName": "ACS.IT Admin",
+            "managerEName": "administrator",
+            "refCurrencyCode": "",
+            "refAmount": 0,
+            "refInvoiceNo": "",
+            "depositorRemark": "",
+            "depositorUsrId": 0,
+            "depositorCName": null,
+            "depositorEName": null,
+            "createDatetime": "2018-06-19T17:07:07.608814",
+            "updateDatetime": "2018-06-19T17:07:07.610814",
+            "updUsrId": 1000000124,
+            "status": "OPEN"
+        }
+],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+在場接觸記錄
+/
+服務項目紀錄
+2.1 setVIPRollTranInTouchRecord 
+新建
+/
+修改在場接觸記錄
+setVIPRollTranInTouchRecord
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+ 
+setVIPRollTranInTouchRecord
+Parameter(s)
+rowid
+N
+ull
+ 
+(null 
+為
+ new record, not null 
+情況是
+update
+原有
+record)
+latitude
+1234.5555555
+longitude
+1234.666666
+publicIP
+202.1.1.5
+compNo
+20
+rollTranNo
+10000000010114
+recordDatetime
+2018-06-12 12:00:00
+inTouchAgentIdentityList
+{
+"inTouchAgentIdentity": "AUTH" 
+}, {
+"inTouchAgentIdentity": "BOSS" 
+}
+remark
+問候左幕老兩句
+status
+NOT_TOUCHED
+staffList
+{
+"usrId": 1000001578
+}, {
+"usrId": 1000000244
+}
+updUsrId
+1000000234
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"rowid": null,
+"latitude": "1234.5555555",
+"longitude": "1234.666666",
+"publicIP": "202.1.1.5",
+"compNo": 20,
+"rollTranNo": "10000000010114",
+"recordDatetime":"2018-06-12 12:00:00",
+"inTouchAgentIdentityList": [{
+"inTouchAgentIdentity": "AUTH" 
+}, {
+"inTouchAgentIdentity": "BOSS" 
+}],
+"remark": "
+問候左幕老兩句
+",
+"status": "NOT_TOUCHED", /*NOT_TOUCHED = 
+未接觸
+, TOUCHED = 
+已接觸
+, DONTDISTURB = 
+不便打擾
+, LEFT = 
+已離場
+*/
+"staffList": [{
+"usrId": 1000001578
+}, {
+"usrId": 1000000244
+}],
+"updUsrId": 1000000234
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 20000000010002
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+2.2 setVIPServiceRecord 
+新增
+/
+修改服務項目記錄
+setVIPServiceRecord
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+setVIPServiceRecord
+Parameter(s)
+rowid
+Null
+ 
+(null 
+為
+ new record, not null 
+情況是
+update
+原有
+record)
+latitude
+1234.5555555
+longitude
+1234.666666
+publicIP
+202.1.1.5
+recordDatetime
+2018-06-12 12:00:00
+agentCodeIn
+1000010180
+inTouchAgentIdentityList
+{
+"inTouchAgentIdentity": "AUTH" 
+}, {
+"inTouchAgentIdentity": "BOSS" 
+}
+inTouchType
+ONSITE
+servicesCategory
+01
+servicesSubCategory
+0101
+compNo
+10
+remark
+問候左幕老兩句
+3
+status
+COMPLETE
+staffList
+{
+"usrId": 1000001578
+}, {
+"usrId": 1000000244
+}
+rollTranNo
+10000000010113
+updUsrId
+1000000261
+XBR
+Y
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"rowid": 10000000010011, /*if rowid = null 
+就代表是
+create
+新記錄
+, 
+有填的情況下是要
+update 
+記錄
+*/
+"latitude": "1234.7777777",
+"longitude": "1234.8888888",
+"publicIP": "202.1.1.1",
+"recordDatetime":"2018-06-13 13:00:00",
+"agentCodeIn": "1000010180",
+"inTouchAgentIdentityList": [{
+"inTouchAgentIdentity": "AUTH" 
+}, {
+"inTouchAgentIdentity": "BOSS" 
+}],
+"inTouchType": "ONSITE",
+"servicesCategory": "01", /*category and subCategory 
+參考附件
+*/
+"servicesSubCategory": "0101",
+"compNo": 10,
+"remark": "
+問候左幕老兩句
+3",
+"status": "COMPLETE", /*PROCESS = 
+處理中
+/COMPLETE = 
+已完成
+/CANCEL = 
+已取消
+*/
+"staffList": [{
+"usrId": 1000000261
+}, {
+"usrId": 1000000262
+}],
+"rollTranNo": "10000000010113", /*rollTranNo 
+是當
+sunpeople 
+是由場面見客系統生成時
+, 
+就會填入這個數據
+*/
+"updUsrId": 1000000261,
+"XBR": "Y"
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 10000000010011
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+2.3 getVIPServiceRecordList 
+服務項目紀錄
+ List View
+getVIPServiceRecordList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+getVIPServiceRecordList
+Parameter(s)
+type
+USER
+usrId
+1000000234
+rowid
+0
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"type": "USER", 
+"usrId": "1000000234", 
+"rowid": "0"
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 10000000010011
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+2.4
+ 
+GetVIPInTouchOptionSet
+getVIPServiceRecordList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+getVIPServiceRecordList
+Parameter(s)
+type
+USER
+usrId
+1000000234
+rowid
+0
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"type": "USER", 
+"usrId": "1000000234", 
+"rowid": "0"
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "compNo": [],
+    "onFloorStatus": [],
+    "region": [
+{
+            "code": "AU",
+            "name": "
+澳洲
+",
+            "sorting": 1,
+            "location": []
+        },
+{
+            "code": "MFM",
+            "name": "
+澳門
+",
+            "sorting": 11,
+            "location": [
+                {
+                    "code": "MACAU",
+                    "name": "
+澳門半島
+",
+                    "sorting": 1
+                },
+                {
+                    "code": "TAIPA",
+                    "name": "
+氹仔
+",
+                    "sorting": 2
+                }
+            ]
+        }
+,
+    "inTouchStatus": [],
+    "inTouchAgentIdentity": [],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+實時工作匯報
+3.1
+ 
+setVIPRealTimeWorkRecord 
+新增
+/
+修改實時工作匯報記錄
+setVIPRealTimeWorkRecord
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+ 
+setVIPRealTimeWorkRecord
+Parameter(s)
+rowid
+null
+latitude
+1234.1234567
+longitude
+1234.1234567
+publicIP
+202.1.1.2
+recordDatetime
+2018-07-11 15:16:00
+type
+ATTENDANCE
+ (
+工作匯報分為
+ :  ONDUTY= 
+上班
+, OFFDUTY = 
+下班
+, BREAK = 
+休息
+, ATTENDANCE = 
+打卡工作
+, MOVE = 
+位置轉移
+, NONAGENTJOB = 
+非戶口工作
+, MEET = 
+應酬
+/
+約見
+,  OTHER = 
+其他
+, 24HR = 
+跟
+24, ONSITE = 
+註場
+ etc.  
+除了
+ONDUTY/OFFDUTY 
+其他的分類都會有一個對應的
+dataset 
+要使用
+, 
+希望要做到的效果是
+by Type, 
+再對應一個相應的
+dataset
+)
+break
+{
+"type":"START", 
+"remark": "
+我要放
+break
+去食個飯
+ allow null"
+}
+attendance
+{
+"compNo": 21,
+"remark": "allow null"
+}
+move
+{
+"locationType":"COMPNO/OFFICE/HOTEL/OTHER",
+"locationCompNo": 10,
+"locationName": "
+星際
+",
+"toLocationType": "HOTEL",
+"toLocationCompNo": 21,
+"toLocationName": "
+假日酒店
+",
+"remark": "allow null"
+}
+nonAgentJob
+{
+"locationType":"COMPNO/OFFICE/HOTEL/OTHER",
+"locationCompNo": 10,
+"locationName": "
+星際
+",
+"type": "BRIEFING",
+"remark": "allow null"
+}
+meet
+{
+"agentCodeIn": "1000010180",
+"remark": "allow null"
+}
+other
+{
+"remark": "
+唔知做左咩
+, allow null"
+}
+24hr
+{
+"agentCodeIn": "1000010180",
+"reamrk": "allow null"
+}
+onsite
+{
+"compNo": 10,
+"remark": "onsite remark testing"
+}
+staffList
+{
+"usrId": 1000001575
+}
+updUsrId
+1000001575
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"rowid": null,
+"latitude": "1234.1234567",
+"longitude": "1234.2345678",
+"publicIP": "202.1.1.2",
+"recordDatetime":"2018-07-11 15:16:00",
+"type": "ATTENDANCE",   /*
+工作匯報分為
+ :  ONDUTY= 
+上班
+, OFFDUTY = 
+下班
+, BREAK = 
+休息
+, ATTENDANCE = 
+打卡工作
+, MOVE = 
+位置轉移
+, NONAGENTJOB = 
+非戶口工作
+, MEET = 
+應酬
+/
+約見
+,  OTHER = 
+其他
+, 24HR = 
+跟
+24, ONSITE = 
+註場
+ etc.  
+除了
+ONDUTY/OFFDUTY 
+其他的分類都會有一個對應的
+dataset 
+要使用
+, 
+希望要做到的效果是
+by Type, 
+再對應一個相應的
+da
+taset*/
+"break": {
+"type":"START", /*START = 
+開始
+, END = 
+結束
+*/
+"remark": "
+我要放
+break
+去食個飯
+ allow null"
+},
+"attendance": {
+"compNo": 21,
+"remark": "allow null"
+},
+"move": {
+"locationType": "COMPNO/OFFICE/HOTEL/OTHER",
+"locationCompNo": 10,
+"locationName": "
+星際
+",
+"toLocationType": "HOTEL",
+"toLocationCompNo": 21,
+"toLocationName": "
+假日酒店
+",
+"remark": "allow null"
+},
+"nonAgentJob": {
+"locationType": "COMPNO/OFFICE/HOTEL/OTHER",
+"locationCompNo": 10,
+"locationName": "
+星際
+",
+"type": "BRIEFING",
+"remark": "allow null"
+},
+"meet": {
+"agentCodeIn": "1000010180",
+"remark": "allow null"
+},
+"other": {
+"remark": "
+唔知做左咩
+, allow null"
+},
+"24hr": {
+"agentCodeIn": "1000010180",
+"reamrk": "allow null"
+},
+"onsite": {
+"compNo": 10,
+"remark": "onsite remark testing"
+},
+"staffList": [{
+"usrId": 1000001575
+}],
+"updUsrId": 1000001575
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 99000000010073
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+3.2 getVIPRealTimeWorkRecordList 
+實時工作匯報
+ List View
+getVIPRealTimeWorkRecordList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+ 
+getVIPRealTimeWorkRecordList
+Parameter(s)
+type
+USER
+usrId
+1000000261
+rowid
+0
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"type": "USER", 
+"usrId": "1000000261", 
+"rowid": "0"
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": [
+        {
+            "recordDatetime": "2018-07-11T15:16:00",
+            "rowid": 99000000010073,
+            "type": "ATTENDANCE",
+            "typeName": "
+工作打卡
+",
+            "break": null,
+            "attendance": {
+                "compNo": 21,
+                "compName": null,
+                "remark": "allow null"
+            },
+            "move": null,
+            "nonAgentJob": null,
+            "meet": null,
+            "other": null,
+            "24hr": null,
+            "onsite": null,
+            "staffList": [
+                {
+                    "usrId": 1000001575,
+                    "usrCName": "ICE WONG",
+                    "usrEName": ""
+                }
+            ],
+            "updUsrId": 1000001575,
+            "updUsrEmpNo": "01030003",
+            "updUsrCName": "ICE WONG",
+            "updUsrEName": ""
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+場館客人分報介面
+4.1 
+getVIPLiveCompStageList
+主檢視目前跟
+user 
+相關的介面各場館客人分報介面
+getVIPLiveCompStageList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+ 
+getVIPLiveCompStageList
+Parameter(s)
+UsrId
+1000000251
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"UsrId": 1000000251
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": [
+        
+{
+            "compNo": 21,
+            "compName": "
+銀河
+1",
+            "location": "MFM",
+            "locationName": "
+澳門
+",
+            "region": "",
+            "regionName": "",
+            "countByPerson": 7,
+            "countByTeam": 12,
+            "onDutyVipStaff": [
+                {
+                    "staffEName": "Takico Choi",
+                    "status": "ARRIVED"
+                }
+            ]
+        }
+] ,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+4.2
+ 
+GetVIPLiveStaffMonitorList
+員工工作匯報
+GetVIPLiveStaffMonitorList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+ 
+GetVIPLiveStaffMonitorList
+Parameter(s)
+UsrId
+1000000251
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"UsrId": 1000000251
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": [],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+酒店訂房管理流程，
+API
+與
+sunpeople 
+溝通
+5
+.
+1
+ 
+getDeptRoomRequestEventList
+ 
+ 
+取得目前相關的事件
+getDeptRoomRequestEventList 
+Method
+P
+ost
+/Get
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ 
+ApiSUNVIP/v1/
+getDeptRoomRequestEventList
+ 
+Parameter(s)
+No Input parameter needed
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+ 
+Param:
+ 
+No Input parameter needed
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": [
+        {
+            "eventRid": 10000000010007,
+            "name": "
+測試數據測試數據
+",
+            "code": "7852",
+            "startDate": "2018-01-01",
+            "endDate": "2019-01-29",
+            "allowRequestStartDate": null,
+            "allowRequestEndDate": null
+        },
+        {
+            "eventRid": 100001,
+            "name": "2018
+十一黃金週
+",
+            "code": "20181001",
+            "startDate": "2018-10-1",
+            "endDate": "2018-10-7",
+            "allowRequestStartDate": "2018-09-01",
+            "allowRequestEndDate": "2018-09-15"
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+5
+.
+2
+ 
+getDeptRoomRequestRecordList
+ 
+ 
+獲取
+相關的助理所負責的訂房記錄
+getDeptRoomRequestRecordList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ 
+ApiSUNVIP/v1/
+getDeptRoomRequestRecordList
+Parameter(s)
+eventRid
+10000000010012
+staffFollowed
+1000002015
+requestRid
+1000000001234
+（
+allow null
+, null
+為
+get
+某一
+需求下的所有
+r
+esponse
+）
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+ 
+{
+    
+"eventRid": 10000000010012
+,
+  
+  
+"
+ staffFollowed
+": 
+1000002015
+,
+"
+ requestRid
+": 
+null
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+  "result": [
+    {
+      "requestRid": 10000000010125,
+      "requestNo": "00001135",
+      "eventName": "
+五一
+",
+      "agentCodeIn": "1000010180",
+      "agentCodeDisplay": "(AA) 001
+組
+ 1",
+      "agentName": "
+戶口姓名
+AA1",
+      "nickName": "aaa",
+      "agentLevelCode": "1",
+      "agentLevel": "
+太陽客戶
+",
+      "agentLevelFontColor": "#fefefe ",
+      "agentLevelBgColor": "#c3ccd4 ",
+      "agentType": "
+股東
+",
+      "agentTypeFontColor": "#fefefe ",
+      "agentTypeBgColor": "#b9a46d ",
+      "hotelName": "
+牛欄山酒店
+",
+      "roomName": "
+海景套房
+",
+      "bigBedCount": 0,
+      "twinBedCount": 1,
+      "setRoomCount": 0,
+      "dayOfStay": 5,
+      "startDate": "2018-04-28",
+      "endDate": "2018-05-03",
+      "remark": null,
+      "staffFollowedName": "
+吳嘉珊
+",
+      "staffFollowedEmpNo": "51842342",
+      "deptFollowedCode": "MD",
+      "deptFollowedName": "
+市場部
+",
+      "isNewReqRoom": "N",
+      "isCancel": "N",
+      "totalAmount": 0,
+      "status": "P",
+      "statusName": "
+處理中
+",
+      "isCustomerSelfOrder": "N",
+      "chatRecord": [
+{
+    
+     
+"rowid": 123456,
+    
+     
+"sendDatetime": "2018-11-01 23:00:00",
+    
+     
+"senderName": "
+陳大文
+",
+    
+     
+"senderEmpNo": "01210001",
+    
+     
+"senderDeptName": "
+市場拓展部
+",
+    
+     
+"senderDeptCode": "MD",
+    
+     
+"content": "
+要改
+2
+張單人床
+"
+}
+],
+      "responeRecord": [
+        {
+          "responeRid": 10000000010152,
+          "hotelName": "
+牛欄山酒店
+",
+          "roomName": "
+海景套房
+",
+          "bigBetCount": 0,
+          "twinBetCount": 1,
+          "setRoomCount": 0,
+          "startDate": "2018-04-28",
+          "endDate": "2018-05-03",
+          "dayOfStay": 5,
+          "deptStatus": "",
+          "deptStatusName": null,
+          "responeStatus": "P",
+          "responeStatusName": "
+處理中
+",
+          "remark": null,
+          "isApproved": "N",
+          "totalAmount": 4850
+        }
+      ]
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": ""
+}
+5
+.
+3
+ 
+setDeptRoomResponeStatus
+ 
+VIP
+/
+MD 
+助理
+更新
+需求
+狀態
+（
+deptStatus=CS
+更正
+/CS
+確認時）
+setDeptRoomResponeStatus
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ 
+ApiSUNVIP/v1/
+setDeptRoomResponeStatus
+Parameter(s)
+responseRid
+10000000010000
+deptStatus
+U/
+C/CL
+（
+R
+U
+：需求更正、
+R
+C
+：需求確認、
+CL
+2
+：客人取消（
+2
+）
+）
+remark
+S
+tring
+（
+allow null
+）
+updUsrId
+1000002015
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+ 
+{
+    "responeRid": 10000000010000,
+    "deptStatus": "C1",
+    "remark": "xxxxxxxxxxxxxxxxxxxxxxx",
+    "updUsrId": 1000002015
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": {
+        "rowid": 10000000010000
+    },
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+5
+.
+4
+ 
+getDeptRoomOptionSet
+部門狀態、需求狀態、
+大單狀態、
+戶口
+7
+層狀態
+getDeptRoomOptionSet
+Method
+P
+ost
+/
+Get
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNVIP/v1/
+getDeptRoomOptionSet
+Parameter(s)
+No Input parameter needed
+Return
+deptStatus
+List of 
+department status
+responseStatus
+List of 
+response status
+requestStatus
+List of request status
+agentLevel
+List of agent
+ level
+ 
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+No Input parameter needed
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "deptStatus": [
+        {
+            "code": "RA",
+            "name": "
+需求申请
+",
+            "sorting": 1
+        },
+        {
+            "code": "CB",
+            "name": "
+客人自訂
+",
+            "sorting": 2
+        },
+        {
+            "code": "CL",
+            "name": "
+客人取消
+",
+            "sorting": 3
+        },
+        {
+            "code": "CS_RU",
+            "name": "CS
+更正
+",
+            "sorting": 4
+        },
+        {
+            "code": "CS_RA",
+            "name": "CS
+直批
+",
+            "sorting": 5
+        },
+        {
+            "code": "CS_RC",
+            "name": "CS
+確認
+",
+            "sorting": 6
+        },
+        {
+            "code": "CS_RJ",
+            "name": "CS
+拒絕
+",
+            "sorting": 7
+        },
+        {
+            "code": "CS_AH",
+            "name": "
+確認派房
+",
+            "sorting": 7
+        },
+        {
+            "code": "RC",
+            "name": "
+需求確認
+",
+            "sorting": 8
+        },
+        {
+            "code": "RU",
+            "name": "
+需求更正
+",
+            "sorting": 9
+        },
+        {
+            "code": "CL2",
+            "name": "
+客人取消
+(2)",
+            "sorting": 10
+        },
+        {
+            "code": "CL3",
+            "name": "
+客人取消
+(3)",
+            "sorting": 11
+        }
+    ],
+    "responeStatus": [
+        {
+            "code": "P",
+            "name": "
+處理中
+",
+            "sorting": 1
+        },
+        {
+            "code": "C",
+            "name": "
+完成
+",
+            "sorting": 2
+        },
+        {
+            "code": "RJ",
+            "name": "
+已拒絕
+",
+            "sorting": 3
+        },
+        {
+            "code": "CL",
+            "name": "
+客人取消
+",
+            "sorting": 4
+        }
+    ],
+    "requestStatus": [
+        {
+            "code": "P",
+            "name": "
+處理中
+",
+            "sorting": 1
+        },
+        {
+            "code": "C",
+            "name": "
+完成
+",
+            "sorting": 2
+        },
+        {
+            "code": "RJ",
+            "name": "
+已拒絕
+",
+            "sorting": 3
+        },
+        {
+            "code": "CL",
+            "name": "
+客人取消
+",
+            "sorting": 4
+        }
+    ],
+    "agentLevel": [
+        {
+            "code": "1",
+            "name": "
+太陽客戶
+",
+            "sorting": 1
+        },
+        {
+            "code": "2",
+            "name": "
+金太陽
+",
+            "sorting": 2
+        },
+        {
+            "code": "3",
+            "name": "
+卓越
+",
+            "sorting": 3
+        },
+        {
+            "code": "4",
+            "name": "
+非凡
+",
+            "sorting": 4
+        },
+        {
+            "code": "5",
+            "name": "
+奇蹟
+",
+            "sorting": 5
+        },
+        {
+            "code": "6",
+            "name": "
+傳奇
+",
+            "sorting": 6
+        },
+        {
+            "code": "7",
+            "name": "
+至尊
+",
+            "sorting": 7
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+5
+.
+5
+ 
+GetDeptRoomSummaryReport
+ 
+酒店房間預訂、配額報表
+GetDeptRoomSummaryReport
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNVIP/v1/GetDeptRoomSummaryReport
+Parameter(s)
+adAccount
+S
+tring (
+not null
+)
+region
+S
+tring 
+(not null)
+longRoom
+String (
+null, Y/N
+, default N
+)
+hotelRID
+L
+ong
+ 
+(
+null)
+startDate
+Date 
+S
+tring 
+(not null)
+endDate
+Date 
+String (
+not null, less than or equals one week
+)
+Return
+result
+B
+ase6
+4
+ Text
+ (Ref Example)
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+{
+"adAccount": "carey",
+"
+longRoom
+"
+: 
+"
+N
+"
+,
+"region":"MFM",
+"hotelRID": 0,
+"startDate": "2019-08-26",
+"endDate": "2019-08-27"
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": "", 
+ // 
+...
+省略
+結果
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+5
+.
+6
+ 
+GetAgentRollingRoomCntSMS
+特別日子對比
+SMS
+GetAgentRollingRoomCntSMS
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/ApiSUNVIP/v1/GetAgentRollingRoomCntSMS
+Parameter(s)
+lunarCalendar
+S
+tring (
+Y/N
+，
+default(N)
+，
+null
+)
+firstStartDate
+Date 
+S
+tring 
+(not null)
+firstEndDate
+Date String 
+(
+not 
+null
+,  >= 
+firstStartDate
+)
+secondStartDate
+Date 
+S
+tring 
+(not null)
+secondEndDate
+Date 
+String (
+not null, 
+>= 
+secondStartDate
+)
+Return
+result
+Ref Example
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+{
+    "lunarCalendar": "Y",
+    "firstStartDate": "2019-08-15",
+    "firstEndDate": "2019-08-20",
+    "secondStartDate": "2018-08-17",
+    "secondEndDate": "2018-08-22"
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": "
+澳門區數據
+\n
+戶口
+ / 
+房數
+ / 
+轉碼
+\n\n{15/8}{
+十五
+}\n(0 / 0 / 0)\n{17/8}{
+初七
+}\n(0 / 2 / 0)\n\n{16/8}{
+十六
+}\n(0 / 0 / 0)\n{18/8}{
+初八
+}\n(0 / 2 / 0)\n\n{17/8}{
+十七
+}\n(0 / 0 / 0)\n{19/8}{
+初九
+}\n(0 / 0 / 0)\n\n{18/8}{
+十八
+}\n(0 / 0 / 0)\n{20/8}{
+初十
+}\n(0 / 0 / 0)\n\n{19/8}{
+十九
+}\n(0 / 0 / 0)\n{21/8}{
+十一
+}\n(0 / 3 / 0)\n\n{20/8}{
+二十
+}\n(0 / 0 / 0)\n{22/8}{
+十二
+}\n(0 / 3 / 0)",
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+訂務需求，
+API
+與
+sunpeople
+溝通
+6.
+1
+ 
+SetRequestOrder
+新增訂務需求
+Set
+SetRequestOrder
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+ {{api_domain}}/ApiSUNVIP/v1/SetRequestOrder
+Parameter(s)
+type
+訂務
+類型
+ (
+NOT NULL,  e.g: HOTEL
+)
+agentCodeIn
+戶口
+ 
+(
+NOT NULL
+)
+hotelRid
+酒店
+ (
+NOT NULL
+)
+bigBedCount
+大床房型
+(NOT NULL, >= 0)
+twinBedCount
+雙床房型
+(NOT NULL, >= 0)
+setRoomCount
+套房
+(NOT NULL, >= 0)
+setRoomCount2
+套房
+2
+(NOT NULL, >= 0)
+setRoomCount3
+套房
+3
+(NOT NULL, >= 0)
+startDate
+入住日期
+(NOT NULL)
+endDate
+退房日期
+(NOT NULL
+，
+> startDate)
+remark
+備註
+(ALLOW NULL)
+requestStaffRid
+要求人
+(NOT NULL)
+Return
+requestRid
+訂務
+RowID
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+{
+    "type": "Hotel",
+    "agentCodeIn": "1000010180",
+    "hotelRid": 10000000001038,
+    "bigBedCount": 1,
+    "twinBedCount": 0,
+    "setRoomCount": 0,
+    "setRoomCount2": 0,
+    "setRoomCount3": 0,
+    "startDate": "2019-06-19",
+    "endDate": "2019-06-20",
+    "remark": "Api Test",
+    "requestStaffRid": 1000000251
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "requestRid": 10000000010130,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+6.2
+  
+ 
+VoidRequestOrder
+取消訂單
+VoidRequestOrder
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/ApiSUNVIP/v1/VoidRequestOrder
+Parameter(s)
+requestRid
+訂務
+RowID
+(NOT NULL)
+updBy
+經手人
+(NOT NULL)
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+{
+"requestRid": 10000000010130,
+"updBy": 1000000251
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+6.3
+ 
+ 
+GetRequestOrderList
+ 
+訂務需要列表
+GetRequestOrderList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}
+/ApiSUNVIP/v1/GetRequestOrderList
+Parameter(s)
+requestStaffRid
+要求人
+(ALLOW NULL)
+type
+訂務類型
+(ALLOW NULL)
+startDate
+入住日期
+(ALLOW NULL)
+requestRid
+訂務
+RowID(ALLOW NULL)
+Return
+hotel
+酒店
+訂務
+List
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+{
+"requestStaffRid": null,
+"type": null,
+"startDate": null,
+"requestRid": 10000000010032
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "hotel": [
+        {
+            "requestRid": 10000000010032,
+            "requestNoRid": 10000000010487,
+            "requestNo": "00001508",
+            "agentCodeIn": "1000010180",
+            "agentCodeDisplay": "(AA) 001
+組
+ 1",
+            "agentName": "
+戶口姓名
+AA1",
+            "nickName": "aaa",
+            "agentLevelCode": "1",
+            "agentLevel": "
+太陽客戶
+",
+            "agentLevelFontColor": "#c3ccd4",
+            "agentLevelBgColor": "#fefefe",
+            "agentType": "
+股東
+",
+            "agentTypeFontColor": "#b9a46d",
+            "agentTypeBgColor": "#fefefe",
+            "agentIdentity": [
+                {
+                    "dept": "MD",
+                    "type": "BOSS_SPECIAL",
+                    "typeName": "
+老闆特批
+",
+                    "bgColor": "#836fff",
+                    "fontColor": "#ffffff"
+                },
+                {
+                    "dept": "CAGE",
+                    "type": "COMPANY_ACCT",
+                    "typeName": "
+公司戶口
+",
+                    "bgColor": "#3493B3",
+                    "fontColor": "#ffffff"
+                },
+                {
+                    "dept": "MD",
+                    "type": "CONTACT_FAIL",
+                    "typeName": "
+通訊失效
+",
+                    "bgColor": "#7f7f7f",
+                    "fontColor": "#ffffff"
+                },
+                {
+                    "dept": "CAGE",
+                    "type": "HIGHLY_VALUED",
+                    "typeName": "
+高度重視
+",
+                    "bgColor": "#000000",
+                    "fontColor": "#FABB28"
+                }
+            ],
+            "hotelName": "
+測試酒店
+",
+            "bigBedCount": 1,
+            "twinBedCount": 2,
+            "setRoomCount": 0,
+            "setRoomCount2": 0,
+            "setRoomCount3": 0,
+            "dayOfStay": 2,
+            "startDate": "2019-05-14",
+            "endDate": "2019-05-16",
+            "remark": "
+訂務需求，房間
+",
+            "staffFollowedRid": 1,
+            "staffFollowedName": "Lily",
+            "deptFollowedCode": "ROOM",
+            "deptFollowedName": "
+客戶服務部
+",
+            "requestStaffRid": 1000000251,
+            "requestStaff": "carey",
+            "status": "P",
+            "statusName": "
+處理中
+",
+            "creatDatetime": "2019-05-17 18:33:54",
+            "modifyDatetime": "2019-05-17 18:33:54"
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+6.4
+ 
+GetRequestOrderOptionList
+需求類型、狀態、酒店、
+MD,VIP,CS
+員工
+GetRequestOrderOptionList
+Method
+P
+ost
+/Get
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+ 
+{api_domain}
+/ApiSUNVIP/v1/GetRequestOrderOptionList
+Parameter(s)
+No Input parameter needed
+Return
+requestType
+需求類型
+List
+requestStatus
+狀態
+List
+hotel
+酒店
+List
+requestor
+MD,VIP,CS
+員工
+List
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+No Input parameter needed
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "requestType": [
+        {
+            "code": "HOTEL",
+            "name": "
+酒店訂務
+"
+        }
+    ],
+    "requestStatus": [
+        {
+            "code": "NEW",
+            "name": "
+新增中
+"
+        },
+        {
+            "code": "TP",
+            "name": "
+待處理
+"
+        },
+        {
+            "code": "P",
+            "name": "
+處理中
+"
+        },
+        {
+            "code": "C",
+            "name": "
+完成
+"
+        },
+        {
+            "code": "RJ",
+            "name": "
+已拒絕
+"
+        },
+        {
+            "code": "CL",
+            "name": "
+取消
+"
+        },
+        {
+            "code": "DL",
+            "name": "
+訂單刪除
+"
+        }
+    ],
+    "hotel": [
+        {
+            "rowid": 10000000001032,
+            "code": "AA2",
+            "cname": "
+測試酒店
+02",
+            "ename": "A2 Hotel"
+        },
+        {
+            "rowid": 10000000001034,
+            "code": "1",
+            "cname": "11",
+            "ename": "mytest001"
+        },
+        {
+            "rowid": 10000000001035,
+            "code": "test001",
+            "cname": "test002",
+            "ename": "test"
+        }
+    ],
+    "requestor": [
+        {
+            "rowid": 1000001411,
+            "userId": "spike",
+            "cname": "
+劉鍵豪
+",
+            "ename": "",
+            "dept": "ROOM"
+        },
+        {
+            "rowid": 1000001412,
+            "userId": "01030007",
+            "cname": "Sandy",
+            "ename": "Sandy",
+            "dept": "HOUSEKEEPER"
+        },
+        {
+            "rowid": 1000001413,
+            "userId": "01040001",
+            "cname": "
+朱武漫
+",
+            "ename": "Ryan",
+            "dept": "ROOM"
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}

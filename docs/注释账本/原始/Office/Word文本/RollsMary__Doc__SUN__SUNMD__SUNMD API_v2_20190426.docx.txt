@@ -1,0 +1,300 @@
+投訴
+/
+需求
+1
+.1 GetComplaintRequestList  
+員工跟進戶口的
+投訴
+/
+需求
+記錄
+GetComplaintRequestList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{domain}/ApiSUNMD/v2/GetComplaintRequestList
+Parameter(s)
+adAccount
+mUs
+r
+.wADAccount
+（
+not null
+）
+includeReaded
+Y/N
+（
+allow null
+, default Y
+）
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"adAccount": "carey" 
+}
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": [
+        {
+            "agentCodeIn": "1000010180",
+            "agentCodeDisplay": "(AA) 001
+組
+ 1",
+            "agentCName": "
+戶口姓名
+AA1",
+            "nickname": "aaa",
+            "mdBossCName": "",
+            "mdBossNickName": "",
+            "agentLevel": "
+太陽客戶
+",
+            "agentLevelBgColor": "#c3ccd4",
+            "agentLevelFontColor": "#fefefe",
+            "agentType": "
+股東
+",
+            "agentTypeBgColor": "#b9a46d",
+            "agentTypeFontColor": "#fefefe",
+            "agentIdentity": [
+                {
+                    "dept": "CAGE",
+                    "type": "COMPANY_ACCT",
+                    "typeName": "
+公司戶口
+",
+                    "bgColor": "#3493B3",
+                    "fontColor": "#ffffff"
+                },
+                {
+                    "dept": "CAGE",
+                    "type": "HIGHLY_VALUED",
+                    "typeName": "
+高度重視
+",
+                    "bgColor": "#000000",
+                    "fontColor": "#FABB28"
+                }
+            ],
+            "complaintRequest": [
+                {
+                    "rowid": 99000000010073,
+                    "type": "REQUEST",
+                    "logRid": 10000000010094,
+                    "recordNo": "AD0010017",
+                    "title": "ceshi",
+                    "remark": "",
+                    "newStatus": "REJECT",
+                    "oldStatus": "REJECT",
+                    "crtDt": "2018-05-16 15:52:18.7406211",
+                    "updDt": "2018-05-16 15:53:31.1637682",
+                    "updUsrId": "demo01",
+                    "updUsrCName": "demo01",
+                    "isNew": "N"
+                },
+                {
+                    "rowid": 99000000010012,
+                    "type": "COMPLAINT",
+                    "logRid": 10000000010120,
+                    "recordNo": "CAS0001012",
+                    "title": "",
+                    "remark": "
+工作人員態度不好
+",
+                    "newStatus": "UNTREATED",
+                    "oldStatus": "",
+                    "crtDt": "2017-12-14 11:04:24.9282170",
+                    "updDt": "2017-12-14 11:06:20.1518265",
+                    "updUsrId": "yumin",
+                    "updUsrCName": "
+陳
+",
+                    "isNew": "Y"
+                }
+            ]
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1
+.2 
+GetAssistantMonitorSummary
+  
+員工跟進戶口的投訴
+/
+需求
+未讀數量
+GetAssistantMonitorSummary
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{domain}/ApiSUNMD/v2
+/GetAssistantMonitorSummary
+Parameter(s)
+adAccount
+mUsr.wADAccount
+（
+not null
+）
+requestFigure
+COMPLAINT
+、
+REQUEST
+（
+array
+，
+not null
+）
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"adAccount": "carey",
+"requestFigure": ["COMPLAINT", "REQUEST"]
+}
+ 
+-------------------------------------------------
+--------------------------------------
+Return:
+{
+    "result": [
+        {
+            "function": "COMPLAINT",
+            "value": 21
+        },
+        {
+            "function": "REQUEST",
+            "value": 8
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1.
+3
+ 
+SetUserReadRecord
+設置已讀
+投訴
+/
+需求
+SetUserReadRecord
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{domain}/ApiSUNMD/v2/SetUserReadRecord
+Parameter(s)
+adAccount
+mUsr.wADAccount
+（
+not null
+）
+readAll
+Y/N
+（
+allow null
+）
+readRecords
+Ref Example
+：
+Note: value
+s = 
+1.1 
+GetComplaintRequestList
+ result’s 
+complaintRequest
+（
+ 
+   
+readAll
+ = null or N
+，
+ 
+not null 
+readAll = null
+，
+ 
+allow null
+）
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Example 1
+：
+Param:
+{
+    "adAccount": "carey",
+    "readRecords": [
+        {
+            "rowid": 99000000010073,
+            "type": "REQUEST",
+            "logRid": 10000000010094
+        },
+        {
+            "rowid": 99000000010000,
+            "type": "COMPLAINT",
+            "logRid": 10000000010151
+        }
+    ]
+}
+ 
+-------------------------------------------------
+--------------------------------------
+Return:
+{
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+Example 
+2
+：
+Param:
+{
+    "adAccount": "carey",
+    "readAll":"Y"
+}
+-------------------------------------------------
+--------------------------------------
+Return:
+{
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}

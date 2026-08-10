@@ -1,0 +1,10 @@
+OP#2
+1211
+, 
+IVR語音行動認證優化
+B
+ranch: 
+[
+IVR-Action-Verifcation-Process
+]
+界面效果如下：

@@ -1,0 +1,6 @@
+OP#1
+8509，Bug: 借貸提示SMS發送時間顯示問題
+ B
+ranch: 
+[GZ-LittleTask]
+效果如下：

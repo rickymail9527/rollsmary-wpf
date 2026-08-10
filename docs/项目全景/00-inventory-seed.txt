@@ -1,0 +1,548 @@
+# 自动清单种子 2026-08-07T21:50:54+02:00
+
+## 仓库体积
+1.1G	.
+
+## 解决方案
+./RollsMary/FaceProcess/FaceProcess.sln
+./RollsMary/RollsMary-Jenkins.sln
+./RollsMary/RollsMary.sln
+./RollsMary/RollsMary-wcf-Jenkins.sln
+
+## 顶层目录
+AGENTS.md
+CHANGELOG.md
+CLAUDE.md
+CrmDB
+DB-Source Control
+docs
+RedGate.ssc
+rollsmary
+Rollsmary
+RollsMary
+RollsmaryDB
+
+## RollsMary 下一层
+AcsFabric.Data
+Acs.Gz.ServiceModel
+CRM.Agent
+CRM.Booking
+CRM.Data
+CRM.Db
+CRM.IM
+CRM.Inventory
+CRM.Marketing
+CRM.Master
+CRM.Other
+CRM.Report
+CRM.Share
+CRM.UnitTest
+CRM.Version
+CRM.Wcf
+Doc
+EntrustCardPrinter
+ExportImage
+FaceProcess
+IM.WebAPI
+Libs
+Module Spec
+OP Tasks
+QueryBuilder
+RollexAcct.Db
+Rollex.Db
+RollsMary.Accounting
+RollsMary.Agent
+RollsMary.Base
+RollsMary.BPlay
+RollsMary.Core
+RollsMary.CreditControl
+RollsMary.Data
+RollsMary.EMI
+RollsMary.Enquiry
+RollsMary.Expense
+Rollsmary_Flow.playlist
+RollsMary.Foreign
+RollsMary-Jenkins.sln
+RollsMary.Marker
+RollsMary.Marketing
+RollsMary.Master
+RollsMary.Models
+RollsMary.Monitor
+RollsMary.Operate
+RollsMary_Operate.Db
+RollsMary.Others
+RollsMary.Place
+RollsMary.Poker
+RollsMary.Queue
+RollsMary.Report
+RollsMary.Rolling
+Rollsmary_Service.playlist
+RollsMary.Settlement
+RollsMary.Share
+RollsMary.Share.IM
+RollsMary.Share.WebAPI
+RollsMary.SignalR
+RollsMary.SignalR_PitPad
+RollsMary.sln
+RollsMary.Sms
+RollsMary.SMS
+RollsMary.Store
+RollsMary_Sync.Db
+RollsMary.SysRetryProcess
+RollsMary.TeleBet
+RollsMary.Tests
+RollsMary.VIP
+RollsMary.Wcf
+RollsMary-wcf-Jenkins.sln
+RollsMary.Web
+RollsMary.WebAPI
+RollsMary.WebAPI.BNU
+RollsMary.WebAPI.BTM
+RollsMary.WebAPI.CER
+RollsMary.WebAPI.CISCO
+RollsMary.WebAPI.CRM
+RollsMary.WebAPI.CRMDB
+RollsMary.WebAPI.EMI
+RollsMary.WebAPI.Finance
+RollsMary.WebAPI.IPAD
+RollsMary.WebAPI.LIMO
+Rollsmary.WebAPI.Lyncson
+RollsMary.WebAPI.OP
+RollsMary.WebAPI.OpAPI
+RollsMary.WebApi.OpAPIPage
+RollsMary.WebAPI.OpCentralBid
+RollsMary.WebAPI.OPDB
+RollsMary.WebAPI.OpWS
+Rollsmary_WebAPI.playlist
+RollsMary.WebAPI.POKER
+RollsMary.WebAPI.RoliPad
+Rollsmary.WebAPI.Route
+RollsMary.WebAPI.SC
+RollsMary.WebAPI.SCM
+RollsMary.WebAPI.SMS
+RollsMary.WebAPI.SUN
+RollsMary.WebAPI.SUNKitchen
+RollsMary.WebAPI.TG
+RollsMary.WebAPI.UE
+RollsMary.WebAPI.UO
+RollsMary.WebAPI.YEALINK
+SpecialList.playlist
+SPTest
+SupportTools
+SwaggerWcf
+TestEntrustCardPrinterWPF
+TimeoutList.playlist
+TimeOut_RollsMary.playlist
+TimeOut_WebApi.playlist
+ToolsBox
+ToolsBox.SMS
+Tools.MouseKeyHook
+Tools.UpdateRollsClient
+Tools.XDMessaging
+TrimFile
+Util
+WpfControls.CS
+
+## csproj 统计
+count: 135
+
+## 按前缀分组的项目
+     28 RollsMary.WebAPI
+      3 RollsMary.Share
+      1 XDMessaging.
+      1 WpfControls.
+      1 UpdateRollsClient.
+      1 TrimFile.
+      1 ToolsBox.SMS
+      1 ToolsBox.
+      1 SwaggerWcf.
+      1 SPTest.
+      1 RollsMary.WebApi
+      1 Rollsmary.WebAPI
+      1 RollsMary.Wcf
+      1 RollsMary.VIP
+      1 RollsMary.TeleBet
+      1 RollsMary.SysRetryProcess
+      1 RollsMary.Store
+      1 RollsMary.SMS
+      1 RollsMary.SignalR_PitPad
+      1 RollsMary.SignalR
+      1 RollsMary.Share - Copy
+      1 RollsMary.Settlement
+      1 RollsMary.Rolling
+      1 RollsMary.Report
+      1 RollsMary.Queue
+      1 RollsMary.Poker
+      1 RollsMary.Place
+      1 RollsMary.Others
+      1 RollsMary.Operate
+      1 RollsMary.Monitor
+      1 RollsMary.Models
+      1 RollsMary.Master
+      1 RollsMary.Marketing
+      1 RollsMary.Marker
+      1 RollsMary.Foreign
+      1 RollsMary.Expense
+      1 RollsMary.Enquiry
+      1 RollsMary.EMI
+      1 RollsMary.Data
+      1 RollsMary.CreditControl
+      1 RollsMary.Core
+      1 RollsMary.BPlay
+      1 RollsMary.Base
+      1 RollsMary.Agent
+      1 RollsMary.Accounting
+      1 RollexSupportTools.
+      1 QueryBuilder.
+      1 MouseKeyHook.
+      1 IM.WebAPI
+      1 ExportImage.
+      1 EntrustCardPrinter.
+      1 CRM.Wcf
+      1 CRM.Version
+      1 CRM.UnitTest
+      1 CRM.Share
+      1 CRM.Report
+      1 CRM.Other
+      1 CRM.Master
+      1 CRM.Marketing
+      1 CRM.Inventory
+      1 CRM.IM
+      1 CRM.Data
+      1 CRM.Booking
+      1 CRM.Agent
+      1 Acs.Gz
+      1 AcsFabric.Data
+
+## 全部 csproj 路径
+./RollsMary/AcsFabric.Data/AcsFabric.Data.csproj
+./RollsMary/Acs.Gz.ServiceModel/Acs.Gz.ServiceModel.csproj
+./RollsMary/CRM.Agent/CRM.Agent.csproj
+./RollsMary/CRM.Booking/CRM.Booking.csproj
+./RollsMary/CRM.Data/CRM.Data.csproj
+./RollsMary/CRM.IM/CRM.IM.csproj
+./RollsMary/CRM.Inventory/CRM.Inventory.csproj
+./RollsMary/CRM.Marketing/CRM.Marketing.csproj
+./RollsMary/CRM.Master/CRM.Master.csproj
+./RollsMary/CRM.Other/CRM.Other.csproj
+./RollsMary/CRM.Report/CRM.Report.csproj
+./RollsMary/CRM.Share/CRM.Share.csproj
+./RollsMary/CRM.UnitTest/CRM.UnitTest.csproj
+./RollsMary/CRM.Version/CRM.Version.csproj
+./RollsMary/CRM.Wcf/CRM.Wcf.csproj
+./RollsMary/EntrustCardPrinter/EntrustCardPrinter.csproj
+./RollsMary/ExportImage/ExportImage.csproj
+./RollsMary/FaceProcess/FaceProcess.Sample.WPF/FaceProcess.Sample.WPF.csproj
+./RollsMary/FaceProcess/FaceProcess.Share/FaceProcess.Share.csproj
+./RollsMary/FaceProcess/FaceProcess.Utils/FaceProcess.Utils.csproj
+./RollsMary/FaceProcess/FaceProcess.WebAPI/FaceProcess.WebAPI.csproj
+./RollsMary/IM.WebAPI/IM.WebAPI.csproj
+./RollsMary/QueryBuilder/QueryBuilder.csproj
+./RollsMary/RollsMary.Accounting/RollsMary.Accounting.csproj
+./RollsMary/RollsMary.Agent/RollsMary.Agent.csproj
+./RollsMary/RollsMary.Base/RollsMary.Base.csproj
+./RollsMary/RollsMary.BPlay/RollsMary.BPlay.csproj
+./RollsMary/RollsMary.Core/RollsMary.Core.csproj
+./RollsMary/RollsMary.CreditControl/RollsMary.CreditControl.csproj
+./RollsMary/RollsMary.Data/RollsMary.Data.csproj
+./RollsMary/RollsMary.EMI/RollsMary.EMI.csproj
+./RollsMary/RollsMary.Enquiry/RollsMary.Enquiry.csproj
+./RollsMary/RollsMary.Expense/RollsMary.Expense.csproj
+./RollsMary/RollsMary.Foreign/RollsMary.Foreign.csproj
+./RollsMary/RollsMary.Marker/RollsMary.Marker.csproj
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj
+./RollsMary/RollsMary.Master/RollsMary.Master.csproj
+./RollsMary/RollsMary.Models/RollsMary.Models.csproj
+./RollsMary/RollsMary.Monitor/RollsMary.Monitor.csproj
+./RollsMary/RollsMary.Operate/RollsMary.Operate.csproj
+./RollsMary/RollsMary.Others/RollsMary.Others.csproj
+./RollsMary/RollsMary.Place/RollsMary.Place.csproj
+./RollsMary/RollsMary.Poker/RollsMary.Poker.csproj
+./RollsMary/RollsMary.Queue/RollsMary.Queue.csproj
+./RollsMary/RollsMary.Report/RollsMary.Report.csproj
+./RollsMary/RollsMary.Rolling/RollsMary.Rolling.csproj
+./RollsMary/RollsMary.Settlement/RollsMary.Settlement.csproj
+./RollsMary/RollsMary.Share.IM/RollsMary.Share.IM.csproj
+./RollsMary/RollsMary.Share/RollsMary.Share - Copy.csproj
+./RollsMary/RollsMary.Share/RollsMary.Share.csproj
+./RollsMary/RollsMary.Share.WebAPI/RollsMary.Share.WebAPI.csproj
+./RollsMary/RollsMary.SignalR_PitPad/RollsMary.SignalR_PitPad.csproj
+./RollsMary/RollsMary.SignalR/RollsMary.SignalR.csproj
+./RollsMary/RollsMary.SMS/RollsMary.SMS.csproj
+./RollsMary/RollsMary.Store/RollsMary.Store.csproj
+./RollsMary/RollsMary.SysRetryProcess/RollsMary.SysRetryProcess.csproj
+./RollsMary/RollsMary.TeleBet/RollsMary.TeleBet.csproj
+./RollsMary/RollsMary.Tests/CRM.DataTests/CRM.Data.Tests.csproj
+./RollsMary/RollsMary.Tests/CRM.FlowTests/CRM.FlowTests.csproj
+./RollsMary/RollsMary.Tests/Old_RollsMary.WebAPI.Test/RollsMary.WebAPI.Test.csproj
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/RollsMary.Data.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/RollsMary.FlowTests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/RollsMary.WebAPI.BNU.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/RollsMary.WebAPI.BTM.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/RollsMary.WebAPI.CER.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/RollsMary.WebAPI.CISCO.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/RollsMary.WebAPI.CRMDB.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/RollsMary.WebAPI.CRM.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/RollsMary.WebAPI.EMI.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/RollsMary.WebAPI.LIMO.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/RollsMary.WebAPI.Lyncson.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/RollsMary.WebAPI.OPAPI.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/RollsMary.WebAPI.OPDB.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/RollsMary.WebAPI.OP.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/RollsMary.WebAPI.POKER.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/RollsMary.WebAPI.RoliPad.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/RollsMary.WebAPI.Route.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/RollsMary.WebAPI.SCM.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/RollsMary.WebAPI.SC.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SMS.Tests/RollsMary.WebAPI.SMS.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/RollsMary.WebAPI.SUNKitchen.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/RollsMary.WebAPI.SUN.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/RollsMary.WebAPI.TG.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/RollsMary.WebAPI.UE.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/RollsMary.WebAPI.UO.Tests.csproj
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/RollsMary.WebAPI.YEALINK.Tests.csproj
+./RollsMary/RollsMary.Tests/Tools/Tools.SearchMissingUnitTest/MissingUnitTestCases.csproj
+./RollsMary/RollsMary.Tests/Utils/RollsMary.AssertGroup/Nunit-GroupAssert.csproj
+./RollsMary/RollsMary.Tests/Utils/RollsMary.UnitTest/RollsMary.UnitTest.csproj
+./RollsMary/RollsMary.VIP/RollsMary.VIP.csproj
+./RollsMary/RollsMary.Wcf/RollsMary.Wcf.csproj
+./RollsMary/RollsMary.WebAPI.BNU/RollsMary.WebAPI.BNU.csproj
+./RollsMary/RollsMary.WebAPI.BTM/RollsMary.WebAPI.BTM.csproj
+./RollsMary/RollsMary.WebAPI.CER/RollsMary.WebAPI.CER.csproj
+./RollsMary/RollsMary.WebAPI.CISCO/RollsMary.WebAPI.CISCO.csproj
+./RollsMary/RollsMary.WebAPI.CRMDB/RollsMary.WebAPI.CRMDB.csproj
+./RollsMary/RollsMary.WebAPI.CRM/RollsMary.WebAPI.CRM.csproj
+./RollsMary/RollsMary.WebAPI.EMI/RollsMary.WebAPI.EMI.csproj
+./RollsMary/RollsMary.WebAPI.Finance/RollsMary.WebAPI.Finance.csproj
+./RollsMary/RollsMary.WebAPI.IPAD/RollsMary.WebAPI.IPAD.csproj
+./RollsMary/RollsMary.WebAPI.LIMO/RollsMary.WebAPI.LIMO.csproj
+./RollsMary/Rollsmary.WebAPI.Lyncson/RollsMary.WebAPI.Lyncson.csproj
+./RollsMary/RollsMary.WebApi.OpAPIPage/RollsMary.WebApi.OpAPIPage.csproj
+./RollsMary/RollsMary.WebAPI.OpAPI/RollsMary.WebAPI.OpAPI.csproj
+./RollsMary/RollsMary.WebAPI.OpCentralBid/RollsMary.WebAPI.OpCentralBid.csproj
+./RollsMary/RollsMary.WebAPI.OPDB/RollsMary.WebAPI.OPDB.csproj
+./RollsMary/RollsMary.WebAPI.OP/RollsMary.WebAPI.OP.csproj
+./RollsMary/RollsMary.WebAPI.OpWS/RollsMary.WebAPI.OpWS.csproj
+./RollsMary/RollsMary.WebAPI.POKER/RollsMary.WebAPI.POKER.csproj
+./RollsMary/RollsMary.WebAPI.RoliPad/RollsMary.WebAPI.RoliPad.csproj
+./RollsMary/RollsMary.WebAPI/RollsMary.WebAPI.SC/RollsMary.WebAPI.SC.csproj
+./RollsMary/Rollsmary.WebAPI.Route/Rollsmary.WebAPI.Route.csproj
+./RollsMary/RollsMary.WebAPI.SCM/RollsMary.WebAPI.SCM.csproj
+./RollsMary/RollsMary.WebAPI.SC/RollsMary.WebAPI.SC.csproj
+./RollsMary/RollsMary.WebAPI.SMS/RollsMary.WebAPI.SMS.csproj
+./RollsMary/RollsMary.WebAPI.SUNKitchen/RollsMary.WebAPI.SUNKitchen.csproj
+./RollsMary/RollsMary.WebAPI.SUN/RollsMary.WebAPI.SUN - Copy.csproj
+./RollsMary/RollsMary.WebAPI.SUN/RollsMary.WebAPI.SUN.csproj
+./RollsMary/RollsMary.WebAPI.TG/RollsMary.WebAPI.TG.csproj
+./RollsMary/RollsMary.WebAPI.UE/RollsMary.WebAPI.UE.csproj
+./RollsMary/RollsMary.WebAPI.UO/RollsMary.WebAPI.UO.csproj
+./RollsMary/RollsMary.WebAPI.YEALINK/RollsMary.WebAPI.YEALINK.csproj
+./RollsMary/RollsMary.Web/RollsMary.Web/RollsMary.Web.csproj
+./RollsMary/SPTest/SPTest.csproj
+./RollsMary/SupportTools/RollexSupportTools.csproj
+./RollsMary/SwaggerWcf/SwaggerWcf.csproj
+./RollsMary/TestEntrustCardPrinterWPF/TestEntrustCardPrinterWPF/TestEntrustCardPrinterWPF.csproj
+./RollsMary/ToolsBox.SMS/SMSEngine/SMSEngine.csproj
+./RollsMary/ToolsBox.SMS/ToolsBox.SMS.csproj
+./RollsMary/ToolsBox/ToolsBox.csproj
+./RollsMary/Tools.MouseKeyHook/MouseKeyHook.csproj
+./RollsMary/Tools.UpdateRollsClient/UpdateRollsClient.csproj
+./RollsMary/Tools.XDMessaging/XDMessaging.csproj
+./RollsMary/TrimFile/TrimFile.csproj
+./RollsMary/WpfControls.CS/WpfControls.csproj
+
+## 数据库相关目录
+./CrmDB
+./RollsmaryDB
+./DB-Source Control
+./DB-Source Control/CrmDB
+./DB-Source Control/RollsMary_Rollsmary_ArchiveDB
+./DB-Source Control/RollsmaryDB
+./DB-Source Control/RollsMary_OperateDB
+./DB-Source Control/RollsMary_OperateDB/Database Triggers
+./DB-Source Control/SunERPDB
+./RollsMary/RollsMary.WebAPI.SMS/DataContext
+./RollsMary/RollsMary.WebAPI.BNU/DataContext
+./RollsMary/RollsMary.Queue/DataContext
+./RollsMary/Rollex.Db
+./RollsMary/Rollex.Db/dbo
+./RollsMary/Rollex.Db/zData
+./RollsMary/Rollex.Db/Database Triggers
+./RollsMary/Rollsmary.WebAPI.Lyncson/DataContext
+./RollsMary/CRM.Wcf/App_Data
+./RollsMary/RollsMary.SysRetryProcess/DataContext
+./RollsMary/RollsMary.WebAPI.TG/DataContext
+./RollsMary/RollsMary.WebAPI.CRMDB
+./RollsMary/RollsMary.WebAPI.CRMDB/DataContext
+./RollsMary/IM.WebAPI/DataContext
+./RollsMary/ExportImage/DataContext
+./RollsMary/RollsMary.WebAPI.SUNKitchen/DataContext
+./RollsMary/RollsMary.WebAPI.OPDB
+./RollsMary/RollsMary.WebAPI.RoliPad/DataContext
+./RollsMary/RollsMary.Data
+./RollsMary/RollsMary.Data/DataContext
+./RollsMary/RollsMary.Data/zUpdateSQL
+./RollsMary/RollsMary.WebAPI.YEALINK/DataContext
+./RollsMary/RollsMary.Wcf/App_Data
+./RollsMary/Doc/table_db
+./RollsMary/RollsMary.WebAPI.SC/DataContext
+./RollsMary/RollsMary.WebAPI.LIMO/DataContext
+./RollsMary/Rollsmary.WebAPI.Route/DataContext
+./RollsMary/SupportTools/App_Data
+./RollsMary/AcsFabric.Data
+./RollsMary/CRM.Db
+./RollsMary/CRM.Db/dbo
+./RollsMary/CRM.Db/dba
+./RollsMary/CRM.Db/Database Triggers
+./RollsMary/RollsMary_Operate.Db
+./RollsMary/RollsMary_Operate.Db/dbo
+./RollsMary/RollsMary_Operate.Db/Database Triggers
+./RollsMary/RollexAcct.Db
+./RollsMary/RollexAcct.Db/dbo
+./RollsMary/RollexAcct.Db/Database Triggers
+./RollsMary/RollsMary.WebAPI.Finance/DataContext
+./RollsMary/RollsMary.WebAPI.CER/DataContext
+./RollsMary/RollsMary_Sync.Db
+./RollsMary/RollsMary_Sync.Db/dbo
+./RollsMary/TrimFile/DataContext
+./RollsMary/RollsMary.WebAPI.SCM/DataContext
+./RollsMary/Libs/Microsoft.Data.Services
+./RollsMary/Libs/Microsoft.Data.OData
+./RollsMary/Libs/Microsoft.Data.Services.Client
+./RollsMary/Libs/Microsoft.Data.Edm
+./RollsMary/CRM.Data
+./RollsMary/CRM.Data/DataContext
+./RollsMary/RollsMary.SignalR/DataContext
+./RollsMary/RollsMary.Tests/RollsMary.DataTests
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests
+./RollsMary/RollsMary.Tests/CRM.DataTests
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests
+./RollsMary/CRM.Version/Database
+./RollsMary/RollsMary.WebAPI.EMI/DataContext
+./RollsMary/RollsMary.WebAPI.POKER/DataContext
+./RollsMary/RollsMary.WebAPI.BTM/DataContext
+./RollsMary/RollsMary.WebAPI.UE/DataContext
+./RollsMary/RollsMary.SignalR_PitPad/DataContext
+./RollsMary/RollsMary.WebAPI.CISCO/DataContext
+./RollsMary/RollsMary.WebAPI.SUN/DataContext
+./rollsmary/RollsMary.Data
+
+## WebAPI / WCF / WPF 线索
+RollsMary/CRM.Wcf
+RollsMary/Doc/SignalR
+RollsMary/FaceProcess/FaceProcess.WebAPI
+RollsMary/IM.WebAPI
+RollsMary/IM.WebAPI/WebServices
+RollsMary/Libs/Microsoft.AspNet.WebPages
+RollsMary/Libs/Microsoft.SignalR
+RollsMary/RollsMary.Share.WebAPI
+RollsMary/RollsMary.SignalR
+RollsMary/RollsMary.SignalR_PitPad
+RollsMary/RollsMary.Tests/Old_RollsMary.WebAPI.Test
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SMS.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests
+RollsMary/RollsMary.Wcf
+RollsMary/RollsMary.Web
+RollsMary/RollsMary.WebAPI
+RollsMary/RollsMary.WebAPI.BNU
+RollsMary/RollsMary.WebAPI.BTM
+RollsMary/RollsMary.WebAPI.CER
+RollsMary/RollsMary.WebAPI.CISCO
+RollsMary/RollsMary.WebAPI.CRM
+RollsMary/RollsMary.WebAPI.CRMDB
+RollsMary/RollsMary.WebAPI.EMI
+RollsMary/RollsMary.WebAPI.Finance
+RollsMary/RollsMary.WebAPI.IPAD
+RollsMary/RollsMary.WebAPI.LIMO
+RollsMary/Rollsmary.WebAPI.Lyncson
+RollsMary/RollsMary.WebAPI.OP
+RollsMary/RollsMary.WebAPI.OpAPI
+RollsMary/RollsMary.WebApi.OpAPIPage
+RollsMary/RollsMary.WebAPI.OpCentralBid
+RollsMary/RollsMary.WebAPI.OpCentralBid/WebServices
+RollsMary/RollsMary.WebAPI.OPDB
+RollsMary/RollsMary.WebAPI.OPDB/WebServices
+RollsMary/RollsMary.WebAPI.OP/WebServices
+RollsMary/RollsMary.WebAPI.OpWS
+RollsMary/RollsMary.WebAPI.OpWS/WebServices
+RollsMary/RollsMary.WebAPI.POKER
+RollsMary/RollsMary.WebAPI.RoliPad
+RollsMary/RollsMary.WebAPI/RollsMary.WebAPI.SC
+RollsMary/Rollsmary.WebAPI.Route
+RollsMary/RollsMary.WebAPI.SC
+RollsMary/RollsMary.WebAPI.SCM
+RollsMary/RollsMary.WebAPI.SMS
+RollsMary/RollsMary.WebAPI.SUN
+RollsMary/RollsMary.WebAPI.SUNKitchen
+RollsMary/RollsMary.WebAPI.TG
+RollsMary/RollsMary.WebAPI.UE
+RollsMary/RollsMary.WebAPI.UO
+RollsMary/RollsMary.WebAPI.YEALINK
+RollsMary/RollsMary.Web/RollsMary.Web
+RollsMary/RollsMary.Web/Rollsmary.Web.KPI
+RollsMary/RollsMary.Web/RollsMary.Web.SCService
+RollsMary/SwaggerWcf
+
+## 配置文件样本
+RollsMary/RollsMary.WebAPI.SMS/Web.config
+RollsMary/QueryBuilder/Web.config
+RollsMary/RollsMary.Poker/App.config
+RollsMary/RollsMary.WebAPI.BNU/Web.config
+RollsMary/RollsMary.WebAPI.CRM/Web.config
+RollsMary/RollsMary.Queue/App.config
+RollsMary/RollsMary.WebApi.OpAPIPage/App.config
+RollsMary/RollsMary.Marker/App.config
+RollsMary/Rollsmary.WebAPI.Lyncson/Web.config
+RollsMary/SPTest/App.config
+RollsMary/CRM.Wcf/Web.config
+RollsMary/RollsMary.WebAPI.OpWS/Web.config
+RollsMary/RollsMary.BPlay/App.config
+RollsMary/RollsMary.SysRetryProcess/App.config
+RollsMary/RollsMary.WebAPI.TG/Web.config
+RollsMary/RollsMary.WebAPI.CRMDB/Web.config
+RollsMary/IM.WebAPI/Web.config
+RollsMary/FaceProcess/FaceProcess.WebAPI/Web.config
+RollsMary/FaceProcess/FaceProcess.Sample.WPF/App.config
+RollsMary/RollsMary.WebAPI.OP/Web.config
+RollsMary/ExportImage/App.config
+RollsMary/RollsMary.WebAPI.SUNKitchen/Web.config
+RollsMary/RollsMary.WebAPI.OPDB/Web.config
+RollsMary/RollsMary.Store/App.config
+RollsMary/RollsMary.Agent/App.config
+RollsMary/RollsMary.Settlement/App.config
+RollsMary/RollsMary.WebAPI.RoliPad/Web.config
+RollsMary/RollsMary.WebAPI.YEALINK/Web.config
+RollsMary/RollsMary.Wcf/Web.config
+RollsMary/RollsMary.WebAPI.SC/Web.config
+RollsMary/RollsMary.WebAPI.LIMO/Web.config
+RollsMary/Rollsmary.WebAPI.Route/Web.config
+RollsMary/RollsMary.Enquiry/App.config
+RollsMary/RollsMary.WebAPI.UO/Web.config
+RollsMary/TestEntrustCardPrinterWPF/TestEntrustCardPrinterWPF/App.config
+RollsMary/RollsMary.Foreign/App.config
+RollsMary/SupportTools/Web.config
+RollsMary/SupportTools/Views/Web.config
+RollsMary/RollsMary.SMS/App.config
+RollsMary/RollsMary.Accounting/App.config

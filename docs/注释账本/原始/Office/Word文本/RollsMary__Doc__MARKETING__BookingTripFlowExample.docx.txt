@@ -1,0 +1,336 @@
+               
+酒店預定行程流程
+Example
+市場部
+->
+行程管理
+ 
+市場部的
+Agent: 
+AA010907,
+ 
+增加行程
+日期
+2017/12/
+5~ 
+2017/12/
+10
+組別在澳門
+CRM 
+酒店預定
+AA010907,
+ 
+入住
+& 
+退房日期要在行程的範圍內
+地區在澳門
+查看相關的
+ eApiLog
+,
+要有記錄
+.
+ 
+DECLARE
+ @sRefNo 
+NVARCHAR
+(
+200
+)
+ 
+=
+ 
+'H0010009-001'
+,
+--
+預定
+編號
+@sReqAgentCodeIn 
+varchar
+(
+14
+)
+ 
+=
+ 
+''
+,
+@sRid 
+bigint
+;
+SELECT
+ 
+'CRM_eBooking'
+,*
+  
+FROM
+ CRM
+.
+dbo
+.
+eBooking 
+where
+ wRefNo 
+=
+ @sRefNo  
+order
+ 
+by
+ wUpdDt 
+desc
+SELECT
+  @sReqAgentCodeIn 
+=
+ wReqAgentCodeIn
+,
+@sRid 
+=
+ RowID 
+FROM
+ CRM
+.
+dbo
+.
+eBooking 
+where
+ wRefNo 
+=
+ @sRefNo
+SELECT
+ RollsMary
+.
+dbo
+.
+fnIsMDAgent
+(
+@sReqAgentCodeIn
+)
+ 
+AS
+ 
+N'
+市場部
+Agent(1/0)'
+,
+N'
+市場部
+Agent=1
+才會寫入
+Trip'
+ 
+AS
+ wRemark
+SELECT
+ 
+'eApiLog'
+,*
+  
+FROM
+ RollsMary_Sync
+.
+dbo
+.
+eApiLog 
+where
+ wApiName 
+=
+ 
+'CRM_TO_MARY_AGENT_ACTIVITE'
+ 
+AND
+ wReferRID 
+=
+ @sRid
+3.
+運行
+Queue
+運行后
+, 
+會寫有
+eApiLog  &  eTripDtl
+DECLARE
+ @sRefNo 
+NVARCHAR
+(
+200
+)
+ 
+=
+ 
+'H0010009-001'
+,
+--
+預計編號
+@sReqAgentCodeIn 
+varchar
+(
+14
+)
+ 
+=
+ 
+''
+,
+@sRid 
+bigint
+;
+SELECT
+ 
+'CRM_eBooking'
+,*
+  
+FROM
+ CRM
+.
+dbo
+.
+eBooking 
+where
+ wRefNo 
+=
+ @sRefNo  
+order
+ 
+by
+ wUpdDt 
+desc
+SELECT
+  @sReqAgentCodeIn 
+=
+ wReqAgentCodeIn
+,
+@sRid 
+=
+ RowID 
+FROM
+ CRM
+.
+dbo
+.
+eBooking 
+where
+ wRefNo 
+=
+ @sRefNo
+SELECT
+ RollsMary
+.
+dbo
+.
+fnIsMDAgent
+(
+@sReqAgentCodeIn
+)
+ 
+AS
+ 
+N'
+市場部
+Agent(1/0)'
+,
+N'
+市場部
+Agent=1
+才會寫入
+Trip'
+ 
+AS
+ wRemark
+SELECT
+ 
+'eApiLog'
+,*
+  
+FROM
+ RollsMary_Sync
+.
+dbo
+.
+eApiLog 
+where
+ wApiName 
+=
+ 
+'CRM_TO_MARY_AGENT_ACTIVITE'
+ 
+AND
+ wReferRID 
+=
+ @sRid
+SELECT
+ 
+'eAPILogDone'
+,*
+  
+FROM
+  RollsMary_Sync
+.
+dbo
+.
+eAPILogDone 
+where
+ wApiName 
+=
+ 
+'CRM_TO_MARY_AGENT_ACTIVITE'
+ 
+AND
+ wReferRID 
+=
+ @sRid
+SELECT
+ 
+'eAgentActivities'
+,*
+  
+FROM
+ RollsMary
+.
+dbo
+.
+eAgentActivities 
+WHERE
+  wTableName 
+=
+ 
+'eBooking'
+  
+AND
+ wTableRid 
+=
+ @sRid
+SELECT
+ 
+'eTripDtl'
+,*
+  
+from
+ RollsMary
+.
+dbo
+.
+eTripDtl 
+WHERE
+ wTableName 
+=
+ 
+'eBooking'
+ 
+AND
+  wTableRid 
+=
+ @sRid
+查看登入員工
+,
+要有跟進
+Agent 
+AA010907 
+某個部門組別要有登入員工
+上面設置的部門組別
+, 
+Agent 
+AA010907
+入員工的部門組別
+5.
+查詢
+Trip
+客戶旅程

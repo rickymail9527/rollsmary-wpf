@@ -1,0 +1,19 @@
+OP#24006
+ 
+SCM客人轉換坐位後, 要把桌號/座位資料同步至Rollsmary YTA單上來發訊息
+Branch:
+Master
+1.deployed相關的sp，看Related SP
+2.需要deploy RollsMary.WebAPI.OPDB 的API
+3.需要deploy WebAPI.SCM API,call op_telebet_monitoring_sms的參數需要加上seatID的參數
+如下圖
+4.需要deploy RollsMary.Queue，然後重新啟動
+5.測試的時候要check Result是否正確看RollsMary_Sync.dbo.eAPILog 和 RollsMary_Operate.dbo.eOperateTranDtl的數據
+SELECT eot.wRefNo,eotd.wSeqNo,eotd.wTableName,eotd.wSeatID
+FROM RollsMary_Operate.dbo.eOperateTranDtl eotd WITH(NOLOCK)
+INNER JOIN RollsMary_Operate.dbo.eOperateTran eot WITH(NOLOCK) ON eot.RowID = eotd.wOperateTranRID AND eot.wLastSeqNo = eotd.wSeqNo
+WHERE eot.wRefNo = 'YTA100179'
+SELECT TOP 10 wPostData,*
+FROM RollsMary_Sync.dbo.eAPILog
+WHERE wApiName = 'OpTeleBetMonitoringSMSToOpsMan'
+ORDER BY wCurDateTime DESC

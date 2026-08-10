@@ -1,0 +1,104 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/View/CustWinLossTableStaffLstView.xaml.cs:5:    /// 枱號跟單員工管理.
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/EditRouteMachineBettingDtlViewModel.cs:54:                    //新db:http://192.150.65.27/?admissionId=232123&actionCd=ny23
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/EditRouteMachineBettingDtlViewModel.cs:57:                    //舊db:http://192.150.65.27/?sessionId=232123&actionCd=ny23
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/CustWinLossTableStaffLstViewModel.cs:18:    /// 枱號跟單員工管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceNotifyApprovalViewModel.cs:170:            Check_ActionCodeProcess("APPROVEDATA", new ModelBase() {//APPROVE衝突了，換一個wActionType
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/FinanceAppsCageViewModel.cs:178:            //顯示公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/TableTranLstViewModel.cs:495:                    //重新加载该公司的貴賓枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/TableTranViewModel.cs:187:            //顯示公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceManagementViewModel.cs:1596:                //如果有綁定營運, 設為營運類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceManagementViewModel.cs:1658:                CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "PLACE" });//這裡的bRefNo當pOperateType用
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/OperatingApprovalViewModel.cs:111:            Check_ActionCodeProcess("APPROVEDATA", new ModelBase() {//APPROVE衝突了，換一個wActionType
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/OperatingApprovalViewModel.cs:162:                                                                                                                      // Send SMS for 確認開場, 確認加彩, 確認離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/OperatingApprovalViewModel.cs:183:                    //wSeqNo還沒設置    pData.wSeqNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:723:            //    //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:768:                    //    //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:812:                        //    //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:942:                //20171106 新數/加彩 trigger auto refresh
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:1355:                //如果有綁定營運, 設為營運類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:1499:                //改公司一定會改currcode, 就算係一樣, 所以用下面果個LoadData();
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceViewModel.cs:1538:                CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "PLACE" });//這裡的bRefNo當pOperateType用
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceShiftCutViewModel.cs:127:                    //戶口， 狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:240:            //OP#24352, 現場客不需要選擇得到, 只有電投使用, 但有DISPLAY 需要
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:369:                    case "R": //贖
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:373:                    case "D": //存
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:377:                    case "T": //袋
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:381:                    case "K": //取現
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:385:                    case "TIP": //小費
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceRemarkViewModel.cs:489:        /// Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceV2ViewModel.cs:1616:                //如果有綁定營運, 設為營運類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceV2ViewModel.cs:1678:                CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "PLACE" });//這裡的bRefNo當pOperateType用
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceV2ViewModel.cs:1838:                                            string.Empty, //LoginInfo.wLocation, //因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空 20180129 R#43114  匯出報表時沒有顯示人民幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceV2ViewModel.cs:1839:                                            string.Empty, //LoginInfo.wCompLocationGrp,//因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空  20180129 R#43114  匯出報表時沒有顯示人民幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/MDContactNotesViewModel.cs:21:    /// MD駐場接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/MDContactNotesViewModel.cs:342:                        FatorLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_VISFATOR").ToList());//到訪因素
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/MDContactNotesViewModel.cs:343:                        TranFollowLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList());//轉介原跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/MDContactNotesViewModel.cs:344:                        SerCounterLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_SERCOUNTER").ToList());//服務接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/MDContactNotesViewModel.cs:345:                        IdentityLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_IDENTITY").ToList());//本場接觸戶口身份
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/MDContactNotesViewModel.cs:346:                        SwitchedCommLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_SWITCHEDCOMM").ToList());//已交換通訊
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:454:                //Save到mSysTable
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:476:                //Save到mSysTable
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:500:                    __ignoreList.Add("wImage");//因為wImage這個屬性是一直new的，又不需要保存到數據庫，所以忽略
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:566:                        //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:585:                            //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:704:                                //20171212 Task #41018 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:713:                                    if (_seatID == 4) {//Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:718:                            //這裡加上判斷wDisplayID為0的原因是因為要獲取座位的坐標，所以在load完的時候就給wDisplayID賦值過了
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:741:                                //20171212 Task #41018 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:750:                                    if (_tableSeatID == 4) {//Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:784:                    //取得Line設置
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:833:        //取得Line的設置
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:996:                // Dictionary<long, string> _recordStateOnIgnoreDataList = FloorPlanDataList.GetChangeOnIgnore(IgnoreList).ToDictionary(s => s.RowID, v => v.RecordState);//Task #28321,如果新增多過1張賭枱時, 平面圖會不能夠save
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:1006:                    //如果桌子沒拖動,不插入
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:1031:                        //座位拖動了才加入
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:1090:            //保存設置的Line
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceFloorPlanViewModel.cs:1127:                //如果有綁定營運, 設為營運類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/RemarkDataModel.cs:7:        //Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/RemarkDataModel.cs:13:        //Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:381:                        //    //大堂
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:386:                        //    //其他
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:394:                            //大堂
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:397:                            //其他
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:767:                //__seatNumberList.Add(new Option() { Key = "4", Title = "4" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:772:                __seatNumberList.Add(new Option() { Key = "9", Title = "9" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:974:            //OP#24350, 海外現場路紙機加on/off flag
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:975:            //客人離場，並且投注方法是 (空白)/現場/現場（路址機）才Check
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:976:            // no 電投 now - 2020-11-09
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1490:                    // remove duplicate (營運) / # / * (previous 私營sign)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1595:                if (__IsEnableSCMv3 == "Y") {//R#56132, OP#25532，[UI]如果SCMv3 flag on了，要改成手動輸入入場編號，不自動生成
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1596:                    //if ((CustWinLossData.RowID <= 0 && __telebetCompSetResult != null) || (CustWinLossData.RowID > 0 && !string.IsNullOrEmpty(CustWinLossData.wZoneCD))) {//SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1601:                    //SUNERP.dbo.TelebetCompSet有ZoneCd才需要獲取入場編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1788:                //C=加彩  G=加彩跟進  P=加彩巨額  F=跟進    Y=巨額
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1806:                            CustWinLossData.wPotentialSMS = 'P';   //前加彩 轉 巨額
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1808:                            CustWinLossData.wPotentialSMS = 'Y';  //直接 巨額
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:1997:                        //更正SMS 所以要已離場/ 不是本次加彩 有轉為isPotentialSMS/ 有更正內容 
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:2508:                //Task #35629 RollsMary auto refresh  改成save任何野都要refresh 20170821
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:2561:                //        _dataHeader.wCompName = "星際";
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:2592:                    //場面玩家行程SMS(R#43084,OP#15883)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:2599:                        _sms_GamblersModel.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP;//場面玩家行程SMS(R#43084,OP#15883)
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:2757:            // Task #38387 場面app修改ver3_場面管理->客人詳細 複製後,點擊需要重新load 20171018
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/ViewModel/PlaceCustDtlViewModel.cs:2790:            // Task #38387 場面app修改ver3_場面管理->客人詳細 複製後,點擊需要重新load 20171018
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:48:            //wSeatTextLeft和wSeatTextTop同時change的時候才RaiseProperty
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:64:			//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:227:        //wOrgSeatLeft是保存一開始加載的位置，只是用來判斷座位是否移動，沒有其他的座位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:239:        //wOrgSeatTop是保存一開始加載的位置，只是用來判斷座位是否移動，沒有其他的座位
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:252:                //Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:264:                //Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24     
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:276:        /// seat 上顯示的 agnet code 等 資料的左上角位置的 left
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:290:                        //在半徑為_wTextMovingWidth的圓內，中心為桌子的中心，即（wWidth/2,wHeight/2）
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:308:                //如果一開始座位上有客人的話，需要賦值給wOutSeatTextLeft,要不然在第一次Get的時候wSeatTextLeft為-1，會有一個跳變的過程
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:316:        /// seat 上顯示的 agnet code 等 資料的左上角位置的 left
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:329:                        //在半徑為_wTextMovingWidth的圓內，中心為桌子的中心，即（wWidth/2,wHeight/2）
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:346:                //如果一開始座位上有客人的話，需要賦值給wOutSeatTextTop,要不然在第一次Get的時候wSeatTextTop為-1，會有一個跳變的過程
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:641:        /// 升紅
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:650:        /// 股東自賭
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:659:        /// 客人特徵
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:668:        /// 客人喜好
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:677:        /// 備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:686:        /// 跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/CustItemModel.cs:695:        /// 賭場卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/Extend/GetOperateTranDtl_PLACEResult.cs:11:                // 開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/Extend/GetOperateTranDtl_PLACEResult.cs:16:                } //取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/Extend/GetOperateTranDtl_PLACEResult.cs:19:                } // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/Extend/GetOperateTranDtl_PLACEResult.cs:22:                } // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Place/Model/Extend/GetOperateTranDtl_PLACEResult.cs:25:                } else { // 停止

@@ -1,0 +1,17 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	戶口
+B1	由層級（舊）
+C1	特批至至層級（新）
+D1	級別延伸時間(月)
+E1	會籍延伸日期(月)
+F1	特批標示(必填)
+G1	備註(必填)
+A2	AA0109
+B2	A01
+C2	A02
+D2	1
+E2	3
+F2	內部條件
+G2	下水達標

@@ -1,0 +1,34 @@
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/utils/utils.js:86:        // 正负号处理
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/containers/kpi/Summary.js:37:        // radar 為圓形
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/containers/kpi/Summary.js:41:        // 比例 setting
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:35:            returnM_Code_Display = returnM.wAgentCode_Display;//戶口組
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:36:            returnM_CName = returnM.wAgentCName;//戶口名
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:37:            returnM_NickName = returnM.wAgentNickName;//(戶口別名)
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:39:            returnM_BossNickName = returnM.wAmount;//借貸額
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:40:            returnM_CurrCode = returnM.wCurrCode ? '(' + returnM.wCurrCode + ')' : '';//貨幣單位
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:41:            StandingAmt = returnM.wOutStandingAmt;//餘額
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:42:            DateTime = returnM.wCheckOutDateTime;// 借貸日期
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:43:            ReturnDateTime = returnM.wLatestReturnDateTime;// 最後回數日期
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/returnM/returnMent.js:45:            StatusLang = returnM.wStatus === 'O' ? 'unfinished' : 'finished';//狀態 （未完成 && 已完成）
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:34:      Code_Display = develop.wAgentCode_Display;//戶口組
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:35:      CName = develop.wAgentCName;//戶口名
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:36:      NickName = develop.wAgentNickName;//(戶口別名)
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:37:      BossCName = develop.wMDBossCName;//boss名字
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:38:      BossNickName = develop.wMDBossNickName;//boss 別名
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:39:      AccountType = develop.wAccountType;//層級
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:40:      StayArea = develop.wStayArea;//常駐地區
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:41:      Language = develop.wLanguage;//語言
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:42:      FollowTeam = develop.wFollowTeam;//跟進組別
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:43:      FollowMember = develop.wFollowMember;//跟進成員
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:44:      PeriodInDays = develop.wActivePeriodInDays;//活躍週期
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:45:      CompCName = develop.wLatestCompCName;//場館
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/develop/developEnt.js:46:      InDateTime = develop.wLatestInDateTime;//最後入場時間
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/kpi/radarChart.js:50:                // radar 為圓形
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/src/components/kpi/radarChart.js:54:                // 比例 setting
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunTrip/IVR_Captcha.js:104:        //     {"你正在消費" + "HKD 5000"} <br />
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunTrip/IVR_Captcha.js:105:        //     {"確認無誤後, 請輸入交易密碼"}
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunFinance/Reset_FIVR_OTP.js:62:            ""//"AA組 9999 | 陳一一"
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunFinance/IVR_OTP.js:108:            ""//"AA組 9999 | 陳一一"
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunFinance/FIVR_OTP.js:50:            ""//"AA組 9999 | 陳一一"
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunFinance/IVR_Captcha.js:114:        //     {"你正在消費" + "HKD 5000"} <br />
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/src/components/SunFinance/IVR_Captcha.js:115:        //     {"確認無誤後, 請輸入交易認證密碼"}

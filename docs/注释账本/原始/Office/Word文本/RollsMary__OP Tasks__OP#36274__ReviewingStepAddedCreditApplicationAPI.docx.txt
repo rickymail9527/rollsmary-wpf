@@ -1,0 +1,362 @@
+API Update
+s
+API #
+3
+.
+0
+ 
+GetTotalCreditApplications
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+CreditApplication
+/V1/
+GetTotalCreditApplications
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long[login user id]
+creditType
+string[LONGTERM, TEMP]
+keywords
+string[keywords of agent code, agent c
+hinese
+ name, agent nick name or credit application
+’
+s ref no.]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” :
+ [
+{
+        "
+k
+ey": 
+[
+REVIEWING
+, 
+PENDING, APPROVED, REJECTED, CANCELLED]
+,
+        "
+total
+": 
+int
+}
+]
+}
+Example
+API #
+3
+.2
+ 
+GetCreditApplicationList
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+CreditApplication
+/V1/
+GetCreditApplicationList
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long[login user id]
+creditType
+string[LONGTERM, TEMP]
+recStatusKey
+string
+[
+REVIEWING
+, 
+PENDING, APPROVED, REJECTED, CANCELLED]
+keywords
+string[keywords of agent code, agent c
+hinese
+ name, agent nick name or credit application
+’
+s ref no.]
+page
+I
+nt
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : 
+[
+        {
+“rowID” : long,
+“creditTranRID” : long,
+“createdBy” : string,
+              
+“createdByName” : string,
+“recStatus” : char,
+“creditType” : string,
+“curDateTime” : DateTime,
+“agentCodeIn” : string,
+“agentCode_Display” : string,
+“agentCName” : string,
+“agentEName” : string,
+“agentNickName” : string,
+“agentAccountType” : string,
+              
+“agentAccountTypeLabel” : [
+{
+“title” : string,
+“fontColor” : string,
+“backgroundColor” : string
+}
+],
+“agentType” string,
+“agentTypeLabel” : [
+{
+“title” : string,
+“fontColor” : string,
+“backgroundColor” : string
+}
+],
+“currCode” : string,
+“appliedAmt” decimal
+,
+ 
+“appliedBy: long,
+ “appliedByName”: string,
+ “appliedDt”: DateTime
+     
+}
+  
+  ]
+}
+Example
+API #
+3.1 GetCreditApplication
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/Api
+CreditApplication/V1/
+GetCreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result” : { 
+  
+   
+“rowID” : long,
+ 
+     
+“canBe
+Reviewed
+” : “Y”/”N”
+     
+“canBeApproved”
+ : bool,
+     
+“canBeResubmitted” : “Y”/”N”
+  
+   
+“creditTranID” : long,
+ 
+“refNo” : string,
+“createdBy” : 
+long
+,
+“createdByName” : string,
+“agentCodeIn” : string,
+“agentCode_Display” : string,
+“agentCName” : string,
+“agentEName” : string,
+“agentNickName” : string,
+“recStatus” : string,
+“creditType” : string,
+    
+“creditTypeName” : string,
+“effectiveDate” : date,
+“creditExpiryDate” : date,
+“appliedAmt”: decimal,
+“currCode” : string,
+“appliedReason” : string,
+“examinedReason” : string,
+“examinedDt” : DateTime,
+“examinedBy” : long,
+“examinerName” : string,
+“curDateTime” : DateTime,
+“updDt” : DateTime,
+“updBy” : long,
+ “updByName” : string
+,
+ 
+“appliedBy: long,
+ “appliedByName”: string,
+ “appliedDt”
+:
+ DateTime
+}
+Example
+API #
+3
+.4
+ 
+ExamineCreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCreditApplication
+/V1
+/
+ExamineCreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedAmt
+decimal
+examinedReason
+string
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+Remark
+For appliedAmt, if it is not required to be updated, please pass the original value/null.
+New API
+s
+:
+API #
+3.
+3.2
+ 
+Set
+CreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiCreditApplication/V1
+/
+Set
+CreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+recStatus
+string[
+REVEWING,
+ 
+PENDING,
+ 
+APPROVED, REJECTED]
+c
+reditType
+string
+effectiveDate
+Date
+creditExpiryDate
+Date
+a
+ppliedAmt
+decimal
+c
+urrCode
+string
+appliedR
+eason
+string
+examinedReason
+string
+updBy
+long
+[login user id]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result” : { 
+  “rowID” : long
+}
+Example
+Remark
+Only for data update and recStatus from REVIEWING to PENDING only. For an examination, please use
+ the
+ 
+ExamineCreditApplication
+ 
+API.

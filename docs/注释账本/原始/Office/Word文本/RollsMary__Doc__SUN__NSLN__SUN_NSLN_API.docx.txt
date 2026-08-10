@@ -1,0 +1,613 @@
+Information Technology
+Suncity
+ Group Ltd.
+Information Technology
+Suncity
+ Group Ltd.
+     
+     
+SUNERP NonStandardLossNotice
+System API Reference
+SUNERP NonStandardLossNotice
+System API Reference
+Contents
+VERSION HISTORY
+2
+API REFERENCE
+3
+1.
+General
+3
+2.
+NonStandardLossNotice
+3
+VERSION HISTORY
+Version #
+Revision Date
+Author
+Reason
+1.0
+2019-
+11
+-
+15
+Edwin C.
+Initial design definition draft
+API REFERENCE
+General
+API #
+1.
+0
+ 
+GetOptionListBy
+Service
+ACS
+API
+{host}/
+api
+/v4/base/
+GetOptionListBy
+Method
+POST
+ 
+Format
+json
+Parameter(s)
+keys
+string[] 
+NonStandardLossNotice
+: 
+NSLN_REC_TYPE(
+類
+型
+), 
+NSLN_REC_STATUS
+(
+狀態
+), COMPANY(
+場
+館)
+Return
+r
+esult
+  
+{
+       [Parameter
+’
+s key] :
+ {
+    
+       
+{
+              
+"
+rowID
+": string,
+        
+      
+"
+k
+ey": string,
+        
+      
+"
+t
+itle": string
+,
+              
+"
+refRID
+": 
+long?
+,
+             
+"
+level
+": 
+int
+    
+      }
+   }
+}
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+NonStandardLossNotice
+API #
+2.
+0
+ 
+Get
+NonStandardLossNotice
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1
+/
+Get
+NonStandardLossNotice
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+r
+esult
+{
+“
+rowID
+”
+: long,
+“
+compNo
+”
+: 
+int
+,
+“
+agentCodeIn
+”
+: string,
+“
+refNo
+”
+: string,
+“
+title
+”
+: string,
+“
+reason
+”
+: string,
+“
+recType
+”
+: string,
+“
+recDate
+”
+: 
+DateTime
+,
+“
+recStatus
+”
+: char,
+“
+crtTimestamp
+”
+: 
+DateTime
+,
+“
+crtBy
+”
+: long,
+“
+crtByCName
+”
+: string,
+“
+updDT
+”
+: 
+DateTime
+,
+“
+updBy
+”
+: long,
+“
+updByCName
+”
+: string,
+“
+submittedDT
+”
+: 
+DateTime
+,
+“
+agentCode_Display
+”
+: string,
+“
+agentCName
+”
+: string,
+“
+agentEName
+”
+: string,
+“
+agentNickName
+”
+: string
+}
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+API #
+2.
+1
+ 
+Get
+NonStandardLossNotice
+List
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1
+/
+Get
+NonStandardLossNotice
+List
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long[login user id]
+recTypeKeys
+string[
+NSLN_REC_TYPE option list
+]
+recStatusKeys
+S
+tring[
+NSLN_REC_STATUS option list
+]
+keywords
+string[
+keywords of agent code, agent 
+c
+hinese
+ name, agent nick name or 
+non standard
+ loss notice
+’
+s ref no.]
+page
+int
+pageSize
+int
+Return
+recordCount
+int
+R
+esult
+{ 
+  
+“records” : [
+{
+“
+recTypeName
+”
+: string,
+“
+recStatusName
+”
+: string,
+“
+agentAccountType
+” : string,
+              
+“
+agentAccountTypeLabel
+” : [
+{
+“title” : string,
+“
+fontColor
+” : string,
+“
+backgroundColor
+” : string
+}
+],
+“
+agentType
+”
+ :
+ string,
+“
+agentTypeLabel
+” : [
+{
+“title” : string,
+“
+fontColor
+” : string,
+“
+backgroundColor
+” : string
+}
+]
+,
+“
+rowID
+”
+: long,
+“
+compNo
+”
+: 
+int
+,
+“
+agentCodeIn
+”
+: string,
+“
+refNo
+”
+: string,
+“
+title
+”
+: string,
+“
+reason
+”
+: string,
+“
+recType
+”
+: string,
+“
+recDate
+”
+: 
+DateTime
+,
+“
+recStatus
+”
+: char,
+“
+crtTimestamp
+”
+: 
+DateTime
+,
+“
+crtBy
+”
+: long,
+“
+crtByCName
+”
+: string,
+“
+updDT
+”
+: 
+DateTime
+,
+“
+updBy
+”
+: long,
+“
+updByCName
+”
+: string,
+“
+submittedDT
+”
+: 
+DateTime
+,
+“
+agentCode_Display
+”
+: string,
+“
+agentCName
+”
+: string,
+“
+agentEName
+”
+: string,
+“
+agentNickName
+”
+: string
+}
+ 
+]
+}
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+API #
+2.2
+ 
+Get
+TotalNonStandardLossNotices
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1/
+Get
+Total
+NonStandardLossNotice
+s
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long[login user id]
+recTypeKeys
+string[
+NSLN_REC_TYPE option list
+]
+recStatusKeys
+S
+tring[
+NSLN_REC_STATUS option list
+]
+keywords
+string[
+keywords of agent code, agent 
+c
+hinese
+ name, agent nick name or 
+non standard
+ loss notice
+’
+s ref no.]
+Return
+r
+esult
+{ 
+  
+“records” : [
+{
+“
+key
+”
+: 
+char
+,
+“
+total
+”
+: 
+long
+}
+ 
+]
+}
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+API #
+2.
+3
+ 
+S
+et
+NonStandardLossNotice
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiNonStandardLossNotice/V1
+/
+S
+et
+NonStandardLossNotice
+Method
+POST 
+Format
+json
+Parameter(s)
+executedBy
+long
+n
+onStandardLossNotice
+CompInfoList
+ 
+[
+      
+{
+“
+rowID
+”
+: long,
+“
+compNo
+”
+: 
+int
+,
+“
+agentCodeIn
+”
+: string,
+“
+title
+”
+: string,
+“
+reason
+”
+: string,
+“
+recType
+”
+: string,
+“
+recDate
+”
+: Date,
+“
+recStatus
+”
+: char,
+“
+crtBy
+”
+: long,
+"
+recordStatus
+" : 
+string (
+I
+NSERT
+/U
+PDATE
+/D
+ELETE
+)
+,
+“
+isSubmitted
+”
+: 
+boolean
+      
+}
+]
+Return
+recordCount
+int
+r
+esult
+[
+       long //affected 
+rowID
+ list
+]
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string

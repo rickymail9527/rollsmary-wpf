@@ -1,0 +1,20 @@
+OP#1
+8
+74
+4
+, 
+新
+IVR ACTION
+流程
+B
+ranch: 
+[
+IVR-Action-Verifcation-Process
+]
+效果如下：
+電話記錄
+位置：查詢
+ => 
+電話紀錄查詢
+ => 
+電話紀錄

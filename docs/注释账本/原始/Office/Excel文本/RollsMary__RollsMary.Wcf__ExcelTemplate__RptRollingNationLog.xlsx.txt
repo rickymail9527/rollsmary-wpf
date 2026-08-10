@@ -1,0 +1,15 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	帳房轉碼省/縣/市報表
+G3	列印地點：
+A4	公司：
+G4	列印日期：
+A5	戶口編號
+B5	戶口名稱
+C5	場館
+D5	開場時間
+E5	動作
+F5	修改
+G5	經手人
+H5	授權人

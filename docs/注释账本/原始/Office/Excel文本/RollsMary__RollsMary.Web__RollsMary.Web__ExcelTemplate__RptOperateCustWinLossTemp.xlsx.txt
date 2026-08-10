@@ -1,0 +1,29 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	營運客人上/下數報表
+R2	銀碼以(萬)為單位
+A3	日期：
+E3	結算狀態：
+K3	資料包括:
+P3	列印地點：
+R3	列印日期：
+A4	截數日期
+B4	開始時間
+C4	交易編號
+D4	公司名稱
+E4	戶口
+F4	名稱
+G4	客人
+H4	場地
+I4	貨幣
+J4	匯率
+K4	本金
+L4	成數%
+M4	轉碼
+N4	上下數
+O4	客人(HKD)
+P4	公司 (HKD)
+Q4	佣金差額 (HKD)
+R4	匯率差額 (HKD)
+S4	碼佣

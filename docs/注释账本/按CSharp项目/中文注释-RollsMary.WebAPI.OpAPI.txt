@@ -1,0 +1,9 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:14:        ///// 客人列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:18:        ///// 圖列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:22:        ///// 投注記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:57:        /// 本金
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:61:        /// 日期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:65:        /// 本金
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:69:        /// 轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:74:        /// 成數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpAPI/Models/ApiOpAPIModels.cs:79:        /// 佔成

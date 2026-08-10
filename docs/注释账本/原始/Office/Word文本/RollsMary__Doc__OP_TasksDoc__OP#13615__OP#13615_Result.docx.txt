@@ -1,0 +1,21 @@
+R
+#45072
+ 
+報
+表
+(OP#13615 MD
+殺數報
+表新版本
+ fix bug)
+Branch:
+ [
+GZ-
+LittleTasks
+]
+Result:
+修改后
+ 
+運行出來的效果
+ 
+如下
+:

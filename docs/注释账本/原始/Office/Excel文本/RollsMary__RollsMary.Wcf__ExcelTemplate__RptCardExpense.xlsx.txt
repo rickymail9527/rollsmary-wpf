@@ -1,0 +1,14 @@
+## xl/worksheets/sheet1.xml
+A1	卡消費
+A2	日期:
+G2	列印地點:
+A3	時間
+B3	公司
+C3	客人名稱
+D3	商戶名稱
+E3	金額
+F3	折算HKD
+G3	備註
+H3	消費類型
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml

@@ -1,0 +1,84 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNMDController.cs:118:                                // 不要xml的頭
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:14:    /// 2.不要將GET DB 的CODE 寫在CONTROLLER ,加一個INFO 的一個CLASS 去ACCESS DB
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDController.cs:2326:                                    // 不要xml的頭
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/AirTicketPassengerInfoLstViewModel.cs:350:                //過濾器中顯示欄位 有的不起作用 不要顯示英文
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryDtlViewModel.cs:910:                /**********请不要随便修改以下代码的顺序***********/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingFerryDtlViewModel.cs:946:                /**********请不要随便修改以下代码的顺序***********/
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Helper/Data/DataRowAdapterFactory.cs:80:                //TODO:figure out parm list to use for isSynchronized parm = true;
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:637:                            // 房間需要注意：續房（wAction=EX），eGift.wRefTableRid = eHotelChange.wBookingRid，其他，eGift.wRefTableRid = eBookingRoom.wBookingRid
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingPrivatePlaneLstViewModel.cs:823:                //過濾器中顯示欄位 有的不起作用 不要顯示英文
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/HotelBookingRequestDtlViewModel.cs:1104:                /****************不要調換順序****************/
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/CashTransferDtlViewModel.cs:1757:                        //Hide 不要選擇全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CapitalTranWithdrawViewModel.cs:204:            //TODO
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CapitalDtlViewModel.cs:57:        //TODO: from marker->creditdtl: Param.HelpKey is "M"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CapitalDtlViewModel.cs:622:            //TODO
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingShowTicketDtlViewModel.cs:869:            // TODO: need to code add code for validation
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingShowTicketDtlViewModel.cs:2105:                //----------------不要調亂下面順序----------------------
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingShowTicketDtlViewModel.cs:2235:                //----------------不要調亂下面順序----------------------
+/root/rollsmary-wpf/RollsMary/SwaggerWcf/Support/TypeBuilder.cs:108:            //TODO: set IsRequired here ??
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/RoomBookingDtlViewModel.cs:2174:                RowID = BookingRoomResult.wBookingRid, // 此處最好不要用BookingResult.RowID，Insert時，BookingResult.RowID = BookingHotelResult.wBookingRid
+/root/rollsmary-wpf/RollsMary/SwaggerWcf/Support/Mapper.cs:241:                    // Schemes = TODO: how to get available schemes for this WCF service? (schemes: http/https)
+/root/rollsmary-wpf/RollsMary/SwaggerWcf/SwaggerWcfEndpoint.cs:105:                //TODO: create a parameter in settings to configure this
+/root/rollsmary-wpf/RollsMary/SwaggerWcf/Models/DefinitionSchema.cs:17:        public Schema ParentSchema { get; set; } //TODO: Composition and Polymorphism Support
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingRestaurantDtlViewModel.cs:492:            // TODO: need to code add code for validation
+/root/rollsmary-wpf/RollsMary/SwaggerWcf/Models/Schema.cs:19:        public Schema ParentSchema { get; set; } //TODO: Composition and Polymorphism Support
+/root/rollsmary-wpf/RollsMary/CRM.Booking/ViewModel/BookingAirTicketLstViewModel.cs:960:                //過濾器中顯示欄位 有的不起作用 不要顯示英文
+/root/rollsmary-wpf/RollsMary/AcsFabric.Data/FilterInfo.cs:81:        /// TODO: Restructure filter info
+/root/rollsmary-wpf/RollsMary/AcsFabric.Data/FilterInfo.cs:85:        /// TODO: Restructure filter info
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Constants/Enum.cs:1264:        /// <para>例:XXX 沒有輸入, YYY 不足,沒有權限</para>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Constants/Enum.cs:2476:    ///  （LAYER 1 > 2 只是換了下面的VIEW, TOP 不要重新LOAD）
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCardReadViewModel.cs:106:                // TODO: Do some kind of work here.
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:876:            //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1740:            //demo 不要Push下面一行
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Resources/Lang.Designer.cs:26951:        ///   Looks up a localized string similar to 確定將部門狀態修改為：{0}?/r/n(注意：請確保要求人填寫正確并保存!).
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:501:                if (_rp.msg == "OK") { //|| _rp.msg == "Unable to connect to the remote server" 2018-08-03 14:49 Only For Demo  不要Push 重要*****
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:518:                            //2018-08-03 14:35 這一段Demo,  不要Push
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupUserCardReaderViewModel.cs:138:                // TODO: Do some kind of work here.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/Process/DBJob_QueProcs_Process.cs:2138:                ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.SignalR_PitPad/RollsMarySignalR_PitPadService.cs:39:            // TODO: Add code here to start your service.
+/root/rollsmary-wpf/RollsMary/RollsMary.SignalR_PitPad/RollsMarySignalR_PitPadService.cs:45:            // TODO: Add code here to perform any tear-down necessary to stop your service.
+/root/rollsmary-wpf/RollsMary/RollsMary.Queue/ApiProcess.cs:148:            //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
+/root/rollsmary-wpf/RollsMary/ToolsBox.SMS/SMSEngine/SmsEngine.Core.cs:370:                        _result = r.Value.ToString(); //TODO: the value may not have to string method if not primitive types
+/root/rollsmary-wpf/RollsMary/ToolsBox.SMS/SMSEngine/Lang/Lang1.Designer.cs:9187:        ///   Looks up a localized string similar to &lt;{0}服務部&gt;通知閣下，在{1}{2}戶口已經訂好{3}-XX-XX XX:XX XX --&gt;XX經濟艙/頭等艙機票XX張,XXXX航空公司,編號XXXX,乘客姓名XXXX，請貴客提前兩小時抵達登機處，如有任何查詢，請聯絡{0}服務部，謝謝！.
+/root/rollsmary-wpf/RollsMary/ToolsBox.SMS/SMSEngine/Lang/Lang1.Designer.cs:9196:        ///   Looks up a localized string similar to &lt;{0}&gt;通知閣下，在{1}{2}戶口已經訂好{3}-XX-XX XX:XX XX --&gt;XX經濟艙/頭等艙機票XX張,XXXX航空公司,編號XXXX,乘客姓名XXXX，請貴客提前兩小時抵達登機處，如有任何查詢，請聯絡{0}，謝謝！.
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:92:                this.NotifyPropertyChanged(nameof(BudgetAmt)); // 不要刪除這句
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:116:                this.NotifyPropertyChanged(nameof(CostAmt)); // 不要刪除這句
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:298:        // 部門綁定到客戶頭像顏色，不要刪除此屬性
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/RollTranMgmLstViewModel.cs:862:                _rt.pChipType = SearchPanelVM.UcList1VM.SelectedItem == null ? "" : SearchPanelVM.UcList1VM.SelectedItem.Key;//TODO
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:788:                            //TODO: CALL 電投API 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:791:                            //TODO: SEND 離場SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:254:                    ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:768:            ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:859:            ////注意：從第一場的第二局開始開場的SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkDtlViewModel.cs:206:                SkipIVRAuthByUserRID = base.UpdateAuthRid ?? 0, //TODO: SkipIVRAuthByUserRID
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkComplexDtlViewModel.cs:374:                    SkipIVRAuthByUserRID = base.UpdateAuthRid ?? 0, //TODO: SkipIVRAuthByUserRID
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkComplexDtlViewModel.cs:386:                    SkipIVRAuthByUserRID = base.UpdateAuthRid ?? 0, //TODO: SkipIVRAuthByUserRID
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantViewModel.cs:650:            string _sLocationGrpLst = "XXXXXXX";
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Telebet/TelebetInfo.cs:2810:                                            //pMsg = "Call Api operationMonitorTable Failed";//暫時不提醒，不要影響現在的Flow
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Telebet/TelebetInfo.cs:3191:                                    //call api error暫時不提醒，並且不要影響現有操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Base/BaseInfo.cs:3372:                                //call api error暫時不提醒，並且不要影響現有操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Base/BaseInfo.cs:3422:                                //call api error暫時不提醒，並且不要影響現有操作
+/root/rollsmary-wpf/RollsMary/ToolsBox/Util/Data/DataRowAdapterFactory.cs:80:                //TODO:figure out parm list to use for isSynchronized parm = true;
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:658:                //酒店房間和房間相關的其他消費要發送到sunpeople 其他訂務不要發送到sunpeople
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1152:                    _UcCreditDescVM.SearchLabelCommand = new RelayCommand<string[]>((param) => OnSearchLabelCommand(param));  //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10573:        /// 2019-05-29 OP#28413,獲取月結按XXX，label
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/BPlay/BPlayInfo.cs:325:                                            //如果call api失敗之後不要影響原先的操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:975:                    _UcCreditDescVM.SearchLabelCommand = new RelayCommand<string[]>((param) => OnSearchLabelCommand(param));  //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9005:        /// 2019-05-29 OP#28413,獲取月結按XXX，label
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Place/PlaceInfo.cs:413:                        try {//如果call api失敗之後不要影響原先的操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:2104:        private string _AgentRelateDisplay = "XXXXX";
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:2831:        private async void SendSMSToLvl4To9() {//2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）,注意：上線需要有VIP同事跟進才發
+/root/rollsmary-wpf/RollsMary/RollsMary.SignalR/RollsMarySignalRService.cs:39:            // TODO: Add code here to start your service.
+/root/rollsmary-wpf/RollsMary/RollsMary.SignalR/RollsMarySignalRService.cs:45:            // TODO: Add code here to perform any tear-down necessary to stop your service.
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:309:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:376:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:386:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV4.cs:395:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/AllOtherLittleFolder/ExRptAgentLock.cs:47:                    .Replace("XXXX", pFDate.Value.Year.ToString())
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/AllOtherLittleFolder/ExRptBonusGift.cs:44:                //    .Replace("XXXX", pFDate.Value.Year.ToString())
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:720:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:792:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:803:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:813:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:823:                /*TODO*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Report/OtherReport/ExRptMDWinLossV5.cs:832:                /*TODO*/

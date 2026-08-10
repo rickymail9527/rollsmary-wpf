@@ -1,0 +1,13 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	存碼總數表
+A2	日期:
+D2	列印日期：
+A3	組別:
+A4	公司:
+A6	代理號碼
+B6	代理名稱
+C6	公司名稱
+D6	類別
+E6	總存碼(萬)

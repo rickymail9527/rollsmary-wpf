@@ -1,0 +1,59 @@
+R#52773,
+OP#
+23490
+, [SP] 每日電投總結(代理戶口), 用QUEUE 發 
+B
+ranch: 
+[
+SCM_V3
+]
+效果如下：
+測試例子：
+正常是在
+job run的
+DECLARE
+ @pErrCode 
+INT
+ 
+=
+ 0
+,
+@pErrMsg  
+NVARCHAR
+(
+200
+)
+ 
+=
+ 
+N''
+EXEC
+ SUNERP
+.
+[spa]
+.
+[SetQueProcsTelebetAgentDailySumSMS]
+ 
+@pAgentCodeIn 
+=
+ 
+'1000010180'
+,
+ @pDate 
+=
+ 
+'2018-11-13'
+,
+ @pErrCode 
+=
+ @pErrCode 
+OUTPUT
+,
+ @pErrMsg 
+=
+ @pErrMsg 
+OUTPUT
+SELECT
+ @pErrCode
+,
+ @pErrMsg

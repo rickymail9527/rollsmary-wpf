@@ -1,0 +1,51 @@
+R#47842
+ 
+Rollex 開戶SMS 轉用寫落Queue 由MARY 去GEN
+Branch:GZ-LittleTasks
+注意： 
+1.因為新開戶訊息內容有修改，所以需要先Deploy OP#16177新開戶訊息部分的sp和table
+2.Rollex需要deploy
+，因為是由Rollex觸發的，主要修改到的文件如下，Call IpadNewAgentSendSMS的是其他地方Call Api，因為Api的參數內容比較多，這裡就不用舊版的參數去試
+，所以如果想測試的話，可以新加一個Api，只有pAgent的參數去試
+3.需要Set mSysTable中wItemCode = 'IS_ENABLE_SMS_ROLLEX_WELCOME'為Y
+SELECT
+ 
+*
+  
+FROM
+ dbo
+.
+mSysTable 
+WHERE
+ wItemCode 
+=
+ 
+'IS_ENABLE_SMS_
+ROLLEX_WELCOME
+'
+如果wValue = 
+‘
+N
+’
+，則需要update為Y，如下：
+UPDATE
+ dbo
+.
+mSysTable 
+SET
+ wValue 
+=
+ 
+'Y'
+ 
+WHERE
+ wItemCode 
+=
+ 
+'IS_ENABLE_SMS_
+ROLLEX_WELCOME
+'
+Rollex新開戶用RollsMary的Logic, 新開戶信息最多可以發3種，如下：
+（1）發給新開戶的戶口
+（2）發給新開戶的戶口上線
+（3）新開戶代理及股東下線（4-9層） 要發給 AD account：vip.pt(這個AD acccount的Logic Carey兄暫時沒處理好，所以暫時用mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel設置)

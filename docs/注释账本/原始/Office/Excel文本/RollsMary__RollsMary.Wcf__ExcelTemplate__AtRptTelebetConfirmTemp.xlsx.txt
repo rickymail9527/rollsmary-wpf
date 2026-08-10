@@ -1,0 +1,23 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	客人電投確認報表
+A2	地點:
+G2	列印日期 :
+A3	公司:
+G3	列印地點 :
+A5	戶口
+B5	分類
+C5	電投時間
+D5	電投戶口
+E5	備註
+F5	客人姓名
+G5	貨幣
+H5	買碼數
+I5	餘額
+J5	電投出碼類型
+K5	電話通知
+L5	代理B數佔成%
+M5	確認內容
+N5	要求狀態
+O5	確認經手人

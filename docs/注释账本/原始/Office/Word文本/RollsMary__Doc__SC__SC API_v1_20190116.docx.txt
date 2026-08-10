@@ -1,0 +1,174 @@
+1
+1
+.1
+g
+etCompanyListV2
+添加
+/
+修改
+投注記錄
+ 
+g
+etCompanyListV2
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSC/V1/getCompanyListV2
+Parameter(s)
+ipAddress
+Ip
+地址（
+allow null
+）
+longitude
+經度
+（
+allow null
+）
+latitude
+緯度（
+allow null
+）
+Return
+result
+Ref example
+wMsgNo
+Message No.
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Param:
+{
+    "ipAddress": "182.50.112.163",
+    "latitude": 22.1914,
+    "longitude": 113.5639
+}
+-------------------------------------------------
+Return:
+{
+  "result": [
+    {
+      "wCompNo": 10,
+      "wName": "
+星際
+",
+      "wSortSeq": 10,
+      "wMatchIP": "N",
+      "wMatchGPS": "Y"
+    }
+  ],
+  "wSuccess": true,
+  "wMsgNo": 0,
+  "wMsg": "OK",
+  "wMachineName": "ACS"
+}
+1
+1
+.
+2
+g
+etCustomerList
+ 戶口授權人、客人列表（
+PitPad
+）
+ 
+g
+etCustomerList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSC/V1/getCustomerList
+Parameter(s)
+agentCodeIn
+戶口（
+not null
+）
+Return
+result
+Ref example
+wMsgNo
+Message No.
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Param:
+{
+    "agentCodeIn":"1000010180"
+}
+ 
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "rowid": 1000044076,
+            "type": "AUTH",
+            "name": "
+戶口姓名
+AA1",
+            "nickname": "Agent Nick Name1AA",
+            "identity": "
+戶主
+"
+        },
+        {
+            "rowid": 1000049462,
+            "type": "AUTH",
+            "name": "
+戶口姓名
+AA1",
+            "nickname": "Agent Nick NameAA1",
+            "identity": "
+授權人
+"
+        },
+        {
+            "rowid": 1000049463,
+            "type": "AUTH",
+            "name": "
+戶口姓名
+AA1",
+            "nickname": "Agent Nick NameAA11",
+            "identity": "
+幕後老闆
+"
+        },
+        {
+            "rowid": 10000001235,
+            "type": "CUST",
+            "name": "
+高小小
+",
+            "nickname": "",
+            "identity": "
+客人
+"
+        }
+    ],
+    "wSuccess": true,
+    "wMsgNo": 0,
+    "wMsg": "OK",
+    "wMachineName": "ACS "
+}

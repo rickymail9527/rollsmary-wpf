@@ -1,0 +1,8 @@
+R#4
+9665 查數易授權人列表-->授權 列顯示 加顯示備註
+B
+ranch: 
+[
+GZ-LittleTasks-Complete
+]
+效果如下：

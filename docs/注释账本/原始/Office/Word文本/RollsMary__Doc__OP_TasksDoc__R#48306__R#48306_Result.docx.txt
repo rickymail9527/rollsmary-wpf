@@ -1,0 +1,39 @@
+R#48306
+Cisco API create internal use api for translate password
+B
+ranch: 
+[GZ-LittleTask]
+注意：需要
+Set 
+mSysTable
+中
+wItemCode = 
+‘
+IS_ENABLE_CISCO_TRANSLATE_PWD
+’
+的
+wValue 
+= 
+‘
+Y
+’
+效果如下：
+Url:   
+ {API_Service_URL}/V1/cisco_get_translate_pwd
+http://localhost/RollsMary.WebAPI.CISCO/V1/cisco_get_translate_pwd
+Post
+：
+{
+"agent_encrypt_pwd":"YBIwp/zyldojbUm7twyE6A==",
+"Cisco_encrypt_pwd":"FzywyKSJ9/vNeHgp7FUEfFd4tbeGjvWBHTwh1e0AvmQHl3j/7O6GuWSqeWi7i30NbtEoNqocGiUEC8LSn5H6DfuLlS2fpr4GIUegOaK+269fqN259K+
+lIEoCd03N+lUZw0WZihUdN99nMMcbdRlug/j+BRtzw4+5dZe+b3LDQYs="
+}
+Result
+：
+ 
+{
+    "agent_decrypt_pwd": "1234",
+    "cisco_decrypt_pwd": "050713",
+    "code": "0",
+    "msg": ""
+}

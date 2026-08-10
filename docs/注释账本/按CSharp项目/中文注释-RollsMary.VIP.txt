@@ -1,0 +1,212 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/Helper/OptionLst.cs:26:            // R#55422，OP#25148，[VIP生日系統] 隱藏舊身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/VIPRealTimeWorkListViewModel.cs:417:                //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/VIPServiceListViewModel.cs:361:                //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/Model/IMChatModel.cs:5:        // 是否打開IM版面
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/Model/IMChatModel.cs:12:        // 未讀數量
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/Model/CalendarModel.cs:43:        // 生日總人數
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/Model/CalendarModel.cs:73:        // 需送（禮物 + 禮券）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/Model/CalendarModel.cs:94:        // 未送
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonLstViewModel.cs:29:        // 備份，用來保存前對比哪個VIP客戶【是否送禮】修改過，沒有修改過的用戶不保存
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonLstViewModel.cs:232:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonLstViewModel.cs:422:                        // 客戶身份、戶口授權人身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonLstViewModel.cs:425:                        // 關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonLstViewModel.cs:431:                        // 慶生日期（慶生日期不能為最小日期：0001-01-01）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayReportViewModel.cs:18:        // 報表類型
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayReportViewModel.cs:21:        // 匯出報表類型
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayReportViewModel.cs:28:        // 匯出邊個月嘅報表（年、月有效，日冇效）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayReportViewModel.cs:35:        // 允許匯出報表
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayReportViewModel.cs:80:        // 匯出權限 + 跟進權限
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:26:        // 生日禮物類別（禮物類別與代表顏色）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:29:        // 日曆顯示的年
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:36:        // 日曆顯示的月
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:43:        // 日曆揀中的日期
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:50:        // 當月生日總人數
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:57:        // 需送出生日禮物數量（已批核）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:64:        // 未批核生日禮物數量
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:71:        //未送出生日禮物數量
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:78:        // 當月總預算
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:85:        // 已批核預算數量
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:92:        // 退回餘額
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:99:        // 地區
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:111:        // 日曆行程安排
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:112:        // Calendar_ItemsChanged事件中修改，ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:136:        // Loaded Event會觸發一次ItemsChanged
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:142:            // 獲取每個月的1號，計算日曆年、月
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:147:            // 禮物類別與代表顏色(Popup Label Title)
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:208:        // 每日統計
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/CalendarViewModel.cs:260:        // 每月統計
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:42:        // 禮物圖片 eDocument.RowID
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:46:        // 更新類型，DB自動生成（如果是新生日記錄ActionType = 'I'，否則ActionType = 'U'）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:64:        // 送禮原因
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:71:        // 性別（不可修改）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:79:        // 預算代幣
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:86:        // 預算
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:92:                this.NotifyPropertyChanged(nameof(BudgetAmt)); // 不要刪除這句
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:96:        // 禮物描述
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:103:        // 價值貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:110:        // 禮物價值
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:116:                this.NotifyPropertyChanged(nameof(CostAmt)); // 不要刪除這句
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:120:        // 接觸方式
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:127:        // 電話
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:155:        // 生日客戶資料來源
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:162:        // 備註
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:170:        // 選擇圖片臨時緩存，未Click '上傳' Button前
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:174:        // 是否已經加載過禮物原圖，加載過一次就不再加載
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:181:        // 禮物圖片名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:188:        // 禮物圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:196:        // 禮物圖片二進制
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:206:        // 只能用賦值的方式，不能用編寫的方式，因為BirthdayGift和上傳界面共用ImageSource
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:210:                // 先加載原圖，再顯示原圖
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:217:        // 只能用賦值的方式，不能用編寫的方式，因為BirthdayGift和上傳界面共用ImageSource
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:224:        // 選擇禮物圖片，只能選擇一張，保存到臨時緩存，Click '上傳' 再Update到BirthdayGift，否則如果不Click上傳，恢復唔返原來的圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:239:        // 刪除禮物圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:250:        // Update到BirthdayGift，未真正保存到DB，要係main record click save才會真正保存
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:255:                this.DocumentRid = 0; // reset rowid，重新上傳圖片，delete佐舊嘅圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:277:        // 生日禮物原圖加載
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:279:            // 有縮略圖且原圖未加載過
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayGiftDtlViewModel.cs:302:        // 使用系統自帶圖片瀏覽器打開禮物原圖
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/PageNavigatorViewModel.cs:10:                // 無論頁碼值是否改變，都執行此語句
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:65:        // 篩選條件（IsFilterExpanded = true）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:71:        // 篩選條件字符串（IsFilterExpanded = false）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:78:        // 是否顯示篩選條件（默認顯示）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:88:                        // 日曆類型（新曆、舊曆）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:89:                        // 什麽都沒選，則同時選擇新曆、舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:94:                            // 日期範圍不能為空
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:103:                            // 冇選新/舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:106:                                    // 如果開始、截止日期為同一天，按天顯示，否則按日期範圍顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:109:                                        // 新曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:111:                                        // 舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:115:                                        // 新曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:117:                                        // 舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:123:                                    // 如果開始、截止日期為同一天，按天顯示，否則按日期範圍顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:125:                                        // 舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:129:                                        // 新曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:134:                                        // 舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:138:                                        // 新曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:147:                        // 地區
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:163:        // 是否展開顯示所有Sub Record
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:174:        // 日曆類型，用來通知Calendar更新數據
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:181:        // 可選篩選條件
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:273:            // 篩選條件
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:441:                    // 一次性獲取Birthday Record的戶口跟進組別、跟進人（避免重複調此接口）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:457:                    // 加載數據
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:675:            // 今年慶生日期
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:682:            // 慶生日期
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:689:            // VIP客户關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:690:            // 其他關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:696:            // 戶口跟進組別、跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:700:            // 跟進部門
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:705:            // 如果組別不在當月，Insert一條記錄，此記錄為ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:713:            // 如果跟進人不在當月，Insert一條記錄，此記錄為ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:763:                // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:815:            // 登录IM
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:820:            // 註銷IM
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:829:                // Edit時自動打開Gift Detail
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:842:                // 恢復顯示舊數據
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:867:        private string __deptCd_CRM; // 登錄部門簡寫
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:923:        // 進入聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:936:                            // 未讀信息數量
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:938:                            // 進入聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:953:            // 記錄上一次wechat窗口位置，新窗口load完變釋放掉
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:958:            // 在原來的位置顯示新聊天窗口
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:968:                //触发一次离开chatroom事件，用于更新部门其他用户的未读数
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:970:                // 進入聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:972:                // 窗口已關閉
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayLstViewModel.cs:974:                // 重設未讀數量
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:43:        // 戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:47:        // 客戶姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:55:        // 客戶身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:63:        // 客戶性別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:71:        // 授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:93:        // 授權人身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:96:        // 關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:103:        // 其他關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:110:        // 出生日期
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:123:        // 新曆/舊曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:131:        // 慶生日期
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:139:        // 聯繫方式
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:146:        // 電話
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:159:        // 微信昵稱
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:166:        // 微信號
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:173:        // 微信核實
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:180:        // 是否送禮
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:187:        // 預算比例
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:197:        // 狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:205:        // 狀態備註
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:212:        // 客戶是否是授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:219:        // 授權人身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:226:        // 客戶身份 
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:233:        // 關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:240:        // 性別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:247:        // 日曆類別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:254:        // 聯繫方式
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:261:        // 狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:268:        // 授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:275:        // 相關戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:323:                // 默認戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:330:                // 把關係中的[本人]T掉
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:364:            // 非授權人(授權人只能Edit，不能換戶口、身份), Check戶口跟進人，一定要有MD/VIP跟進人才能Save
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:374:                    // 是否MD/VIP跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:377:                    // MD/VIP跟進權限
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:381:                    // MD客戶身份（MD星級客戶必須要有MD跟進）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:388:                    // VIP客戶身份（VIP客戶必須要有VIP跟進）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:395:                    // 需要的跟進權限
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:399:                    // 沒有VIP、MD權限
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:403:                    // VIP權限
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:407:                    // MD權限
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:537:                // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:562:            // 農曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:566:            // 新曆 
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:571:                _isLeapMonth = false; // 新历冇闰月
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:678:            // 戶主/幕後老闆身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:689:            // 授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:697:            // 關係（普通客戶沒有【本人】選擇）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:712:            this.BirthDate = result.wBirthDate == DateTime.MinValue ? default(DateTime?) : result.wBirthDate; // 生日不能為最小值
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:804:        // 如果關係是【其他】，那麼【其他關係】不可以為空
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:811:        // 相關戶口不能有空的Item
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/PersonDtlViewModel.cs:821:        // 相關戶口不能重複
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:22:        private BirthdayDtlViewModel __cloneBirthday; // edit時的copy備份，用於cancel edit恢復原數據
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:29:        /// 客戶生日資料
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:33:        /// <param name="pYear">生日年份</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:34:        /// <param name="pIsLeapMonth">是否閏月生日</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:43:        // 編號
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:55:        // 生日年份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:59:        // 是否閏月生日
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:64:        /// 此日期是用來計算平均轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:95:        // 是否顯示生日禮物
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:103:        // 禮物類別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:110:                    // 根據不同的禮物類型，設定Gift的默認值
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:115:        // 戶口（不可修改）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:137:        // 戶口身份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:145:        // 客戶姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:153:        // 關係
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:161:        // 授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:169:        // 慶生日期為新曆/農曆
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:177:        // 慶生日期（VIP客戶資料設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:185:        // 送禮日期
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:192:        // 預算比例
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:200:        // 客戶狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:208:        // 三月平均轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:216:        // 欠M數
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:230:                // 未批核不允許發送禮物
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:242:                    // 送禮默認為當天送出
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:277:        // 跟進部門
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:284:                // 跟進組別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:292:                // 跟進組可以為空
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:298:        // 部門綁定到客戶頭像顏色，不要刪除此屬性
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:306:        // 跟進組別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:309:        // 跟進組別排序
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:319:                // 更新跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:323:                // 跟進人可以為空
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:335:        // 跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:338:        // 跟進人排序
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:368:        // 戶口下的所有跟進組別、跟進人
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:375:                // 跟進組別
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:379:                // 跟進組可以為空
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:429:                    // 展開sub record前Click Edit，此時是沒有BirthdayGift，所以此處如果需要Copy一下備份
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:526:                wFileData = item.DocumentRid > 0 ? null : item.ImageData, // 沒有修改過圖片，不需要重新上傳一次
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:541:            if (newGiftType == "001") { // 不送禮
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:550:            } else if (newGiftType == "002") {// 送禮券
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:560:            } else if (newGiftType == "003") { // 送禮物
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:570:        // 備份緩存
+/root/rollsmary-wpf/RollsMary/RollsMary.VIP/ViewModel/Birthday/BirthdayDtlViewModel.cs:585:        // 恢復修改前的值

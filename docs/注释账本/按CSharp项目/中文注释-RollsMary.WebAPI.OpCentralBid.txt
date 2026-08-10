@@ -1,0 +1,6 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpCentralBid/WebServices/OperateOutsideWS.asmx.cs:17:    /// 這個是RollsMary_Operate call RollsMary_Operate_Central
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpCentralBid/WebServices/OperateOutsideWS.asmx.cs:18:    /// 暫時新版不需要call
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpCentralBid/WebServices/OperateOutsideDS.cs:93:                    //續場要取回首場的wOperateTranRID, 續場一定係 開單公司call的, 所以false
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpCentralBid/WebServices/OperateOutsideDS.cs:141:                    // 已佔成中的營運公司, 只係for central用的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpCentralBid/WebServices/OperateOutsideDS.cs:520:                //舊版是在RollsMary裡面的寫的Log,這裡是用新的數據庫RollsMary_Operate_Central,所以先hold住
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.OpCentralBid/Helpers/SyncLogUtil.cs:50:                //sp找不到，先hold住

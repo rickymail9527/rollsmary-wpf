@@ -1,0 +1,461 @@
+喜好
+1.1
+GetPreferenceOptionL
+i
+st
+(
+喜好表Active
+ 
+Option 
+ 只需要食的部份, preferenceCd = 02樹
+)
+GetPreferenceOptionL
+i
+st
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunKitchen/v1/GetPreferenceOptionL
+i
+st
+Parameter(s)
+No Input parameter needed
+Return
+result
+List of 
+p
+reference
+ o
+ption
+code
+Message code
+.
+message
+Return message
+Example
+Param:
+ 
+No Input parameter needed
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+  "result": [
+    {
+      "preferenceCd": "02",
+      "parentCd": "",
+      "isTextInput": "N",
+      "acceptMultiple": "N",
+      "isOthers": "N",
+      "cName": "
+食
+",
+      "eName": "Eat",
+      "seqNo": 2
+    },
+    {
+      "preferenceCd": "0201",
+      "parentCd": "02",
+      "isTextInput": "N",
+      "acceptMultiple": "N",
+      "isOthers": "N",
+      "cName": "
+食物喜好
+",
+      "eName": "Food favorite",
+      "seqNo": 201
+    },
+    {
+      "preferenceCd": "0202",
+      "parentCd": "02",
+      "isTextInput": "N",
+      "acceptMultiple": "N",
+      "isOthers": "N",
+      "cName": "
+食物敏感
+/
+忌諱
+",
+      "eName": "Food sensitive/taboo",
+      "seqNo": 202
+    },
+    {
+      "preferenceCd": "0203",
+      "parentCd": "02",
+      "isTextInput": "N",
+      "acceptMultiple": "N",
+      "isOthers": "N",
+      "cName": "
+飲食習慣
+",
+      "eName": "Dining habits",
+      "seqNo": 203
+    }
+  ],
+  "code": 0,
+  "message": ""
+}
+1.2
+Get
+AgentPreference
+獲取
+設定有值
+的
+喜好
+GetAgentPreference
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunKitchen/v1/
+GetAgentPreference
+Parameter(s)
+type
+value = 
+mAgent or mCustomer
+ (
+not null
+)
+relateRid
+(
+not null
+）
+Return
+result
+List of 
+p
+reference
+code
+Message code.
+message
+Return message
+Example
+Param:
+{
+    "type":"mAgent",
+    "relateRid":1000044076
+}
+-------------------------------------------------
+Return:
+{
+  "result": [
+    {
+      "preferenceCd": "02010102",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010104",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010599",
+      "value": "
+咸
+"
+    },
+    {
+      "preferenceCd": "02010702",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010703",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010704",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010799",
+      "value": "
+人
+"
+    },
+    {
+      "preferenceCd": "02010802",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010803",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02010907",
+      "value": "
+結果
+"
+    },
+    {
+      "preferenceCd": "02011202",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02011403",
+      "value": "Y"
+    },
+    {
+      "preferenceCd": "02011499",
+      "value": "
+酒精
+"
+    },
+    {
+      "preferenceCd": "02011599",
+      "value": "
+中國的老娘液
+"
+    }
+  ],
+  "code": 0,
+  "message": ""
+}
+1.3
+SetAgentPreference
+設定喜好
+ （
+只
+需
+放入有變動的部份
+）
+SetAgentPreference
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunKitchen/v1/
+SetAgentPreference
+Parameter(s)
+type
+value = 
+mAgent or mCustomer
+ (
+not null)
+relateRid
+(
+not null
+）
+updBy
+經手人
+result
+List of 
+p
+reference
+Return
+code
+Message code.
+message
+Return message
+Example
+Param:
+{
+    "type":"mAgent",
+    "relateRid":1000044076,
+    "updBy":10000,
+    "preference":[
+        {
+            "preferenceCd":"02010599",
+            "value":"
+淡
+"
+        }    
+    ]
+}
+-------------------------------------------------
+Return:
+{
+  "code": 0,
+  "message": null
+}
+1.
+4
+GetAuthByAgent 
+獲取
+相關戶口的授權人資料
+GetAuthByAgent
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunKitchen/v1/GetAuthByAgent
+Parameter(s)
+agent
+wAgentCode_Old 
+或
+ wAgentCode
+（
+NOT NULL
+）
+Return
+result
+A
+gent
+ 
+data
+、
+List of Auth
+code
+Message code.
+message
+Return message
+Example
+Param:
+{
+    "agent":"AA1"
+}
+-------------------------------------------------
+Return:
+{
+  "result": {
+    "agentCodeIn": "1000010180",
+    "agentCodeDisplay": "(AA) 001
+組
+ 1",
+    "cName": "
+戶口姓名
+AA1",
+    "nickname": "aaa",
+    "agentLevel": "
+太陽客戶
+",
+    "agentLevelBgColor": "#c3ccd4",
+    "agentLevelFontColor": "#fefefe",
+    "agentType": "
+股東
+",
+    "agentTypeBgColor": "#b9a46d",
+    "agentTypeFontColor": "#fefefe",
+    "agentIdentity": [
+      {
+        "dept": "MD",
+        "type": "BOSS_SPECIAL",
+        "typeName": "
+特批
+",
+        "bgColor": "#ffffff",
+        "fontColor": "#000000"
+      },
+      {
+        "dept": "CAGE",
+        "type": "HIGHLY_VALUED",
+        "typeName": "
+高度重視
+",
+        "bgColor": "#446a92",
+        "fontColor": "#ffffff"
+      }
+    ],
+    "auth": [
+      {
+        "agentCodeIn": "1000044076",
+        "cName": "
+戶口姓名
+AA1",
+        "nickname": "Agent Nick Name1AA",
+        "lang": "
+廣東話
+",
+        "authIdentity": "
+戶主
+",
+        "authIdentityBgColor": "#ffffff",
+        "authIdentityFontColor": "#000000",
+        "dob": null
+      },
+      {
+        "agentCodeIn": "1000049462",
+        "cName": "
+戶口姓名
+AA1",
+        "nickname": "Agent Nick NameAA11",
+        "lang": "
+廣東話
+",
+        "authIdentity": "
+授權人
+",
+        "authIdentityBgColor": "#ffffff",
+        "authIdentityFontColor": "#000000",
+        "dob": "2017-09-01"
+      },
+      {
+        "agentCodeIn": "1000049463",
+        "cName": "
+戶口姓名
+AA1",
+        "nickname": "Agent Nick NameAA11",
+        "lang": "
+廣東話
+",
+        "authIdentity": "
+幕後老闆
+",
+        "authIdentityBgColor": "#ffffff",
+        "authIdentityFontColor": "#000000",
+        "dob": null
+      }
+    ]
+  },
+  "code": 0,
+  "message": ""
+}
+1.
+5
+GetAuthImage
+ 
+獲取相關授權人的照片, 以Base64的方式回傳
+GetAuthImage
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunKitchen/v1/GetAuthImage
+Parameter(s)
+agentCodeIn
+wAgentCodeIn
+ (
+not null)
+Return
+result
+I
+mage 
+Base64
+code
+Message code.
+message
+Return message
+Example
+Param:
+{
+    "agentCodeIn":"1000010180"
+}
+-------------------------------------------------
+Return:
+{
+  "result": {
+    "base64Image": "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"
+  },
+  "code": 0,
+  "message": ""
+}

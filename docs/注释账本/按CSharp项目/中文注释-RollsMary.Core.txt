@@ -1,0 +1,137 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/Service/CoreRepository.cs:654:        //服務端已刪除該方法，這裡去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:84:                //僅為Dev操作時方便，經手人會從App.config自動讀取，有設置以下Key的會自動加上.
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:91:                //end  經手人會從App.config自動讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:346:        //三寶ID
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:938:                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.GetLoginInfoSysParam("ON_TELB", "") != "Y") {//新SCM系統不需要顯示Monitor
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:1008:            //過濾wUserLineGrp
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/LoginViewModel.cs:1010:            //過濾wUserLineGrp
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ChangeCompViewModel.cs:174:            //改變了公司的號要改公司的名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ProfileViewModel.cs:105:            //判斷密碼是否正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ProfileViewModel.cs:110:            //檢查判斷是否為空
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ProfileViewModel.cs:119:                //最少一個數字, 一個大楷, 一個細楷 (6-10位)
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ProfileViewModel.cs:126:            //檢查新密碼與確認密碼是否相等
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ProfileViewModel.cs:204:            //登出這裡的顯示是跟保存是同一個權限的，如果保存權限可用，那麼登出可用，就不重新check
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:80:                //其他消費 RefNo like 'D%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:84:                //機票預訂  RefNo like 'A%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:88:                //流動登機  RefNo like 'C%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:92:                //船票訂務  RefNo like 'F%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:96:                //直升機票預訂  RefNo like 'L%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:100:                //警察開路預訂  RefNo like 'E%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:104:                //機場貴賓服務  RefNo like 'U%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:108:                //私人飛機預訂  RefNo like 'P%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:112:                //餐廳預訂  RefNo like 'R'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:116:                //表演門票預訂  RefNo like 'S%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:120:                //導遊預訂  RefNo like 'G%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:124:                //旅遊套票  RefNo like 'K%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:128:                //簽證  RefNo like 'V%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:132:                //房間預訂 eBookingRoom.RowID
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/UserControls/SearchCRMBookingViewModel.cs:136:                //酒店查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ShiftCutViewModel.cs:119:                    //戶口， 狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ShiftCutViewModel.cs:214:                    //2019-11-11 發現營運Rollsmary.opt.eOPTranDtlSection , RollsMary_Operate.dbo.eOperateTran, RollsMary_Operate.dbo.eOperateTranDtl的wPeriodCodeIn不正確，原因是截更的時候如果已經跳了月份，但沒有更新LoginInfo.wPeriodCodeIn,所以這裡加上
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:237:                //檢查Monitor裡面的照片,如果名字不存在就刪除
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:439:            return false; //先不顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:820:                            //string appsqrcodestr = "{'createAreaCode': null, 'createPhoneNo': null,'createAgent': null, 'serviceTitle': '123','serviceNo': 'N8F6G9','companyNo': null,'companyName': null,'services': [{'serviceNo': 'N8F6G9','agentCode': '001組 9999','agentName': '陳大文','reservationType': 1,'reservationTime': null,'currencyCode': 'HKD','authorName': '陳大文','serviceType': 1,'serviceTypeName': '入場','openType':'','amount': '1.0000','remarks': null,'content': '入場 HKD 1 萬','expiredAt': null}]}";
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:848:                    //string appsqrcodestr = "{'createAreaCode': null, 'createPhoneNo': null,'createAgent': null, 'serviceTitle': '123','serviceNo': 'N8F6G9','companyNo': null,'companyName': null,'services': [{'serviceNo': 'N8F6G9','agentCode': '001組 9999','agentName': '陳大文','reservationType': 1,'reservationTime': null,'currencyCode': 'HKD','authorName': '陳大文','serviceType': 1,'serviceTypeName': '入場','openType':'','amount': '1.0000','remarks': null,'content': '入場 HKD 1 萬','expiredAt': null}]}";
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:1687:        private string __compNameStr = (LoginInfo.wLineGrp != "" ? "(" + LoginInfo.wLineGrp + ")" : "") + LoginInfo.wCageCName;//"星際"; //will change to LoginInfo after login is ready
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2110:                //轉場之後check圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2183:            // 需求訂務
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2188:        /// 返回上一次打開的頁面，用于進入頁面沒有權限后的返回. e.g.LoginInfo.wNotForRolling == "Y"
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2208:                //移除當前那個頁面
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2435:            bool _isSIPNumber = false; //OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2449:                //OP#21393, 加入網絡撥號功能及APPS 狀態, 傳進來的是SIPNumber,要去dbo.mAppSIP拿tel
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2553:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2554:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2555:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2557:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2558:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2559:                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2560:                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2561:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2562:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2563:                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2564:                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2566:                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2567:                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2568:                        || pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2569:                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2570:                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2572:                        || pMessage.Status == "3001")       //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2576:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2581:                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2582:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2587:                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2588:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2590:                        SysInfo.CiscoIn.Status = "1200";   //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2591:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2593:                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2602:                //if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2620:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2621:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2622:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2624:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2625:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2626:                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2627:                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2629:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2630:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2631:                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2632:                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2634:                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2635:                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2636:                        || pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2637:                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2638:                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2640:                        || pMessage.Status == "3001")       //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2644:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2649:                        SysInfo.CiscoOut.Status = "1200";   //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2650:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2655:                        SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2656:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2658:                        SysInfo.CiscoOut.Status = "1200";   //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2659:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2661:                        SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2669:                    //if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2688:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2689:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2690:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2692:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2693:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2694:                                                            //|| pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2695:                                                            //|| pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2697:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2698:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2699:                                                            //|| pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2700:                                                            //|| pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2702:                        //|| pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2703:                        //|| pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2704:                        //|| pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2705:                        //|| pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2706:                        //|| pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2708:                        //|| pMessage.Status == "3001"        //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2712:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2717:                        //SysInfo.CiscoAppIVR.Status = "1200";   //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2719:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2724:                        //SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶  
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2736:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2738:                        //SysInfo.CiscoAppIVR.Status = "1200";   //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2747:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2749:                        SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3073:                                // 用于Fix  Popup 可以跟番果 main page location (dual mon), e.g.查數易.
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3074:                                // false即 SizeToContent="WidthAndHeight",  true即SizeToContent="Width",Height="700"
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3075:                                // 如果用PopupBaseWindowView_Manual，則不會跟location,所以改用PopupBaseWindowView，但又太高，所以加上此判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3915:                    //先判斷eDocument的圖片是否存在
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3922:                                    //如果沒有找到，如果不是最後一個繼續找
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3925:                                    //如果是最後一個的話,就創建一張圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3927:                                    //此時圖片路徑
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3938:                            //當前路徑下沒有內容,直接創建圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3940:                            //此時圖片路徑
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3948:                        //判斷該文件夾下的文件是否在eDocument中,如果不在，就刪除該圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3954:                                //在數據庫中找不到就刪除該圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3962:                        //創建文件名
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:3964:                        //此時圖片路徑
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:4277:                    pLineGrp = LoginInfo.wLineGrp//2017-05-17 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:4311:        //獲取應用程序的安裝目錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:5486:            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.CustExternalRollApprovalView", ViewModelCode.CUSTEXTERNALROLLAPPROVAL, new ModelBase() { bRefNo = "CAGE" });//這裡的bRefNo當pOperateType用
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:5490:            CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "CAGE" });//這裡的bRefNo當pOperateType用
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:5494:            CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.SCMv3TelbApprovalDtlView", ViewModelCode.SCMV3TELBAPPROVALDTL, new ModelBase() { bRefNo = "CAGE" });//這裡的bRefNo當pOperateType用
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:5571:            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.CounterBalView", ViewModelCode.COUNTERBAL, new ModelBase() { bAgentCodeIn = CompNameStr, bRefNo = CompCurrencyStr });//這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用

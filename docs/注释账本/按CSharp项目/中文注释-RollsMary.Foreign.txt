@@ -1,0 +1,175 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourDtlViewModel.cs:138:                //加載列表信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourDtlViewModel.cs:160:                    //根據RowID獲取mForeignTour中的相關信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourDtlViewModel.cs:235:                //保存圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourDtlViewModel.cs:246:        //上傳證件
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourViewModel.cs:195:                    //版面為 [海外開團管理 > 外來團], 用加上SearchStr_Org,
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourViewModel.cs:231:                    //對於新增,第一次也觸發重置事件
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourViewModel.cs:281:                //當綁定記錄的時候不觸發此事件
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignGameSiteLstViewModel.cs:39:                    //賭場名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignGameSiteLstViewModel.cs:49:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourLstViewModel.cs:46:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourLstViewModel.cs:54:                    //賭場名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourLstViewModel.cs:64:                    //海外團號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourLstViewModel.cs:72:                    //營運狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTourLstViewModel.cs:82:                    //啟程日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:246:                    // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:247:                    // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:248:                    // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:273:                            // 加彩                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1120:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1121:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1122:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1377:        NEW_SINGLE,         // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1378:        NEW_All,            // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1379:        EDIT,               // 修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1380:        CANCEL,             // 取消        
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1381:        EXIT,               // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1382:        SETTLE,             // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1384:        CONTINUE_NEW,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1385:        CONTINUE_EDIT,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1411:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1419:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1422:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1429:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1435:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1447:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1464:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1476:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1486:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1491:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1515:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1523:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1526:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1533:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1539:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1551:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1568:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1580:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1590:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1595:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1618:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1626:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1629:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1636:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1641:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1644:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1656:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1673:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1685:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1695:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1700:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1715:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1723:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1739:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1751:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1763:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1773:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1778:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1787:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1819:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1827:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1830:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1837:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1842:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1845:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1857:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1873:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1884:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1894:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1899:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1922:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1930:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1933:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1940:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1946:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1957:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1969:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1980:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1989:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:1994:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2018:                //本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2026:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2029:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2036:                ////客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2042:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2054:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2071:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2083:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2092:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlV2ViewModel.cs:2097:                //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:85:                    // 1 設定中, 2 要求開場, 12 加彩續場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:86:                    // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:87:                    // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:391:        // 雙面轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:404:                // 雙面轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:413:                    // 1 設定中, 2 要求開場, 12 加彩續場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:414:                    // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:415:                    // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:444:                            // 加彩                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1184:            // 雙面轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1186:            // 雙面轉碼CageDate
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1231:            // 1 設定中, 2 要求開場, 12 加彩續場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1232:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1233:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1287:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1288:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1289:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1525:        NEW_SINGLE,         // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1526:        NEW_All,            // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1527:        EDIT,               // 修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1528:        CANCEL,             // 取消        
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1529:        EXIT,               // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1530:        SETTLE,             // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1532:        CONTINUE_NEW,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1533:        CONTINUE_EDIT,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1562:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1565:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1570:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1575:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1579:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1590:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1602:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1621:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1649:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1652:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1657:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1662:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1666:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1677:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1689:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1708:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1736:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1739:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1744:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1749:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1752:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1763:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1776:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1795:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1812:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1824:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1859:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1901:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1904:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1909:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1914:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1917:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1928:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1940:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1959:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1994:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:1997:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2002:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2007:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2010:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2020:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2032:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2051:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2080:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2083:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2088:                ////客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2093:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2097:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2108:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2120:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Foreign/ViewModel/ForeignTranDtlViewModel.cs:2139:                //離枱

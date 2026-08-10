@@ -13,7 +13,13 @@ namespace RollsMary.Share.IM.Service {
         //public const string WCF_USERNAME = "RollsmaryWCFUser";
         //public const string WCF_PASSWORD = "@cs7788";
         private const int SIZE = 2147483647;
-        private const string TOKEN = "ACS_IM_SERVICE_UJWS6F9KQZ";
+        // P0: must match host AppSettings ImServiceToken (same key as IM.WebAPI)
+        private static string TOKEN {
+            get {
+                var t = System.Configuration.ConfigurationManager.AppSettings["ImServiceToken"];
+                return t ?? string.Empty;
+            }
+        }
         public IMChatRepository() {
             //if (System.Configuration.ConfigurationManager.AppSettings["UseHttps"] != null) {
             //    __isUseHttps = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UseHttps"].ToString());

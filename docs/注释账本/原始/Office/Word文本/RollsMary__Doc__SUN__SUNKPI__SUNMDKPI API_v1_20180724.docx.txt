@@ -1,0 +1,251 @@
+1.2 
+API KPI 
+Agent 
+Summary Detail
+ List
+GetAgentSummaryDetail
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMDKPI
+/v1/
+ 
+GetAgentSummaryDetail
+Parameter(s)
+userId
+1000002252
+yearMth
+201807
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"usrId": 1000002252,
+"yearMth" : 201807
+}
+-------------------------------------------------
+Return:
+{
+    "Data": [
+        {
+            "wTotalCommAmt": 100,
+            "wCommM_Rate": 100,
+            "wCommM_Amt": 200,
+            "wCommM_Win_Amt": 200,
+            "wCommM_Loss_Amt": 10,
+            "wCommC_Rate": 300,
+            "wCommC_Amt": 300,
+            "wCommC_Win_Amt": 400,
+            "wCommC_Loss_Amt": 200,
+            "wTotalSettleMRate": 5,
+            "wMarkerAmt": 600,
+            "wSettleMarkerAmt": 700,
+            "wTotalActiveRate": 2000,
+            "wActiveRate": 5,
+            "wActiveCount": 6,
+            "wLossRate": 9,
+            "wLossCount": 10,
+            "wAgentCount": 10
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1
+.
+3
+   
+API KPI 
+Agent Marker
+ List
+GetAgentMarker
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMDKPI
+/v1/
+ 
+GetAgentMarker
+Parameter(s)
+userId
+1000002252
+yearMth
+201807
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"usrId": 1000002252,
+"yearMth" : 201807
+}
+-------------------------------------------------
+Return:
+{
+    "Marker": [
+        {
+            "wAgentCodeIn": "1000031235",
+            "wAgentCode_Display": "(AA) 001
+組
+ 9999",
+            "wAgentCName": "
+戶口姓名
+AA9999",
+            "wAgentNickName": "Agent Nick NameAA2",
+            "wRefNo": "405145",
+            "wAmount": 50000,
+            "wAmountHKD": 80000,
+            "wCurrCode": "HKD",
+            "wCurMthSetAmt": 10000,
+            "wCurMthSetAmtHKD": 80000,
+            "wOutStandingAmt": 5000,
+            "wOutStandingAmtHKD": 40000,
+            "wCheckOutDateTime": "2018-07-20T17:37:31.495248+08:00",
+            "wLatestReturnDateTime": "2018-07-20T17:37:31.495248+08:00",
+            "wStatus": "A",
+            "wIsCurMthIOU": "Y",
+            "wIsCurMthRTN": "N"
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1
+.
+4
+   
+API KPI 
+Agent InLost
+ List
+GetAgentInLost
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMDKPI
+/v1/
+GetAgentInLost
+Parameter(s)
+userId
+1000002252
+yearMth
+201807
+Return
+InLost_In
+本月入場
+InLost_NotIn
+本月
+冇
+入場
+InLost_Lost
+流失
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+"usrId": 1000002252,
+"yearMth" : 201807
+}
+-------------------------------------------------
+Return:
+{
+    "InLost_In": [],
+    "InLost_NotIn": [
+        {
+            "AgentCodeIn": "1000010180",
+            "AgentCode_Display": "(AA) 001
+組
+ 1",
+            "AgentCName": "
+戶口姓名
+AA1",
+            "AgentNickName": "xxxxA",
+            "MDBossCName": "",
+            "MDBossNickName": "",
+            "AccountType": null,
+            "StayArea": "
+中國河北省石家莊市橋西區
+",
+            "Language": "
+廣東話
+",
+            "FollowTeam": "A-
+千
+",
+            "ActivePeriodInDays": 50,
+            "LatestCompCName": "
+星際
+",
+            "LatestInDateTime": "2018-07-19T10:29:10.3723526"
+        },
+        {
+            "AgentCodeIn": "1000010199",
+            "AgentCode_Display": "(AA) 001
+組
+ 168",
+            "AgentCName": "
+戶口姓名
+AA168",
+            "AgentNickName": "Agent Nick NameAA168",
+            "MDBossCName": "",
+            "MDBossNickName": "",
+            "AccountType": "
+太陽客戶
+",
+            "StayArea": "
+中國北京市西城區
+",
+            "Language": "
+國語
+",
+            "FollowTeam": "A-
+千
+",
+            "ActivePeriodInDays": 0,
+            "LatestCompCName": "",
+            "LatestInDateTime": "0001-01-01T00:00:00"
+        }
+    ],
+    "InLost_Lost": [],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}

@@ -1,0 +1,143 @@
+=== comment harvest 2026-07-26T01:39:26+02:00 ===
+ROOT=/root/rollsmary-wpf
+WRITE_ONLY=/root/rollsmary-wpf/docs/comment-ledger
+
+=== lines with exec/Remark/demo/Task in *Login*.sql ===
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserPrivateLoginPassword.sql:15:		exec [apiSet].[Finance_SetAgentPrivateLoginPassword] '1000032330', '86 ','13530000000','JnQRHMbqNJ6Ipfofq5V4', @pErrCode output ,@pErrMsg output;
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetLoginTelAgentList.sql:8:	Remark: OP#36912,Finance API, 獲取登錄電話相關戶口的信息，因為密碼是單向加密，所以需要去Server判斷
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetLatestLoginInfo.sql:11:	-- exec [apiGet].[Finance_GetLatestLoginInfo] '853', '66663300', '1000010016'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:82:		-- Check 外線 Setting 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:84:			-- wHaveCounter ([1]- Have Counter, [-1]- No Counter but need to login and check agent info, [0]- No Counter And no need to login [use to copy 佣金設定Setting], [-2] - No Counter but belong to other line group)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql:86:					WHERE g.wLineGrp = @sUserLineGrp AND g.wCompNo = @pCompNo AND g.wExpireYearMth = '' AND g.wHaveCounter IN (1, -1)) = 0 BEGIN
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetLoginUserByCompNo.sql:8:	Remark:根據 @pCompNo 獲取當天登錄的用戶  Task #35629 RollsMary auto refresh 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.FinApp_GetLoginTelUser.sql:8:	Remark: OP#36912,Finance API, 獲取登錄電話相關戶口的信息，因為密碼是單向加密，所以需要去Server判斷
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginActive.sql:15:		exec [apiSet].[Finance_SetAgentLoginActive] '1000032330', '86 ',
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_TelebetGameOperatorLogin.sql:7:		exec [apiSet].[SCM_TelebetGameOperatorLogin] 'Sg', 'nst02', 'Tester01', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_TelebetGameOperatorLogin.sql:8:		exec [apiSet].[SCM_TelebetGameOperatorLogin] 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_TelebetGameOperatorLogin.sql:10:		exec [apiSet].[SCM_TelebetGameOperatorLogin] 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsLoginStatus.sql:9:		Remark:OP#36912, UE APPS API, 登錄賬號的狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginPassword.sql:15:		exec [apiSet].[Finance_SetAgentLoginPassword] '1000032330', '86 ',
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinanceAppsLoginInfo.sql:10:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsLoginInfo.sql:9:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.RoliPad_Login.sql:125:		AND (mclg.wHaveCounter = 1 OR mclg.wHaveCounter = -1)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:7:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:8:		exec dbo.spqGetLoginInfo 19, '', 29, '', 'R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:13:		exec [spq].[GetLoginInfo] 33, '3300000001', 33, '3300000001', '', null, null, 1000002506
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginUserByCompNo.sql:8:	Remark:根據 @pCompNo 獲取當天登錄的用戶  Task #35629 RollsMary auto refresh 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinAppsLoginInfo.sql:10:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinAppLoginStatus.sql:9:		Remark:OP#36912, UE APPS API, 登錄賬號的狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserLoginPassword.sql:15:		exec [apiSet].[Finance_SetAgentLoginPassword] '1000032330', '86 ',
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentPrivateLoginPassword.sql:15:		exec [apiSet].[Finance_SetAgentPrivateLoginPassword] '1000032330', '86 ','13530000000','JnQRHMbqNJ6Ipfofq5V4', @pErrCode output ,@pErrMsg output;
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinAppLoginInfo.sql:9:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:8:		exec dbo.spaTelebetThirdPartyCustLogin 'Sg', 'nst01', 'Tester01', '+85212345678', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:9:		exec dbo.spaTelebetThirdPartyCustLogin 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetThirdPartyCustLogin.sql:11:		exec dbo.spaTelebetThirdPartyCustLogin 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:8:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester01', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:9:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaTelebetGameOpCustLogin.sql:11:		exec dbo.spaTelebetGameOpCustLogin 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:8:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 33, '1000000001', 33, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:12:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:8:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester01', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:9:		exec dbo.spaTelebetGameOpCustLogin 'Sg', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.TelebetGameOpCustLogin.sql:11:		exec dbo.spaTelebetGameOpCustLogin 'SA', 'nst02', 'Tester02', '+85223456789', '', 0, ''
+
+=== GetLoginInfo / spqGetLoginInfo header exec lines ===
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:7:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:8:		exec dbo.spqGetLoginInfo 19, '', 29, '', 'R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql:13:		exec [spq].[GetLoginInfo] 33, '3300000001', 33, '3300000001', '', null, null, 1000002506
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:8:		exec spqGetLoginInfo -1, '', -1, '', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:9:		exec dbo.spqGetLoginInfo 33, '1000000001', 33, '1000000001', ''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:10:		exec dbo.spqGetLoginInfo 19, '1900000001', 19, '1900000001','R'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:11:		exec dbo.spqGetLoginInfo 10, '1000000001', 10, '1000000001', '', '01/10/2013', '2'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql:12:		exec dbo.spqGetLoginInfo 31, '1000000001', 31, '1000000001', ''
+
+=== ProcessLogin key comment lines ===
+5:/****71- mUsr ****/
+20:	        @sThisTableName			VARCHAR(50) = 'mUsr', -- For RowID
+74:			FROM dbo.mUsr mu 
+76:			AND mu.wStatus = 'ACTIVE' 
+78:			AND mu.wFailCnt < 99
+82:		-- Check 外線 Setting 
+84:			-- wHaveCounter ([1]- Have Counter, [-1]- No Counter but need to login and check agent info, [0]- No Counter And no need to login [use to copy 佣金設定Setting], [-2] - No Counter but belong to other line group)
+86:					WHERE g.wLineGrp = @sUserLineGrp AND g.wCompNo = @pCompNo AND g.wExpireYearMth = '' AND g.wHaveCounter IN (1, -1)) = 0 BEGIN
+105:				-- For Read Only mode, do not update 
+107:					UPDATE dbo.mUsr
+109:						wFailCnt = wFailCnt + 1,
+114:						wStatus = 'ACTIVE';
+124:				-- For Read Only mode, do not update 
+126:					UPDATE dbo.mUsr
+128:						wFailCnt = 0,
+133:						wStatus = 'ACTIVE' 
+
+=== connection hosts (Password redacted) ===
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:3:    connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:6:    connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:9:    connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:12:    connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:14:  <add name="RollsMaryConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:16:  <add name="RollsMaryRptConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:18:  <add name="RollsMaryDocConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:20:  <add name="RollsMaryApiConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:22:  <add name="RollsMaryDocApiConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:24:  <add name="IMApiConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=IM;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:26:  <add name="RollsMaryConnectionString1" connectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:29:    connectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:32:    connectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:34:  <add name="SUNERPConnectionString1" connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Integrated Security=True"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:37:    connectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:40:    connectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:43:    connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:46:    connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:48:  <add name="SUNERPApiConnectionString" connectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:50:  <add name="SUNERPConnectionString" connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:52:  <add name="RollsMaryConnectionString3" connectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:54:  <add name="RollsMary_DocConnectionString" connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:56:  <add name="SUNERPConnectionString2" connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:60:  <add name="RollsMaryConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:62:  <add name="RollsMaryRptConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:64:  <add name="RollsMaryDocConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:66:  <add name="RollsMaryApiConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:68:  <add name="SUNERPApiConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=SUNERP;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:70:  <add name="IMApiConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=IM;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:72:  <add name="RollsMaryConnectionString2" connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:77:	  connectionString="Data Source=10.0.9.15;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:80:	  connectionString="Data Source=10.0.9.15;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:83:	  connectionString="Data Source=10.0.9.15;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:86:	  connectionString="Data Source=10.0.9.15;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:88:	<add name="RollsMaryConnectionString" connectionString="Data Source=10.0.9.15;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:90:	<add name="RollsMaryRptConnectionString" connectionString="Data Source=10.0.9.15;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:92:	<add name="RollsMaryDocConnectionString" connectionString="Data Source=10.0.9.15;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:94:	<add name="RollsMaryApiConnectionString" connectionString="Data Source=10.0.9.15;Initial Catalog=RollsMary;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:96:	<add name="SUNERPApiConnectionString" connectionString="Data Source=10.0.9.15;Initial Catalog=SUNERP;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:98:	<add name="IMApiConnectionString" connectionString="Data Source=10.0.9.15;Initial Catalog=IM;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:101:	  connectionString="Data Source=10.0.9.15;Initial Catalog=SUNERP;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:104:	  connectionString="Data Source=10.0.9.15;Initial Catalog=SUNERP;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:107:	   connectionString="Data Source=10.0.9.15;Initial Catalog=SUNERP;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:110:		connectionString="Data Source=10.0.9.15;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=acssupport;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:3:connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:6:    connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:9:    connectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=debug;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:12:    connectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=debug;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:15:    connectionString="Data Source=v2-db01;Initial Catalog=RollsMary_Doc;Persist Security Info=True;User ID=sa;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:19:  <add name="RollsMaryConnectionString" connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=***" providerName="System.Data.SqlClient" />
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:20:  <add name="RollsMaryRptConnectionString" connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=***" providerName="System.Data.SqlClient" />
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:21:  <add name="CRMConnectionString" connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=***" providerName="System.Data.SqlClient" />
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:22:  <add name="RollsMaryApiConnectionString" connectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=***" providerName="System.Data.SqlClient" />
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config:2:    <add name="RollsMaryConnectionString" connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config:4:    <add name="RollsMaryAPIConnectionString" connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config:7:      connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config:10:      connectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config:12:    <add name="SunERPApiConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config:14:    <add name="SUNERPConnectionString" connectionString="Data Source=192.168.1.22;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser;Password=***"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO_UAT.config:2:    <add name="RollsMaryConnectionString" connectionString="Data Source=192.201.200.20,53942;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=acssupport;Password=***"
+
+=== done (no source files modified) ===

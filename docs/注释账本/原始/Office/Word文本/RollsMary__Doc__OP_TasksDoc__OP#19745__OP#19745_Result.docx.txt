@@ -1,0 +1,15 @@
+OP#19745, 
+新
+IVR ACTION
+流程
+B
+ranch: 
+[
+IVR-Action-Verifcation-Process
+]
+效果如下：
+1.2
+  
+Action Verify
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/ActionVerify?pData={"request_id":10000000010001,"result":1} 
+ 

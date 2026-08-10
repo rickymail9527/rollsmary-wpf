@@ -1,0 +1,4735 @@
+UO API 
+documentation
+Mainly for UO Apps and Kiosk, two basic parameters for identification,
+system_id=
+ACSUORollEx
+license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+All API will return format in XML as following basic template
+<result>
+  <Code>0</Code>
+  <Msg>Success</Msg>
+  <Datetime>2012-08-17 19:33:13</Datetime>
+  <
+Count
+>
+12
+</
+Count
+>
+  <Data>
+…
+ 
+…
+  </Data>
+  <Data>
+…
+ 
+…
+  </Data>
+  <Data>
+…
+ 
+…
+  </Data>
+</result>
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ode
+0, 1001, etc 
+…
+0 
+–
+ Success, other number for error code
+m
+sg
+Error Code 
+explanation
+d
+atetime
+Return Datetime in yyyy-MM-dd HH:mm:ss
+Count
+Number of record returns
+d
+ata
+Return Data if Code is 0
+Agent Summary
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+a
+gentSummary
+&agentCode
+In
+=
+1000010180
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+a
+gentSummary
+API Name
+agentCode
+In
+e.g. 1000010180 
+…
+Agent Code In
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+a
+gentCodeIn
+E.g.
+1234567890
+Internal Agent Code
+totalIou
+All IOU including personal and subordinate
+(
+貸款總額
+)
+p
+ersonalI
+ou
+Personal Loan (
+個人貸款
+)
+s
+ub
+I
+ou
+Subsidiary 
+Loan (
+下線貸款
+)
+personalPen
+Personal Penalty (
+個人罰息
+)
+subPen
+Subsidiary
+ Penalty (
+下線罰息
+)
+i
+Amount
+Stored Receipt Amount (
+存
+M
+單
+)
+b
+Amount
+Stored Card Amount (
+存款結餘
+)
+t
+imeDepositAmount
+Time Deposit Amount
+ (
+月息本金
+)
+r
+ollingAmount
+Rolling Amount (
+轉碼
+數
+)
+dnRollingAmount
+Subsidiary rolling Amount (
+下線轉碼
+)
+rollingAmounLine
+Whole line rolling amount (
+全轉轉碼
+)
+d
+rinkShareAmount
+Expense Bonus Amount (Share) (
+共通積分
+)
+d
+rinkNonShareAmount
+Expense Bonus Amount (NON Share) (
+永利積分
+)
+bf
+DrinkAmount
+Brought Forward Expense Bonus Amount (
+累積津貼
+)
+bf
+ExpAmount
+Brought Forward Expense Amount(
+超額消費
+)
+c
+ommAmount
+Commission Amount (
+佣金
+)
+personalIOUY
+Personal 
+Yellow IOU (
+個人
+營運借貸
+)
+personalIOU
+F
+Personal 
+Overseas IOU (
+個人
+海外借貸
+)
+subIouY
+Subsidiary
+ Yellow IOU (
+下線營運借貸
+)
+subIouF
+Subsidiary Overseas IOU (
+下線海外借貸
+)
+IOU Summary 
+Per
+ Agent
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&
+apiName
+=
+iouSummary
+&agen
+t
+CodeIn=
+1000010180&d
+ate
+=20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+&selectType=A
+&iouType=N&
+isPenaltyOrOverdue=N
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+iouSummary
+API Name
+date
+E.g.
+2012-04-01
+Date
+agentCodeIn
+E.g.
+1234567890
+Internal Agent Code
+selectType
+E.g.
+ A,P,S
+A  for ALL, P for Person, S for Sub 
+compNo
+0, 10, 18 
+…
+0 for ALL company
+iouType
+N/Y/F
+IOU Type
+N: Normal, Y: Yellow(
+營運
+), F: Foreign(
+海外
+)
+isPenaltyOrOverdue
+Y/N
+Optional, Default 
+“
+N
+”
+Filter Marker overdue or penalty pending
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCodeIn
+E.g.
+1234567890
+Internal Agent Code
+agentCode
+Agent Code
+iou
+Amount
+Marker Amount (
+借貸
+)
+penaltyAmount
+Penalty Amount(
+罰息
+)
+agentName
+Agent Name
+isOverdue
+Y/N
+Is
+ overdue IOU
+IOU Summary 
+Per
+ Agent
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+companyIouSummary
+&agen
+t
+CodeIn=
+1000010180&d
+ate
+=20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+&selectType=A
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+companyIouSummary 
+API Name
+date
+E.g.2012-04-01
+Date
+agentCodeIn
+E.g.1234567890
+Internal Agent Code
+selectType
+E.g. A,P,S
+A  for ALL, P for Person, S for Sub 
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCodeIn
+E.g.1234567890
+Internal Agent Code
+agentCode
+Agent Name
+iou
+Amount
+Marker Amount (
+借貸
+)
+Refer picture account_A
+1
+Agent IOU 
+Per
+ Company
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+companyIouSummary
+&agen
+t
+CodeIn=
+1000010180&d
+ate
+=20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+&selectType=A
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+companyIouSummary 
+API Name
+date
+E.g.
+2012-04-01
+Date
+agentCodeIn
+E.g.
+1234567890
+Internal Agent Code
+selectType
+E.g.
+ A,P,S
+A  for ALL, P for Person, S for Sub 
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+iou
+Amount
+Marker Amount (
+借貸
+)
+Agent Penalty List
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+agentPenaltyLst
+&agen
+t
+CodeIn=
+1000010180&d
+ate
+=20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentPenaltyLst
+API Name
+date
+E.g.
+2012-04-01
+Date
+agentCodeIn
+E.g.
+1234567890
+Internal Agent Code
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+refNo
+IOU Reference No (
+單號碼
+)
+iouAmount
+Marker Amount (
+借貸
+)
+compCName
+Company Chinese Name
+penalty
+Penalty (
+罰息金額
+)
+IOU Record History
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+iouRecordHis
+&refNo=
+L19131
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+iouRecordHis
+API Name
+refNo
+A06548
+IOU Reference No
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+penalty
+Penalty (
+罰息金額
+)
+amount
+Marker Amount (
+借貸本金
+)
+Agent IOU List
+ (
+代理貸款清單
+)
+ 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+agent
+I
+ouList&agentCodeIn=1000010180
+&compNo=10&
+d
+ate=2013-04-
+12 21:30:00
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agent
+I
+ouList
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+compNo
+E.g.
+10,21
+Company Number
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+rowID
+agentCodeIn 
+E.g.
+1234567890
+Internal Agent Code
+b
+orrowerCName
+Borrower Chinese Name
+b
+orrowerI
+ou
+Amount
+Borrower IOU Amount 
+p
+endingAmount
+Pending Amount
+r
+efNo
+IOU Reference Number(
+單號碼
+)
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+c
+reditDay
+Number of Credit Day
+daysPassed
+1, 2, 3 
+…
+Days passed from date of IOU
+IOU Record Detail (
+貸款記錄明細
+)
+ 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&a
+piName
+=
+b
+orrower
+Iou
+Record
+&
+agentCode
+In
+=
+1000013733
+&refNo=
+A28308
+&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+borrowerIouRecord
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+refNo
+E.g.
+ A28308
+IOU reference number 
+compNo
+E.g.
+10,21
+Company Number
+currCode
+E.g. HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g. mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+b
+orrowerCName
+Borrower Chinese Name
+b
+orrowerI
+ou
+Amount
+Borrower IOU Amount 
+p
+endingAmount
+Pending Amount
+penaltyAmount
+Penalty Amount (
+罰息
+)
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name(
+orgDateTime
+Original Date of IOU
+r
+efNo
+IOU Reference Number(
+單號碼
+)
+c
+reditDay
+Number of Credit Day
+daysPassed
+1, 2, 3 
+…
+Days passed from date of IOU
+t
+ranType
+S,I,CI
+u
+pdBy
+CName
+Chinese Name of update by person
+r
+emark
+Remark
+Receipt Deposit(
+存
+M
+單
+)
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=i
+Amount
+&agentCodeIn=1000010180
+&
+d
+ate
+=2012
+-04-01
+ 21:30:00
+&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+i
+Amount
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+rowId
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+Agent Code
+a
+gentCName
+Agent Chinese Name
+a
+gentCodeIn
+r
+efNo
+Reference Number
+d
+epositor
+Depositor / Withdrawer
+t
+ranType
+S/R
+Transaction type S 
+–
+ IN, R 
+–
+ OUT
+a
+mount
+Amount
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+Receipt Deposit Detail(
+存
+M
+單明細
+)
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+i
+Amount
+Detail
+&
+rowId=
+2101792167
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+i
+AmountDetail
+API Name
+rowId
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+d
+epositor
+Depositor / Withdrawer
+a
+mount
+Amount
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+r
+efNo
+Reference Number
+u
+pdBy
+CName
+Chinese Name of update by person
+a
+gentCodeIn
+i
+ouCurDateTime
+簽碼日期
+i
+ouRefNo
+簽碼號碼
+remark
+Book Deposit (
+存款結餘
+)
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=b
+Amount&agentCodeIn=
+1000010180&d
+ate
+=2012
+-04-
+15 21:30:00&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+b
+Amount
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+pageSize
+20, 25, 30
+Page Size 
+P
+age
+1, 2, 3, 4 
+…
+Page No
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+rowI
+d
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+Agent Code
+a
+gentCName
+Agent Chinese Name
+d
+epositor
+Depositor / Withdrawer
+t
+ranType
+S/R
+Transaction type S 
+–
+ IN, R 
+–
+ OUT
+a
+mount
+Amount
+g
+rpAmount
+Group Total Amount
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+Book Depositor Detail (
+存款結餘明細
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+b
+DepositorRecord
+&
+rowI
+d
+=
+1001951204
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+b
+DepositorRecord
+API Name
+rowI
+d
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCName
+Agent Chinese Name
+d
+epositor
+Depositor / Withdrawer
+a
+mount
+Amount
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+u
+p
+d
+By
+Operation Staff Chinese name
+r
+emark
+Remark
+Month Interest Deposit(
+月息存款
+)
+ 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+monthInterestDeposit
+&agentCode
+In
+=
+1000017976
+&
+date
+=2013
+-04-20
+ 00:00:00
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+monthInterestDeposit
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+rowid
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+Agent Code
+a
+mount
+D
+eposite or withdraw amount
+dayIssueInterest
+1, 5, 10, 13 ...
+D
+ay
+ of distribute month interest
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+Month Interest Deposit Detail(
+月息存款明細
+)
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+monthInterestDepositDetail
+&
+rowId=
+798
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+monthInterestDeposit
+Detail
+API Name
+rowid
+e.g.
+ 1234513733
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+d
+epositor
+Depositor / Withdrawer
+ (
+存款人
+)
+a
+mount
+Amount
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+dayIssueInterest
+D
+ay
+ of distribute month interest
+u
+p
+d
+By
+Operation Staff Chinese name
+r
+emark
+Remark
+Rolling Summary(
+轉碼總結
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+a
+gentCompanyRolling
+&agentCode
+In
+=
+1000010180
+&year
+Mth=201302
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+a
+gentCompanyRolling
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+amount
+Rolling Amount
+Rolling Game (
+單場轉碼列表
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+a
+gent
+Company
+RollWinLoss
+&agentCode
+In
+=
+1000010180
+&yearMth=
+201302
+&compNo=
+10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+a
+gent
+Company
+RollWinLoss
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+compNo 
+E.g.
+ 10, 20 etc 
+…
+Set c
+ompany 
+n
+umber
+ default 0
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+i
+nDateTime
+Date Time format (yyyy-MM-dd HH:mm:ss)
+o
+utDateTime
+Date Time format (yyyy-MM-dd HH:mm:ss)
+c
+ardCode
+E.g.
+ABC,GOD
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+In
+Agent Code
+r
+olling
+Rolling Amount
+winLossAmount
+t
+ranNo
+R
+olling Transaction Number
+yearMth
+E.g.
+201208
+Year Month
+Rolling Detail(
+轉碼記錄明細
+) 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+agentCompanyRollWinLossDetail
+&yearMth=
+2012
+0
+7
+&compNo=
+21&tranNo=2100190624
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentCompanyRollWinLossDetail
+API Name
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+compNo 
+E.g.
+ 10, 20 etc 
+…
+Company Number
+tranNo
+E.g.
+1234567890
+Rolling detail transaction
+ number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+r
+ollDateTime
+Date Time format (yyyy-MM-dd HH:mm:ss)
+r
+ollingAmount
+Rolling Amount
+remark
+Bonus Point Summary(
+共通積分
+,
+永利積分
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+bonusPointSummary
+&agentCode
+In
+=
+1000010180
+&year
+Mth
+=2013
+02&bonusPtType=0
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+bonusPointSummary
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+bonusPtType
+E.g. 0 ,1
+0 for 
+共通積分
+ ,1 for 
+永利積分
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+pointLeft
+積分結餘
+pointCollected
+積分累數
+monthPoint
+本月積分
+compExpense
+館總消費
+cardExpense
+卡總消費
+Expense
+(
+積分
+消費
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+bonusPoint
+Tran
+&agentCode
+In
+=
+1000010180
+&year
+Mth
+=2013
+02&bonusPtType=0
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+bonusPointTran
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+bonusPtType
+E.g. 0 ,1
+0 for 
+共通積分
+ ,1 for 
+永利積分
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+voucher
+DateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+voucherNo
+0094256
+itemName
+酒店
+, 
+船票
+, 
+…
+The consume category 
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+cust
+Name
+Customer Name
+consumedPoint
+Consumed 
+B
+onus point
+Collected
+ Bonus Point (
+積分累數
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+collect
+e
+d
+BonusPoint
+&agentCode
+In
+=
+1000010180
+&year
+Mth
+=
+2012
+03
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+collected
+BonusPoint
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+yearMth
+2013-01
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+collect
+edBonusPt
+B
+onus point
+expiryPeriod
+20302
+Current Month Bonus Point (
+本月積分
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=currentMthBonusPoint
+&agentCode
+In
+=
+1000010180
+&year
+Mth
+=
+2013
+0
+2
+&bonusPtType=0
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+currentMthBonusPoint
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+bonusPtType
+E.g. 0 ,1
+0 for 
+共通積分
+ ,1 for 
+永利積分
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+agentCode
+rollingAmount
+Rolling amount
+b
+onusPoint
+B
+onus point
+Company Expense (
+館總消費
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=companyExpense
+&agentCode
+In
+=
+100001
+0597
+&year
+Mth
+=
+2012
+0
+6
+&bonusPtType=0
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+companyExpense
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+bonusPtType
+E.g. 0 ,1
+0 for 
+共通積分
+ ,1 for 
+永利積分
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+voucher
+DateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+voucherNo
+0094256
+itemName
+酒店
+, 
+船票
+, 
+…
+The consume category 
+shopName
+四季火鍋
+The shop name l 
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+cust
+Name
+Customer Name
+consumedPoint
+Consumed 
+B
+onus point
+Card Expense (
+卡總消費
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=cardExpense
+&agentCode
+In
+=
+100001
+0597
+&year
+Mth
+=
+2012
+0
+6
+&bonusPtType=0
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+cardExpense
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+bonusPtType
+E.g. 0 ,1
+0 for 
+共通積分
+ ,1 for 
+永利積分
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+voucher
+DateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+voucherNo
+0094256
+itemName
+酒店
+, 
+船票
+, 
+…
+The consume category 
+shopName
+四季火鍋
+The shop name l 
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+cust
+Name
+Customer Name
+consumedPoint
+Consumed 
+B
+onus point
+Subsidiary
+ 
+Commission Amount (
+下線佣金
+)
+Example
+http://
+10.200.86.14
+:20429
+/
+Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=companyCommByAgent&agentCodeIn=1000010180&yearMth=201307&compNo=0&selectType=A
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+companyCommByAgent
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+compNo 
+E.g.
+ 10, 20 etc 
+…
+Company Number
+, 0 for ALL
+selectType
+A/S/P
+All / 
+Subsidiary
+ / Peronal
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentName
+Agent Name
+agentCode
+E.g. AA1
+Agent Code
+rollingAmount
+Rolling Amount
+commAmount
+Commission Amount
+agentCodeIn
+Agent Code In
+drinkShare
+Points for common 
+共通積分
+drinkWynn
+P
+oints for Wynn 
+永利積分
+Commission Amount By Agent (
+下線各館佣金分佈
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+agentCommByComp
+&agentCode
+In
+=
+1000010180
+&year
+Mth
+=
+201307
+&
+dnA
+gentCode
+In
+=
+1000010210
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentCommByComp
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+dnAgentCodeIn
+e.g.
+ 1234513733
+Subsidiary
+ a
+gent Code In number
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+commAmount
+Commission Amount
+compNo
+10, 15, 18, 20, etc 
+…
+Company number
+VIP Agent Summary 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+v
+ipAgentSummary&
+agentCode=AA
+V616 
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+v
+ipAgentSummary
+API Name
+agentCode
+e.g.
+ AA1, AAV616 
+…
+Agent Code (or provide card number)
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+In
+Agent Code
+ In
+a
+gentCode
+Agent Code
+iou
+Amount
+IOU
+ Amount
+rolling
+Amount
+Rolling
+ Amount
+Picture account_B1 refer to picture account_A1 
+Picture account_B2 refer to picture account_A3 
+Picture account_B3 refer to picture account_A12
+Picture account_B4 refer to picture account_A13
+Sub Agent Income Summary 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+subAgent
+Income
+&agentCode=AA
+V616
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+subAgent
+Income
+API Name
+agentCode
+e.g.
+ AA1, AAV616 
+…
+Agent Code (or provide card number)
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+drinkShare
+Drink Share 
+津貼
+(
+共用
+)
+drinkNonShare
+Drink Non Share
+津貼
+(
+永利
+)
+comm
+Commission 
+佣金
+iouAmount
+IOU Amount 
+下線貸款
+rolling
+Rolling 
+下線轉碼
+subPen
+Subsidiary Penalty (
+下線罰息
+)
+subIouY
+Subsidiary
+ Yellow IOU (
+下線營運借貸
+)
+subIouF
+Subsidiary Overseas IOU (
+下線海外借貸
+)
+Sub Agent Information 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+subAgentInfo
+&agentCode=AA
+V616
+&orderKey=ROLLING
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+subAgentInfo
+API Name
+agentCode
+e.g.
+ AA1, AAV616 
+…
+Agent Code (or provide card number)
+pageSize
+20, 25, 30
+Page Size 
+P
+age
+1, 2, 3, 4 
+…
+Page No
+searchKey
+Search Key
+orderKey
+CRTDT, ROLLING, IOU
+Sorting Key, 
+descending
+ order 
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCName
+Agent Name
+戶口名稱
+agentCode
+Agent Code
+戶口編號
+agentCodeIn
+Agent Code In number
+戶口
+(
+系統內部編號
+) 
+tel
+Phone No
+聯絡電話
+iouCreditAmt
+IOU Credit 
+借貸批額金額
+createDate
+Creation Date 
+開戶口期
+Sub Agent Information 
+Detail
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+subAgentInfoDtl
+&agentCode
+In
+=
+10000
+10180
+Parameters
+ 
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+subAgentInfo
+Dtl
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCName
+Agent Name
+戶口名稱
+I
+dno
+ID Copy Number 
+證件號碼
+N
+ationality
+Nationality 
+國籍
+S
+ex
+M / F
+Sex 
+性別
+ (M=
+男
+, F=
+女
+)
+T
+el
+Phone No
+聯絡電話
+telSMS
+SMS No 
+短信號碼
+telRoll
+Rolling No. 
+轉碼號碼
+iouCreditAmt
+IOU Credit 
+借貸批額金額
+capitalAmt
+Capital Amount 
+股本
+m
+thInterestAmt
+Monthly Interest Amount 
+月息
+totalCredit
+Total Credit 
+可簽額
+totalCredit
+Y
+Total Foreign Credit 
+可簽額
+(
+營運批額
+)
+totalCredit
+F
+Total Yellow Credit 
+可簽額
+(
+海外批額
+)
+amtF
+Foreign IOU Amount
+已簽額
+(
+海外
+)
+amtY
+Yellow IOU Amount
+已簽額
+(
+營運
+)
+l
+atest3MthRolling
+Latest 3 months rolling amount 
+最近
+3
+月轉碼
+last1Rolling
+This month rolling amount 
+本月轉碼
+l
+ast
+2
+Rolling
+Last month rolling amount 
+上月轉碼
+last1
+3
+olling
+2 month before rolling amount 
+前月轉碼
+iouAmt
+Personal IOU Amount 
+已簽額
+iouAmtDesc
+#
+Personal IOU Amount
+ Details
+ 
+iouAmtF
+Foreign IOU Amount
+海外已簽額
+(
+總批額
+)
+iouAmtFDesc
+#
+Foreign IOU Amount
+ Details
+iouAmtY
+Yellow IOU Amount
+營運已簽額
+(
+總批額
+)
+iouAmtYDesc
+#
+Yellow IOU Amount
+ Details
+iouAmtC
+Cash IOU Amount 
+現金借貸
+iou
+Header
+F
+(
+海外
+)
+Foreign IOU
+ Header
+海外已簽額標題
+(
+總批額
+)
+iou
+Header
+Y
+(
+營運
+)
+Yellow IOU
+ Header
+營運已簽額標題
+(
+總批額
+)
+totalIOUAmt
+Total IOU Amount 
+借貸總額
+createDate
+Creation Date 
+開戶口期
+# 
+iouAmtDesc
+, 
+iouAmtFDesc
+, 
+iouAmtYDesc
+ 
+e.g. (Currency Code)
+,(
+Amount); --- 
+CNY,
+500000
+.0000;HKD,
+80000
+.0000
+ 
+Agent ID Copy (Image)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+agentIDCopy
+&agentCode
+In
+=
+10000
+10180
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentIDCopy
+API Name
+agentCode
+in
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+Return
+ Data
+S
+treaming
+Image/Jpg
+Expense (
+消費
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+e
+xpAmount
+&agentCode=AA
+V616
+&yearMth=
+201208
+&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+e
+xpAmount
+API Name
+agentCode
+e.g.
+ AA1, AAV616 
+…
+Agent Code (or provide card number)
+cardNo
+e.g.
+ 
+1680268800066878
+Member Card Number (or provide agent code)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+compNo
+e.g.
+ 10, 20 etc 
+…
+Company Number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+Agent Code
+a
+gentCName
+Agent Chinese Name
+y
+earMth
+Commission Period
+a
+mount
+Amount
+e
+xpDesc
+Expense Description
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+Bought Forward Drink Amount (
+累積津貼
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+bf
+DrinkAmount
+&agentCode=AA
+77
+&yearMth=
+20120
+9
+&compNo=18
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+bfDrinkAmount
+API Name
+agentCode
+e.g.
+ AA1, AAV616 
+…
+Agent Code (or provide card number)
+cardNo
+e.g.
+ 
+1680268800066878
+Member Card Number (or provide agent code)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+compNo
+e.g.
+ 10, 20 etc 
+…
+Company Number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+Agent Code
+a
+gentCName
+Agent Chinese Name
+y
+earMth
+Commission Period
+a
+mount
+Amount
+o
+utstandingAmount
+Outstanding Amount
+r
+emark
+Remark
+SAMPLE
+<
+result
+>
+  
+<
+Code
+>
+0
+</
+Code
+>
+  
+<
+Msg
+>
+Success
+</
+Msg
+>
+  
+<
+Datetime
+>
+2013-01-14 12:47:19
+</
+Datetime
+>
+  
+<
+Count
+>
+1
+</
+Count
+>
+  
+<
+Data
+>
+    
+<
+CompNo
+>
+18
+</
+CompNo
+>
+    
+<
+CompCName
+>
+永利
+3
+</
+CompCName
+>
+    
+<
+AgentCode
+>
+AA77
+</
+AgentCode
+>
+    
+<
+AgentCName
+>
+大雄
+</
+AgentCName
+>
+    
+<
+YearMth
+>
+201208
+</
+YearMth
+>
+    
+<
+ExpiryYearMth
+>
+201301
+</
+ExpiryYearMth
+>
+    
+<
+Amount
+>
+60360
+</
+Amount
+>
+    
+<
+OutstandingAmount
+>
+60360
+</
+OutstandingAmount
+>
+    
+<
+Remark
+>
+201208
+月結
+</
+Remark
+>
+  
+</
+Data
+>
+</
+result
+>
+Commission & Drink (
+佣金與津貼
+)
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+c
+ommDrinkAmount
+&agentCode=AA
+V616
+&yearMth=
+201208
+&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+c
+ommDrinkAmount
+API Name
+agentCode
+e.g.
+ AA1, AAV616 
+…
+Agent Code (or provide card number)
+cardNo
+e.g.
+ 
+1680268800066878
+Member Card Number (or provide agent code)
+yearMth
+e.g.
+ 201202, 201210
+Year Month in yyyyMM
+compNo
+e.g.
+ 10, 20 etc 
+…
+Company Number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name
+a
+gentCode
+Agent Code
+a
+gentCName
+Agent Chinese Name
+r
+olling
+Rolling Amount
+d
+rinkShare
+Drink (Share) Amount
+d
+rinkNonShare
+Drink (Non Share) Amount
+c
+omm
+Commission Amount
+Member Card Right
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+c
+ardRight
+&
+cardNo
+=
+1680268803008349
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+c
+ardRight
+API Name
+cardNo
+e.g.
+ 
+1680268800066878
+Member Card Number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+a
+gentCode
+Agent Code
+s
+howComm
+Y/N
+Allow to Show Commission
+s
+howDeposit
+Y/N
+Allow to Show Receipt Deposit
+s
+howDepositCard
+Y/N
+Allow to Show Book Deposit
+s
+howDrink
+Y/N
+Allow to Show Drink
+s
+howExp
+Y/N
+Allow to Show Expense
+s
+howIOU
+Y/N
+Allow to Show IOU
+s
+howIOU_DnLv
+Y/N
+Allow to Show S
+ubsidiary
+ Agent IOU
+s
+howRoll
+Y/N
+Allow to Show Rolling
+s
+howRoll_DnLv
+Y/N
+Allow to Show Subsidiary Agent Rolling
+Check agent and member card exists
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+agent
+CardList&
+agentCode=AA
+6
+1
+6
+&
+cardNo=1680268803000288
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+a
+gentCardList
+API Name
+agentCode
+E.g.
+ AAV616
+Agent Code
+cardNo
+e.g.
+ 
+1680268800066878
+Member Card Number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+a
+gentCode
+Agent Code
+c
+ardCode
+Member Card Number
+c
+ardType
+Member Card Type
+Cage VIP Table
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummary.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+CageTable
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+c
+ageTable
+API Name
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+Company Name
+occupied
+Number of table is using
+b
+ooked
+Number of table is booked
+available
+Number of table 
+available
+Cage VIP Summary
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummary.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+CageVIPRoom
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+c
+ageV
+ip
+Room
+API Name
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+Company Name
+t
+otalRoom
+Number of VIP Room
+t
+otalTable
+Number of Table
+i
+dleRoom
+Number of VIP Room 
+available
+i
+dleTable
+Number of Table 
+available
+Cage VIP Room Detail
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummary.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+CageVIPRoomDtl
+&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+c
+ageV
+ip
+Room
+API Name
+compNo
+e.g. 10, 20 etc 
+…
+Company Number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+c
+ompCName
+Company Name
+r
+oomData
+Each Room Information
+r
+oomId
+VIP Room Id
+r
+oomName
+VIP Room Name
+t
+otalTable
+Number of table 
+available
+i
+dleTable
+Number of table is idle
+t
+ableData
+Each table information of the room
+t
+ableId
+Table Id
+t
+ableName
+Table Name
+t
+ableStatus
+A, B, O
+Table Status, A: Available, B: Booked, O: Occupied
+Action Code Verification
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/
+VerifyActionCode.aspx
+?actCode=BthMcmWfmiE2v6khr7YpeuBB4fD6AJUKxfUmKEFQRsg%3d
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+actCode
+Action code cipher text
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+exists
+1/0
+1: Valid, 0:Invalid
+id
+User ID
+name
+User Name
+Refresh User
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/
+RefreshUsr.aspx
+?token=xxxxxxxxxxxxxxxxxx
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+token
+T
+he token string will pass back to UO Apps Server
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+Refresh Agent
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/
+Refresh
+Agent
+.aspx
+?token=xxxxxxxxxxxxxxxxxx
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+token
+T
+he token string will pass back to UO Apps Server
+updby
+Updated By 
+user 
+ID
+agentcodein
+Agent Code In
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+Acsid
+1000010180
+AgentCodeIn
+AgentType
+AGENT
+戶口類型
+AgentCode
+001 
+組
+1234
+戶口號碼
+CardNo
+1234 3321 5909 8521
+OR Card No
+AgentCName
+陳大文
+戶口中文姓名
+AgentEName
+Diamond Chan
+戶口英文姓名
+Sex
+M
+性別
+AccountTypeName
+基本戶
+/ 
+VVIP
+ / 
+VIP
+戶口級別
+Nationality
+HKG
+ / CHN
+國藉
+BirthDate
+1999-09-09
+出生日期
+IdCardNo
+K12345667
+證件號碼
+IdCardType
+HKID
+證件類型
+ActionType
+I
+Tel
+8531231231
+電話號碼
+Status
+A / T
+戶口狀態
+IsShareHolder
+Y / N
+是否股東
+Yellow IOU Summary Per Agent(
+下線營運數
+)
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+iouSummary
+Y&agen
+t
+CodeIn=
+1000010180&d
+ate
+=20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+&selectType=A
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+iouSummary
+Y
+API Name
+date
+E.g.2012-04-01
+Date
+agentCodeIn
+E.g.1234567890
+Internal Agent Code
+selectType
+E.g. A,P,S
+A  for ALL, P for Person, S for Sub 
+compNo
+0, 10, 18 
+…
+0 for ALL company 
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCodeIn
+E.g.1234567890
+Internal Agent Code
+agentCode
+Agent Code
+iou
+Amount
+Marker Amount (
+借貸
+)
+penaltyAmount
+Penalty Amount(
+罰息
+)
+agentName
+Agent Name
+isOverdue
+Y/N
+Any overdue IOU
+Refer picture account_A
+1
+Agent 
+S
+pecial IOU List Y
+ (
+代理營運單
+)
+ 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+agent
+Sp
+I
+ouList_Y&agentCodeIn=
+7000010968
+&compNo=10&
+d
+ate=201
+1
+-04-
+12 21:30:00
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentSPIouList_Y
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+compNo
+E.g.
+10,21
+Company Number
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+rowID
+agentCodeIn 
+E.g.
+1234567890
+Internal Agent Code
+b
+orrowerCName
+Borrower Chinese Name
+b
+orrowerI
+ou
+Amount
+Borrower IOU Amount 
+p
+endingAmount
+Pending Amount
+betLocation
+B
+et Location
+r
+efNo
+IOU Reference Number(
+單號碼
+)
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+c
+reditDay
+Number of Credit Day
+daysPassed
+1, 2, 3 
+…
+Days passed from date of IOU
+Refer picture 
+營運
+_1
+Special 
+IOU Record Detail
+ Y
+ (
+營運單記錄明細
+)
+ 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&a
+piName
+=
+b
+orrowerSp
+Iou
+Record_Y
+&
+agentCode
+In
+=
+1000010180&refNo=YS000020&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+borrowerIouRecord
+_Y
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number (or provide card number)
+refNo
+E.g.
+ A28308
+IOU reference number 
+compNo
+E.g.
+10,21
+Company Number
+currCode
+E.g. HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g. mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+b
+orrowerCName
+Borrower Chinese Name
+b
+orrowerI
+ou
+Amount
+Borrower IOU Amount 
+p
+endingAmount
+Pending Amount
+penaltyAmount
+Penalty Amount (
+罰息
+)
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name(
+orgDateTime
+Original Date of IOU
+betLocation
+Bet Location
+r
+efNo
+IOU Reference Number(
+單號碼
+)
+c
+reditDay
+Number of Credit Day
+daysPassed
+1, 2, 3 
+…
+Days passed from date of IOU
+t
+ranType
+S,I,CI
+u
+pdBy
+CName
+Chinese Name of update by person
+r
+emark
+Remark
+Refer picture 
+營運
+_2
+Agent 
+S
+pecial IOU List 
+F (
+代理海外單
+)
+ 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=agentSpIouList_F&agentCodeIn=9000017692&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agent
+I
+ouList
+_F
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number
+compNo
+E.g.
+10,21
+Company Number
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+rowID
+agentCodeIn 
+E.g.
+1234567890
+Internal Agent Code
+b
+orrowerCName
+Borrower Chinese Name
+b
+orrowerI
+ou
+Amount
+Borrower IOU Amount 
+p
+endingAmount
+Pending Amount
+siteName
+Site Name
+r
+efNo
+IOU Reference Number(
+單號碼
+)
+c
+urDateTime
+Transaction Date Time (yyyy-MM-dd HH:mm:ss)
+c
+reditDay
+Number of Credit Day
+daysPassed
+1, 2, 3 
+…
+Days passed from date of IOU
+Refer 
+picture  03
+_oversea_1
+Special 
+IOU Record Detail
+ F
+ (
+海外單記錄明細
+)
+ 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=borrowerSpIouRecord_F&agentCodeIn=70000109688&refNo=FS000001&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+b
+orrowerSp
+Iou
+Record_
+F
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number
+refNo
+E.g.
+ A28308
+IOU reference number 
+compNo
+E.g.
+10,21
+Company Number
+currCode
+E.g. HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g. mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+b
+orrowerCName
+Borrower Chinese Name
+b
+orrowerI
+ou
+Amount
+Borrower IOU Amount 
+p
+endingAmount
+Pending Amount
+penaltyAmount
+Penalty Amount (
+罰息
+)
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name(
+orgDateTime
+Original Date of IOU
+siteName
+Site Name
+r
+efNo
+IOU Reference Number(
+單號碼
+)
+c
+reditDay
+Number of Credit Day
+daysPassed
+1, 2, 3 
+…
+Days passed from date of IOU
+t
+ranType
+S,I,CI
+u
+pdBy
+CName
+Chinese Name of update by person
+r
+emark
+Remark
+Refer picture
+ 
+03_oversea_
+2
+Customer Win/Loss (
+上下數
+)
+ 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&a
+piName
+=customerWinLoss
+&
+agentCode
+In
+=
+1000010393
+&date=
+2012-12-13
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+customerWinLoss
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number
+d
+ate
+E.g.
+ 20
+1
+3-
+0
+4-
+0
+2
+ 00:00:00
+Date format   yyyy-MM-dd HH:mm:ss
+currCode
+E.g. HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g. mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+custName
+Customer Name
+c
+ompCName
+星際
+, 
+銀河
+, 
+新葡京
+, etc
+…
+Company Chinese Name(
+inDateTime
+In Date Time (
+入場時間
+)
+endDateTime
+Out Date Time (
+離場時間
+), Null means still in game (
+在場
+)
+amount
+Win / Loss Amount
+Refer 
+page 2
+Subsidiary Rolling By Agent (
+下線轉碼
+)
+ 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&a
+piName
+=
+dnAgentRolling
+&
+agentCode
+In
+=
+1000010180&
+yearMth
+=201301
+&selectType=S
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+dnAgentRolling
+API Name
+agentCode
+In
+e.g. 1234513733
+Agent Code In number
+yearMth
+201307
+yyyyMM
+compNo
+0, 10, 18, 
+…
+C
+ompany number, 0 for all
+selectType
+A,P,S
+A for ALL, P for Person, S for Sub 
+currCode
+E.g.
+ HKD, CNY
+Currency Code (empty for select all)
+locationGrp
+E.g.
+ mac01, kor01
+Location group (empty for select all)
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+Agent Code
+agentCName
+Agent Name
+agentCodeIn
+AgentCodeIn
+rollingAmount
+Rolling Amount
+Refer 
+page 2
+Agent Tree (
+代理名稱
+)
+ 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&a
+piName
+=agentTree
+&
+agentCode
+In
+=
+1000010180&yearMth=201307&dnAgentCodeIn=
+1000010975
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentTree
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number
+yearMth
+201307
+yyyyMM
+dnAgentCodeIn
+e.g.
+ 1234513733
+Subsidiary
+ agentCodeIn
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+Agent Code
+agentCName
+Agent Name
+shareGroup
+AA, AAX, ZZ, rtc
+Share Group
+For IOU/Rolling display Agent Name Path
+Agent Card Balance (
+代理存款結餘
+)
+ 
+Example
+http://
+10.200.86.14
+:20429
+/Api_For_UO/AgentInfo/
+AgentSummaryApps.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&a
+piName
+=agentCardBal
+&
+agentCode
+In
+=
+3000010218
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentCardBal
+API Name
+agentCode
+In
+e.g.
+ 1234513733
+Agent Code In number
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+amount
+Balance Amount
+F
+or App 
+轉帳
+AgentCodeIn (
+代理內部號碼
+)
+ 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=agentCodeIn
+&
+agentCode
+=
+001
+組
+%209999
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentCodeIn
+API Name
+agentCode
+e.g.
+ 
+001
+組
+ 9999
+Agent Code
+cardNo
+1234 2222 2222 3333
+OR Card No
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCodeIn
+1122334455
+agentCodeIn
+For Kiosk
+Company List 
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+compList
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+compList
+API Name
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+compNo
+10, 12, …
+Company Number
+compCName
+星際
+, MGM 
+…
+Company 
+Chinese
+ name
+For 
+Report Option
+Chip Transfer 
+To
+ History
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/AgentInfo/AgentSummaryApps.aspx?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName
+=
+agentTranferTo
+&noMonth=3&agentCodeIn=1000010180
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentTranferTo
+API Name
+agentCodeIn
+10000
+Agent code in
+noMonth
+1, 2, 3 
+…
+N
+o of months records, default 3
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+001
+組
+ 1, 020
+組
+ 2882
+Agent Code
+agentCName
+Agent 
+Chinese
+ name
+For 
+chip transfer
+Report
+s
+Return 0 for no record in the report, else 
+PDF
+存碼細數表
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+c
+hipStore1&pFDate=2013-0
+1
+-01
+ 
+12:00:00&pTDate=2013-01-02
+ 
+23:59:00&pSearchType=B&pAgentCodeIn=1000010180
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+c
+hipStore1
+API Name
+pAgentCodeIn
+e.g.
+ 1000010180
+Agent Code In
+pFDate
+e.g.2013-04-02 12:00:00
+Date format yyyy-MM-dd HH:mm:ss
+pTDate
+e.g.2013-04-02 23:59:00
+Date format yyyy-MM-dd HH:mm:ss
+pSearchType
+e.g.B,I
+B is 
+存卡
+  I is 
+存單
+ 
+轉碼總數表
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+rolling
+1
+&
+pAgentCodeIn=1000010180
+&pShowSubLvlTy
+pe=Y&pYearMth=201302&pCompType=
+0
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rolling
+1
+API Name
+pAgentCodeIn
+e.g.
+ 
+1000010180
+Agent Code In
+pShowSubLvlType
+e.g. N,Y
+N is 
+個人
+  Y is 
+全線
+pYearMth
+e.g.201302
+Year Month in yyyyMM
+pCompType
+e.g.0,10,16
+Company Number 0 for all company
+轉碼細數表
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+rolling2&
+pAgentCodeIn=1000010180
+&pYearMth=201302&pCompType=
+10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rolling2
+API Name
+pAgentCodeIn
+e.g.
+ 1000010180
+Agent Code In
+pYearMth
+e.g.201302
+Year Month in yyyyMM
+pCompType
+e.g.10,16
+Company Number 
+借貸現況表
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+rMarkerReport
+&
+pAgentCodeIn=1000010180
+&pShowSubLvlType=N&pCompType=
+0
+&pDate=2013-08-21 00:00:00&pExpiredNotReturnedMarkerOnly=N&pSearchType=
+O
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rMarkerReport
+API Name
+pAgentCodeIn
+e.g.
+ 
+1000010180
+Agent Code In
+pDate
+e.g.2013-04-02 12:00:00
+Date format yyyy-MM-dd HH:mm:ss
+pShowSubLvlType
+e.g. N,Y
+N is 
+個人
+  Y is 
+全線
+pCompType
+e.g.0,10,16
+Company Number 0 for all company
+pSearchType
+e.g. O,C
+O is 
+未歸還
+ C  is  
+已歸還
+pExpiredNotReturnedMarkerOnly
+e.g. N,Y
+If Y then pSearchType is O (default)
+I
+f N then pSearchType is  O or C
+借貸提存表
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=rMarker
+Tran&
+pAgentCodeIn=
+&pS
+howSubLvlType=
+Y
+&pCompType=
+0
+&p
+F
+Date=2013-08-
+0
+1 00:00:00&p
+T
+Date=2013-08-21 00:00:00&
+p
+IOU
+Type=
+A
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rMarkerTran
+API Name
+pAgentCodeIn
+e.g.
+ 
+1000010180
+Agent Code In
+pFDate
+e.g.2013-04-02 12:00:00
+Date format yyyy-MM-dd HH:mm:ss
+pTDate
+e.g.2013-04-02 12:00:00
+Date format yyyy-MM-dd HH:mm:ss
+pShowSubLvlType
+e.g. N,Y
+N is 
+個人
+  Y is 
+全線
+pCompType
+e.g.0,10,16
+Company Number 0 for all company
+pIOUType
+e.g. A,
+S
+,I,CI
+A for 
+全部
+,S  for 
+股本
+,I  for IOU , CI for 
+公司
+IOU
+消費報表
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&license_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=
+rExpenseTran
+Kiosk
+Report
+&
+pCompType=
+0
+&p
+F
+Date=2013-0
+2
+-
+02
+ 00:00:00&p
+T
+Date=2013-0
+2
+-
+03
+ 00:00:00
+&pAgentCodeIn=1000010180
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rExpenseTranReport
+API Name
+pFDate
+e.g.2013-04-02 12:00:00
+Date format yyyy-MM-dd HH:mm:ss
+pTDate
+e.g.2013-04-02 12:00:00
+Date format yyyy-MM-dd HH:mm:ss
+pCompType
+e.g.0,10,16
+Company Number 0 for all company
+pAgentCodeIn
+e.g.
+ 
+1000010180
+Agent Code In
+碼佣糧單
+Example
+http://
+10.200.86.14
+:20429/Api_For_UO/KioskReport.aspx
+?system_id=
+ACSUORollEx
+&licens
+e_key=
+slkdfh-dkas-1892363-ksajhdads-d8hdgfk
+&apiName=rSalarySummary&pAgentCodeIn=1000010180&pYearMth=201206
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rSalarySummary
+API Name
+pAgentCodeIn
+e.g.
+ 
+1000010180
+Agent Code In
+pYearMth
+e.g.201302
+Year Month in yyyyMM
+Add
+ Agent 
+Card Expense
+Example
+http://10.200.86.14:20429/Api_For_UO/AgentCard.aspx?system_id=ACSRollex&license_key=b795110f-e0a9-484c-a315-7a8faa15c104&tx_id
+=12345
+&
+casino=10
+&
+card
+_no
+=1111222233334444
+&
+shop
+_n
+ame=xxxx&
+I
+nternal
+_t
+x=1
+ 
+&
+type_str=xxxx&
+tx
+_
+Time=
+2013-09-
+30
+ 
+12:00:00
+&
+tx_year
+=
+2015&
+tx_month=01
+ 
+&total_price
+=100
+&
+c
+onsumption
+_t
+ype=xxxx&currency=HKD
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+T
+x
+_id
+12345
+Tran No
+Casino
+0, 10, 20, 30, 40, 
+…
+Company number, 0 for external expense
+C
+ard
+_
+No
+1111222233334444
+Card numer
+S
+hop
+_
+Name
+ABC
+Shop Name
+I
+nternal
+_
+Tx
+1,2 
+Internal, 2-External
+Type_str
+3, 6, 9, 29, 30, 31
+Card Type
+T
+x
+_
+Time
+yyyy-MM-dd HH:mm:ss
+Expense Date
+ 
+Time
+Tx_
+year
+2013, 2012
+Year in yyyy
+Tx_month
+09, 12
+month in MM
+Total_price
+1000.05, 212.00
+Expense amount 0
+.#
+###
+C
+onsumption
+_
+Type
+8,5
+Consumption Type
+C
+urrency
+HKD
+Currency
+Return
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+ResponseC
+ode
+0, 1001, etc 
+…
+0 
+–
+ Success, other number for error code
+ErrorCode
+Error Code 
+explanation
+Message
+Error Code Description

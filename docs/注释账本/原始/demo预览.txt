@@ -1,0 +1,23 @@
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetLookUpByTypeLst.sql:32:   -- SET @sNow = '2018-08-31 23:00'----demo  will delete
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustBlackList.sql:37:	/*FOR DEMO	
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomer.sql:22:	/*FOR DEMO*/
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPAPI_GetOpsCustBlackList_BetTran.sql:46:	/*for demo
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomerFilter.sql:45:	/*FOR DEMO		
+DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTableStaff_ShifCut.sql:107:			/*for demo
+DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossIPadTableAmt.sql:108:			/*for demo
+DB-Source Control/RollsmaryDB/Stored Procedures/dbo.GetRptPointTransfer.sql:104:		/*for demo	
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:78:			/*for demo		
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetDocumentLstByRefRID.sql:31:	/*for demo  
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCreditControlStatusList.sql:25:	/* for demo
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentSummaryCredit.sql:28:	--for demo
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTableStaff_ShifCut.sql:105:			/*for demo
+DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_CheckBeforeSetCustomer.sql:36:	/*for demo*/
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPointTransfer.sql:151:		--for demo	
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentTripDtlList_Month_MDD.sql:83:	-- for demo 	
+DB-Source Control/RollsmaryDB/Stored Procedures/telb.SetProcessTelebetAgentWalletTran.sql:21:	/* for demo	
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccQueFormDataByDate.sql:53:		/*for demo	
+DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessSettleItemSetVersion.sql:29:	/* for demo	
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossIPadTableAmt.sql:106:			/*for demo
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccQueFormDataByDateV2.sql:53:		/*for demo	
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCounterBalV3_RollingAmt.sql:49:	/*for demo
+DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTelebetTranLst_Telebet.sql:31:	/*for demo	

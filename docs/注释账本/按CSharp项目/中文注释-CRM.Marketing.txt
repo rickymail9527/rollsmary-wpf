@@ -1,0 +1,78 @@
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventGuestDtlViewModel.cs:16:    /// CRM > 市場 > 節目管理 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventLstViewModel.cs:48:        // 刷新操作是否已執行
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventLstViewModel.cs:166:            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventLstViewModel.cs:222:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventLstViewModel.cs:254:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:444:            //1.全日 = 00:00:00 ~23:59:59
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:445:            //2.早餐 = 07:00:00 ~11:00:00
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:446:            //3.午餐 = 11:00:00 ~15:00:00
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:447:            //4.晚餐 = 18:00:00 ~23:00:00
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:462:            // 約會週期為空時，不需要把時間自動設置為當前時間
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:606:                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:645:                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:682:                    // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 Branch 20180326
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:803:            //部門
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:819:            //需求意見編號 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:835:            //批准經理
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:851:            //地區 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:958:            // 2019-04-16: OP#27288，docx的檔案下載後會變成.jpg
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:963:                FileName = _rec.wDocName //默认文件名
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:1072:                    //給類型賦值 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/ContactTranDtlViewModel.cs:1083:                    //給副類型賦值 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:25:    /// CRM > 市場 > 節目管理 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:248:            //如果是導入數據，要提示先保存再能進去查看編輯
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:263:            //如果是導入數據，要提示先保存再能進去查看編輯
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:280:            //如果是導入數據，要提示先保存再能進去查看編輯
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:298:                //如果是導入數據，要提示先保存再能進去查看編輯
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:318:            //如果是導入數據，要提示先保存再能進去查看編輯
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:476:                        //保存導入的數據
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:629:                //判斷是否是導入
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:708:                //添加一張excel表單
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:710:                //單元格
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:735:                //自適應寬度
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:742:                //自動打開excel文件
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:785:                                    //邀請戶口已存在，重覆匯入將取代原來的資料，是否要繼續進行？
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:794:                                //為導進來的記錄賦上戶口的wAgentCodeIn 對應的出席賓客
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:816:                                //備份原來的代理邀請名單
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:824:                                //分組取出每組的第一條數據,移除原先相同戶口的記錄，重新賦值
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:834:                                    CorpEventAgentLstImportData.wGuestInvited = (CorpEventImportLst.Where(c => c.wAgentCodeIn == __agentLst.wAgentCodeIn)).Select(c => c.wGuestInvited).Sum();//要根據戶口進行匯總 item.wGuestInvited
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventDtlViewModel.cs:836:                                    CorpEventAgentLstImportData.wCfmGuestAttend = (CorpEventImportLst.Where(c => c.wAgentCodeIn == __agentLst.wAgentCodeIn)).Select(c => c.wCfmGuestAttend).Sum(); //要根據戶口進行匯總
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:624:                        //私人飛機
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:628:                        //其他禮物
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:633:                        //房間
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:635:                            // // 只需要傳eBookingRoom.RowID就可以打開房間訂單
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:636:                            // eGift.wRefTableRid關聯到eBooking.RowID，此處需要去獲取一下eBookingRoom.RowID
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:637:                            // 房間需要注意：續房（wAction=EX），eGift.wRefTableRid = eHotelChange.wBookingRid，其他，eGift.wRefTableRid = eBookingRoom.wBookingRid
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:645:                        //直升機票
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:650:                        //門票
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:654:                        //流動登機服務
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:659:                        //船票
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:664:                        //機票
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:669:                        //旅遊套票
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:674:                        //導遊服務
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:679:                        //機場貴賓服務
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:684:                        //警察開路
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:689:                        //簽證服務
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:871:            //服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:888:            //部門
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/GiftDtlViewModel.cs:904:            //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:51:        // 是否從Excel手動導入戶口
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:132:        // 發送日期
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:139:        // 發送時間段： HH: {00 / 15 / 30 / 45}
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:142:            get { return __wTime ?? (__wTime = DateTime.MinValue.AddHours(DateTime.Now.Hour).AddMinutes((DateTime.Now.Minute / 15 + 1) * 15)); } // 比當前時間所在時刻（Minute / 15）多一刻鐘（1刻鐘 = 15分鐘），例如：CurrMinute = 10, (10 / 15 + 1) * 15 = 15 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:146:        // 發送日期時間
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:298:            // 重新獲取當前日期時間
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:349:            //有轉碼
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:360:            //日期類別
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:378:            // 日期範圍
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:390:            //週期
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:402:            //轉碼數
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:545:                            // 如果有非手動添加的，清空
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:571:                //添加一張excel表單
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:573:                //第一個單元格
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:579:                //第一列自適應寬度
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:583:                //自動打開excel文件
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:604:                // 前后兩次操作方式不一樣，清空舊記錄
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/PromotionSMSAgentLstViewModel.cs:737:                // 先刪除屬性監聽再更新layout，否則進入死循環，內存溢出
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/CorpEventAgentDtlViewModel.cs:19:    /// CRM > 市場 > 節目管理 
+/root/rollsmary-wpf/RollsMary/CRM.Marketing/ViewModel/OtherContactViewModel.cs:14:    // OP#35361, [CRM] 其他部門接觸

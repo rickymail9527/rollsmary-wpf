@@ -1,0 +1,6 @@
+/root/rollsmary-wpf/RollsMary/ToolsBox/Util/Func.cs:121:             *          needAmtUnit    'Y' if the quantifier need to add eg: 萬, million(s)
+/root/rollsmary-wpf/RollsMary/ToolsBox/Model/RollingModel.cs:122:                // 開始
+/root/rollsmary-wpf/RollsMary/ToolsBox/Model/RollingModel.cs:127:                } //取消
+/root/rollsmary-wpf/RollsMary/ToolsBox/Model/RollingModel.cs:130:                } // 離場
+/root/rollsmary-wpf/RollsMary/ToolsBox/Model/RollingModel.cs:133:                } // 結算
+/root/rollsmary-wpf/RollsMary/ToolsBox/Model/RollingModel.cs:137:                else { // 停止

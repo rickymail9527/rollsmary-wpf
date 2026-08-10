@@ -1,0 +1,863 @@
+Pnb Management Consultancy (Macau) Limited
+                        Suncity IVR Project
+
+
+                         API Specification
+
+
+
+
+                                 Version:    2.3
+
+                                Date: 23 Jul 2018
+                                                                                              API Specification
+
+
+                                Document Sign-Off
+
+Revision History
+Revision Date         Version          Updated by                           Summary of Changes
+28 Oct 2016     1.0             Joseph Chan                       Initial Draft
+22 Nov 2016     1.1             Joseph Chan                       Click-to-Dial amendment
+14 Dec 2016     1.2             Joseph Chan                       Update Click-to-Dial API
+                                                                  Update Status API
+                                                                  IVR API
+30 Dec 2016     1.3             Ronald Ng                         Update Status API
+27 Jan 2017     1.4             Joseph Chan                       Update Status API
+                                                                  PIN Reset API
+10 Feb 2017     1.5             Joseph Chan                       Click-to-Dial Redial API
+17 Feb 2017     1.6             Joseph Chan                       Click-to-Dial API and Click-to-Dial Redial
+                                                                  API modification for Limousine
+                                                                  Update Status API new status
+2 Mar 2017      1.7             Joseph Chan                       Add short code API for gunner
+                                                                  application
+18 Apr 2017     1.7.1           Joseph Chan                       Add 4 languages support
+3 Mar 2018      1.8             Joseph Chan                       Add API for getting server phone
+                                                                  directory list
+21 Jun 2018     2.0             Joseph Chan                       IVR Action Verify API
+27 Jun 2018     2.1             Joseph Chan                       IVR Action Verify API add parameters
+20 Jul 2018     2.2             Joseph Chan                       IVR Action Verify API add parameters
+23 Jul 2018     2.3             Joseph Chan                       IVR Action Verify API add parameters
+
+
+
+
+                                            Suncity IVR Project                                         Page ii
+                                                               API Specification
+
+
+
+Sign-off List
+           Name   Department & Role                Signature       Date
+
+
+
+
+Sign-off Notes
+           Name                             Note
+
+
+
+
+                      Suncity IVR Project                               Page iii
+                                                                                                                      API Specification
+
+Table of Contents
+
+1. Introduction .................................................................................................... 1
+       1.1.      Purpose ...................................................................................................... 1
+       1.2.      Scope ......................................................................................................... 1
+       1.3.      Reference................................................................................................... 1
+       1.4.      Definitions and acronyms ........................................................................... 1
+
+2. Overview ........................................................................................................ 2
+       2.1.      Process Overview ...................................................................................... 2
+       2.2.      API Summary ............................................................................................. 5
+
+3. API Call Information ....................................................................................... 6
+       3.1.      Click-to-Dial ................................................................................................ 6
+       3.2.      Click-to-Dial (Redial)................................................................................... 8
+       3.3.      Update Status .......................................................................................... 10
+       3.4.      Caller Display ........................................................................................... 12
+       3.5.      PIN Verification......................................................................................... 14
+       3.6.      PIN Cancellation....................................................................................... 15
+       3.7.      PIN Reset ................................................................................................. 16
+       3.8.      Short Code ............................................................................................... 18
+       3.9.      Phone Directory........................................................................................ 19
+       3.10.     Set Play Actions ....................................................................................... 20
+
+
+
+
+                                                        Suncity IVR Project                                                     Page iv
+                                                                                          API Specification
+
+
+
+1. Introduction
+
+1.1. Purpose
+This purpose of this specification is to document the application programing interface (API) provided
+by A & J Management Consultancy (Macau) Limited to the client for the Suncity Interactive Voice
+Response (IVR) project. This document would provide the usage of each API call and response. This
+document targets for the audience of application developer, tester for the client and the developer of A
+& J.
+
+
+
+
+1.2. Scope
+This document will include the application programming interface to ensure the effective and accurate
+communication can be maintained among the client componet with the IVR component below:
+
+ IVR server
+
+ Rollsmary Application Server
+
+
+
+
+1.3. Reference
+ N/A
+
+
+
+
+1.4. Definitions and acronyms
+Acronyms                                              Description
+IVR                                                   Interactive Voice Response
+
+
+
+
+                                            Suncity IVR Project                               Page 1 of 22
+                                                                               API Specification
+
+
+
+2. Overview
+
+The API provides an interface for information inter-change between the IVR server with the
+RollsMary Application Server. For the Suncity IVR Project, the below features will be
+provided:
+      Click-to-Dial
+      Caller Display
+      Interactive Voice Response (IVR)
+
+
+
+2.1. Process Overview
+
+In short, the features can be described by the diagrams below:
+
+
+Click-to-Dial
+
+
+
+
+                                        Suncity IVR Project                        Page 2 of 22
+                                            API Specification
+
+Caller Display
+
+
+
+
+IVR (Incoming Call)
+
+
+
+
+                      Suncity IVR Project       Page 3 of 22
+                                            API Specification
+
+IVR (Outgoing Call)
+
+
+
+
+IVR (PIN update)
+
+
+
+
+                      Suncity IVR Project       Page 4 of 22
+                                                                                                       API Specification
+2.2. API Summary
+
+API Call         API Call URL                                  Description
+Click-to-Dial    <IVR server URL>/clicktodial/register         Send the customer information from
+                                                               RollsMary Server to IVR Server before
+                                                               triggering the click-to-dial function by
+                                                               Agent.
+
+
+Click-to-Dial    <IVR server URL>/clicktodial/redial           Send the customer information from
+(Redial)                                                       RollsMary Server to IVR Server to perform
+                                                               two actions in a roll
+                                                                     1)   Hangup exisitng call in progress
+                                                                     2)   Initiate a new click-to-dial call
+
+
+Update Status    <RollsMary server URL>/V1/update_status       Send the call status and duration from IVR
+                                                               Server to RollsMary Server after the call
+                 (TBC)                                         finished.
+
+
+Caller Display   <RollsMary server URL>/V1/device_notice       Send the call information from IVR Server
+                                                               to RollsMary Server when there is an
+                                                               incoming call or call is picked up.
+
+
+PIN              <IVR server URL>/pin/login                    Send the IVR pin verification request from
+Verification                                                   RollsMary Server to IVR Server
+
+
+PIN              <IVR server URL>/pin/cancel                   Send the cancel pin action request from
+Cancellation                                                   RollsMary Server to IVR Server to join back
+                                                               the call between Agent and Customer
+
+
+PIN              <IVR server URL>/pin/reset                    Send the IVR pin modification request from
+                                                               RollsMary Server to IVR Server
+Modification
+Gunner Short     <IVR server                                   Register the call information in the server to
+Code             URL>/cmTransPattern/phoneMapping.php          dial out by gunner
+Get Server       <IVR server URL>/directory/list               Download the phone directory list
+Phone
+Directory
+Set Play         <IVR server URI>/setplayactions/notify        Inform IVR to play the action sound tracks
+Actions
+
+
+
+
+                                               Suncity IVR Project                                            Page 5 of 22
+                                                                                        API Specification
+
+
+
+3. API Call Information
+
+3.1. Click-to-Dial
+When the agent wants to initiate a click-to-dial process, the agent clicks the customer contact
+information on the screen of RollsMary. RollsMary application server receives the agent
+request and notifies the information to IVR server using API.
+IVR server verifies and registers a new call. IVR server will register a new call. IVR will
+initiate the new call to the phone extension of the CISCO call manager. Once the call is
+picked up by the agent, based on the information received from the API call, the IVR server
+will dial out the phone with the country code and phone number provided by the API.
+
+
+URL                     /clicktodial/register
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                  DataType         Mandatory Description
+extension        Phone extension       String           YES        Agent extension number
+                 number
+countrycode Customer phone             String           YES        Customer phone number country
+            number country                                         code and area code (for
+            code                                                   international call)
+phonenum         Customer phone        String           YES        Customer phone number dial out
+                 number
+guid             Unique ID             String           YES        Unique ID for the phone action,
+                                                                   including click-to-call or IVR
+api_key          Key chain value       String           YES        Key value for authorization to the
+                 for authorization                                 IVR server
+call_group       CTD Call group to     String           NO         1 – Rollsmary (Default when no
+                 identify                                          input)
+                 application
+                                                                   2 – Limo
+
+Sample URL:
+http://10.201.102.43:8888/clicktodial/register?extension=2601&countrycode=852&phonenu
+m=90121212&guid=30dee7d0-b89e-48e4-b058-e3cde782921a &api_key=xxxxx
+
+Response Interface
+Parameter     Name                   DataType        Mandatory Description
+status        Response status        String          NO          “OK” for successful response
+
+
+                                           Suncity IVR Project                              Page 6 of 22
+                                                                        API Specification
+
+message   Response message   String         NO
+error     Error message      String         NO          Error message
+
+
+
+
+                                  Suncity IVR Project                       Page 7 of 22
+                                                                                           API Specification
+
+
+3.2. Click-to-Dial (Redial)
+When the agent wants to have an ongoing click-to-dial process, the agent wants to drop the
+current call and initiate a new call by clicking on one button and submit the requests to IVR
+server.
+IVR server verifies and terminates the existing call, if any. Then, IVR server will register a
+new call. IVR will initiate the new call to the phone extension of the CISCO call manager.
+Once the call is picked up by the agent, based on the information received from the API call,
+the IVR server will dial out the phone with the country code and phone number provided by
+the API.
+
+
+URL                     /clicktodial/redial
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                  DataType            Mandatory Description
+old_guid         Unique ID             String              YES        Unique ID for the current click-to-
+                                                                      dial call in progress, which
+                                                                      identifies the call to hang up.
+extension        Phone extension       String              YES        Agent extension number
+                 number
+countrycode Customer phone             String              YES        Customer phone number country
+            number country                                            code and area code (for
+            code                                                      international call)
+phonenum         Customer phone        String              YES        Customer phone number dial out
+                 number
+guid             Unique ID             String              YES        Unique ID for the phone action,
+                                                                      including click-to-call or IVR
+api_key          Key chain value       String              YES        Key value for authorization to the
+                 for authorization                                    IVR server
+call_group       CTD Call group to     String              NO         1 – Rollsmary (Default when no
+                 identify                                             input)
+                 application
+                                                                      2 – Limo
+
+Sample URL:
+http://10.201.102.43:8888/clicktodial/redial?extension=2601&countrycode=852&phonenum=
+90121212&guid=30dee7d0-b89e-48e4-b058-e3cde782921a &old_guid=abcde123-a123-
+b123-c123-abcde123456a&api_key=xxxxx
+
+Response Interface
+Parameter     Name                   DataType           Mandatory Description
+
+                                              Suncity IVR Project                              Page 8 of 22
+                                                                              API Specification
+
+status    Response status    String         NO          “OK” for successful response
+message   Response message   String         NO
+error     Error message      String         NO          Error message
+
+
+
+
+                                  Suncity IVR Project                             Page 9 of 22
+                                                                                          API Specification
+3.3. Update Status
+When the click-to-dial call was in progress, IVR server will notify RollsMary the call status
+using API.
+
+
+URL                      {API_Service_URL}/V1/update_status
+Format                   application/json
+Charset                  UTF-8
+Request Type             POST
+
+
+Parameter     Name                   DataType         Mandatory Description
+status        Update Call Status     String           YES         IVR Status Code
+                                                                  0000 – Need RollsMary Verify
+                                                                  Password
+                                                                  0001 – Reset Password
+                                                                  2001 – Did not press # in the process
+                                                                  2002 – Empty Password
+                                                                  2003 – * Key Pressed in the process
+                                                                  2004 – Password shorter than limit
+                                                                  2005 – Password longer than limit
+
+
+                                                                  0008 – Need RollsMary Verify
+                                                                  Password during PIN reset
+                                                                  0009 – Need RollsMary Update
+                                                                  Password
+                                                                  3001 – Password not match
+
+
+                                                                  CTC Status Code
+                                                                  1000 – Hangup
+                                                                  1180 – Ringing
+                                                                  1190 – Agent Answered
+                                                                  1200 – Call Connect
+                                                                  1403 – Rejected
+                                                                  1404 – Invalid Number
+                                                                  1480 – Unavailable
+                                                                  1486 – Busy
+                                                                  1500 – Server Unavailable
+pwd           Password               String           NO          Password checking when status is
+
+
+                                            Suncity IVR Project                             Page 10 of 22
+                                                                                        API Specification
+                                                               “0000” or “0008”
+                                                               Password to update when status is
+                                                               “0009”
+guid          Unique ID             String         YES         guid of the current action
+                                                               (Refer to 1.1)
+ext           Phone extension       String         YES         Agent extension number
+              number
+type          Type of Status        String         YES         IVR – Update IVR Status
+              Update
+
+datetime      System Time when      String         YES         YYYY-MM-DD HH24:MI:SS
+              update the status
+license_key   Key chain value for   String         YES         License Key
+              authorization
+duration      Duration of Call      String         NO          Call duration in second, only
+                                                               applicable for Hangup status.
+
+Sample URL:
+TO BE PROVIDED BY RollsMary
+
+Response Interface
+Parameter     Name                  DataType      Mandatory Description
+result        Result (for IVR)      String        YES          “0” – Waiting for password input
+                                                               “6” – Wrong Password
+                                                               “7” – Correct Password
+code          Response Code         String        YES          Result corresponding code
+                                                               Case(s):
+                                                               “0” -- Success
+                                                               Others > “0” – Fail
+msg           Error message         String        YES          Result corresponding message
+                                                               Case(s):
+                                                               “” -- Success ”
+
+Error Code
+Error Type    Code                  Basic Description                             Level
+Database      70001                 Unexpected error                              Error
+Database      70002                 Invalid operation                             Error
+Data          50001                 Invalid parameter(s)                          Error
+Data          50002                 Data error                                    Error
+Data          51002                 No record found                               Warning
+
+
+
+
+                                         Suncity IVR Project                                Page 11 of 22
+                                                                                        API Specification
+3.4. Caller Display
+When the customer call-in, the call will route from CRM to IVR voice gateway. Once the call
+comes into the IVR server, IVR will notify RollsMary incoming call extension and the caller
+phone number. The call will route to CISCO voice gateway. RollsMary will display the
+incoming caller information on the screen of the agent.
+
+
+Then the agent pick up the call, IVR will notify RollsMary which extension picks the call.
+RollsMary will keep the information on the screen of the agent who picks the call.
+
+
+URL                     {API_URL}/V1/device_notice
+Format                  application/json
+Charset                 UTF-8
+Request Type            POST
+
+
+Parameter      Name                 DataType         Mandatory Description
+tel_ext        Phone extension      String           YES         Cisco phone extension call-in
+               number
+country_code Customer phone         String           YES         Agent’s phone number country code
+             number country
+             code
+tel_no         Customer phone       String           YES         Agent’s phone number
+               number
+display_type   Type of Display      String           YES         Type of Display
+                                                                 1 - Ring In
+                                                                 2 - Pick Up
+license_key    Key chain value      String           YES         License Key
+               for authorization
+guid           Unique ID            String           YES         Unique ID for the IVR action
+
+Sample URL:
+TO BE PROVIDED BY RollsMary
+
+Response Interface
+Parameter       Name                 DataType         Mandatory Description
+agent_list Information of the        String           NO         Phone number corresponding agent
+           agent                                                 list, e.g.
+                                                                 [ “陳大文(001 組 11)”, “小”]
+code            Response Code        String           YES        Result corresponding code
+                                                                 Case(s):
+                                                                 “0” -- Success
+
+
+                                           Suncity IVR Project                            Page 12 of 22
+                                                                               API Specification
+
+                                                         Others > “0” – Fail
+msg           Error message    String         YES        Result corresponding message
+                                                         Case(s):
+                                                         “” -- Success ”
+
+Error Code
+Error Type   Code             Basic Description                            Level
+Database     70001            Unexpected error                             Error
+Database     70002            Invalid operation                            Error
+Data         50001            Invalid parameter(s)                         Error
+Data         50002            Data error                                   Error
+Data         51002            No record found                              Warning
+
+
+
+
+                                   Suncity IVR Project                           Page 13 of 22
+                                                                                              API Specification
+3.5. PIN Verification
+After the customer call was picked up and the customer is required to perform the PIN
+verification process, the below API should be trigger to send the customer to the PIN
+verification process in IVR server. Corresponding PIN input by the customer will be verified
+through the gateway provided by the client side.
+
+URL                     /pin/login
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                  DataType        Mandatory Description
+guid             Unique ID             String          YES            guid of the current action
+
+
+language         Voice Language        String          YES            Voice prompt language:
+                                                                             zh-CN (putonghua)
+                                                                             zh-HK (cantonese)
+                                                                             en (english)
+                                                                             jp (japanese)
+                                                                             kr (korean)
+                                                                             th (thai)
+                                                                     vn (vietnamese)
+api_key          Key chain value       String          YES            Key value for authorization to the
+                 for authorization                                    IVR server
+
+Sample URL:
+http://10.201.102.43:8888/pin/login?guid=30dee7d0-b89e-48e4-b058-
+e3cde782921a&language=zh-CN&api_key=xxxxx
+
+Response Interface
+Parameter     Name                   DataType       Mandatory Description
+status        Response status        String         NO              “OK” for successful response
+message       Response message       String         NO
+error         Error message          String         NO              Error message
+
+
+
+
+                                          Suncity IVR Project                                   Page 14 of 22
+                                                                                        API Specification
+3.6. PIN Cancellation
+The agent can get back the call together for the customer who is in the progress of performing
+PIN verification. The PIN verification process will be abandoned.
+
+URL                     /pin/cancel
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                   DataType        Mandatory Description
+guid             Unique ID              String          YES        guid of the current action
+
+
+api_key          Key chain value        String          YES        Key value for authorization to the
+                 for authorization                                 IVR server
+
+Sample URL:
+http://10.201.102.43:8888/pin/cancel?guid=30dee7d0-b89e-48e4-b058-
+e3cde782921a&language=zh-CN&api_key=xxxxx
+
+Response Interface
+Parameter     Name                    DataType       Mandatory Description
+status        Response status         String         NO          “OK” for successful response
+message       Response message        String         NO
+error         Error message           String         NO          Error message
+
+
+
+
+                                           Suncity IVR Project                             Page 15 of 22
+                                                                                          API Specification
+3.7. PIN Reset
+After the customer call was picked up and the customer is required to perform the PIN reset
+process, the below API should be trigger to send the customer to the PIN reset process in IVR
+server. Corresponding PIN input by the customer will be sent to the gateway provided by
+client side.
+
+URL                     /pin/reset
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                  DataType        Mandatory Description
+guid             Unique ID             String          YES        guid of the current action
+language         Voice Language        String          YES        Voice prompt language:
+                                                                         zh-CN (putonghua)
+                                                                         zh-HK (cantonese)
+                                                                         en (english)
+                                                                         jp (japanese)
+                                                                         kr (korean)
+                                                                         th (thai)
+                                                                         vn (vietnamese)
+api_key          Key chain value       String          YES        Key value for authorization to the
+                 for authorization                                IVR server
+type             Type of PIN           String          YES        Type of PIN change
+                 change to perform
+                                                                         reset
+                                                                          PIN change without old
+                                                                          password verification
+                                                                         update
+                                                                          PIN change with old
+                                                                          password verification
+
+Sample URL:
+http://10.201.102.43:8888/pin/reset?guid=30dee7d0-b89e-48e4-b058-
+e3cde782921a&language=zh-CN&api_key=xxxxx
+
+Response Interface
+Parameter     Name                   DataType       Mandatory Description
+status        Response status        String         NO          “OK” for successful response
+
+
+
+                                          Suncity IVR Project                               Page 16 of 22
+                                                                        API Specification
+
+message   Response message   String         NO
+error     Error message      String         NO          Error message
+
+
+
+
+                                  Suncity IVR Project                     Page 17 of 22
+                                                                                      API Specification
+
+
+
+
+3.8. Short Code
+For gunner to dial out to specific customer with short code, the short code need to register in
+the voice server first in order to call out successfully.
+
+URL                     /cmTransPattern/phoneMapping.php
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                 DataType        Mandatory Description
+tp               Short Code           String          YES        Short Code / Extension to dial out
+dnis             Phone Number         String          YES        Phone number to call out (exclude
+                                                                 country code)
+
+
+                                                                 To unregister a phone number, use
+                                                                 00000000
+pfx              Country Code         String          YES        Country code in pre-defined
+                 with prefix                                     format:
+                                                                 900 + Country Code
+
+Sample URL:
+http://10.201.102.43:8888/cmTransPattern/phoneMapping.php?tp=5398&dnis=60123456&pf
+x=900853
+
+Response Interface
+Parameter     Name                 DataType        Mandatory Description
+status        Response status      String          NO          “OK” for successful response
+message       Response message     String          NO
+error         Error message        String          NO          Error message
+
+
+
+
+                                         Suncity IVR Project                            Page 18 of 22
+                                                                                          API Specification
+3.9. Phone Directory
+For IT to download the internal phone directory of the server.
+
+URL                     /directory/list
+Format                  HTTP Request
+Charset                 UTF-8
+Request Type            GET
+
+
+Request Interface
+Parameter        Name                     DataType        Mandatory Description
+tp               Short Code               String          YES        Short Code / Extension to dial out
+dnis             Phone Number             String          YES        Phone number to call out (exclude
+                                                                     country code)
+
+
+                                                                     To unregister a phone number, use
+                                                                     00000000
+pfx              Country Code             String          YES        Country code in pre-defined
+                 with prefix                                         format:
+                                                                     900 + Country Code
+
+Sample URL:
+http:// 10.201.102.70:8888/directory/list?api_key=xxxxx
+
+Response Interface (Multiple Lines)
+Parameter     Name                   DataType          Mandatory Description
+name          Extension Number       String            YES         Extension in Numeric Values
+fullname      Name of Staff          String            YES         Name of Staff in UTF8 encoding
+
+
+
+
+                                             Suncity IVR Project                            Page 19 of 22
+                                                                                        API Specification
+3.10. Set Play Actions
+Inform IVR to play the action sound tracks in specified language.
+
+URL                    /setplayactions/notify
+Format                 HTTP Request in JSON
+Charset                UTF-8
+Request Type           POST
+
+
+Request Interface (JSON)
+Parameter            Name                DataType        Mandatory Description
+guid                 Unique ID           String          YES        guid of the current action
+request_rid          row ID              String          YES        Rollsmary action rowid
+language             Voice Language      String          YES        Voice prompt language:
+                                                                           zh-CN (putonghua)
+                                                                           zh-HK (cantonese)
+                                                                           en (english)
+                                                                           jp (japanese)
+                                                                           kr (korean)
+                                                                           th (thai)
+                                                                           vn (vietnamese)
+api_key              Key chain value     String          YES        Key value for authorization to
+                     for authorization                              the IVR server
+action               action data set     String          YES        type:
+                                                                           WITHDRAW
+                                                                           TRANSFER
+                                                                           MARKER
+                                                                           DRAWCARD
+                                                                    from_agent: Mandatory
+                                                                    to_agent: Only for TRANSFER,
+                                                                    else empty string
+                                                                    amount: integer numeric value
+                                                                    without thousand separator
+                                                                    currency:
+                                                                           RMB
+                                                                           HKD
+                                                                           PHP
+                                                                           KRW
+
+
+                                         Suncity IVR Project                                Page 20 of 22
+                                                                               API Specification
+
+                                                                   AUD
+                                                                   USD
+                                                                   VND
+                                                                   TWD
+
+
+                                                             convert_amount: integer
+                                                             numeric value without thousand
+                                                             separator, Only for MARKER,
+                                                             else 0
+                                                             convert_currency: Only for
+                                                             MARKER, else empty string
+                                                                   RMB
+                                                                   HKD
+                                                                   PHP
+                                                                   KRW
+                                                                   AUD
+                                                                   USD
+                                                                   VND
+                                                                   TWD
+
+
+total_amount         Total Amount      Integer         YES   integer numeric value without
+                                                             thousand separator
+total_currency Total Currency          String          YES         RMB
+                                                                   HKD
+                                                                   PHP
+                                                                   KRW
+                                                                   AUD
+                                                                   USD
+                                                                   VND
+                                                                   TWD
+
+
+percentage           Percentage        Integer         YES   integer numeric value from
+                                                             0~100
+Sample URL:
+http:// 10.201.102.70:8888/setplayactions/notify
+
+Sample JSON format:
+{
+      "guid": "30dee7d0-b89e-48e4-b058-e3cde782921a ",
+
+
+                                       Suncity IVR Project                       Page 21 of 22
+                                                                                     API Specification
+        "request_rid": "100000001",
+        "language": "zh-HK",
+        "api_key": "xxxxx",
+        "actions": [
+             {
+                   "type": "WITHDRAW",
+                   "from_agent": "AA9999",
+                   "to_agent": "",
+                   "amount": 10000,
+                   "currency”: "HKD",
+                   "convert_amount": 0,
+                   "convert_currency": ""
+             },
+             {
+                   "type": "TRANSFER",
+                   "from_agent": "AA9999",
+                   "to_agent": "BB1234",
+                   "amount": 120000,
+                   "currency": "RMB",
+                   "convert_amount": 0,
+                   "convert_currency": ""
+             },
+             {
+                   "type": "MARKER",
+                   "from_agent": "AA9999",
+                   "amount": 120000,
+                   "to_agent": "",
+                   "currency": "RMB",
+                   "convert_amount": 0,
+                   "convert_currency": ""
+             }
+        ],
+        "total_amount": "250000",
+        "total_currency": "RMB",
+        "percentage": "50"
+}
+
+
+Response Interface (Multiple Lines)
+Parameter    Name                  DataType        Mandatory Description
+status       Response status       String          NO          “OK” for successful response
+message      Response message      String          NO
+error        Error message         String          NO          Error message
+
+
+
+                               End of document – API Specification
+
+
+
+
+                                         Suncity IVR Project                           Page 22 of 22
+

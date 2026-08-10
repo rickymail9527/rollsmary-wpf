@@ -1,0 +1,49 @@
+OP#19759, [
+營運
+ API] 
+加入報數
+ (
+中途枱面數
+ / 
+上下數
+) 
+功能
+ 
+B
+ranch: 
+[
+Operate
+]
+效果如下：
+1.   
+OPAPI_GetOperateTableHisList
+http://localhost/RollsMary.WebAPI.OpAPI/ApiOpAPI/V1/OPAPI_GetOperateTableHisList
+parameters
+:
+   
+{
+          
+"pOperateTranRID":230306
+    
+}
+2.  
+OPAPI_SetOperateTableHis
+http://localhost/RollsMary.WebAPI.OpAPI/ApiOpAPI/V1/OPAPI_SetOperateTableHis
+parameters
+: 
+{
+"pOperateTableHisLst":[{
+"RowID":10000001,
+"wOperateTranRID":230306,
+"wCurDateTime":"2018-06-04 15:03:00.0000000",
+"wTableName":"T20003 T3009",
+"wTableLimit":"1-300(限紅350)",
+"wStatus":"A",
+"wTableAmt":"300(洗)",
+"wWinLoss":200,
+"wRolling":500,
+"wUpdBy":1,
+"wUpdDt":"2017-8-28 11:00",
+                     
+"RecordState":"U"}]
+}

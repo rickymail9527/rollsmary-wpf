@@ -1,0 +1,622 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNMDController.cs:112:                            _ns.Add("", ""); // 刪掉命名
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNMDController.cs:114:                            //序列化对象  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNMDController.cs:118:                                // 不要xml的頭
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:10:    /// Agent Profile 個人化設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:12:    /// 要求:
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:13:    /// 1.參考SCM V2 的寫法
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:14:    /// 2.不要將GET DB 的CODE 寫在CONTROLLER ,加一個INFO 的一個CLASS 去ACCESS DB
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:15:    /// 3.API 名用回 CAMEL CASE 方法, 即是沒有"_" 但下一個字是大階的方法
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:30:        ///18.1 Get Agent Chip Tran  存款結賒
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:43:        ///18.1.1 Get Agent Chip Tran Dtl 存款結賒Details
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:59:        /// 18.2.1 Get Agent Profile OverdueMarkerSet 下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:76:        ///18.3.1 Get Agent Profile Condition Set  下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:93:        /// 18.4.1 Get Agent Profile CommSet List   佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:109:        /// 18.4.2 Get Agent Profile CommSet Location List    佣金設定-地区
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:126:        /// 18.4.3 Get Agent Profile CommSet Comp List   佣金設定-公司(按地區列表該地區所有公司)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:143:        /// 18.4.4  Get Agent Profile CommSet CurrCode List   佣金設定-按貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:162:        /// 18.5.1 Get Agent Profile BPlayRatio List  B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:178:        /// 18.5.2 Get Agent Profile BPlayRatio  Comp List  B仔佔成-地區（澳門） 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:196:        /// 18.6.1 Get Agent Profile ConditionSet List  下線獨立戶口設置 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:211:        /// 18.6.2 Get Agent Profile SelfConditionSet    下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:226:        /// 18.6.3 Get Agent Profile DownConditionSet    下線獨立戶口設置 （下線戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:241:        /// 18.6.4 Get Agent Profile CreditSet  List   下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:255:        /// 18.6.5 Check For SetAgentProfileCreditSet   (Check 批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:272:        ///18.7.1 Get Agent Profile Hold Chip Tran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:290:        ///18.8  取得APP Setting(股東是否可在APP進行修改)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:307:        ///18.9 Get CurrList ByCompNo 取得地區公司
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:324:        ///18.10 Get All CurrList  取得所有地區公司貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V2/ApiSUNV2Controller.cs:341:        ///18.11 Get AgentList By UpLvlAgentCodeIn 取得下線戶口List
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNTripController.cs:25:        // 1.1 部門酒店訂單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNTripController.cs:60:        // 1.2 酒店房間搜索
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNTripController.cs:93:        // 1.3 酒店、房間、價格
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNTripController.cs:122:        // 1.4 酒店、房間訂單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNTripController.cs:165:        // 1.5 部門酒店訂房remark修改
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDController.cs:2320:                                _ns.Add("", ""); // 刪掉命名
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDController.cs:2322:                                //序列化对象  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDController.cs:2326:                                    // 不要xml的頭
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:44:        // 1.1 GetTipsOptionList 一個option list 的API for 水錢系統
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:83:        //1.2 SetTipsTran 建立/修改水錢單記錄 ([apiSet].[SUNVIP_SetTipsTran] )
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:233:        //1.3 SetTipsTran_AfterDeposit 針對水錢單記錄做更新存錢記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:315:        //1.4 GetTipsTranFilter (By User get 相關水錢單記錄)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:909:            status_dict.Add("NOT_TOUCHED", 'N'); //未接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:910:            status_dict.Add("TOUCHED", 'T'); //已接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:911:            status_dict.Add("DONTDISTURB", 'D'); //不便打擾
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:912:            status_dict.Add("LEFT", 'L'); //已離場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:919:        //2.1 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1049:            status_dict.Add("PROCESS", 'P'); //處理中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1050:            status_dict.Add("COMPLETE", 'C'); //已完成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1051:            status_dict.Add("CANCEL", 'D'); //已取消
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1057:        //2.2 setVIPServiceRecord 新增/修改服務項目記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1212:        // 2.3 getVIPServiceRecordList 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1347:        // 3.1 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1572:        //3.2 實時工作匯報 List View : (by User 只出現最近48小時的相關記錄 byRowId = 單一記錄)  (POST, GET API, Name : getVIPRealTimeWorkRecordList) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1708:        //4.1 主檢視目前跟user 相關的介面各場館客人分報介面 :   (POST, GET API, Name : getVIPLiveCompStageList)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1786:        //4.2 員工工作匯報1.13  GetVIPLiveStaffMonitorList 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1912:        // 5.1 酒店房間管理（取得目前相關的事件）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:1947:        // 5.2 酒店房間管理（助理所負責的訂房記錄）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2021:        // 5.3 酒店房間管理（"CS確認"/"CS更正"時, VIP and MD 助理才可以更新狀態）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2051:                        // 發IM
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2066:            var nickname = deptCd + "_" + userId + "_" + userCName + "_sun";//加上_sun区别resource name，能够mary，sun同时在线
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2087:        // 5.4 酒店房間管理（狀態）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2127:        // 5.5 酒店房间报表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2180:        // 5.6 OP#33064，特別日子對比SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2273:        // 5.9 OP#36993, 新增房價API
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2311:        // 6.1 新增訂務需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2344:        // 6.2 取消訂單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2376:        // 6.3 訂務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNVIPController.cs:2415:        // 6.4 訂務需求類型、狀態、酒店、MD,VIP,CS員工
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNHRController.cs:38:        //2020-03-16 OP #37134,新增API 同步人事系統資料 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNHRController.cs:88:                    //保存圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNHRController.cs:89:                    if (__errCode == 0) { //Save 黑名單成功， 才Save圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:1404:                    //OP#17630 加新dataset:dating_dataset 20180330 branch: UAT_MDV2
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:2976:        // [中央借貸] 戶口綜合分析訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:3187:                    // 扣數櫃台
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:3195:                    // 送禮類別、副類別
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:3207:                    // 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:3214:                    // 送禮原因
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:3221:                    // 部門
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNCRMController.cs:3318:            //序列化对象  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:19:        /// 18.1 Get Agent  Chip Tran 存款結賒
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:35:                        //基本設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:75:        /// 18.1.1 Get Agent Chip Tran Dtl 存款結賒Details
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:123:        /// 18.2.1 Get Agent Profile OverdueMarkerSet 下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:158:        ///18.3.1 Get Agent Profile Condition Set  下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:192:        /// 18.4.1 Get Agent Profile CommSet List   佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:208:                        //基本設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:246:        /// 18.4.2 Get Agent Profile CommSet Location List    佣金設定-地区
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:261:                        //地區
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:304:        /// 18.4.3 Get Agent Profile CommSet Comp List   佣金設定-公司(按地區列表該地區所有公司)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:319:                        //公司(按地區列表該地區所有公司)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:366:        /// 18.4.4  Get Agent Profile CommSet CurrCode List   佣金設定-按貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:381:                        //公司(按地區列表該地區所有公司)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:430:        /// 18.5.1 Get Agent Profile BPlayRatio List  B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:445:                        //基本設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:486:        /// 18.5.2 Get Agent Profile BPlayRatio  Comp List  B仔佔成-地區（澳門） 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:501:                        //基本設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:545:        /// 18.6.1 Get Agent Profile IndeAgentSet List  下線獨立戶口設置 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:580:        /// 18.6.2 Get Agent Profile SelfConditionSet    下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:613:        /// 18.6.3 Get Agent Profile IndeAgentDownSet    下線獨立戶口設置 （下線戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:644:        /// 18.6.4 Get Agent Profile CreditSet  List  下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:696:        /// 18.6.5 Check For SetAgentProfileCreditSet   (Check 批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:744:        ///18.7.1 Get Agent Profile Hold Chip Tran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:792:        /// 18.8  取得APP Setting(股東是否可在APP進行修改)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:829:        ///18.9 Get CurrList ByCompNo 取得地區公司
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:862:        ///18.10 Get  All CurrList  取得所有地區公司貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:871:            //不用傳Param
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Info/DataAccessObject.cs:896:        ///18.11 Get AgentList By UpLvlAgentCodeIn 取得下線戶口List
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:316:                            wAmount = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmountHKD)), //API SUMMARY出HKD
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:319:                            wOutStandingAmt = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmtHKD)), //API SUMMARY出HKD
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:373:                    // 本月有入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:381:                    // 本月有入場而且轉碼達標 (incomplete)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:389:                    // 本月有入場, 轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:397:                    // 本月無入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:404:                    // 準流失[90日內有來過] (incomplete)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:412:                    //90日流失[90日內無入場] (incomplete)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:466:                        //目標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:776:                            wAmount = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wAmountHKD)), //API SUMMARY出HKD
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:779:                            wOutStandingAmt = (_MarkerDtlLst.Where(s => s.wAgentCodeIn == _agentCodeIn).Sum(d => d.wOutStandingAmtHKD)), //API SUMMARY出HKD
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:833:                    // 本月有入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:841:                    // 本月有入場而且轉碼達標 (incomplete)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:849:                    // 本月有入場, 轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:859:                    // 本月無入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:866:                    // 準流失 (今個月無入場 + < 30日冇入場 + 特批戶口) (incomplete)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:874:                    //30 - 59日流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:881:                    //60 - 89日流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:889:                    //90日流失[90日內無入場] (incomplete)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:943:                        //目標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:989:        //1.3 出M,回M,全部
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1079:        //1.4 入場,無入場,流失,轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1111:                        //本月有入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1114:                                //轉碼倍數不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1117:                                //轉碼倍數達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1120:                        } else { //本月無入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1121:                            if (data.wIsLost == "Y") { //wIsBossSpecial 一定係 "N"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1122:                                //本月無入場-90日以上流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1128:                                    //本月無入場-準備流失 (今個月無入場 + < 30日冇入場) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1131:                                    //本月無入場-30 - 59日流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1134:                                    //本月無入場-60 - 89日流
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1138:                                //本月無入場-準備流失 (特批戶口) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1165:        //1.5 戶口歷史借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNMDKPIController.cs:1216:        //1.6 入場,無入場,流失,轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Helper/Xml.cs:13:            //序列化对象  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/CRMReport/CRMReportRepository.cs:25:                // 把異常拋出到上一層，不能直接吃掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPHelper.cs:19:        /// 默認登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPHelper.cs:67:            //openfire create chatroom 用小写的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPHelper.cs:77:        /// 创建XMPP用户
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPHelper.cs:79:        /// <param name="userid">建议用Mary的UserID</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPHelper.cs:80:        /// <param name="password">密码</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:75:        // 1.1   Get Agent Summary (戶口概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:106:        //1.2.3  Get Agent Rolling Detail (戶口概況- 即出轉碼明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:225:        // 1.8   Get Agent B/F Detail Summary (本積分明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:226:        // 1.9  Get Agent B/F Expense Detail Summary 欠前消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:247:        // 1.10   Get Agent Current Month Point Summary (本月積分)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:281:        // 1.11   Get Freeze IOU Detail 凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:302:        // 1.12   Get Agent Commission (戶口個人佣金)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:339:        // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:370:        // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:401:        // 1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:432:        // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:453:        // 2.2   Get Agent Dashboard Top5 Rolling (戶口簡報-五大下線轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:474:        // 2.3   Get Agent Dashboard Top5 Active (戶口簡報-五大最活躍戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:495:        // 2.4   Get Agent Dashboard Top5 Win / Loss (戶口簡報-五大下線贏/輸)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:516:        // 2.5   Get Agent Dashboard Top5 Marker (戶口簡報-五大下線貸款)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:537:        // 3.1   Get Agent In House Summary (戶口動態)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:578:        // 3.2   Get Agent In House Summary (戶口動態 - ALL)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:599:        // 4.1   Get Agent Marker Summary (貸款批額)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:620:        // 4.2   Get Agent Marker Detail by Type (貸款批額-Marker明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:641:        // 4.3  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:661:        // 4.4   Get Agent Penalty Detail (貸款批額--罰息明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:682:        // 4.5 Get Freeze Marker Detail 凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:703:        // 4.6 新API - 凍結罰息明細  (參考4.4)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:1078:        //10.1  MD Win Loss      MD  殺數報表  (Data Set Winloss Info)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/WebApiInfo.cs:1380:        //11.1  MD Agent Data    MD 客人數報表  (Data Set Credit Tran)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:97:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:106:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:187:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:202:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:222:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:239:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:301:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:326:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:366:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:368:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:369:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:384:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:391:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:403:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:436:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:438:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:439:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:441:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:442:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Service/AcsUtils.cs:790:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:151:        // 1.1   Get Agent Summary (戶口概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:218:                            type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:234:        //1.2.1   Get Agent Rolling Detail (戶口概況- 轉碼明細) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:235:        //1.2.2   Get Agent Win Loss Detail(戶口概況-上下數明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:236:        //1.2.3  Get Agent Rolling Detail (戶口概況- 即出轉碼明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:299:                            type = _m.wType//2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:316:        //1.4   Get Agent Card Balance (戶口結餘)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:372:        // 1.5   Get Agent Saving Details (戶口存咭明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:442:        // 1.6   Get Agent Expense Detail (戶口消費明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:458:                    // exp_type 可以選填 20180312
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:520:        // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:716:        // 1.8 Get Agent B/F Point Detail Summary   累計積分狀況明細 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:798:        // 1.9  Get Agent B/F Expense Detail Summary 欠前消費明細 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:875:        // 1.10   Get Agent Point Summary (積分概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:903:                    //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1003:        // 1.11 Get Deposit Detail 凍結存款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1059:        // 1.12   Get Agent Commission (戶口個人佣金)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1117:        // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1173:                            type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1190:        // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1244:        // 1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1281:                    //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1309:                                                                //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1320:                                         //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1354:        // 1.16   Get CHIPI Detail (存單明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1427:        //1.17 Get Agent Spec Diff Commission(戶口個人特批佣金差額)  OP#21934 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1485:        //1.18 Get Agent Spec Diff Comm Detail By Type M特批佣差明細API 返回加上佣差 OP#21934 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1490:            //OP#21934 API [一熊API] M特批佣金差額和明細Details
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1533:                            //參考 4.2  因Apps 問題, 所以特別處理, 互轉個Fields iou_type<--->marker_type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1571:        //2. Get Agent(一熊戶口同步后獲取戶口資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1623:                    //        // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1624:                    //        tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1625:                    //        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? ""    //去掉Tel后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1628:                    //2019-11-11 OP#34700, FEATURE [新會籍] apiSUN/V1 API 需要update
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1629:                    //2019-11-25 OP#34700, FEATURE [新會籍] apiSUN/V1 API  Update 獲取跟進人sp轉[apiGet].[SUN_GetAgentFollower]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1671:                            // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1672:                            tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1673:                            tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1674:                            //tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1712:        //2019-12-13 OP#35685,一熊API特批會籍解凍狀態sync過mary
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1713:        //1.1.1 Sync Account Status(一熊戶口同步特批會籍解凍狀態)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1744:        //3.1   Get Agent In House Summary(戶口動態)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1880:        //3.2   Get Agent In House SummaryByCage (戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1918:                            type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:1934:        //4.1   Get Agent Marker Summary (貸款批額)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2009:        //4.2Get Agent Marker Detail by Type (貸款批額-Marker明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2047:                            // 因Apps 問題, 所以特別處理, 互轉個Fields iou_type<--->marker_type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2071:                            ioupenalty_ch_expirydate = _m.wIOUPenalty_CH_ExpiryDate,  //2020-06-30 OP#38950, 加罰息到期日（個人）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2089:        //4.4   Get Agent Penalty Detail (貸款批額--罰息明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2146:        //4.5   Get Freeze Marker Detail 凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2218:        //4.6  GetFreezePenaltyDetail凍結罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2280:        //// 5.1   Get Marker Report (報表- 借貸現況表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2389:        // 5.1   Get Marker Report (報表- 借貸現況表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2392:        //5.1  Get Marker Report (報表- 借貸現況表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2447:        // 5.2   Get Marker Tran Report (報表- 借貸提存表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2487:        // 5.3   Get Store Report (報表- 存碼細數表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2546:        // 5.4   Get Rolling Summary Report (報表- 轉碼總數表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2612:        // 5.5   Get Rolling Detail Report (報表- 轉碼細數表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2661:        // 5.6   Get Expenses Report (報表-消費報表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2724:        // 5.7   Get Commission Report (報表-出糧報表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2798:                                          "95",         //中中央賬房 //  __workingRecord.wPaidCompNo,                                                        
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2834:        // 5.8   Get Marker Report (報表- 借貸現況表 (海外))
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2875:        // 5.9   Get Marker Report (報表- 借貸現況表 (營運))
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:2915:        // 6.1   Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3134:        //7.1Get Sub Agent Latest (下線管理列表-依類型) - - agent 輸入自己
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3180:                            //直屬上線                        
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3194:                            type = _m.wType //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3211:        //7.2   Get Sub Agent Information(下線管理 – 下線戶口資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3277:        //7.2.1   Get Agent Level Info (上線列表)–輸入下線查找上線層級
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3377:        //    //  Get Agent SMS (SMS 查詢)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3434:        //1.34   Get Sub Agent Credit (下線管理 – 下線戶口資料 – 批額資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3436:        //7.3 Get Sub Agent Credit(下線管理–下線戶口資料–批額資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3488:        //7.4 Get Sub Agent Rolling By Months(下線管理–下線戶口資料–最近3個月轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3525:                            type = _m.wType           //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3541:        //7.5   Get Sub Agent Level Info (下線列表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3610:        // Get Agent SMS By Phone No. (SMS 查詢 依開Phone No.)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3672:        // 8.1   Get Sub Agent Marker (下線管理 - 下線貸款/下線營運 /下線海外)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3737:        // 8.2   Get Sub Agent Rolling (下線管理 - 下線轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3779:                            //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3781:                            //20180605 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3782:                            //第一點on hold  --roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? ""
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3799:        // Get Sub Agent By Create Date (下線管理列表-依開戶日期)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3834:                            //直屬上線                        
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3860:        // Get Sub Agent Detail Latest (下線管理列表-各種類型)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:3917:        //8.3 Commission from sub agent (下線收益, 共通積分, 永利積分) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4035:        //SUN_GetRollingRatingByPeriod -- API for SunFinance : 每週至尊大獎
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4120:        // Get Sub Agent ID Copy  (下線管理 – 下線戶口資料 – 證件副本)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4154:        //    Get Sub Agent Penalty List (下線管理 –下線罰息)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4212:        //    // Get IOU Record History (下線管理 –詳細罰息)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4262:        //    // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4359:        //    // 9.4  Get Sub Agent IOU Operate List (下線管理-營運單)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4408:        //    // 9.5  Get Sub Agent IOU Foreign List   (下線管理-海外單)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4459:        //    // 9.6 Special IOU Record Detail Y (營運單記錄明細) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4512:        //    // 9.7 Special IOU Record Detail F (海外單記錄明細) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4566:        //    // 9.9 Agent Commission by Company (下線帳戶)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4612:        //9.1   Get Code Dict(API for code 語言)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4871:        //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4910:        /// OP#39743,SUNPOS API,參考 GetAgentQRCode
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:4970:        /// OP#39743,SUNPOS API,參考 GetAgentQRCode
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5367:        //12.8   GetCreditControlContactPastSolution  歷史方案
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5413:        //12.9   GetCreditControlNoticeDocument_ByRowID  審批版面加幕佬/戶主相
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5463:        //13.1   GetGroupContact_ByAgentCodeIn 集團接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5514:        //14.1   信貸跟進監控  GetCreditFollowSnapshot -- 欠款概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5551:        //14.2   信貸跟進監控  SUN_GetCreditFollowSnapshotAgentList -- Agent欠款概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5589:        //14.3   信貸跟進監控  SUN_GetCreditControlFollowReportByAgentCodeIn -- 戶口跟進報告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5626:        //14.4   信貸跟進監控  SUN_GetCreditControlDashboard -- 信貸系統Dashboard
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5665:        // 1.17 Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5732:        // 1.18 Get Agent Dashboard Top5 Rolling (戶口簡報-五大下線轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5796:        // 1.19 Get Agent Dashboard Top5 Active (戶口簡報-五大最活躍戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5860:        // 1.20 Get Agent Dashboard Top5 Win / Loss (戶口簡報-五大下線贏/輸)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5924:        // 1.21 Get Agent Dashboard Top5 Marker (戶口簡報-五大下線貸款)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:5977:        // 1.26  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6055:        //10.1  MD Win Loss      MD  殺數報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6206:        //10.2  MD Win Loss V2     MD  殺數報表 V2
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6521:                        //總數約見包括 01(部門約見), 03（華哥約見）, 06(總監約見), 07(高經理約見), 08(經理約見)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6524:                        //總數飯局包括 04(華哥飯局), 05（總監飯局）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6527:                        //應酬次數包括 02(部門應酬), 09（Cold Call 應酬）, 10(應酬幕老應酬), 11(高經理約見生日應酬), 12(經理約見戶口需求應酬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6530:                        //接觸次數包括所有
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6533:                            wTitle = Lang.txtTotalMeetCnt,//總數約見
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6538:                            wTitle = Lang.txtTotalDiningCnt,//總數飯局
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6543:                            wTitle = Lang.txtTotalEntertainCnt,//應酬次數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6548:                            wTitle = Lang.txtCRMContactCnt,//接觸次數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6658:        //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6692:        //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6765:                        string _sIdendity = String.Format("{0} {1} {2} {3} {4} {5} {6}", _agentInfo.wAccountTypeName, ShareInt, Share, New, HighDeposit, _agentInfo.wLevelType, _agentInfo.wMarketLevelType).Replace("  ", " "); //身份 / 級別                
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6773:                            wAgentCode_Display = _agentInfo.wAgentCode_Display,     //戶口號 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6774:                            wCreateDate = _agentInfo.wCreateDate,                   //開戶日期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6775:                            wAccountTypeInfo = _sIdendity,                          //身份 / 級別 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6777:                            wIDTypeInfo = RollsMary.Share.Global.OptionLst.IDTypeOptionLst.Options.Where(m => m.Key == _agentInfo.wIDType).Select(s => s.Title).FirstOrDefault(),     //證件類型 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6778:                            wTel = _agentInfo.wTel,                                 //電話
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6779:                            wCName = _agentInfo.wCName,                             //姓名  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6780:                            wAgentType = _agentInfo.wAgentType,                     //類別
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6781:                            wProvince = _agentInfo.wProvince,                       //國籍 (省份/縣) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6782:                            wBirthDate = _agentInfo.wBirthDate,                     //出生日期 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6783:                            wIDNo = _agentInfo.wIDNo,                               //證件號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6787:                            wBAmount = (decimal)_agentInfo.wBAmount / __amtBase,                       //存卡(萬)港幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6788:                            wCreditCapitalPresetAmt = _agentInfo.wCreditCapitalPresetAmt / __amtBase,   //臨時額(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6789:                            wTTLOutstanding_M = (_sTTLOutstanding_CAPITAL + _sTTLOutstanding_IO + (decimal)_agentInfo.wTTLOutstanding_CH) / __amtBase,  //已簽M (萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6790:                            wTTLOutstanding_F = (decimal)_agentInfo.wTTLOutstanding_F / __amtBase,      //已簽海外 (萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6791:                            wTTLOutstanding_Y = (decimal)_agentInfo.wTTLOutstanding_Y / __amtBase,      //已簽營運 (萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6792:                            wHoldChipAmt = _agentInfo.wHoldChipAmt / __amtBase,                         //凍結存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6793:                            wCapitalAmt = _agentInfo.wCapitalAmt / __amtBase,                           //股本(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6794:                            wTTLOutstanding_OverDue = (_sTTLOutstanding_CAPITAL_OD + _sTTLOutstanding_IO_OD + (decimal)_agentInfo.wTTLOutstanding_CH_OD) / __amtBase, //已簽M過期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6795:                            wTTLOutstanding_F_OD = (decimal)_agentInfo.wTTLOutstanding_F_OD / __amtBase, //已簽海外過期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6796:                            wTTLOutstanding_Y_OD = (decimal)_agentInfo.wTTLOutstanding_Y_OD / __amtBase, //已簽營運過期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6797:                            wCreditCapital = ((decimal)_agentInfo.wCreditCapitalAmt - (decimal)_agentInfo.wCreditCapitalPresetAmt) / __amtBase, //批額(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6798:                            wTTLIOUPenalty = (decimal)_agentInfo.wTTLIOUPenalty / __amtBase,             //已簽MM息(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6799:                            wTTLIOUPenalty_F = (decimal)_agentInfo.wTTLIOUPenalty_F / __amtBase,         //已簽海M息(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6800:                            wTTLIOUPenalty_Y = (decimal)_agentInfo.wTTLIOUPenalty_Y / __amtBase,         //已簽營運M息(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6801:                            wURemark = _agentInfo.wURemark.Contains("CIOU") ? "公U" : "批額",            //公U/批額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6802:                            wLastCapitalDateTime = _agentInfo.wLastCapitalDateTime,                     //最後月息時間
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6803:                            wMthInterestAmt = _agentInfo.wMthInterestAmt / __amtBase,                   //月息(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6804:                            wTTLFreezeAmt = (decimal)_agentInfo.wTTLFreezeAmt / __amtBase,              //凍M
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6805:                            wDayPassed = (decimal)_agentInfo.wDayPassed,                                //簽M最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6806:                            wDayPassed_F = (decimal)_agentInfo.wDayPassed_F,                            //已簽海最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6807:                            wDayPassed_Y = (decimal)_agentInfo.wDayPassed_Y,                            //已簽營運最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6810:                                                  (decimal)_agentInfo.wTTLOutstanding_F + (decimal)_agentInfo.wTTLOutstanding_Y - (decimal)_agentInfo.wTTLFreezeAmt) / __amtBase,  //已簽總額(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6812:                                                                                                                                + _agentInfo.wMthInterestAmt) / __amtBase,         //總信貸額(萬) 不包括臨時額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6814:                                                 (decimal)_agentInfo.wTTLOutstanding_F_OD + (decimal)_agentInfo.wTTLOutstanding_Y_OD - (decimal)_agentInfo.wTTLFreezeAmt) / __amtBase,      //總過期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6815:                            wTTL_Penalty = ((decimal)_agentInfo.wTTLIOUPenalty + (decimal)_agentInfo.wTTLIOUPenalty_F + (decimal)_agentInfo.wTTLIOUPenalty_Y) / __amtBase       //總M息(萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6855:                    // A數 ( 連下線 及澳門+海外廳數據 )
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6878:                    // B 數 (連下線 及 澳門 + 海外廳數據 )
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6899:                    // 營   運 Title
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6919:                    // 海外廳 Title 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Controllers/V1/ApiSUNController.cs:6941:                    // 海外點 Title
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:33:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:81:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:93:            __xmppClient.AutoResolveConnectServer = false;//true 有overflow error
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:95:            __xmppClient.Resource = "sun";//为了区别resouce name，不踢mary的同一账号下线
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:144:        /// 进入聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:146:        /// <param name="nickname">聊天室里使用的昵称</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:167:        /// 离开现有聊天室
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:192:        ///// 单对单发信息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:194:        ///// <param name="recepient">收件人userid</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:195:        ///// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:209:        /// 进入聊天室后，发群组讯息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:211:        /// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:232:                //进入房间有错误的话
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:243:            ////用户离开chatroom
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNVIP/ApiSUNVIP.cs:713:    //Option Set for 見客系統
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentBFSummaryRt.cs:25:        //把欠前消費拆開前累欠費和前累卡欠費顯示 BFCardExp:卡消費,BFExp:消費 . API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180223
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileOverdueMarkerSetRp.cs:3:    /// 18.2.2 Set Agent Profile OverdueMarkerSet  下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_GetAgentSummaryInHKDRt.cs:17:        public string type { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileCommSetCompListRp.cs:6:    ///  18.4.3 Get Agent Profile CommSet Comp List   佣金設定-公司(按地區列表該地區所有公司)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileBPlayRatioRp.cs:3:    /// 18.5.2 Set Agent Profile BPlayRatio  B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileSelfConditionSetRp.cs:4:    /// 18.6.2 Get Agent Profile SelfConditionSet    下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileSettingRp.cs:5:    /// 18.8  取得APP Setting(股東是否可在APP進行修改)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileConditionSetRp.cs:5:    ///18.3.1 Get Agent Profile Condition Set  下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileConditionSetRp.cs:20:        /// API區分自己&下線, 以方便Update
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileConditionSetRp.cs:50:        //2019-06-18 去掉接收現金離場信息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentChipTranListRp.cs:7:    ///18.1 Get Agent Chip Tran  存款結賒
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentChipTranDtlRp.cs:7:    ///18.1.1 Get Agent Chip Tran Dtl 存款結賒Details
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileIndeAgentSetQueryRp.cs:5:    /// 18.6.3 Get Agent Profile IndeAgentSet Query   下線獨立戶口設置 （下線戶口查詢） 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileConditionSetListRp.cs:6:    /// 18.6.1 Get Agent Profile ConditionSet List  下線獨立戶口設置 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAllCurrListRp.cs:5:    /// 18.10 Get  All CurrList  取得所有地區公司貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileIndeAgentSelfSetRp.cs:3:    /// 18.6.5 Set Agent Profile IndeAgentSelfSet    下線獨立戶口設置 （本戶口設定 儲存）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/CheckForSetAgentProfileDownConditionSetRp.cs:3:        //沒其他Return
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:70:                //借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:75:                //借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:80:                //(營運, 海外)借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:81:                case "RSPECIALMARKERRPT":// 營運, 海外Marker借貸表  --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:82:                    //報表-->營運, 海外Marker借貸表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:90:                //轉碼細數表                             --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:92:                    //查詢-->存碼狀況查詢-->tab存碼細/總數表->細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:97:                //存碼報表-->存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:103:                //欠前消費報表-->下線欠前消費報表          --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:109:                case "rSalarySummary": //碼佣糧單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:114:                case "rSalaryComplex": //綜合碼佣糧單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:118:                case "rSalaryComplex2": //綜合碼佣糧單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:122:                case "rSalaryStatement": // 201604 新版綜合碼佣糧單
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:126:                case "RCREDITCONTROL_AGENT_TRACE_RPT": //信貸監控個人報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:130:                case "RACCAPPFORM": // 貴賓會申請表 (開戶表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:134:                case "RACCQUEFORM": // 滿意度及問卷調查表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:138:                case "RACCQUEFORMBYDATE": // 滿意度及問卷調查表 BY DATE
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:148:                case "RIOUPENALTYSTARPT": //M息現況列表    --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:149:                    //查詢-->IOU狀況查詢->總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:154:                case "RTOPVIPROLLTREERPT": //VIP轉賬報表        --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:165:                case "RCHIPTRANRPT": //存碼出入數表   --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:166:                    //報表-->存碼報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:172:                case "rSettleTranInstant": // 即出碼佣糧單  --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:177:                case "rSettleTranInstantV2": // 即出碼佣糧單  V2
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:182:                //上下數報表                             --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:184:                    //查詢-->上/下數查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:189:                //轉碼總數表                             --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:191:                    //查詢-->存碼狀況查詢-->tab存碼細/總數表->總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:198:                    //查詢-->轉碼查詢-->tab轉碼日/月/年數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:203:                case "Rolling1"://轉碼報表    
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:204:                    //查詢-->轉碼查詢-->tab轉碼查詢->列印
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:209:                case "Rolling1a"://轉碼報表 (細數表-level Group)    
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:210:                    //查詢-->轉碼查詢-->tab轉碼查詢->列印
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:215:                case "Rolling2": //轉碼細數表    
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:216:                    //查詢-->轉碼查詢-->tab轉碼查詢->列印轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:221:                case "DepositCond":  //存碼狀態查詢  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:222:                    //查詢-->存碼狀況查詢-->tab存碼()小時內...-->列印
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:227:                case "AccTypeUpDn"://會員每月升跌表  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:228:                    //查詢-->會員級別查詢->列印
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:243:                case "eCounterBal": //櫃數表  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:244:                    //轉碼-->櫃數表-->開啟更數資料-->列印
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:249:                case "eCounterBalV2": //櫃數表  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:250:                    //轉碼-->櫃數表-->開啟更數資料-->列印
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:260:                case "rSettleTranInstant_Foregin": // 即出碼佣糧單 (Foregin Site)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:270:                case "RollingCard": // 轉碼卡 , Testing Only
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:280:                //股東個人交貨月報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:286:                // 營運系統-->上/下數報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:299:                //戶口->巨額報表管理
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ReportInfo.cs:306:                //[市場部系統]新代理跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileCreditSetListRp.cs:5:    /// 18.6.4 Get Agent Profile CreditSet  List  下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileCommSetLocationRp.cs:3:    /// 18.4.4 Set Agent Profile CommSet Location 佣金設定 - 地區 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileHoldChipTranRp.cs:3:        //沒其他Return
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentListByUpLvlAgentCodeInRp.cs:5:    ///18.11 Get AgentList By UpLvlAgentCodeIn 取得下線戶口List
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileOverdueMarkerSetConfirmRp.cs:3:    /// 18.2.3 Set Agent Profile OverdueMarkerSet Confirm  下線過期出碼通知 確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileCommSetCurrCodeListRp.cs:6:    /// 18.4.4  Get Agent Profile CommSet CurrCode List   佣金設定-按貨幣 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileCommSetLocationListRp.cs:6:    /// 18.4.2 Get Agent Profile CommSet Location List    佣金設定-地区(按佣金類型股本/現金/簽碼列出應類型所有地區)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetCurrListByCompNoRp.cs:5:    /// 18.9 Get  CurrList ByCompNo 取得地區公司
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileIndeAgentDownSetRp.cs:3:    /// 18.6.7 Set Agent Profile IndeAgentDownSet    下線獨立戶口設置 （下線戶口設定 儲存）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileDownConditionSetRp.cs:4:    /// 18.6.3 Get Agent Profile DownConditionSet    下線獨立戶口設置 （下線戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileCommSetRp.cs:3:    /// 18.4.2 Set Agent Profile CommSet    佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileBPlayRatioListRp.cs:5:    /// 18.5.1 Get Agent Profile BPlayRatio List  B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileHoldChipTranListRp.cs:7:    ///18.7.1 Get Agent Profile Hold Chip Tran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileOverdueMarkerSetRp.cs:4:    /// 18.2.1 Get Agent Profile OverdueMarkerSet 下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileBPlayRatioCompListRp.cs:5:    /// 18.5.2 Get Agent Profile BPlayRatio  Comp List  B仔佔成-地區（澳門） 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/CheckForSetAgentProfileCreditSetRp.cs:3:    /// 18.6.5 Check For SetAgentProfileCreditSet   (Check 批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/CheckForSetAgentProfileCreditSetRp.cs:6:        //沒其他Return
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileCommSetCompRt.cs:6:    /// 18.4.6 Set AgentProfile CommSet Comp 佣金設定-公司 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileBPlayRatioLocationRp.cs:3:    /// 18.5.4 Set Agent Profile BPlayRatio  Location  B仔佔成-地區（澳門） 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/SetAgentProfileConditionSetRp.cs:3:    ///18.3.2 Set Agent Profile Condition Set  下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileOverdueMarkerSetRt.cs:4:    /// 18.2.1 Get Agent Profile OverdueMarkerSet  下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ResponseModels/V2/GetAgentProfileCommSetListRp.cs:5:    /// 18.4.1 Get Agent Profile CommSet List   佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileChipTranDtlRt.cs:5:    ///18.1.1 Get Agent Chip Tran Dtl 存款結賒Details
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileSettingRt.cs:5:    /// 18.8  取得APP Setting(股東是否可在APP進行修改)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileConditionSetRt.cs:5:    ///18.3.2 Set Agent Profile Condition Set  下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileConditionSetRt.cs:21:        //2019-06-18 去掉接收現金離場信息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:17:        public string pType { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:24:    // 1.1   Get Agent(戶口信息)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:94:    // 1.2   Get Agent Summary (戶口概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:135:        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:139:    //1.3   Get Agent Rolling Detail (戶口概況- 轉碼明細) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:140:    //1.4   Get Agent Win Loss Detail(戶口概況-上下數明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:164:        //2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:167:    // 1.5 Agent Card Balance  (戶口結餘)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:186:    // 1.6   Get Agent Summary (戶口概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:216:    // 1.7   Get Agent Expense Detail (戶口消費明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:250:    // 1.8   Get Agent B/F Detail Summary (本月積分明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:274:    //1.9  Get Agent B/F Point Detail Summary  累計積分狀況明細 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:301:    //1.10  Get Agent B/F Expense Detail Summary 欠前消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:326:    // 1.11   Get Agent Point Summary (積分概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:350:    //1.12  Get Freeze Deposit Detail(凍結存款明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:376:    // 1.12   Get Agent Commission (戶口概況)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:399:    // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:419:        // 還原 20180313 API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:420:        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:422:        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:425:        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:429:    // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:447:    // 1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:464:        //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:468:    // 1.16  Get CHIPI Detail (存單明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:496:    //1.17 OP#21934 Feature [一熊API] 特批佣金差額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:543:    // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:566:    // 2.2   Get Agent Dashboard Top5 Rolling (戶口簡報-五大下線轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:589:    // 2.3   Get Agent Dashboard Top5 Active (戶口簡報-五大最活躍戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:612:    // 2.4   Get Agent Dashboard Top5 Win / Loss (戶口簡報-五大下線贏/輸)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:635:    // 2.5   Get Agent Dashboard Top5 Marker (戶口簡報-五大下線貸款)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:658:    // 3.1   Get Agent In House Summary (戶口動態)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:725:    // 3.2   Get Agent In House Summary By Cage (戶口動態 -ALL)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:750:        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:755:    // 4.1   Get Agent Marker Summary (貸款批額)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:798:    // 4.2   Get Agent Marker Detail by Type (貸款批額-Marker明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:840:    // 4.3  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:847:    // 4.4   Get Agent Penalty Detail (貸款批額--罰息明細)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:874:    // 4.5   Get Freeze Marker Detail 凍結貸款 明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:906:    // 4.6  凍結罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:933:    // 5.1   Get Daily Foreign Exchange Rates (即日貨幣兌換)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1003:    // 7.3   Get Agent SMS (SMS 查詢)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1030:    // 7.4   Get Agent SMS By Phone No. (SMS 查詢 依開Phone No.)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1057:    //  Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1085:    // 7.5   Get Sub Agent Level Info (下線列表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1120:    // 8.1   Get Sub Agent By Create Date (下線管理列表-依開戶日期)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1159:    // 8.2   Get Sub Agent By Create Date (下線管理列表-依開戶日期)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1189:        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1194:    // 8.2.1  Get Sub Agent Detail Latest (下線管理列表-各種類型)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1224:    // 8.3   Get Sub Agent Information(下線管理 – 下線戶口資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1254:    //8.3.1   Get Sub Agent Level Info (上線列表)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1277:    // 8.4  Get Sub Agent ID Copy(下線管理 – 下線戶口資料 – 證件副本)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1282:    // 8.5   Get Sub Agent Credit (下線管理 – 下線戶口資料 – 批額資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1312:    // 8.6   Get Sub Agent Rolling By Months (下線管理 – 下線戶口資料 – 最近3個月轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1330:        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1335:    //8.7   Get Sub Agent Penalty List(下線管理 –下線罰息)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1366:    //8.8   Get IOU Record History (下線管理 –詳細罰息)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1386:    // 9.1   Get Sub Agent Marker (下線管理 - 下線貸款)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1429:    // 9.2   Get Sub Agent Rolling (下線管理 - 下線轉碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1458:        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1470:    // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1491:    // 9.4  Get Sub Agent IOU Operate List (下線管理-營運單)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1515:    // 9.5  Get Sub Agent IOU Foreign List   (下線管理-海外單)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1541:    // 9.6 Special IOU Record Detail Y (營運單記錄明細) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1569:    // 9.7 Special IOU Record Detail F (海外單記錄明細) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1597:    // 9.8 Commission from sub agent (下線收益)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUN.cs:1624:    // 9.9 Agent Commission by Company (下線帳戶)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/CheckForSetAgentProfileCreditSetRt.cs:6:    /// 18.6.5 Check For SetAgentProfileCreditSet   (Check 批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:84:        public List<GetAgentInLostDataModel> wLst_In { get; set; } //本月入場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:87:        public List<GetAgentInLostDataModel> wLst_CreditRollNonStd { get; set; } //本月轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:90:        public List<GetAgentInLostDataModel> wLst_NotIn { get; set; } //本月無入場 - 準備流失 (今個月無入場 + < 30日冇入場 + 特批戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:93:        public List<GetAgentInLostDataModel> wLst_PreLost1 { get; set; } //本月無入場-30 - 59日流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:96:        public List<GetAgentInLostDataModel> wLst_PreLost2 { get; set; } //本月無入場-60 - 89日流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:99:        public List<GetAgentInLostDataModel> wLst_Lost { get; set; } //本月無入場-90日以上流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:104:        public List<GetAgentMarkerDataModel> wLst { get; set; } //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:109:        public List<GetAgentSummaryDetailDataModel> wLst { get; set; } //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:114:        public List<HistoricalMarkerSumbyAgentnYearModel> wLst { get; set; } //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:330:        public string wYear { get; set; } // wCheckOutDateTime 的年份
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:347:        public decimal wTotalCommAmt { get; set; } //業績(1)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:350:        public decimal wTotalCommAmtRate { get; set; } //業績%(1)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:353:        public decimal wCommM_Rate { get; set; } //M數%(2)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:359:        public decimal wCommM_Amt { get; set; } //M業績(2)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:362:        public decimal wCashRoleCommAmt { get; set; } //Cash(本月)佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:365:        public decimal wRate_CashRoleCommAmt { get; set; } //Cash(本月)佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:368:        public decimal wCommM_Amt_Cur { get; set; } //回M(本月)佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:371:        public decimal wRate_CommM_Amt_Cur { get; set; } //回M(本月)佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:374:        public decimal wCommM_Amt_Old { get; set; } //回M(上月)佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:377:        public decimal wRate_CommM_Amt_Old { get; set; } //回M(上月)佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:380:        public decimal wCommM_Win_Amt { get; set; } //M業績上(4)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:383:        public decimal wCommM_Loss_Amt { get; set; } //M業績下(4)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:386:        public decimal wCommC_Rate { get; set; } //現金%(2)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:389:        public decimal wCommC_Amt { get; set; } //現金業績(2)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:392:        public decimal wCommC_Win_Amt { get; set; } //現金業績上(4)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:395:        public decimal wCommC_Loss_Amt { get; set; } //現金業績下(4)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:398:        public decimal wTotalSettleMRate { get; set; } //回M% (1)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:404:        public decimal wOutStandingAmt { get; set; }  //未回M
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:407:        public decimal wOutStandingComm { get; set; }  //未回M佣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:410:        public decimal wMarkerAmt { get; set; } //本月出 (2)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:413:        public decimal wSettleMarkerAmt { get; set; } //本月回 (2)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:416:        public decimal wTotalActiveRate { get; set; } //開發比例 (1)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:419:        public decimal wActiveRate { get; set; } //開工率% (3)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:425:        public decimal wActiveCount { get; set; } //開工戶 (X)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:429:        public decimal wLossRate { get; set; } //流失率%
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:432:        public string wLossRateColor { get; set; } //流失率%
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:436:        public decimal wLossCount { get; set; } //流失戶 (X)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:439:        public decimal wAgentCount { get; set; } //總戶口 (X)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:441:        [JsonProperty(PropertyName = "wCommByType")] //業績(數類)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:444:        [JsonProperty(PropertyName = "wCommByLocation")] //業績(地區)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:447:        [JsonProperty(PropertyName = "wCommM")] //M現比例
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:450:        [JsonProperty(PropertyName = "wActiveList")] //開發比例
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:454:        public decimal wCreditRatioTargetRate { get; set; } //批額倍數不達標%
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:457:        public string wCreditRatioTargetRateColor { get; set; } //批額倍數不達標%
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:460:        public decimal wCreditRatioTargetCount { get; set; } //批額倍數不達標戶 (X)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:463:        public decimal wFinalRoleCommAmt { get; set; }   //現級佣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:466:        public decimal wNextActiveCount { get; set; }  //下級開工
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:469:        public decimal wNextLossCount { get; set; }   //下級流失
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:472:        public decimal wNextTotalActiveRate { get; set; }  //下級開發%
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:475:        public decimal wNextFinalRoleCommAmt { get; set; }  //下級佣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:477:        [JsonProperty(PropertyName = "wAgentMiss")] //客戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:492:        [JsonProperty(PropertyName = "wRollingCNYRatio")] //人民幣/ 其他(非人民幣)的業績Bar Chart (人民幣轉碼比例)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNMDKPI.cs:495:        [JsonProperty(PropertyName = "wRollingYTARatio")] //營運 / 其他(非營運) 的業績Bar Chart (轉碼比例)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentInHouseSummaryByCageRt.cs:15:        public string type { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/BaseListRt.cs:14:        /// 排序方式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/BaseListRt.cs:20:        /// 分頁的頁碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/BaseListRt.cs:28:        /// 分頁中一頁的行數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentExpenseDetailRt.cs:18:        //增加exp_type: Exp,CardExp. API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示(Branch:TeamB-MemberShip) 20180223
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileBPlayRatioLocationRt.cs:6:    /// 18.5.4 Set Agent Profile BPlayRatio  Location  B仔佔成-地區（澳門） 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileOverdueMarkerSetRt.cs:4:    /// 18.2.2 Set Agent Profile OverdueMarkerSet  下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileOverdueMarkerSetConfirmRt.cs:4:    /// 18.2.3 Set Agent Profile OverdueMarkerSet Confirm 下線過期出碼通知 確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileDownConditionSetRt.cs:4:    /// 18.6.3 Get Agent Profile DownConditionSet    下線獨立戶口設置 （下線戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileCommSetLocationListRt.cs:4:    /// 18.4.2 Get Agent Profile CommSet Location List    佣金設定-地区
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileCommSetListRt.cs:4:    /// 18.4.1 Get Agent Profile CommSet List   佣金設定 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentRollingRt.cs:19:        public string type { get; set; }  //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileConditionSetRt.cs:5:    ///18.3.1 Get Agent Profile Condition Set  下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileBPlayRatioRt.cs:5:    /// 18.5.2 Set Agent Profile BPlayRatio  B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileCommSetCompListRt.cs:5:    /// 18.4.3 Get Agent Profile CommSet Comp List   佣金設定-公司(按地區列表該地區所有公司)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileCommSetLocationRt.cs:6:    /// 18.4.4 Set AgentProfile CommSet Location 佣金設定-地區 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetCurrListByCompNoRt.cs:4:    /// 18.9 Get CurrList ByCompNo 取得地區公司
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileIndeAgentSelfSetRt.cs:4:    /// 18.6.5 Set Agent Profile IndeAgentSelfSet    下線獨立戶口設置 （本戶口設定 儲存）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNCRM.cs:1121:        //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/ApiSUNCRM.cs:1212:    //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentListByUpLvlAgentCodeInRt.cs:4:    ///18.11 Get AgentList By UpLvlAgentCodeIn 取得下線戶口List
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileCreditSetListRt.cs:4:    /// 18.6.4 Get Agent Profile CreditSet  List 下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileBPlayRatioCompListRt.cs:4:    /// 18.5.2 Get Agent Profile BPlayRatio  Comp List  B仔佔成-地區（澳門）  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileCommSetCurrCodeListRt.cs:5:    /// 18.4.4  Get Agent Profile CommSet CurrCode List   佣金設定-按貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileCommSetRt.cs:6:    /// 18.4.2 Set Agent Profile CommSet    佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentInfoByTypeRt.cs:21:        public string type { get; set; }  //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileConditionSetListRt.cs:4:    /// 18.6.1 Get Agent Profile ConditionSet List  下線獨立戶口設置  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileSelfConditionSetRt.cs:4:    /// 18.6.2 Get Agent Profile SelfConditionSet    下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentSummaryDetailRt.cs:23:        public string type { get; set; }//2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileChipTranListRt.cs:6:    ///18.1 Get Agent Chip Tran  存款結賒
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileIndeAgentSetQueryRt.cs:5:    /// 18.6.3 Get Agent Profile IndeAgentSet Query   下線獨立戶口設置 （下線戶口查詢）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileHoldChipTranListRt.cs:5:    ///18.7.1 Get Agent Profile Hold Chip Tran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAllCurrListRt.cs:3:    /// 18.10 Get All CurrList  取得所有地區公司貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileCommSetCurrCodeRt.cs:6:    ///  18.4.8 Set AgentProfile CommSet CurrCode 佣金設定-貨幣 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/SUN_AgentRollingByMonthRt.cs:19:        public string type { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/SetAgentProfileIndeAgentDownSetRt.cs:4:    /// 18.6.7 Set Agent Profile IndeAgentDownSet    下線獨立戶口設置 （下線戶口設定 儲存）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/Models/RequestModels/V2/GetAgentProfileBPlayRatioListRt.cs:4:    /// 18.5.1 Get Agent Profile BPlayRatio List  B仔佔成

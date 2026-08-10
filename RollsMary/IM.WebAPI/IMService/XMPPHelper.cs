@@ -16,9 +16,14 @@ namespace IM.WebAPI.IMService {
         private static Hashtable _chatForms = new Hashtable();
 
         /// <summary>
-        /// 默認登錄密碼
+        /// 默認登錄密碼 — from AppSettings XmppDefaultLoginKey (no hardcoded secret in source)
         /// </summary>
-        public static readonly string LoginKey = "123456";
+        public static string LoginKey {
+            get {
+                string v = GetWebConfigValue("XmppDefaultLoginKey");
+                return v ?? string.Empty;
+            }
+        }
         public static readonly string RoomId_Prefix = "roomchat_";
         public static int Port {
             get { return __port; }

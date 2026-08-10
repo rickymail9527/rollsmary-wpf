@@ -1,0 +1,706 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:69:             * 3. 提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:70:             * 4. 轉帳 或 還款 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:71:             * 5. 存上不能大過IOU 額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:72:             * 6. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:73:             * 7. 提單額 = 還款額 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:74:             * 8. 沒有存款種類
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:87:            //Check 存卡提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:124:            //Check 存單提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:135:                    //沒有對應借單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:140:                    //對應借單金額不符合
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:168:             *    只會有3個CASE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:169:             * 1. 提卡 有CompNO
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:170:             * 2. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:171:             * 3. 提卡 冇CompNo / CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:175:             * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:185:                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:210:                        // 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:235:                        // 提卡 (沒有COMPNO) 或 現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:290:                //提 - 只可能提現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:313:                //存 - 存卡 | 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:336:                //轉 - 存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:363:                //還 - IOU | SPIOU | IOUPENALTY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:438:        //存卡,存單,現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:469:        //提,存,轉,還
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:502:        //存卡-----存C,贏錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:503:        //存單-----存M,存C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranBDtlViewModel.cs:504:        //回M----- R= 存M還M, M= M還M, C= 現碼還M, W= 贏錢回舊M, S= 佣金回M)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:214:        //動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:249:        //資金流
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:270:        //匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:284:        //兌換率
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:429:            //現金買入
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:619:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:624:            //Check 存卡提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:657:             * 買入 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:658:             * --同貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:659:             *      --現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:660:             *      存入AGENT > 提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:661:             *      --存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:662:             *      提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:663:             * --不同貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:664:             *      --現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:665:             *      存入AGENT > 提取AGENT <RATE> 存入AGENT >  提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:666:             *      --存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:667:             *      提取AGENT <RATE> 存入AGENT > 提取AGENT > 存入交易碼卡 > 提取交易碼 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:669:             * 賣出 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:670:             * --同貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:671:             *      提取AGENT交易碼 > 存入交易碼卡 > 提取交易碼卡 > 存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:672:             * --不同貨幣             *      
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:673:             *      提取AGENT交易碼 > 存入交易碼卡 > 提取交易碼卡 > 存入AGENT > 提取AGENT <RATE> 存入AGENT   
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:679:            //買入 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:683:                //如果現金要先存入AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:737:                //提取AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:738:                //1. 指定場館/類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:739:                //2. 現金 = 勾現場新現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:740:                //3. 直接提卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:858:                //如果唔同貨幣...先存入AGENT...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:859:                //之後再提取
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:886:                    //自己轉自己, 需要加入CASH OUT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:939:                //交易碼卡收款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:965:                //提取交易碼 - 交易碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:990:                //存入交易碼 - AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1017:            //賣出
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1021:                //提取交易碼 - AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1074:                //存入交易碼 - 交易碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1100:                //提取新現金 - 交易碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1125:                //存入新現金 - AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1151:                //如果唔同貨幣...需要轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDiscountChipExchangeViewModel.cs:1206:                    //自己轉自己, 需要加入CASH OUT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/Popup/PrintPreviewCapitalTranViewModel.cs:68:            // 重新绑定数据
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:965:                        //前欠消費扣積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:968:                        //以8折計算欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:970:                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:993:                        //前欠消費扣積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:996:                        //以8折計算欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:998:                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1021:                        //前欠消費扣積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1024:                        //以8折計算欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1026:                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1050:                        //前欠消費扣積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1053:                        //以8折計算欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1055:                        if (_wPoint >= 0) { //當積分扣完欠前卡消費尚有餘額，以扣欠前卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/MthInterWorkLstViewModel.cs:1072:                        //前欠消費扣積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranConvertViewModel.cs:220:                            // 如果內部卡 只顯示同館
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranConvertViewModel.cs:406:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:90:        private bool IsSameRefNoloading = false;//用来判断是否调用过SameRefNo判断是否正在加载的sp
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:95:        /// 是否新增
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:178:                    tableName = (ParamIn as EditChipTranMessage).pTableName;//傳進來的表名
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:194:                        wType = _Type,//這裡舊版是直接賦值的，可是_data.wType是string,這里就先轉換一下
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:234:            //未完成，要調用SetTransferCentre
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:310:            //調用完成之後
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:312:                //未處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:349:                            //未處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:357:            //這裡差SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranWithdrawViewModel.cs:367:                //這裡差SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranCurrExchangeViewModel.cs:426:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranCurrExchangeViewModel.cs:430:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:452:            //MVVM不存在這個問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:482:            //    //MVVM不存在這個問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:497:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_H; //凍結存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:500:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_F; //凍M存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:503:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_M; //月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:506:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_S; //股本存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:509:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_C; //海外股本存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:512:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_Y; //食貨存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:515:            //    //        _popupAuth.AuthEntry = AgentLockType.INS_CAPITAL_O; //營運存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:818:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:832:            if (SysInfo.GetLoginInfoSysParam("IS_SEND_SMS_BECOMESHAREHOLDER", "") == "Y") {//2019-10-15 R#63634,OP#34381停止发送股東新入股SMS,因為SUNERP會籍已升級SMS中尊皇已經有SMS,所以需要取代它了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:841:                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:843:                         (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:1007:                            //Sql return 出怪獸...改住先..
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:1023:                            //Sql return 出怪獸...改住先..
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:1035:                            //Sql return 出怪獸...改住先..
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/AgentProfileHoldChipTranLstViewModel.cs:18:    //OP#30681 20190707 股東下線設定RollsMark版(凍結)) 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/AgentProfileHoldChipTranLstViewModel.cs:49:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/AgentProfileHoldChipTranLstViewModel.cs:60:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/AgentProfileHoldChipTranLstViewModel.cs:67:                    //凍結編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/AgentProfileHoldChipTranLstViewModel.cs:75:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/AgentProfileHoldChipTranLstViewModel.cs:83:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranLstViewModel.cs:113:                    // 預訂>凍結存款單管理 PAGE 以外的 '只顯示未取' 冇搬位置
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDtlViewModel.cs:234:                //存卡 / 提單 / 一條龍 / B數存單 不能直接提取
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDtlViewModel.cs:442:                        //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDtlViewModel.cs:502:                    //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDtlViewModel.cs:714:            //if (_printObjData.wLst.wType == (char?)'I') {//存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDtlViewModel.cs:734:            //else {//存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:121:        private bool IsStoreCard = false; //Check if Store Card then unlock Checking --如果公司內部卡, 需要顯示相同場館ONLY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:125:        private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:127:        private string _CheckedCustomer = "";//當前已check黑名單客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:131:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:184:                //一條龍自動連本金2
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:364:                                    __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手轉去提款時, 可以出晒所有單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:380:                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:398:                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:440:                            //一定要襬在最後，否則金額會被Set為0
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:441:                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:442:                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:443:                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:472:                                __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手-轉去提款時, 可以出晒所有單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:481:                                wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:482:                                UcAmountVM.IsEnabledwCurrCode = true;//E城出碼的B數部分不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:485:                                UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:486:                                UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:487:                                UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:491:                            wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType: A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:503:                            //一定要襬在最後，否則金額會被Set為0
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:504:                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:505:                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:506:                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:786:                    //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:809:        //private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:866:                //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:995:                            //要先以日RATE 扣除罰息再用月RATE 計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1218:        //服務",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1223:                //_isFromNullToHasValue 用于Check 黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1268:                //如果是null轉爲顯示， 則開始Check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1294:        //資金流
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1346:        //動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1408:        //地區 L | O  本區 | 跨區
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1461:                    //有權限先可以存舊錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1514:                //2019-05-24 poker出碼跨區時default金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1516:                    //2019-05-24 貨幣不能編輯             
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1545:                    //同館不能自己轉自己..
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1585:        //存款",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1617:        //還款",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:1650:        //還款對像
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3001:             //* 3. 存卡提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3002:             //* 4. 月息單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3003:             //* 5. 股本提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3004:             //* 6. 凍M提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3005:             //* 7. 凍結提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3006:             //* 8. 轉帳 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3007:             //* 10. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3008:             //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3009:             //* 12. 暫存未取 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3010:             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3011:             //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3013:             //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3015:             //* 77. 還款單數 MAX 15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3016:             //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3017:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3019:             // 證件號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3050:            //Check 存卡提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3058:            //* 4. 月息單提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3066:            //* 5. 股本提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3074:            //* 6. 凍M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3082:            //* 7. 凍結提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3090:            //* 8. 團M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3106:            //Check 存單提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3114:            //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3127:            //* 12. 暫存/未取 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3135:            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3154:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3185:            //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3193:            //* 77.還款單數不能大於15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3201:            //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3202:            // 相同貨幣不能轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3212:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3231:            //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3240:                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3267:                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3293:                        // 提卡 (沒有COMPNO) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3324:            //OP#28265,2019-05-17,SCMv3出碼兩種來源，check金額相符
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3334:                //2019-09-17 如果沒有check過，這裡check一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3342:            //OP#24155,取款/轉賬提示 2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3409:                        //    //取款累計超過500萬彈出要戶主提示 (不數算存入數) OP#38846
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3549:                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3550:                pTM.wCRMSkipIVR = _wCRMSkipIVR ? 'Y' : 'N'; // CRM 凍結SKIP IVR OP#36973
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3551:                //是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3595:                //暫存/未取必為WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3601:                //如果跨區
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3618:                //如果凍結存款, 因為可以凍全球, 要用貨幣搵返對應COMPNO,如果現場有區貨幣則現場
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3619:                //另外現場模擬 當地
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3636:                // 提單提全部, 回部份M
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3637:                // 月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3638:                // 股本卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3639:                // 以上需要先存卡,再用存卡做後續部份...需要使用TRAN 2.....
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3641:                // 內部卡轉帳
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3642:                // 要跳過SP 內部數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3643:                // 所以改為獨立做...TRAN 1 TRAN 2....
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3645:                // 自己轉自己, 因為SP 處理唔到...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3646:                // 原因為其他TRAN 當中會有多餘自己轉自己記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3647:                // 所以最後會FILTER 走...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3648:                // 最後做法為,介面加入Tran 2
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3650:                // 回M分日月RATE如同時回罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3651:                // 罰息為日RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3652:                // 需要分開處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3654:                // 2016-0921加入
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3655:                // 其他貨幣回月RATE M單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3656:                // 做法為 統一以日RATE 轉為HKD 再用月RATE 轉成M單貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3658:                // 暫存未取 SP 存回為正數,實際為負數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3659:                // Save 時SP要再處理(SetTransferCentre)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3667:                 *  轉帳 只可能為存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3669:                 *  提款 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3671:                 * 1. 提卡 有CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3672:                 * 2. 提卡 冇CompNo SP自動搵mAgentBal 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3673:                 * 3. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3674:                 * 4. 提 CAPITAL (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3677:                 * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3689:                                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3759:                                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3822:                                        // 提卡 (沒有COMPNO) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3853:                                // 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3881:                                // 提單提全部而回M 不足, 需要加入存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3948:                                //如果提月息 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:3949:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4009:                                //如果提股本 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4010:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4080:                                //如果提月息 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4081:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4116:                                    //如果解凍,要以當地解凍
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4251:                    //存 - 存卡 | 存單 | Capital (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4433:                    //提 - CASH |存卡 | 存單 | Capital (M,S,F,H) | IOU | SPIOU | IOUPENALTY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4495:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4553:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4584:                                //轉用韓人/澳人要封左呢段
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4585:                                //呢段作用為...舊月RATE 單只對應HKD 如果其他貨幣回M 單..要先作轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4586:                                //用其他貨幣回月RATE M 單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4595:                                //    //改匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4626:                                //    //對應SP寫死 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4656:                                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4763:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4835:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4907:                    //轉 - 存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4916:                            //如果自己轉自己, 需要加入CASH OUT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4920:                                //要Set 返wSelfTransfer = 'Y'
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4925:                                    //自己轉自己..用第二條TRAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4944:                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4951:                                //自己轉自己..用第二條TRAN 存
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:4970:                                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5004:                    //賦值rowid 用於發送sms時取數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5010:                    //賦值rowid 用於發送sms時取數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5015:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5019:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5027:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，代表存卡錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5029:                        //是卡錢&出M是,第一步綜合理財不算完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5046:                        pTCM.pTME.ActionType = "CHIPB";//這個是動作，代表存卡錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5112:                    //OP#38645 超出上限SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5227:                        //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5306:                        //2018-07-31 OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5340:                    //2019-05-10  SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型), 有兩種綜合理財, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5341:                    //wFinancialServiceType = 'DEPOSIT'爲出M後的, 這時要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5373:                //2018-09-04 OP#20576,會計開戶條件，提示有可能導致不達標之後繼續save需要check多一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5759:            //電投加上系統內部備註, 好E投不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5782:            //一配一開工
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5841:                            // 如果內部卡 只顯示同館
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5921:                //如果只係提CASH 先做互動
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:5994:                    //自己CurrCode wHoldAmount + 其他CurrCode ExtHoldAmount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6136:                // 如果提卡,提單,月息單,股本等有數..唔做互動
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6186:        //Outstanding IOU Store 暫存/未取--------------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6293:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6299:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6345:                //Clear another Chip I 提單只可以提單張
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6458:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6464:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6542:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:6548:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7097:            //Clear Chip I Data 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7104:            //Clear Hold Data 凍結存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7111:            //Clear Mth Data 月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7118:            //Clear Store Data 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7125:            //Clear Freeze Data 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7164:                //    //其他貨幣回月RATE 單..先日RATE 轉HKD 再 月RATE 轉其貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7169:                //如果相同貨幣回月RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7175:                    //如果月RATE SOURCE CURRCODE = 提取貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7181:                    //其他貨幣回月RATE 單..先日RATE 轉SOURCE CURRCODE 再 月RATE 轉其貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7318:            if (SysInfo.GetLoginInfoSysParam("IS_SEND_SMS_BECOMESHAREHOLDER", "") == "Y") {//2019-10-15 R#63634,OP#34381停止发送股東新入股SMS,因為SUNERP會籍已升級SMS中尊皇已經有SMS,所以需要取代它了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7327:                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7329:                         (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7468:            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wChipGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7500:            ////要更新SUNERP.dbo.TelebetWalletTran
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7505:        /// E城出碼確認好E投部分最後一步一次性過
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7509:            SendSCMv3BuyChipSMS(pTelebetTranDtlRowID); //R#52772，OP#23490, [UI] V1買碼SMS，“買碼（電投戶口）” （聯盟E城）, A數和B數都需要發
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7577:        /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7626:        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7630:                //記錄有提示的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7673:        /// 記錄現時的戶口或客人是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7690:        /// Check是否黑名單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7735:            //開工MAINTYPE = ""
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel.cs:7964:        //2019-09-16  月息單管理 ->新增（綜合理財）UI ADD 新月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:121:        private bool IsStoreCard = false; //Check if Store Card then unlock Checking --如果公司內部卡, 需要顯示相同場館ONLY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:125:        private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:127:        private string _CheckedCustomer = "";//當前已check黑名單客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:131:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:184:                //一條龍自動連本金2
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:364:                                    __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手轉去提款時, 可以出晒所有單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:380:                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:398:                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:440:                            //一定要襬在最後，否則金額會被Set為0
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:441:                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:442:                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:443:                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:472:                                __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手-轉去提款時, 可以出晒所有單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:481:                                wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:482:                                UcAmountVM.IsEnabledwCurrCode = true;//E城出碼的B數部分不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:485:                                UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:486:                                UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:487:                                UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:491:                            wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType: A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:503:                            //一定要襬在最後，否則金額會被Set為0
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:504:                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:505:                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:506:                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:786:                    //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:809:        //private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:866:                //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:995:                            //要先以日RATE 扣除罰息再用月RATE 計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1214:        //服務",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1219:                //_isFromNullToHasValue 用于Check 黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1264:                //如果是null轉爲顯示， 則開始Check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1290:        //資金流
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1342:        //動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1397:        //地區 L | O  本區 | 跨區
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1450:                    //有權限先可以存舊錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1503:                //2019-05-24 poker出碼跨區時default金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1505:                    //2019-05-24 貨幣不能編輯             
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1534:                    //同館不能自己轉自己..
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1574:        //存款",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1606:        //還款",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:1639:        //還款對像
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2970:             //* 3. 存卡提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2971:             //* 4. 月息單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2972:             //* 5. 股本提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2973:             //* 6. 凍M提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2974:             //* 7. 凍結提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2975:             //* 8. 轉帳 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2976:             //* 10. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2977:             //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2978:             //* 12. 暫存未取 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2979:             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2980:             //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2982:             //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2984:             //* 77. 還款單數 MAX 15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2985:             //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2986:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:2988:             // 證件號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3019:            //Check 存卡提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3027:            //* 4. 月息單提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3035:            //* 5. 股本提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3043:            //* 6. 凍M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3051:            //* 7. 凍結提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3059:            //* 8. 團M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3075:            //Check 存單提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3083:            //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3096:            //* 12. 暫存/未取 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3104:            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3123:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3154:            //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3162:            //* 77.還款單數不能大於15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3170:            //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3171:            // 相同貨幣不能轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3181:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3200:            //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3209:                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3236:                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3262:                        // 提卡 (沒有COMPNO) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3293:            //OP#28265,2019-05-17,SCMv3出碼兩種來源，check金額相符
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3303:                //2019-09-17 如果沒有check過，這裡check一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3311:            //OP#24155,取款/轉賬提示 2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3378:                        //    //取款累計超過500萬彈出要戶主提示 (不數算存入數) OP#38846
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3517:                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3518:                pTM.wCRMSkipIVR = _wCRMSkipIVR ? 'Y' : 'N'; // CRM 凍結SKIP IVR OP#36973
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3519:                //是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3563:                //暫存/未取必為WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3569:                //如果跨區
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3586:                //如果凍結存款, 因為可以凍全球, 要用貨幣搵返對應COMPNO,如果現場有區貨幣則現場
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3587:                //另外現場模擬 當地
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3604:                // 提單提全部, 回部份M
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3605:                // 月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3606:                // 股本卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3607:                // 以上需要先存卡,再用存卡做後續部份...需要使用TRAN 2.....
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3609:                // 內部卡轉帳
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3610:                // 要跳過SP 內部數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3611:                // 所以改為獨立做...TRAN 1 TRAN 2....
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3613:                // 自己轉自己, 因為SP 處理唔到...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3614:                // 原因為其他TRAN 當中會有多餘自己轉自己記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3615:                // 所以最後會FILTER 走...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3616:                // 最後做法為,介面加入Tran 2
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3618:                // 回M分日月RATE如同時回罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3619:                // 罰息為日RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3620:                // 需要分開處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3622:                // 2016-0921加入
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3623:                // 其他貨幣回月RATE M單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3624:                // 做法為 統一以日RATE 轉為HKD 再用月RATE 轉成M單貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3626:                // 暫存未取 SP 存回為正數,實際為負數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3627:                // Save 時SP要再處理(SetTransferCentre)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3635:                 *  轉帳 只可能為存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3637:                 *  提款 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3639:                 * 1. 提卡 有CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3640:                 * 2. 提卡 冇CompNo SP自動搵mAgentBal 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3641:                 * 3. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3642:                 * 4. 提 CAPITAL (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3645:                 * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3657:                                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3727:                                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3790:                                        // 提卡 (沒有COMPNO) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3821:                                // 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3849:                                // 提單提全部而回M 不足, 需要加入存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3916:                                //如果提月息 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3917:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3977:                                //如果提股本 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:3978:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4048:                                //如果提月息 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4049:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4084:                                    //如果解凍,要以當地解凍
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4219:                    //存 - 存卡 | 存單 | Capital (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4401:                    //提 - CASH |存卡 | 存單 | Capital (M,S,F,H) | IOU | SPIOU | IOUPENALTY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4463:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4521:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4552:                                //轉用韓人/澳人要封左呢段
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4553:                                //呢段作用為...舊月RATE 單只對應HKD 如果其他貨幣回M 單..要先作轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4554:                                //用其他貨幣回月RATE M 單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4563:                                //    //改匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4594:                                //    //對應SP寫死 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4624:                                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4731:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4803:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4875:                    //轉 - 存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4884:                            //如果自己轉自己, 需要加入CASH OUT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4888:                                //要Set 返wSelfTransfer = 'Y'
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4893:                                    //自己轉自己..用第二條TRAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4912:                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4919:                                //自己轉自己..用第二條TRAN 存
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4938:                                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4972:                    //賦值rowid 用於發送sms時取數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4978:                    //賦值rowid 用於發送sms時取數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4983:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4987:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4995:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，代表存卡錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:4997:                        //是卡錢&出M是,第一步綜合理財不算完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5014:                        pTCM.pTME.ActionType = "CHIPB";//這個是動作，代表存卡錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5080:                    //OP#38645 超出上限SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5195:                        //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5274:                        //2018-07-31 OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5308:                    //2019-05-10  SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型), 有兩種綜合理財, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5309:                    //wFinancialServiceType = 'DEPOSIT'爲出M後的, 這時要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5341:                //2018-09-04 OP#20576,會計開戶條件，提示有可能導致不達標之後繼續save需要check多一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5727:            //電投加上系統內部備註, 好E投不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5750:            //一配一開工
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5809:                            // 如果內部卡 只顯示同館
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5878:                //如果只係提CASH 先做互動
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:5947:                    //自己CurrCode wHoldAmount + 其他CurrCode ExtHoldAmount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6089:                // 如果提卡,提單,月息單,股本等有數..唔做互動
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6139:        //Outstanding IOU Store 暫存/未取--------------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6246:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6252:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6298:                //Clear another Chip I 提單只可以提單張
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6411:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6417:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6495:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:6501:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7050:            //Clear Chip I Data 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7057:            //Clear Hold Data 凍結存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7064:            //Clear Mth Data 月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7071:            //Clear Store Data 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7078:            //Clear Freeze Data 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7117:                //    //其他貨幣回月RATE 單..先日RATE 轉HKD 再 月RATE 轉其貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7122:                //如果相同貨幣回月RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7128:                    //如果月RATE SOURCE CURRCODE = 提取貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7134:                    //其他貨幣回月RATE 單..先日RATE 轉SOURCE CURRCODE 再 月RATE 轉其貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7271:            if (SysInfo.GetLoginInfoSysParam("IS_SEND_SMS_BECOMESHAREHOLDER", "") == "Y") {//2019-10-15 R#63634,OP#34381停止发送股東新入股SMS,因為SUNERP會籍已升級SMS中尊皇已經有SMS,所以需要取代它了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7280:                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7282:                         (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7421:            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wChipGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7453:            ////要更新SUNERP.dbo.TelebetWalletTran
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7458:        /// E城出碼確認好E投部分最後一步一次性過
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7462:            SendSCMv3BuyChipSMS(pTelebetTranDtlRowID); //R#52772，OP#23490, [UI] V1買碼SMS，“買碼（電投戶口）” （聯盟E城）, A數和B數都需要發
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7530:        /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7579:        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7583:                //記錄有提示的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7626:        /// 記錄現時的戶口或客人是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7643:        /// Check是否黑名單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7688:            //開工MAINTYPE = ""
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_DICJ.cs:7921:        //2019-09-16  月息單管理 ->新增（綜合理財）UI ADD 新月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:121:        private bool IsStoreCard = false; //Check if Store Card then unlock Checking --如果公司內部卡, 需要顯示相同場館ONLY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:125:        private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:127:        private string _CheckedCustomer = "";//當前已check黑名單客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:131:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:186:                //一條龍自動連本金2
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:364:                                    __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手轉去提款時, 可以出晒所有單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:380:                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:398:                            //2019-05-22 fix bug 道具碼管理 發現回柴時... 如果點了本地後... 金額貨幣全不同了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:439:                            //一定要襬在最後，否則金額會被Set為0
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:440:                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:441:                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:442:                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:471:                                __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手-轉去提款時, 可以出晒所有單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:480:                                wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:481:                                UcAmountVM.IsEnabledwCurrCode = true;//E城出碼的B數部分不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:483:                                UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:484:                                UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:485:                                UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:489:                            wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType: A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:501:                            //一定要襬在最後，否則金額會被Set為0
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:502:                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;//跨區要默認跟 轉賬的貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:503:                            UcAmountVM_To.IsEnabledwCurrCode = false;//跨區不能改提取金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:504:                            UcAmountVM_To.IsReadOnlywAmount = true;//跨區不能改貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:795:                    //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:818:        //private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:875:                //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1004:                            //要先以日RATE 扣除罰息再用月RATE 計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1223:        //服務",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1228:                //_isFromNullToHasValue 用于Check 黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1274:                //如果是null轉爲顯示， 則開始Check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1300:        //資金流
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1352:        //動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1401:        //地區 L | O  本區 | 跨區
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1455:                    //有權限先可以存舊錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1508:                //2019-05-24 poker出碼跨區時default金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1510:                    //2019-05-24 貨幣不能編輯             
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1539:                    //同館不能自己轉自己..
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1579:        //存款",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1611:        //還款",Lang.global_txtTypeCode,"
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:1644:        //還款對像
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2973:             //* 3. 存卡提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2974:             //* 4. 月息單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2975:             //* 5. 股本提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2976:             //* 6. 凍M提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2977:             //* 7. 凍結提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2978:             //* 8. 轉帳 額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2979:             //* 10. 存單提款額 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2980:             //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2981:             //* 12. 暫存未取 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2982:             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2983:             //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2985:             //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2987:             //* 77. 還款單數 MAX 15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2988:             //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2989:             //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:2991:             // 證件號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3022:            //Check 存卡提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3030:            //* 4. 月息單提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3038:            //* 5. 股本提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3046:            //* 6. 凍M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3054:            //* 7. 凍結提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3062:            //* 8. 團M提款額 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3078:            //Check 存單提款額
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3086:            //* 11. 還款額不能大過 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3099:            //* 12. 暫存/未取 > 0 及 = Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3107:            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3126:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3142:            //* 66. ZZS1 不能用綜合提存月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3150:            //* 77.還款單數不能大於15
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3158:            //* 88. 自己轉自己 - Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3159:            // 相同貨幣不能轉
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3169:            //* 99. 沒有存款人 - 自動填上AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3188:            //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3197:                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3224:                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3250:                        // 提卡 (沒有COMPNO) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3281:            //OP#28265,2019-05-17,SCMv3出碼兩種來源，check金額相符
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3291:                //2019-09-17 如果沒有check過，這裡check一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3299:            //OP#24155,取款/轉賬提示 2019-01-04
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3366:                        //    //取款累計超過500萬彈出要戶主提示 (不數算存入數) OP#38846
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3505:                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3506:                pTM.wCRMSkipIVR = _wCRMSkipIVR ? 'Y' : 'N'; // CRM 凍結SKIP IVR OP#36973
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3507:                //是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3553:                //暫存/未取必為WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3559:                //如果跨區
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3576:                //如果凍結存款, 因為可以凍全球, 要用貨幣搵返對應COMPNO,如果現場有區貨幣則現場
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3577:                //另外現場模擬 當地
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3594:                // 提單提全部, 回部份M
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3595:                // 月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3596:                // 股本卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3597:                // 以上需要先存卡,再用存卡做後續部份...需要使用TRAN 2.....
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3599:                // 內部卡轉帳
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3600:                // 要跳過SP 內部數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3601:                // 所以改為獨立做...TRAN 1 TRAN 2....
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3603:                // 自己轉自己, 因為SP 處理唔到...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3604:                // 原因為其他TRAN 當中會有多餘自己轉自己記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3605:                // 所以最後會FILTER 走...
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3606:                // 最後做法為,介面加入Tran 2
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3608:                // 回M分日月RATE如同時回罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3609:                // 罰息為日RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3610:                // 需要分開處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3612:                // 2016-0921加入
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3613:                // 其他貨幣回月RATE M單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3614:                // 做法為 統一以日RATE 轉為HKD 再用月RATE 轉成M單貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3616:                // 暫存未取 SP 存回為正數,實際為負數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3617:                // Save 時SP要再處理(SetTransferCentre)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3625:                 *  轉帳 只可能為存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3627:                 *  提款 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3629:                 * 1. 提卡 有CompNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3630:                 * 2. 提卡 冇CompNo SP自動搵mAgentBal 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3631:                 * 3. 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3632:                 * 4. 提 CAPITAL (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3635:                 * 存款 只可能為CASH
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3647:                                    // 提卡 User Assign
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3717:                                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3780:                                        // 提卡 (沒有COMPNO) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3811:                                // 提單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3839:                                // 提單提全部而回M 不足, 需要加入存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3906:                                //如果提月息 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3907:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3967:                                //如果提股本 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:3968:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4038:                                //如果提月息 回M/現金/存股本/凍M 要先存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4039:                                //之後TRAN 2先做 提卡 再 後續
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4074:                                    //如果解凍,要以當地解凍
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4209:                    //存 - 存卡 | 存單 | Capital (M,S,F,H)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4393:                    //提 - CASH |存卡 | 存單 | Capital (M,S,F,H) | IOU | SPIOU | IOUPENALTY
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4455:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4513:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4544:                                //轉用韓人/澳人要封左呢段
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4545:                                //呢段作用為...舊月RATE 單只對應HKD 如果其他貨幣回M 單..要先作轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4546:                                //用其他貨幣回月RATE M 單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4555:                                //    //改匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4586:                                //    //對應SP寫死 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4616:                                    //月RATE 回M 同時 回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4723:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4795:                                // 提存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4867:                    //轉 - 存卡 WIN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4876:                            //如果自己轉自己, 需要加入CASH OUT
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4880:                                //要Set 返wSelfTransfer = 'Y'
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4885:                                    //自己轉自己..用第二條TRAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4904:                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4911:                                //自己轉自己..用第二條TRAN 存
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4930:                                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4964:                    //賦值rowid 用於發送sms時取數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4970:                    //賦值rowid 用於發送sms時取數
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4975:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4979:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDChipB
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4987:                    pTCM.pTME.ActionType = "CHIPB";//這個是動作，代表存卡錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:4989:                        //是卡錢&出M是,第一步綜合理財不算完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5006:                        pTCM.pTME.ActionType = "CHIPB";//這個是動作，代表存卡錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5072:                    //OP#38645 超出上限SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5187:                        //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5266:                        //2018-07-31 OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5300:                    //2019-05-10  SCM V3 (OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型), 有兩種綜合理財, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5301:                    //wFinancialServiceType = 'DEPOSIT'爲出M後的, 這時要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5333:                //2018-09-04 OP#20576,會計開戶條件，提示有可能導致不達標之後繼續save需要check多一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5719:            //電投加上系統內部備註, 好E投不用
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5796:                            // 如果內部卡 只顯示同館
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5864:                //如果只係提CASH 先做互動
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:5933:                    //自己CurrCode wHoldAmount + 其他CurrCode ExtHoldAmount
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6075:                // 如果提卡,提單,月息單,股本等有數..唔做互動
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6125:        //Outstanding IOU Store 暫存/未取--------------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6232:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6238:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6284:                //Clear another Chip I 提單只可以提單張
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6397:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6403:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6481:                            // 提指定
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:6487:                            // 綜合全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7023:            //Clear Chip I Data 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7030:            //Clear Hold Data 凍結存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7037:            //Clear Mth Data 月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7044:            //Clear Store Data 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7051:            //Clear Freeze Data 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7090:                //    //其他貨幣回月RATE 單..先日RATE 轉HKD 再 月RATE 轉其貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7095:                //如果相同貨幣回月RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7101:                    //如果月RATE SOURCE CURRCODE = 提取貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7107:                    //其他貨幣回月RATE 單..先日RATE 轉SOURCE CURRCODE 再 月RATE 轉其貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7244:            if (SysInfo.GetLoginInfoSysParam("IS_SEND_SMS_BECOMESHAREHOLDER", "") == "Y") {//2019-10-15 R#63634,OP#34381停止发送股東新入股SMS,因為SUNERP會籍已升級SMS中尊皇已經有SMS,所以需要取代它了
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7253:                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7255:                         (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7394:            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wChipGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7426:            ////要更新SUNERP.dbo.TelebetWalletTran
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7431:        /// E城出碼確認好E投部分最後一步一次性過
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7435:            SendSCMv3BuyChipSMS(pTelebetTranDtlRowID); //R#52772，OP#23490, [UI] V1買碼SMS，“買碼（電投戶口）” （聯盟E城）, A數和B數都需要發
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7503:        /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7552:        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7556:                //記錄有提示的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7599:        /// 記錄現時的戶口或客人是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7616:        /// Check是否黑名單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7661:            //開工MAINTYPE = ""
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/FinancialCentreViewModel_Inactive.cs:7889:        //2019-09-16  月息單管理 ->新增（綜合理財）UI ADD 新月息

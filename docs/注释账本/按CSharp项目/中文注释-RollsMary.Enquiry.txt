@@ -1,0 +1,34 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/ApiAuthTranEnquiryViewModel.cs:119:            //status有效
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/TranLogEnquiryViewModel.cs:56:                    //戶口，公司，檔案類型，行動，日期，資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/TranLogEnquiryViewModel.cs:70:                    _spvm.UcAgentCodeVM.IncludeTerminate = "I";//Task #21423 資料日誌查詢不能檢查不活躍戶口 (OP#3301)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/TranLogEnquiryViewModel.cs:165:            pRt.pLineGrp = LoginInfo.wLineGrp;//2017-4-28 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/CiscoActionHisEnquiryViewModel.cs:25:    /// 電話查詢記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/CiscoActionHisEnquiryViewModel.cs:62:                    //戶口，時間段,電話,狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/CiscoActionHisEnquiryViewModel.cs:173:            pRt.pLineGrp = LoginInfo.wLineGrp; //20170511 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/RollingEnquiryViewModel.cs:217:                    //2019-04-10 轉碼查詢 加上一個CHECKBOX 叫 "不包括柴戶口轉碼" Y : 不包括柴戶口,  N:包括柴戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/IOU_IOEnquiryViewModel.cs:62:                    //地區，公司，日期，搜尋類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/IOU_IOEnquiryViewModel.cs:352:                    //_rt.pType = "TOP10";//這個類型有數據，不過舊版本一直是設置為空，所以沒數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:46:                    //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:61:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:69:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:79:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:87:                    //等級
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:182:        //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:193:        //修改為Base_ListViewExport
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:244:        //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/PoteRollingAgenEnquiryViewModel.cs:276:        //當flag為false時第二項加載週期，否則就是日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SettleCommisionEnquiryViewModel.cs:137:                    pLineGrp = LoginInfo.wLineGrp  //20170511 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:99:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:110:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:118:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:126:                    //搜索類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:138:                    //短訊內容
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:147:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:159:                    //電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:356:            //SMS查詢(CRM)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:367:            //SMS查詢(電投)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:378:            //SMS查詢(營運)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:386:            //SMS查詢(海外)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:394:            //SMS查詢(e城)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:405:            //SMS查詢(B數)
+/root/rollsmary-wpf/RollsMary/RollsMary.Enquiry/ViewModel/SMSEnquiryViewModel.cs:413:            //重置搜索類型

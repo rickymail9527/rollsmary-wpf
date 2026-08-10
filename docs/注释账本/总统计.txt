@@ -1,0 +1,42 @@
+# 注释账本 · 总统计
+生成时间: 2026-07-27T01:44:20+02:00
+账本根目录: /root/rollsmary-wpf/docs/注释账本
+
+## 磁盘占用
+
+## SQL全注释(2026-07-27)
+=== SQL 全注释采集 ===
+生成时间: 2026-07-27T01:43:46+02:00
+SQL根:
+  /root/rollsmary-wpf/DB-Source Control
+  /root/rollsmary-wpf/RollsMary/Rollex.Db
+  /root/rollsmary-wpf/RollsMary/RollexAcct.Db
+  /root/rollsmary-wpf/RollsMary/CRM.Db
+  /root/rollsmary-wpf/RollsMary/RollsMary_Operate.Db
+  /root/rollsmary-wpf/RollsMary/OP Tasks
+  /root/rollsmary-wpf/RollsMary/Doc/table_db
+  /root/rollsmary-wpf/CrmDB
+  /root/rollsmary-wpf/RollsmaryDB
+sql_files_all_roots: 13858
+行注释--行数: 288935
+汉字行数: 128855
+行注释中文行数: 37023
+块注释相关行: 36972
+exec行数: 26713
+remark行数: 2711
+--- 分册 ---
+行注释--CrmDB.txt: 7238
+行注释--RollsmaryDB.txt: 149296
+行注释--RollsMary_OperateDB.txt: 3446
+行注释--RollsMary_Rollsmary_ArchiveDB.txt: 0
+行注释--SunERPDB.txt: 26494
+行注释中文-CrmDB.txt: 1738
+行注释中文-RollsmaryDB.txt: 19571
+行注释中文-RollsMary_OperateDB.txt: 644
+行注释中文-RollsMary_Rollsmary_ArchiveDB.txt: 0
+行注释中文-SunERPDB.txt: 3930
+行注释--CRM.Db.txt: 6638
+行注释--Doc_table_db.txt: 0
+行注释--OP_Tasks.txt: 2826
+行注释--RollexAcct.Db.txt: 309
+行注释--Rollex.Db.txt: 88978

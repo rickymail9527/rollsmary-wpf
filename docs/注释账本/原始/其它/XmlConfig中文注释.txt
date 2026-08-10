@@ -1,0 +1,13 @@
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:32:    <!--API SUN Web Config 加上executionTimeout & maxRequestLength， Fix API相片太大時Post不了 -->
+./RollsMary/RollsMary.SysRetryProcess/App.config:8:    <!--注：Inclusive，Exclusive設置用于設置僅啓動Type
+./RollsMary/RollsMary.SysRetryProcess/App.config:10:    <!--僅啓動某些Task,-->
+./RollsMary/RollsMary.SysRetryProcess/App.config:12:    <!--開啓除了某一兩個Task之外的所有Task-->
+./RollsMary/ExportImage/NLog.config:9:  <!--[變數] 文字樣板 -->
+./RollsMary/ExportImage/NLog.config:13:  <!--[變數] 檔案位置 -->
+./RollsMary/RollsMary.Wcf/Web.config:27:		<!-- 一熊戶口 Sync-->
+./RollsMary/RollsMary.Queue/App.config:8:    <!--注：Inclusive，Exclusive設置用于設置僅啓動Cali(QueueType=CALI_API)，或Smart api(QueueType=SMART_API)的，或除了CALI_API,SMART_API之外的QueueType
+./RollsMary/RollsMary.Queue/App.config:13:    <!--僅啓動某些Task,e.g.CALI_API/SMART_API/CRM_TRIP-->
+./RollsMary/RollsMary.Queue/App.config:15:    <!--開啓除了某一兩個Task之外的所有Task， e.g.除了CALI_API,SMART_API之外的所有Task-->
+./RollsMary/RollsMary.Queue/App.config:17:    <!--有這個Key才運行QueProcs-->
+./RollsMary/RollsMary.Queue/App.config:20:    <!--開啟task去獲取一定時候后需要發市場部行程的SMS-->
+./RollsMary/RollsMary.Queue/App.config:27:    <!--有這個Key才會進行https connection時加Certificate-->

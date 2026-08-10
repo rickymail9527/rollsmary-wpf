@@ -1,0 +1,1438 @@
+/root/rollsmary-wpf/RollsMary/Module Spec/CRM/Pls Delete.txt
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Operate/Operate營運場地組別.docx
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Operate/Operate營運公司記錄.docx
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Operate/Operate營運客人管理.docx
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Master/Master部門設定.docx
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Master/道具碼管理.docx
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Master/Master貨幣匯率管理.docx
+/root/rollsmary-wpf/RollsMary/Module Spec/Rollsmary/Master/Operate營運場地組別.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/Suncity Apps IVR_v1.4.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNCRM/SUNCRM API.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNCRM/SUNCRM_WebApi_URL.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNCRM/SUNCRM API_v1_20181212.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN API 20161206.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/20170516-Beary_Suncity_Apps_API_v6_1.13draft.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/一熊Server list_v3_to parties.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/20170518-Beary_Suncity_Apps_API_v6_withUI.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20171227.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180528.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20171031.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180604.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20190426.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v3_20190722.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180330.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180328.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180110.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180503.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180108.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180620.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v2_20190426.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180525.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20171222.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180622.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180130.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN API 20161201.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN_API_encrypt.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN API MD Agent Data.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/20161216-Beary_Suncity_Apps_API_v2.rar
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNKPI/SUNMDKPI API_v1_20180723.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNKPI/SUNMDKPI API_v1_20180724.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN_V2/SunfinanceAPI.md
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNTrip/SUNTrip API_v1_20190408.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNTrip/SUNTrip API_v1_20190704.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNTrip/SUNTrip API_v1_20191017.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/NSLN/NonStandardLossNotice.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/SUN/NSLN/SUN_NSLN_API.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/Suncity Apps IVR_v1.3.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20181204.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20200324.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20190619.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNMD API_v1_20180628.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20190912.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20190919.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20180725.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN API.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUN/SUN API 20180312.docx
+/root/rollsmary-wpf/RollsMary/Doc/OPERATE/Task #41337 (Story #41334) OP#15163 Feature 營運客人黑名單Phase 2）Example.docx
+/root/rollsmary-wpf/RollsMary/Doc/即出_月結/2013_InstantSettle_Flow.vsd
+/root/rollsmary-wpf/RollsMary/Doc/即出_月結/Commission_Auth.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/即出_月結/InstantSettle_Test_Flow.doc
+/root/rollsmary-wpf/RollsMary/Doc/即出_月結/澳門_海外_結算_20140715_1224.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20324/OP#20324_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19300/OP#19300_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35774/OP#35774_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16460/OP#16460_Mary.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17630/OP#17630_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18507/OP#18507_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#32722/R#61340_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21076/OP#21076_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18807/OP#18807_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23106/OP#23106_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#60706/R#60706_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35687/OP#35687_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16388/OP#16388_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35293/OP#35293_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24105/OP#24105_Deploy注意事項.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#31933/R#61731_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18510/OP#18510_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34339/R#63677_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#36187/OP#36187_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20181/OP#20181_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35622/OP#35622_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#32202/R#61843_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#11788/OP#11788_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#13401/OP#13401_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19665/OP#19665_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21811/OP#21811_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18513/OP#18513_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#14782/OP#14782_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35095/OP#35095_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#6019/OP#6019_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35099/OP#35099_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18661/OP#18661_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#31457/OP#31457_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17549/OP#17549_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#14766/OP#14766_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#30769/OP#30769_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#15915/OP#15915_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19874/R#54914/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21891/OP#21891_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24353/OP#24353_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34700/OP#34700_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17039/OP#17039_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#15894/OP#15894_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#4997/OP#4997_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20163/OP#20163_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35022/OP#35022_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18515/OP#18515_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19668/OP#19668_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23112/OP#23112_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16122/OP#16122_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35063/OP#35063_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#39500/OP#39500_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#47842/R#47842_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#49665/R#49665_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16056/OP#16056_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18629/OP#18629 _Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17308/OP#17308_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19652/OP#19652_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#48306/R#48306.txt
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#48306/R#48306_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24422/OP#24422_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19539/OP#19539_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23439/OP#23439_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21211/OP#21211_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23086/OP#23086_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#15884/OP#15884_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20576/OP#20576_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20576/OP#20576_deploy注意事項.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35175/OP#35175_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20113/OP#20113_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17347/OP#17347_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21797/OP#21797_deploy注意事項.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#25373/OP#25373_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16195/OP#16195_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18519/OP#18519_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18509/OP#18509_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#48861/R#48861_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34369/OP#34369_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24350/OP#24350_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20117/OP#20117_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24349/OP#24349_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16443/OP#16443_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23116/OP#23116_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35030/OP#35030_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18514/OP#18514_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35970/OP#35970_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19759/OP#19759_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20931/OP#20931_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#11093/OP#11093_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21894/OP#21894_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#25261/OP#25261_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17904/OP#17904_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24801/OP#24801_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#4953/OP#4953_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#26411/OP#26411_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16290/OP#16290_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23013/OP#23013_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17936/OP#17936_Result2018-06-13.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17936/OP#17936_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18500/OP#18500_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16079/Requirement.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16079/OP#16079_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16079/Related SP_Data.txt
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18744/OP#18744_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19745/OP#19745_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_好E投錢包管理Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_ 錢包出入數(SCM)報表_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_好E投錢包記錄增加顯示戶口的貨幣,點數,佔成 .docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_SMS_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24006/OP#24006_Deploy注意事項.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#15282/OP#15282_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20053/OP#20053_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#38428/DEVELOP.postman_environment.json
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#38428/CreditControl.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16849/OP#16849_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#13615/OP#13615_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34362/OP#34362_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18918/OP#18918_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20007/OP#20007_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#31884/OP#31884_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#38401/OP#38401_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24155/R#53931/R#53931_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24155/R#53923/R#53923_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24155/R#54547/R#54547_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#32467/OP#32467_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/R#60822/R#60822_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#22220/OP#22220_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#30680/R#59991_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18052/OP#18052 - 統一系統TERMS計算公式.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#29655/OP#29655_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16925/OP#16925_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#38809/OP#38809_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23862/OP#23862_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#31167/R#63450_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23600/OP#23600_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#36266/OP#36266_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#33835/R#62873_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16618/OP#16618_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#38618/OP#38618_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17664/OP#17664_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34517/OP#34517_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35685/OP#35685_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18857/OP#18857_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21893/OP#21893_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#38752/OP#38752_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#30418/OP#30418_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23496/R#52778/R#52778_deploy注意事項.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23496/R#55509/R#55509_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35277/OP#35277_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#31790/OP#31790_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#18637/OP#18637_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#25379/OP#25379_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#19654/OP#19654_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20297/OP#20297_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#30229/OP#30229_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#24903/OP#24903_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#27923/OP#27923.xls
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34381/R#63629/Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#34381/R#63631/Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#31878/R#60557_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16132/OP#16132_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16387/OP#16387_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17022/OP#17022_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16177/OP#16177_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#33889/R#63448_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#17327/OP#17327_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#20646/OP#20646_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#35483/OP#35483_Result .doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#25066/OP#25066_Result.doc
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#16359/OP#16359_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52783/R#52783_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52772/R#52772_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54743/R#54743_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52774/R#52774_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#55695/R#55695_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52777/R#52777_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54658/R#54658_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54757/R#54757_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54659/R#54659_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54742/R#54742_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54739/R#54739_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54663/R#54663_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54744/R#54744_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52784/R#52784_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54745/R#54745_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52773/R#52773_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#54842/R#54842_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#55694/R#55694_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#23490/R#52776/R#52776_OP#23490_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/OP_TasksDoc/OP#21393/OP#21393_Result.docx
+/root/rollsmary-wpf/RollsMary/Doc/BookCoins/Bookcoins API.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUNKitchen/SUNKitchen API_v1_20190129.docx
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/CER.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/CRMDB.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/Finance V2.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SC.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SUN People - MD.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SUN-apiSUNv2(UAT).postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/EMI.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SUN.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/VIP API.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/BNU.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SUNPOS.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/TG.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/OP.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/LIMO.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SUN_CRM.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/SUN-apiSUNv2.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/Finance.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/PostMan/KPI API.postman_collection.json
+/root/rollsmary-wpf/RollsMary/Doc/MARKETING/BookingTripFlowExample.docx
+/root/rollsmary-wpf/RollsMary/Doc/MARKETING/CustWinLossTripFlowExample.docx
+/root/rollsmary-wpf/RollsMary/Doc/SMS(Task#10839)/Task#10839.txt
+/root/rollsmary-wpf/RollsMary/Doc/SMS(Task#10839)/GetIOUWarnList_GenSms.sql
+/root/rollsmary-wpf/RollsMary/Doc/SMS(Task#10839)/IOUWarnList.sql
+/root/rollsmary-wpf/RollsMary/Doc/SMS(Task#10839)/GetSpecialIOUWarnList_GenSms.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mFunction_data_2015.08.18_v2db.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mParam2015_07_17_v2db.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mFunction2015_07_16_gz.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_sms_data2015_08_24.rar
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mFunction_2015_08_18_v2db.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mPrintoutAlign_v2db_2015_09_23.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/Update_mFunction_to_V2db_2015_07_17.txt
+/root/rollsmary-wpf/RollsMary/Doc/table_db/scrip_mPrintoutAlign_2015_09_23.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mFunction2015_07_17_v2db.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mFunction2015_07_17_v2db(BeforeUpdate).sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mFunction20150716.sql
+/root/rollsmary-wpf/RollsMary/Doc/table_db/script_mParam_mLookup_sms_mSysTable015_09_08_gz.rar
+/root/rollsmary-wpf/RollsMary/Doc/TG/API/20161116-Travel Globe Apps API_v1.docx
+/root/rollsmary-wpf/RollsMary/Doc/Others/ApiNameList.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/Others/MultiLangReport.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/Others/Use_Of_eApiLog.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/Others/Converters.xls
+/root/rollsmary-wpf/RollsMary/Doc/EMI/API/EMI API_v1_20170112.docx
+/root/rollsmary-wpf/RollsMary/Doc/SunCity/月息API/SUNCITY API.docx
+/root/rollsmary-wpf/RollsMary/Doc/SunCity/Floor Plan App API/RollsMary.WebAPI.SC.json.postman_collection
+/root/rollsmary-wpf/RollsMary/Doc/SunCity/Floor Plan App API/Suncity Internal Host Apps v1.docx
+/root/rollsmary-wpf/RollsMary/Doc/SunCity/Company_List.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/Telebet/SCM & EasyBet.md
+/root/rollsmary-wpf/RollsMary/Doc/Telebet/[Rollsmary][SP][SCM][SetTelebetTipsTransfer] - SCM 水錢自動交收.docx
+/root/rollsmary-wpf/RollsMary/Doc/Telebet/[Rollsmary][Function][SCM][SCMv3 出碼確認] – 批准資料(道具碼).docx
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummary.xlsx
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.SetProcessTelebetTranPlayTypeInfo.jpg
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.GetTelebetTranDtlLst_ByAdmissionID.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.SetProcessTelebetTranPlayTypeInfo.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.GetTelebetTranFundInRequest.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.RetryTeleBetApprovalFundInComplete.jpg
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/RollingInfo.GetCounterBalDetails.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BPlayInfo.SetBPlay.jpg
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.GetTelebetTranList.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.GetTelebetTranPlayTypeInfoList.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/RollingInfo.GetCounterBalDtl.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BPlayInfo.SetBPlay.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BaseInfo.SetTransferCentre.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/ReportInfo.GetRollingListDtlV2.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.CallFundInComplete.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BaseInfo.SetTransferCentre3.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.GetPropsChipTran.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BaseInfo.SetTransferCentre2.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/RollingInfo.ERollTranRecordInsertXML.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/RollingInfo.GetCounterRollInfoV2.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.SetCustomer.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.GetCustomerTelb.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/ReportInfo.GetRptCounterBalV2.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/TelebetInfo.SetPropsChipTran.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BaseInfo.SetProcessTelebetTranDtlFundInRef.png
+/root/rollsmary-wpf/RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummaryPic/BaseInfo.SetTransferCentre4.png
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/UO API.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/UO API_20180226.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/Suncity_Apps_-_customer_version 20150820.pdf
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20180312-Suncity_Apps_API_v27.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20161108-Suncity_Apps_API_v27.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20160909-Suncity Apps API_v25.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20160906-Suncity Apps API_v25.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20160627-Suncity Apps API_v25.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/UO API_20180312.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20161026-Suncity_Apps_API_v26.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20160627-Suncity Apps API_v25a.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/Suncity Apps API_v1_20151118.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/Suncity Apps API_v1_20151015.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20161101-Suncity_Apps_API_v27.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/UO API_20161124.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/Suncity Apps API_v1_20151121.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20160905-Suncity Apps API_v25.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/20160920-Suncity Apps API_v25.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/Suncity Apps API_v1_20151120.docx
+/root/rollsmary-wpf/RollsMary/Doc/UO/API/UO_WebAPI.json.postman_collection
+/root/rollsmary-wpf/RollsMary/Doc/Rollsmary.Wpf.TaskbarNotification.zip
+/root/rollsmary-wpf/RollsMary/Doc/MaintanceScript/Scheduler - IIS Log Cleanup.xml
+/root/rollsmary-wpf/RollsMary/Doc/MaintanceScript/cleanUpIISLog.vbs
+/root/rollsmary-wpf/RollsMary/Doc/AGENT/OP#14257 查數易加顯示Top5消費.docx
+/root/rollsmary-wpf/RollsMary/Doc/AGENT/OP#14874 Bug 戶口電話區號更改_外部API調用.docx
+/root/rollsmary-wpf/RollsMary/Doc/AGENT/OP#15282 Feature 客戶分類 加入[消費特批].docx
+/root/rollsmary-wpf/RollsMary/Doc/AGENT/OP#15096, Feature 編輯戶口通訊資訊.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM/API/RollsMary.CRM.WebAPI.json.postman_collection_20151009
+/root/rollsmary-wpf/RollsMary/Doc/CRM/API/Rollsmary - API Request20151007.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM/API/Rollsmary - API Request20161124.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM/API/Rollsmary - API Request20160907.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM/API/Suncity_CRM_2015_API_Specification_V0_2.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM/API/Rollsmary - API Request20160905.docx
+/root/rollsmary-wpf/RollsMary/Doc/YeaLink/RollsMaryAPI_GetCallerInfo.docx
+/root/rollsmary-wpf/RollsMary/Doc/YeaLink/YeaLink_API_V1_20180913.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/SC_APISpecification(v1.2).doc
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/SC_APISpecification(v2.3).pdf
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_4.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_1.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_5.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_6.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/SC_APISpecification(v1.3).docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_7.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_3.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_2.docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/Visio-IVR_Action_Verification_Flow.pdf
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/SC_APISpecification(v1.1).doc
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/SC_APISpecification(v1.7.1).docx
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/Cryptography/PublicKey.txt
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/Cryptography/PrivateKey.txt
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/md/rollsmary-api-cisco-general.md
+/root/rollsmary-wpf/RollsMary/Doc/CISCO/md/rollsmary-api-cisco-for-sf.md
+/root/rollsmary-wpf/RollsMary/Doc/IM/SUNVIP/IM API_v1_20190919.docx
+/root/rollsmary-wpf/RollsMary/Doc/IM/SUNVIP/IM API_v1_20190918.docx
+/root/rollsmary-wpf/RollsMary/Doc/SignalR/LogFile_Info.docx
+/root/rollsmary-wpf/RollsMary/Doc/IPAD3BO/太陽城新三寶接口說明文檔for ACS V1.3.docx
+/root/rollsmary-wpf/RollsMary/Doc/OpAPI/OpAPI API_v1_20180829.docx
+/root/rollsmary-wpf/RollsMary/Doc/OpAPI/OpAPI API_v1_20171220.docx
+/root/rollsmary-wpf/RollsMary/Doc/OpAPI/OpAPI API_v1_20171128.docx
+/root/rollsmary-wpf/RollsMary/Doc/OpAPI/OpAPI API_v1_20171207.docx
+/root/rollsmary-wpf/RollsMary/Doc/OpAPI/OpAPI API_v1_20180815.docx
+/root/rollsmary-wpf/RollsMary/Doc/OpAPI/OpAPI API_v1_20171127.docx
+/root/rollsmary-wpf/RollsMary/Doc/Route/SUNERP/SUNERP API_v1_20181224.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUNTrip/20190925-SUN_Trip_API_v1.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUNTrip/20180314-SUN Trip API_v1.docx
+/root/rollsmary-wpf/RollsMary/Doc/SUNTrip/20180309-SUN Trip API_v1.docx
+/root/rollsmary-wpf/RollsMary/Doc/V Line/VLine_API_20190828.docx
+/root/rollsmary-wpf/RollsMary/Doc/V Line/SmartSoft Push API v1.38.doc
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20170522.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20171022.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20180827.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20161020.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20171205.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20160914.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20180517.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20171116.docx
+/root/rollsmary-wpf/RollsMary/Doc/LIMO/API/LIMO API_v1_20191120.docx
+/root/rollsmary-wpf/RollsMary/Doc/電投/SCM.md
+/root/rollsmary-wpf/RollsMary/Doc/電投/電投系統.docx
+/root/rollsmary-wpf/RollsMary/Doc/電投/TelebetFlow.docx
+/root/rollsmary-wpf/RollsMary/Doc/電投/電投 API.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM Dashboard/CRM Detail Info 20170608.docx
+/root/rollsmary-wpf/RollsMary/Doc/CRM Dashboard/CRM Bar 1.04.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC API_v1_20190116.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/EMI/SUNCITY API.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC_API_encrypt.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC_WebAPI_VER_1.1.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC IVR Checking_IPAD3BO.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SCService_08_2019.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC OneTimePassword v1.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC_WebAPI_VER_1.2.docx
+/root/rollsmary-wpf/RollsMary/Doc/SC/SC CallerInfo.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23788/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#60240/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35774/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19220.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36299/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21934/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36775/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32722/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/R#52040/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34871/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21713.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#22639/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#28419/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27408/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21076/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201117_Benjamin_Update_mSMSLexL1.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210301_Benjamin_Insert_SMSDisplayType_CF_Application_Summary.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201229_Benjamin_Alter_eForeignTranDtl.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200629_Alex_Update_mUsrSMSGroup&mSMSLexL3.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200728_TonyWong_Insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200210_Alex_Delete_mParam(and backup).sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200717_Alex_Update_mfunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210202_Benjamin_Insert_mFunction_mRoleFunction(ExludeUser).sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200629_Alex_Update_eUsrSMSTel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200416_Carey_LookupItem_Perference.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210219_Benjamin_Insert_SMSGroup_CF_Application_Summary.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/OP#22033/20181009_David_INSERT_AGENTIDENTITY _MLOOKUP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181207_Tony_CREATE_TABLE_AgentStatusRpt_mAgentStatusLog.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/Test.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181213_Tony_INSERT_SMSROLLTRANEXPIREDHOLD_mSMSLexL2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190423_Alex_AlterTable_eAgentMDCompInfo.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181205_Tony_INSERT_ExRptMarkerReport_mParam.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190426_Simon_PokerQueryNotification.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190227_Carey_mLookup_AccountCardType.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190312_Tony_INSERT_mSysTable_Poker.SQL
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190610_Carey_SC_SMS_URL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190709_Tony_INSERT_mParam_Poker.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190704_Tony_INSERT_mFunctionSort_AGENTSUMMARY.SQL
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190211_Tony_AlterTable_mUser_wNickNamel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/OP#21457/MDContactNotesDtl_Batch_INTOUCH.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/OP#21457/OP#21457.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181228_Alex_INSERT_AGAUTHACCESS _MLOOKUP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190713_Tony_INSERT_mSysTable_PokerAdminSiteAPIUrl.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190703_David_INSERT_mSysTable_PokerCommRate.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190117_Tony_Insert_eUsrSMSTel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181213_Tony_UPDATE_SMSROLLTRANEXPIREDHOLD_mSMSLexL1.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190212_Alex_INSERT_AGAUTHACCESS _MLOOKUP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190319_Carey_INSERT_mSysTable_Poker.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190214_Tony_Insert_MDPERIODFOLLOW_mRoleFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190705_Rito_INSERT_AgentLabelIdentityHist.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190708_Alex_INSERT_mSysTable_Poker.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190311_Alex_UPDATE_UsrSMSTel(SUNERP).sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190705_Tony_INSERT_LookUpItem_Poker_Table_Seat.SQL
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181120_Tony_INSERT_MDPeriodFollow_mRoleFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190327_David_Insert_mChipCurrencyPeriod_mChip.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190529_Carey_TheStar.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181108_Tony_UPDATE_ VIPFOLLOW_MLOOKUP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190117_Tony_Update_wSunBinding_eUsrSMSTel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190115_Tony_UPDATE_getVIPServicesOptionSet_mLookUP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20181207_Tony_INSERT_AgentStatusRpt_mRoleFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/OP#23538/20190212_Alex_INSERT_AGAUTHACCESS _MLOOKUP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210219_Benjamin_SQLAgent_CFAppSum.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210122_TonyWong_Insert_CRM_mLookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200204_Alex_Update_mFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201211_Benjamin_Update_eUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200629_Alex_Update_eUsrSMSGroupSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201223_Benjamin_Insert_eUsrSMSTel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201105_Benjamin_Update_eAdvice.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20191114_Alex_AlterTable_mAccountRelationshipDownlineSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210129_Benjamin_Insert_SMSGroup_AgentSummaryMonitor.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201125_Benjamin_Update_mSMSLexL1_CLOSE_6.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201211_Benjamin_Insert_eUsrSMSGroupSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19742/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23106/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/R#60706/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27076/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/SCM_Separate/NEW_UAT_DB_Insert_Data.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/SCM_Separate/2019-07-26EasywinComp97.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35687/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35293/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24105/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31933/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25439/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#29936/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34339/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33693/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38759/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32994/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35598/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#44485/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36187/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36926/OP#36926.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#40083/OP#40083_20201127_HenryKwok_CRMLookUp_SunTravel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33639/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32202/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32952/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27140/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35292/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38331/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18062/mdRpt.vwAgentProfile_MD.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18062/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20324/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/BugFix綜合出糧報表.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14898/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17074/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19300/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15377.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20440/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17630/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14949/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14949/mSysTable_Rolling_NationVM_On_Off.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18507/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20377/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18208/SQL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18208/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15150.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15731/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17491/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15102.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15970/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17439/related sql.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15065/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19897.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18295/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14589/OP#14589.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19330/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18787/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15118/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16388/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18693,18695/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15349.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21253/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16857/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15365.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#11310.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14973/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20474.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15921/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15921/20180403_Alex_Update_mAgent_wGroupID.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18316/20180816_David_SMS_GRP_MDMONITOR_LIST.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18741/20180507_David_SMS_GRP_SUNPEOPLE_CUSTWINLOSS_GAMBLERS_TRIP_V2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17639/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#12731/20180115_Alex_Insert_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#12731/Relate SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Carey_201803.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19953.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#12265/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18907/permission sql.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#11788/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#13401/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15296.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15770.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19665/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16323.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/外團操作修改.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19355/20180725_Bon_Update_mLookUp_NORMAL&&SPECIAL_ACCT.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19355/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18513/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14587/OP#14587.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15501 MDV2/SQL script.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14782/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14782/Related SP_2018-08-14.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15082.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/API_20180625/OP#19953.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15488/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#10402/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#50218/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16291/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21071/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180512_shaohui_insert_mQueryNotification.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180808_xiaozhen_update_eSMSLexL2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180419_robbie_addRequestLogColumn.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Location.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_CompShortName.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mRptLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Comp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180622_xiaozhen_update_eHotelRequestDtl.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160909_Carey_IOUHOLDCARD.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180202_Marco_Aust_ALLOW_CISCO_IVR.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170518_David_InsertGROUPM_SETTLE_CARD01ToSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170118_Marco_Fix_eCreditTran.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160505_Tony_Move_Game_Type_To_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_VIETNAM.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160809_Lego_mFunction_Ticket.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161228_Carey_LookUpAgentType.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161011_1138_Mark_DBJob_Telb_DailySMS.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161012_Marco_CreateViewGrp_ZCD.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160822_Tony_AgentCreditLabel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160504_Carey_PLACE_FOLLOWER_SYS_ONOFF.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160919_Tony_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160420_Nick_Update_eBFTran.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170818_David_SMS_GRP_SUNPEOPLE_ROLLING.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170526_Nick_mSysTable_Is_OP1324_ON.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161103_Marco_UpdateViet_ChipSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201608018_Mark_mLookup_YearMthPeriodRange.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170904_Alex_Update_eTelebetTran_wSysStage.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SunPeople_TelSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160623_Lego_mLookup_Restaurant_Class.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160407_Nick_Update_RollsMary_Sync_APILog_FailCnt.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160823_Jacky_Insert_mlookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161108_Lego_Add_mFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161110_Marco_SettleCompSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161212_Carey_PotentialCapital.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171016_Nick_Insert_mLookUp_HIGHLY_VALUED.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160530_Tony_mTeam_ColumnChanges.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170522_Nick_mSysTable_IS_IVR_APP_AUTH.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170317_Mark_UpdateTelbAcctVer.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170303_Marco_CreateSofitel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160707_Lego_mFunction_CRMLookup_POINTTYPE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161007_Nick_Insert_mLookup_Questionnaire.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601281255JayHaloWorld.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_MigrateEMIToMary.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160524_addMLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171115_Alex_Insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170907_Carey_Update_EndPoint.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170307_Carey_Update_eDocument_CC_DOC.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170320_Nick_UpdateForeignTranDtl_wIsTourFinish.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161101_Lego_mLookUpLang_TT_Location.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_FOREIGN_INT.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171122_Ivan_Update_Print_Recipt_wFieldName.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160622_Lego_mFunction_shop.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170621_Nick_Insert_mSysTable_IPAD3BO.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161001_Marco_MoveCompany.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171114_Lego_Systable_CRM_SixContract_Enable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160426_Lego_VLine_NewAgentFormat_Convert.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171013_Ivan_INSERT_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160923_David_AddSignRIDToAgentExt.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291259LineGrpSMS_updateLst.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160707_Lego_mFunction_CRMLookup_APPOINETMENTTYPE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160801_Lego_CRM_Lookup_SHIP_TICKETTYPE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170630_Alex_Update_mAgentExt_wPlaceOfIssue.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180102_Ivan_mFunctionFilter.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161229_Carey_SUNAPP_USER_RID.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180306_Marco_CreateComp_悉尼星城.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170103_Marco_OP6602_加回戶口收短信電話.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160624_Lego_mFunction_CRMLookup_CASINOCARD.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161215_Carey_SMS_GRP_SUNPEOPLE_OUTSTORE_LIMIT.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291300CustWinLoss_Mange_Tel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161121_Carey_SunPeople_TableRoll.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161209_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170308_David_InsertNewGetCreditDaysMethodOnOffToSystable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_GAMBLERS.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160531_Carey_Gen_IOUPenaltyAgentDtlTran.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161107_Marco_Update_ChipSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160411_Jacky_Gen_mLookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161025_Nick_Insert_mSys_IS_ENABLE_FOREIGNV2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170801_Alex_Update_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180118_Marco_MergeData_eUserEnquiryLog.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160518_Mark_Update_TelebetSessionID.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160519_Nick_Insert_eSettleItemSet_MI_Item.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170407_Simon_UpdateOperateSMSTemplate.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_AGENT.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160322_Nick_mSysTel_To_UsrSMSTel_InsertSQL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170803_David_SMS_GRP_MANAGE_FIRST_ROLL_FOLLOW.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161012_Nick_Insert_Missing_Auth_mAgentExt.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170104_Mark_AddmLookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170714_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_TEL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160418_Jacky_Gen_mLookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160322_Carey_Insert_mSysTable_SMS_IVR.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160413_Lego_VLine_NewAgentFormat.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160825_Jacky_UpdateeIOUPenaltySettle_wAmountOrg.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160614_NIck_Insert_mSysTable_DirectCreditExpiryDay.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291258UpdateCompLineGrpName.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161019_Nick_DBJob_SetCreditTranPreset.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160405_Carey_Gen_IOUPenaltyAgentDtlTran.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SMS_SUNPEOPLE_URL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161109_Lego_Add_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170406_Carey_New_eIOUPenaltySet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160706_Lego_mFunction_CounterDiaryType.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171225_Carey_Step_1_DeleteDuplicateDoc.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160817_Lego_mSystem_IsEnable_Instant_V2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161220_Carey_IS_CAL_AGENTTYPE_V2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161212_Carey_SMS_GRP_SUNPEOPLE_FOREIGN.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160615_Lego_mFunction_DeptShift.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160729_Lego_mFunction_Pier.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_COMP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160519_Lego_New_Entry_mfunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160518_Jacky_Update_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170308_Marco_AddOldLineGrpSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170317_Mark_AddPHPCurrInComp95.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161124_Tony_RoveInsertmLookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170504_Marco_CreateOtherLineGrp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180114_Marco_AgentLevelMove_AA1.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180801_Marco_Create_NewSet_PhilipCommSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161219_Carey_AGENT_TYPE_RATIO.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161128_Lego_mSettleInstantSet_Add_Manila_ExpCard.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170221_Lego_Add_mSysTable_setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/2017124_Ivan_Update_mReportLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170307_Mark_AddSysTableTelebetComp39.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_1449_Mark_Insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180530_Add_Missing_Primary_Key_to_Table.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160719_Jacky_Insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180109_Ivan_Update_mFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160705_Lego_mFunction_CounterDiary.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171103_Alex_Insert_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161208_Lego_Add_mSysTable_TG_API_Setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161020_Nick_Insert_mSys_FollowTipsEmail.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170720_Nick_Insert_mSysTable_IS_COMPRELATE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170317_Mark_AddNewTelebetPhoneMappingFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160419_Lego_VLine_NewAgentFormat_Convert.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160718_Tony_mCRMLookUp_HABIT_OPTION.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160920_Lego_Instant_Currency_Preset.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_RollTran_SqlDependency_DeadLock.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170120_Marco_AddCRMBar_Setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160601_Lego_mFunction_Gift.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161012_Carey_COMP_EXCLUDE_FOLLOWER.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/2017-0419-Table Update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170727_Carey_SMS_GAMBLERS_FOLLOW.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171204_Lego_CRM_SMS_GRP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160819_Lego_mSysTable_LIMO_API_Setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170628_Marco_AgentLevelMove.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170307_Mark_AddUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160627_Lego_mFunction_CasinoCard.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161118_Carey_UpdateSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160511_Lego_Instant_RollType_MI.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160627_Lego_mLookup_CasinoCard_For.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170915_Carey_SMS_GRP_SUNPEOPLE_IOU_XZ.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_UPDATE_EXIST_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/2017-0313-Table Update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161123_Nick_Insert_mSys_IS_ENABLE_CREDITPRESET.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170519_Nick_msysTable_IS_CRM_BAR_V2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170918_Alex_Update_eExpTran_wExpCategory.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160729_Lego_mFunction_ShipTickPrice.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160524_Tony_mTeam_ColumnChanges.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160708_Nick_mLookup_UpdateLabel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170717_David_InsertBATCH_PROCESS_MONTHLYINTToSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171019_Carey_mLookup_membershipClub.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160923_David_AddXMLToAgentExt.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160816_Lego_mFunction_TravelAgency.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171207_Marco_CreateComp_OKADA.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170818_David_SMS_GRP_SUNPEOPLE_IOU.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180110_Marco_CompCName_Agent.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160812_Jacky_Insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161220_Carey_IS_AGENTTYPE_V2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180220_Ivan_Update_mRptLang_MissingLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161118_Carey_SYNC_BNU_URL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160706_Jacky_Insert_mlookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170630_Alex_Update_mAgent_wProvince.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170814_Carey_SMS_PLACE_FIRST.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161113_Mark_Insert_mSysTable_BookCoins.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170413_Cal_eChipTranMapping.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161229_Carey_SMS_GRP_SUNPEOPLE_AGENTTYPE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161011_Marco_MoveCompany.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160720_Carey_IS_SMS_IOU_V2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170327_David_InsertSMS_DISPLAYUSRIDONLYToSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171225_Carey_Step_2_TermDuplicateDoc.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170418_Marco_CreateIncheon.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160929_Tony_UpdateLookUpTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160823_Tony_AustraliaMRecept.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170306_Carey_Insert_UsrSMSGroup_SMS_CREDIT_PRESET.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160821_Marco_MoveCompany.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170203_Jacky_Update_mAgent_IDType.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171214_Jacky_mlookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161230_Marco_CreateSolaire3.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170822_Carey_EasyBetSMSGrpSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170518_Mark_SysTable_PropsChipAcct.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160913_Tony_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180220_Ivan_Update_mLookUpLang_MissingLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Nick_DBJob_SetAgentCredit.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_AGENT.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_InsertRollexInv.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160627_Lego_mLookup_CounterDiaryStatus.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170420_Carey_mCompSortSeq.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170314_Lego_TG_API_Change_URL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161013_Lego_Instant_mSettleInstantSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161122_Carey_UpdateRollsMarySysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170810_Nick_PitPad_Insert_mQueryNotification.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170505_Nick_Insert_mSystable_IPAD_LOGIN_AUTH_EXCLUDE_DEPT_JD.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161014_Jacky_UpdatemAgentExt_StopM.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160729_Lego_mFunction_ShipRoute.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170223_Lego_Add_mSysTable_setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171101_Lego_CRM_SendComplaintToSunPeopleAPI.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160808_Tony_UppercaseForLookUpTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170807_Nick_eSettleTranInstant_update_wUpLvlAgentCodeIn.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161228_Carey_ACCSUM_SPECIALDATE_COMP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160808_Tony_RenameFunctionCd.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170601_Nick_Insert_mUsr_Apps交易.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170512_Alex_Update_mCompany_wSortSeq.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170509_Jacky_UpdatePeriodCodeIn.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171101_Marco_Add_YeaLink_SysConfig.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170220_Lego_Add_mSysTable_setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160125_INSERT_Thomas.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170419_Carey_Update_Cage.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161101_Lego_mSettleInstantSet_AddSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160531_AddMissingMiItemSet_Nick.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160629_Lego_mFunction_CounterShift.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160712_Lego_mFunction_AgentRequestSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160617_Lego_mFunction_AgentFollowUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170426_Ivan_Insert_mRptLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160524_Nick_update_mLockup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160614_Nick_Insert_mSysTable_UO_URL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_GAMBLERS.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170726_Carey_OP11524.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171115_David_SMS_GRP_SUNPEOPLE_FOLLOW_UPD.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_AddAGENTFORUSRToSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160201_Lego_BTM_API_update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170707_Carey_Telebet_Platform.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170324_Lego_mSysTable_IsEnableCRM_AgentContactMethod.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170815_Mark_eSettleTranDtl_update_wSettleCageCodeIn.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170721_Alex_Insert_mSysTable_IOU_PENALTY.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171206_Ivan_Insert_mSysTable_NickNameCheck_On_Off.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160421_Lego_VLine_NewAgentFormat_Convert.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170306_David_InsertRateCardToSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161128_Lego_Add_mSysTable_Setting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170704_Nick_Update_mAgent_wIsDirectCreditAcc.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_InsertEMIRole.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170801_Alex_Update_mDevice.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160808_Lego_CRM_Lookup_ISSUE_LOCATION_AND_EXGCHGBY_NoNeedUpdate.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160830_Lego_Add_Instant_mSettleCurrPrioritySet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161207_Carey_SMS_SUNSMS_URL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161015_Marco_MoveCompany.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160614_Lego_mFunction_Lookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160627_Mark_mSystable_mTelebetComp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171031_Nick_Insert_mSysTable_HoldAgentCode.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170406_Carey_Sofitel_SyncURL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160729_Nick_Insert_CREDITEXPIRE_Label.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161123_Tony_InsertLimoAPI URL SysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180221_Marco_CreateComp_柬埔寨金界.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170113_Mark_Add_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161004_Marco_UpdateEChipTran.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160720_Carey_mLookUpCompWinLossCompName.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160707_Lego_mLookup_RELATETYPE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161114_Nick_Update_ForeginTranRoll.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170803_David_SMS_WELCOME_UPAGENT_NOTICE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170111_David_InsertEMI_BTM_APIDetailToSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180319_Marco_Update_mQueryNotification.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Marco_CreateCompany_CrownePlazaDanang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160513_Carey_OPERATE_FOLLOWER_ONOFF.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180311_Marco_墨爾本_use_Yealink.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160715_Lego_mSystable_CHK_AGENTCODE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_KOREA.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201609201451_Marco_ReportSetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160408_Thomas_CreditControl.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180502_Marco_Add_mAgentCompRelate.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170118_Marco_Update_mAgentExt_LimitAmt.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201609014_Carey_IS_VIS_CENTROID.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160322_Nick_Update_mSysTable_SetSYS_SMS.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160322_Mark_Telebet_SignalR_update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160703_Marco_Create_ViewGrp_VYZ_Cancel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_AUSTRALIA.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170303_Ivan_AddIOUContactLabel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170117_Carey_EMAIL_NEGATIVESTORE.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_InsertEMP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160804_Lego_mLookup_RouteType_NoNeedUpdate.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170908_Carey_SMS_GRP_SUNPEOPLE_EASYBETDAILY.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170417_Simon_UpdateMFloorPlan.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170628_David_InsertSMS_FOREIGN_FOLLOWToUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170413_Jacky_Insert_mlookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180228_Marco_AdjustPenaltyCreditDaySetting.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/2017-0327-Table Update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161104_Marco_MoveCompany.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160524_Lego_update_mLookup_for_MultiLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180222_Alex_Update_mAgent.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160914_Carey_IS_VIS_CENTROID.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20161117_David_AddQueryNotificationForDeptNotification.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180726_shaohui_insert_mQueryNotification.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180824_xiaozhen_Insert_mUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180806_xiaozhen_update_eUpdateFerryAndHeliCost.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180829_Jay_UpdateCustWinLossTran_New_Fields.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/2018328_Ivan_Insert_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180411_ouyangmin_Insert_eUsrSMSGroupSet.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180411_ouyangmin_Insert_mUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180823_Ivan_Update_mlookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180713_xiaozhen_update_eSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180828_xiaozhen_Delete_mUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180806_Albert_mAgentLabel_OP#20644.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180515_xiaozhen_Update_mSMSLexL2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/2018301_Ivan_Update_mSystable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180220_Ivan_Update_mRptLang_MissingLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180802_Ivan_Update_CRM_mLookUp_SubRegion.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180411_ouyangmin_Insert_eUsrSMSTel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180220_Ivan_Update_mLookUpLang_MissingLang.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180422_Jay_ChangeRequestLogTableStructure.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180409_Ivan_Update_mFunctionSearchPanel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180622_xiaozhen_update_eHotelRequest.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20161003_David_UpdateAgentAccountType_OnHold.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180619_Ivan_Update_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180419_xiaozhen_Insert_mUsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180626_xiaozhen_update_eSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180716_xiaozhen_update_eSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Jay_UpdateStagingBookingMisc.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180627_xiaozhen_update_eSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180803_Albert_Update_mLookUp.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180823_xiaozhen_Insert_mSMSLexL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180809_xiaozhen_update_eSMSLexL2.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180222_Alex_Update_mAgent.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17549/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15396_20180111.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15915/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14786.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17039/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15819/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15894/GetTelebetReserveRollingLst.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15894/GetCustomerTelebetLog.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15894/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15894/GetTelebetReserveRollingLstById.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20163/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16759/20180226_David_mLookUp_AG_ID_HOUSEKEEPER.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18515/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15612/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16169/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19668/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15626/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15508/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#12361.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/MD WinLoss V2 Report Birth Place display fix.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#49855/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OKADA/update_mSysTable_ALLSELECT_ROLLMODE_COMP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14550/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14550/20180406_Alex_Insert_mSysInfo.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16724/report mFunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/B數-公司匯率.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16122/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15099.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/RecalTripDtlAndTripSMSTrace/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19297/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19713/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#47842/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14346.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18629/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17635/Related_SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21412/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17308/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14913.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#49352/R#49352.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14987/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19652/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#48306/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15571.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16194/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20718/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14242/OP#14242.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21575/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14394.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19539/Related_SP__2018-07-11_Restore1.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19539/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/MD修改.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17222/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17467/related sql.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21211/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16300/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16300/20180222_Alex_Update_mAgent.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16850/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#11281/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16813/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15884/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17248/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/星城AB櫃/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Doc/營運場地管理_Result.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20113/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20671/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16933/OP16933.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/場面V2bug fix.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17347/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#11183/Related SP (即出卡).txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15141/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15141/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14988/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17638/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16467/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21797/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16195/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#48225/mfunction.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#48225/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#13913.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18519/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18509/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19046/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20207/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15558,#15851/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/MD Bug Fix.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16255/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17637/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15450/Related_SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15556/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#50144/apiGet.SCM_GetTelebetAgentWalletTran.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#50144/R#50144.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/New Text Document.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/MD_V2.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15759/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20117/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18880/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18880/20180619_Bon_Update_mLookUp_Head.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#9138韓人.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16443/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15113_15115/20171213_Alex_Update_eIOUTran_wRoveRefNo.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15113_15115/Related SP&View.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14886.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20656.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14975/SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#8968/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17487/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19386/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18514/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15163/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15254,OP#15254/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19759/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14837/20171205_Alex_Update_eIOUTran_wRoveRefNo.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14837/Related SP&View.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#11093/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15713/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19244/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/PitPad/update_mFloorPlan.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/PitPad/insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/PitPad/update_eCustWinLossDtl_SeatID.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15247/SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17904/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15007/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15762/Related SP && TABLE.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#7072.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17476/20180801_Insert_SMS_FOREIGN_OPENCONTADDCAPITAL.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptMonthlyIntDtlSum.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14780.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17128.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14520/RelateSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14520/UpdateSQL.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16286/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20985/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16290/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14540/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15453.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#12364.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17353/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17936/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20221/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16079/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15618/Relate SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19385.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19745/Related SP&Table2018-08-06.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19745/Related_SP2018-07-31.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19745/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17393/Related SP_Data(錢包出入數(SCM)報表).sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17393/Related SP&Table_Nick.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17393/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17393/Related SP20180517(好E投錢包記錄增加顯示戶口的貨幣,點數,佔成).txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17393/Related SP&Table2018-05.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17393/Related SP_Data.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15084/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14753/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15282/Related_SP2018-02-06.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15282/Related_SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15396.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20053/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20053/Related SP_R#49091.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/AgentMDInfo.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14577/20171214_Jacky_mlookup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14577/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18272.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15667/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15492/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19952.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16849/Related SP && Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14278,#14281/Related SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15326/related SP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14989/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15883/Related SP && TABLE.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15403/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19876/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15119/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17113/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20007/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14701/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19385/20180803_David_UPDATE_ACCT_AUTHTYPE_BOSS.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19385/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19950.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#7072/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15288/Relate SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14345/OP#14345.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20272/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16925/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15421.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16254.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16758/sql required.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16758/fnGetAgentFollowTeamMember.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16758/GetRptVIPInOutTime.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15656/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16618/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20588/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17664/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17950/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16465/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19988/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15804/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21444.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15231/Related SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15096/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#51018/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/SUNMDAPI_SetProcessMDContactNotesV2.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20654.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20213/Related_Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Carey_201802.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17104/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/CER.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/CRMDB.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/SC.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/SUN People - MD.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/EMI.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/SUN.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/BNU.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/TG.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/OP.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/LIMO.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#45064/SUN_CRM.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14781.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20990/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15621.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19654/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20297/Relate SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15849/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15248/20171221_Alex_Insert_mSysTable.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15248/SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14874/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14874/20171220_Update_eUsrSMSTel_wCountryCode.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16335/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/OP17027.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/spq.GetCompanyPublicIP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/spa.SetCompanyPublicIP.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16132/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14257/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15095/Related SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#12363/RelateSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16387/Related table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/EasyBet-Enhancement/日結SMS & Report - Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/EasyBet-Enhancement/20180109_Alex_Insert_SMS_Group.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/EasyBet-Enhancement/Related SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15610/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17022/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/員工回M佣金設定/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/介紹助理/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/戶口級別升降/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/生日訊息/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/新開戶代理I及股東下線（4-9層）/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/新入股股東訊息/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/新開戶訊息/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#48816/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15652/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15652/Update_mDepartment_wDeptCode_CRM.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15378/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#20646/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#14909/Related_SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/TipsTran.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16359/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#21393/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#29647/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26103/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21811/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37040/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33185/RelateSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#22401.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35099/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31457/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30769/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#53634/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#52780/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#53335/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#55073/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#54917/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#56562/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#55301/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#55294/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#56616/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#55744/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#54296/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#56687/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#54130/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19874/R#55211/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21891/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33830/RelateSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23492/R#54345/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24353/R#24416/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24353/R#56461/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34700/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37302/Import_DICJ黑名單29-02-2020.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#4997/R#55012/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39218/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35022/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36757/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21268/related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#28922/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#28922/RelatedDoc.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25772/RelateSP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27709/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23112/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35063/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36502/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39500/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26162.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.10_Update_Data2020_05_22.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11OP#39009_Import_BlackList_DICJ_2020_05_31.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/20190522/尊華會_Relate SP & Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/20190522/SCM_Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37429/#OP37429_20200514_HENRYKWOK_LookUpItem_InsertMDCOMP_type.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37429/#OP37429_20200514_HENRYKWOK_LookUpItem_AgentOtherRelation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37429/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37429/CreditApplicationAPI.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37429/#OP37429_SUN.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35773/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35169/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35450/RelatedSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#22652.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23692/20181129_AlexHong_AddSunAppUrl.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35985/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25666/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25666/Update Script.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36369/RelatedSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/R#68531/R#68531.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#22650.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23439/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32369/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23086/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38593/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#20576/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35175/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23875/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57073/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57482/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/UAT20190419/TelebetUpdateSysRemark.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/UAT20190419/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#58191/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57480/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#56910/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57366/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57369/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57724/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57481/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#56989/RelatedSp.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/R#57258/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35653/RelatedSP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24406/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26233/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/R#60707/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25373/即將降級訊息/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25373/升級訊息/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25373/場面SMS更改/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25373/新開戶、介紹助理、新入股股東/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24462/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34637/20191115_EDWINCHUI_Function_creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34637/20191115_EDWINCHUI_LookupItem_creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34637/20191115_EDWINCHUI_AgentLabel_GAMBLERS_creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34369/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31889/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24351/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24350/R#55596/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24350/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39021/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24349/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23116/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35067/20191204_EDWINCHUI_AgentActivityLookUpItem_creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35067/20191204_EDWINCHUI_related_sps.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35030/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#44331/insertmlookupitem.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#44331/insertmAgentLabel.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35970/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#20931/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38288/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34620/20200319_EDWINCHUI_CashTranferRefund_QueryNotification_Creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34620/20200330_HENRYKWOK_LookUpItem_CashTransferRefundStatus_Creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34620/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34620/20200402_David_Insert_UsrSMSGroup.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36183/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21894/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25292/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25261/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#22095/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24801/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33119/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39009/OP#39009_Import_BlackList_DICJ_2020_05_31.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36496/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39220/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26411/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39417/OP#39417_20201027_HenryKwok_LookUpItem_RemitTranStatus.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#40052/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32688/OP#32688_Result.doc
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32688/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36050/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36050/OP#36050_20200204_HENRYKWOK_PROGRAMSTATUS_CREATION .sql.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23013/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38394/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35034/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38426/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24360/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#28928/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25229/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24006/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34160/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30231/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33783/20191105_EDWINCHUI_AgentMDGamblingTypeLookUpItemCreation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#43495/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36697/OP#36697_Update_AccountType_Manual.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26372/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35776/[data].[ToLive_Data_201912_OP#35776_UpdateDateToTable].txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33100/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34366/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38428/SP updated.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38428/CreditApplicationAPI.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38428/DEVELOP.postman_environment.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38428/20200519_EDWINCHUI_DOC_TYPE_LOOKUPITEM_Creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38428/CreditControl.postman_collection.json
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34362/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37553/20200409_EDWINCHUI_Credit_Application_Completed_Records_Update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37553/20200423_EDWINCHUI_mQueryNotification_CreditApplication_Insert.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36389/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25532/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37134/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31884/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26437/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38401/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25302/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24155/R#53931/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24155/R#53923/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24155/R#54547/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32467/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/R#60822/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25965/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32217/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24352/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#22220/Related Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30680/R#59991 Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39092/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36274/OP#36274_2020_03_05_HENRY_KWOK_ApproverType_LookUp_Update.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36274/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36274/ReviewingStepAddedCreditApplicationAPI.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23489/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#29655/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37247/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38809/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#29506/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30681/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23862/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38774/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31167/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23600/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#29590/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36266/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33835/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38618/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34841/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34517/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25936/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35685/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33389/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21893/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38752/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30418/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37653/Related sp.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23496/R#52778/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23496/R#54053/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23496/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23496/R#53904/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23496/R#55509/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35277/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25964/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25379/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34731/Related SP&TABLE.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32175/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30229/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34955/Related Table&SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#24903/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27923/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34381/R#63629/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34381/R#63631/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38332/20200619_EDWINCHUI_Agent_Application_LookUpItem_Creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38332/20200624_EDWINCHUI_Agent_Application_Query_Notification_creation.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38332/20200630_EDWINCHUI_Agent_Application_CA_migration.sql
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38332/AgentApplicationAPI.docx
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31878/R#60557_Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31878/R#60550_Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34653/Related TABLE&SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36164/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#21377/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#28413/R#58793/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26234/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32499/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33889/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34547/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25788/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35483/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25066/買點/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#25066/退點/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52783/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52772/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54743/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52774/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54740/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52777/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54658/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54757/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54659/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54742/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54739/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54663/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54744/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52784/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54745/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52773/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54842/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55694/Related SP&Table.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#52776/Related SP.txt
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#33146/Related SP.txt

@@ -1,0 +1,29 @@
+## xl/worksheets/sheet1.xml
+B1	承批公司/ 獲轉批給人 Concessionaire/Subconcessionaire
+J1	備註
+Remark
+C2	Collaborator Commission Monthly Report
+C3	博彩合作人佣金月結報告
+A5	公司/個人
+B5	Company / Individual
+I6	賭場 Casino:
+A7	報告月份/年份
+B7	Month/Year
+E7	列印時間
+G7	列印地點
+A9	編號
+No.
+B9	戶口號碼
+Account No.
+C9	合作人
+Collaborator
+D9	轉碼額
+Rolling
+E9	佣金比率
+Commission Rate
+F9	佣金
+Commission
+G9	津貼
+Allowance
+H9	總數
+Total Commission

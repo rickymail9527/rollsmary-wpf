@@ -1352,11 +1352,20 @@ namespace RollsMary.Data.Infos.Core {
         #region Private Function
 
         public Boolean GetSuncityGrpEmployeeID(String pUserWindowLoginId, ref string pRtnEmployeeID) {
-            string _ldapAcc = "ldapreadersvc3";
-            string _ldapPw = "P@ssw0rdSCG!d@p";
+            // P0: LDAP reader account must not be hardcoded; set via host appSettings / deploy secrets
+            string _ldapAcc = AcsUtils.GetWebConfigValue("LdapReaderAccount");
+            string _ldapPw = AcsUtils.GetWebConfigValue("LdapReaderPassword");
+            string _ldapPath = AcsUtils.GetWebConfigValue("LdapPath");
+            if (string.IsNullOrWhiteSpace(_ldapPath))
+                _ldapPath = "LDAP://10.1.100.11";
+            if (string.IsNullOrWhiteSpace(_ldapAcc) || string.IsNullOrWhiteSpace(_ldapPw)) {
+                AcsUtils.WriteEvtLog("CoreInfo.GetSuncityGrpEmployeeID",
+                    new Exception("LDAP credentials missing: set AppSettings LdapReaderAccount / LdapReaderPassword (and optional LdapPath)"));
+                return false;
+            }
             string _errorMessage = string.Empty;
             try {
-                DirectoryEntry _ldapConnection = new DirectoryEntry("LDAP://10.1.100.11", _ldapAcc, _ldapPw);
+                DirectoryEntry _ldapConnection = new DirectoryEntry(_ldapPath, _ldapAcc, _ldapPw);
 
                 DirectorySearcher _directorySearch = new DirectorySearcher(_ldapConnection);
                 _directorySearch.Filter = "(&(objectClass=user)(SAMAccountName=" + pUserWindowLoginId + "*))";

@@ -1,0 +1,2 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.SMS/SMSService/SetSMSService.cs:65:        /// 營運Db用到
+/root/rollsmary-wpf/RollsMary/RollsMary.SMS/SMSService/SetSMSService.cs:124:        /// 營運Db用到

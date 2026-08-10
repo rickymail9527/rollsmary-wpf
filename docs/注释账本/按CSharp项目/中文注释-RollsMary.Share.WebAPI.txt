@@ -1,0 +1,6 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.WebAPI/Helper/Cryptography.cs:661:        /// <param name="pContent">需要验证的内容</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.WebAPI/Helper/Cryptography.cs:662:        /// <param name="pSignedString">签名结果</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.WebAPI/Helper/Cryptography.cs:663:        /// <param name="pPublicKey">公钥</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.WebAPI/Helper/Cryptography.cs:706:        /// 解析私钥
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.WebAPI/Helper/Cryptography.cs:1001:            //這裡加try catch的原因是BCrypt.Net.BCrypt.Verify的參數hash不是正常值的話,會拋異常
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.WebAPI/Models/APICallLoggingModel.cs:34:        // 視乎情況要用既 key field, SCM => AdmissionID

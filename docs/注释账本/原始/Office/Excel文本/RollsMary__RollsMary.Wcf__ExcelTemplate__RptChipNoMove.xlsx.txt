@@ -1,0 +1,16 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	存單()小時內没有取記錄表
+A2	公司:
+A3	代理:
+F3	列印地點:
+A4	時間(小時):
+F4	列印日期:
+A5	廳名
+B5	代理編號
+C5	代理名稱
+D5	單編號
+E5	日期
+F5	現碼(萬)
+G5	備註

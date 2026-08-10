@@ -1,0 +1,22 @@
+OP#17549 
+ 
+API : 
+apisuncrm
+/V1/
+GetAgentExpenses
+ review 
+suggest_comp_amount_HKD
+ field 
+及
+ 
+加新
+欄
+位
+B
+ranch:
+ 
+[GZ-
+LittleTask
+]
+http://localhost/RollsMary.WebAPI.SUN/ApiSUNCRM/V1/GetAgentExpenses?token=2&user_id=3&agent_codein=1000010180
+效果如下：

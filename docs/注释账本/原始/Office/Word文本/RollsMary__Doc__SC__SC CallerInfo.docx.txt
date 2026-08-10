@@ -1,0 +1,130 @@
+SC
+ API
+ Specification
+L
+ast update: 
+26
+ 
+Sep
+ 
+2017
+V
+ersion: 
+1
+1
+0
+.
+1
+ 
+GetCallerInfo
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+GetCallerInfo
+/{data}
+Parameter(s)
+version_id
+v1  (current version no.)
+license_key
+21ed2f79-d060-4620-81c6-d4d84c0a317f
+DialCode
+Dial Code
+Tel
+T
+elephone no.
+Return
+wAgentCodeIn
+AgentCodeIn
+wAgentCode_Display
+Agent Code Display
+wAgentCode
+Agent Code
+wCName
+Name
+wNickName
+NickName
+wMsgNo
+Message No.
+wMsg
+Message
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/v1/
+GetCallerInfo
+/?pData={"license_key":"
+21ed2f79-d060-4620-81c6-d4d84c0a317f
+",  
+"
+DialCode
+":"86
+", 
+"T
+el":"
+87654321
+"
+}
+-------------------------------------------------
+Return:
+"data" : 
+{
+"
+wAgentCodeIn
+": 
+“
+1000010180
+”
+,
+"w
+AgentCode_Display
+": 
+“
+(AA) 001
+組
+ 1
+”
+,
+"w
+AgentCode
+": 
+“
+001
+組
+ 1
+”
+,
+"w
+CName
+": 
+“
+戶口姓名
+AA1
+”
+,
+"w
+NickName
+": 
+“
+TEst AA1
+”
+,
+"w
+MsgNo
+": 
+0
+,
+"wMsg": "Success"
+}

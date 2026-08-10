@@ -1,0 +1,371 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:7:    /// 用于市場系統->數據Demo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:13:            //業績
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:15:            //業績 --> 地區分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:92:            //"業績 -->產品分佈"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:152:            //"業績 -->現金及借貸業績比例"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:180:            //"業績 -->海外團出團次數"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:331:            //2.1 澳門產品分佈 pie   AreaMacauProduct
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:392:            //2.2 馬尼拉產品分佈 pie   AreaManilaProduct
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:452:            //2.3 海外廳轉碼分佈 pie   AreaForeign
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:490:            //2.4 海外廳產品分佈 pie  AreaForeignProduct
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:551:            //3.入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:740:            //4.借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:1078:            //5.接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:1150:            //    wGroupName = "數碼通訊",
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:1176:            //    wGroupName = "致電",
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:1706:            //需求及投訴個案 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbDemoRepository.cs:1923:            //    wGroupName = "A數",
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:688:                            wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:689:                            wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.wGroupAgentCnt),  //e.g.5團 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:690:                            wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:698:                                wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:699:                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.wGroupAgentCnt),  //e.g.5團 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:700:                                wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.global_txtMonth) //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:705:                                wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:706:                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.wGroupAgentCnt),  //e.g.5團 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:707:                                wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.global_txtMonth) //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:715:                                wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5案
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:716:                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_NotYet, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Solution),  //e.g.5未 ，2案
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:717:                                wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:724:                                wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5案
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:725:                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_NotYet, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Solution),  //e.g.5未 ，2案
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:726:                                wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:735:                                wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5需
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:736:                                wBarDesc = string.Format("{0}{1}，{2}{3}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:737:                                wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:744:                                wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5需
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:745:                                wBarDesc = string.Format("{0}{1}，{2}{3}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:746:                                wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:755:                                wBarValue = s.wGroupOtherCnt ?? 0 - s.wGroupAgentCnt ?? 0, //e.g.5戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:756:                                wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:757:                                wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:764:                                wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:765:                                wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:766:                                wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:833:                                wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:834:                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5團 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:835:                                wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.wMonth) //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:840:                                wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:841:                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5團 ，2戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:842:                                wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.wMonth) //1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:856:                //因為介面要每行唔同色..所以先加所有TYPE..
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:860:                if (wColorCnt > 0 && _barDataList.Count < wColorCnt - 1) {//補充空缺
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:867:                foreach (var firstGroup in _tempList.GroupBy(g => g.wFirstGroupCode)) { //Group by wFirstGroupCode (即棒形圖X軸上的每一條Bar為1 group)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:868:                                                                                        // Group by wSecondGroupCode (多截棍的每一截為1 group, -->這裡是 有約見, 沒有約見)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:903:                //因為介面要每行唔同色..所以先加所有TYPE..
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:907:                if (wColorCnt > 0 && _barDataList.Count < wColorCnt - 1) { //補充空缺
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:914:                foreach (var firstGroup in _tempList.GroupBy(g => g.wFirstGroupCode)) { //Group by wFirstGroupCode (即棒形圖X軸上的每一條Bar為1 group)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:915:                                                                                        // Group by wSecondGroupCode (多截棍的每一截為1 group, -->這裡是 有飯局, 沒有飯局)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1042:                //因為介面要每行唔同色..所以先加所有TYPE..
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1047:                if (wColorCnt > 0 && _barDataList.Count < wColorCnt - 1) {//補充空缺
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1060:                    //已還款當月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1064:                            "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1066:                            "{4}: {5}" + Lang.global_txt10k + " ({6}: {7}" + Lang.global_txt10k + ")" +  //當月出M已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1068:                            "{8}: {9}" + Lang.global_txt10k + " ({10}: {11}" + Lang.global_txt10k + ")" + //未收佣金: XX 萬 (未回M數: xx萬 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1070:                            "{12}: {13}" + Lang.global_txt10k + " ({14}: {15}" + Lang.global_txt10k + ")" + //已收佣金: XX 萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1072:                             "{16}: {17}" + Lang.global_txt10k + //當月總可得佣金: 10,7萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1074:                              "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1076:                        Lang.txtNonCurYearReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1077:                        Lang.txtCurYearReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1078:                        Lang.txtNotReturnMCommission, ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") , Lang.txtNotReturnM , ((g.Sum(x => x.wTotIOUAmt) - g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //未收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1079:                        Lang.txtReturnMCommission, (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") , Lang.txtReturnM , ((g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //已收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1080:                        Lang.txtCurYearTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1081:                        Lang.txtCurYearTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1092:                    //已還錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1096:                            "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1098:                            "{4}: {5}" + Lang.global_txt10k + " ({6}: {7}" + Lang.global_txt10k + ")" +  //當月出M已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1100:                            "{8}: {9}" + Lang.global_txt10k  + " ({10}: {11}" + Lang.global_txt10k + ")" + //未收佣金: XX 萬 (未回M數: xx萬 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1102:                            "{12}: {13}" + Lang.global_txt10k + " ({14}: {15}" + Lang.global_txt10k + ")" + //已收佣金: XX 萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1104:                             "{16}: {17}" + Lang.global_txt10k + //當月總可得佣金: 10,7萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1106:                              "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1108:                     Lang.txtNonCurYearReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1109:                        Lang.txtCurYearReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1110:                        Lang.txtNotReturnMCommission, ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, ((g.Sum(x => x.wTotIOUAmt) - g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //未收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1111:                        Lang.txtReturnMCommission, (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, ((g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //已收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1112:                        Lang.txtCurYearTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1113:                        Lang.txtCurYearTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1123:                    //總回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1128:                            "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1130:                            "{4}: {5}" + Lang.global_txt10k + " ({6}: {7}" + Lang.global_txt10k + ")" +  //當月出M已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1132:                            "{8}: {9}" + Lang.global_txt10k + " ({10}: {11}" + Lang.global_txt10k + ")" + //未收佣金: XX 萬 (未回M數: xx萬 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1134:                            "{12}: {13}" + Lang.global_txt10k + " ({14}: {15}" + Lang.global_txt10k + ")" + //已收佣金: XX 萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1136:                             "{16}: {17}" + Lang.global_txt10k + //當月總可得佣金: 10,7萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1138:                              "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1140:                        Lang.txtNonCurYearReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1141:                        Lang.txtCurYearReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1142:                        Lang.txtNotReturnMCommission, ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, ((g.Sum(x => x.wTotIOUAmt) - g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //未收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1143:                        Lang.txtReturnMCommission, (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, ((g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //已收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1144:                        Lang.txtCurYearTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Helpers/ChartDbUtil.cs:1145:                        Lang.txtCurYearTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/KPICommSetLstViewModel.cs:285:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/RoleTargetLstViewModel.cs:218:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:348:                    //UserId(臨時僅用于特別用戶Demo)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:359:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:499:       *  1.1 地區分佈   Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:505:        //1.1 地區分佈   Pie"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:523:        //1.2 產品分佈  Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:538:        //1.3 現金及借貸業績比例  Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:555:        //1.4 海外團出團次數 Bar
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:577:        //2.1 澳門產品分佈 pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:594:        //2.2 馬尼拉產品分佈 pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:612:        //2.3 海外廳轉碼分佈 pie 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:628:        //2.4 海外廳產品分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:649:        /// 本月入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:671:        /// 批額入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:692:        /// 現金及借貸入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:714:        /// 類別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:736:        /// 入場禮遇
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:757:        /// 入場記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:781:        /// 接觸-> 本月戶口接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:800:        ///  接觸-> 本月接觸類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:819:        ///  接觸-> 累計約見/需求/投訴
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:840:        ///  接觸-> 需求及投訴個案
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:861:        /// 批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:880:        /// 過期額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:899:        /// 最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:918:        /// 本月批額轉碼倍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:937:        /// 新增批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:956:        //Rolling轉碼排行 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1015:        //需求及投訴個案 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1083:        //戶口主結構 Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1541:                //1.1業績-> 地區分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1545:                //1.2 業績-> 產品分佈 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1549:                //1.3 業績-> 現金及借貸業績比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1553:                //業績Line2
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1554:                //2.1 澳門產品分佈 pie   AreaMacauProduct
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1558:                //2.2 馬尼拉產品分佈 pie   AreaManilaProduct
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1562:                //2.3 海外廳轉碼分佈 pie   AreaForeign
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1567:                //2.4 海外廳產品分佈 pie  AreaForeignProduct
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1574:                //3.1 入場-> 本月入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1582:                //3.2 入場-> 批額入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1591:                //3.3入場-> 現金及借貸入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1599:                //3.4 入場-> 類別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1606:                //3.5 入場-> 入場禮遇
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1612:                //3.6 入場-> 入場記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1617:                //4.1 借貸-> 批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1621:                //4.2 借貸-> 過期額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1625:                //4.3 借貸-> 最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1629:                //4.4 借貸-> 本月批額轉碼倍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1633:                //5.1 接觸-> 本月戶口接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1637:                //5.2 接觸-> 本月接觸類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1641:                //6.1 戶口結構-> 戶口主結構
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1645:                //6.2 戶口結構-> 戶口主結構(總結)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1649:                //6.3 戶口結構-> 總客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1653:                //6.4 戶口結構-> 總客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1657:                //6.5 戶口結構-> 代理總客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1661:                //6.6 戶口結構-> 玩家總客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1665:                //6.7 戶口結構-> 總批額戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1669:                //6.8 戶口結構-> 代理有批額戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1673:                //6.9 戶口結構-> 玩家有批額戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1683:                //海外團出團次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1687:                //新增批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1691:                //接觸-->累計約見/需求/投訴  
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1694:                //接觸-->需求及投訴個案 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/AccountDataAnalysisViewModel.cs:1703:            //Rolling轉碼排行 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:3:    /// 用于Demo->,正式Get數據后要刪除此文件（對應數據庫取得市場部圖的Data）
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:8:        /// Tab類型 e.g.業績(Achieve),入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:12:        /// 對應某個圖
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:13:        /// e.g. 地區分佈圖(Area)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:17:        /// 名稱,如果Pie的名稱要分兩行顯示,則要加特殊符號"," .e.g. ● 未入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:18:        ///                                    未接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:22:        /// 百分比 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:26:        /// 戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:30:        /// Bar圖的次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:31:        /// e.g.業績 --> 海外團出團次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:35:        /// LastDesc 顯示的金額.e.g.業績 --> 地區分佈/產品分佈 金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/Model/GetMD_AgentDataAnalysisResult.cs:39:        /// 估計是輸贏排名時的正數/負數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TripDtlViewModel.cs:351:                        wType = "BOOKING", //2017-09-23 新增trip的時候都算預約，在接觸的時候沒有預約就算WALKIN 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/KPITeamTargetSettingDtlViewModel.cs:554:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/KPITeamTargetSettingViewModel.cs:254:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/RoleTargetDtlViewModel.cs:315:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:60:                    //修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:69:                    ////未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:78:                    //部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:89:                    //組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:100:                    //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:667:                    //string _isRecordEdit = _spvm.UcList1VM.SelectedItem.Key; //記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:670:                        char.TryParse(_spvm.UcList2VM.SelectedItem.Key, out _editType);//修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:673:                    //string _isFollowed = _spvm.wCheckBox1; //未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:676:                    //    long.TryParse(_spvm.UcList3VM.SelectedItem.Key, out _groupRid);//組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:681:                        long.TryParse(_spvm.UcList4VM.SelectedItem.Key, out _staffRid); //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:693:                    //if (_isFollowed == "Y") { //未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:703:                    ////記錄-ALL
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:1274:            //1.同一戶口,同一跟進級別, 不能有相同的跟員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MemAgentFollowMovementDtlViewModel.cs:1291:            //2.同一戶口,同一跟進級別, 只有一個主跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:58:                    ////戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:65:                    ////記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:75:                    //修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:84:                    ////未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:93:                    //部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:104:                    //組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:115:                    //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:696:                    //string _isRecordEdit = _spvm.UcList1VM.SelectedItem.Key; //記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:699:                        char.TryParse(_spvm.UcList2VM.SelectedItem.Key, out _editType);//修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:702:                    //string _isFollowed = _spvm.wCheckBox1; //未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:705:                    //    long.TryParse(_spvm.UcList3VM.SelectedItem.Key, out _groupRid);//組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:710:                        long.TryParse(_spvm.UcList4VM.SelectedItem.Key, out _staffRid); //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:722:                    //if (_isFollowed == "Y") { //未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:732:                    ////記錄-ALL
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1186:        //                //if (myReader["業績歸屬戶口號碼"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1187:        //                //    myReader["業績歸屬中文名稱"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1188:        //                //    myReader["原跟進組別"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1189:        //                //    myReader["原跟進同事員工號碼"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1190:        //                //    myReader["原跟進同事"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1191:        //                //    myReader["跟進組別"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1192:        //                //    myReader["跟進同事員工號碼"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1193:        //                //    myReader["跟進同事"].ToString() == string.Empty
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1203:        //                data.wAgentCodeIn = (string)myReader["業績歸屬戶口編號"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1204:        //                data.wAgentCode = (string)myReader["業績歸屬戶口號碼"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1205:        //                data.wAgentName = (string)myReader["業績歸屬中文名稱"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1206:        //                data.wTeamName_Org = (string)myReader["原跟進組別"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1207:        //                data.wUsrId_Org = (string)myReader["原跟進同事員工號碼"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1208:        //                data.wUsrCName_Org = (string)myReader["原跟進同事"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1209:        //                data.wTeamName_New = (string)myReader["跟進組別"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1210:        //                data.wUsrId_New = (string)myReader["跟進同事員工號碼"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1211:        //                data.wUsrCName_New = (string)myReader["跟進同事"].ToString();
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1213:        //                data.wIsCommOrg = Convert.ToChar((string)myReader["業績歸屬"]);
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1214:        //                data.wIsCommNew = Convert.ToChar((string)myReader["新業績歸屬"]);
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1348:            //1.同一戶口,同一跟進級別, 不能有相同的跟員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentFollowMovementDtlViewModel.cs:1366:            //2.同一戶口,同一跟進級別, 只有一個主跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TripLstViewModel.cs:51:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TripLstViewModel.cs:59:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TripLstViewModel.cs:68:                    //標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TripLstViewModel.cs:71:                    //場館
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TripLstViewModel.cs:82:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoViewModel.cs:56:                    //編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoViewModel.cs:67:                    //戶口名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoViewModel.cs:88:                    //部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoViewModel.cs:99:                    //組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoViewModel.cs:110:                    //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoViewModel.cs:121:                    //有戶口/無戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/TeamAnalysisViewModel.cs:45:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAgentChangeViewModel.cs:95:                //1 戶口變動
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:60:                    //修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:69:                    ////未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:78:                    //部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:89:                    //組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:100:                    //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:692:                    //string _isRecordEdit = _spvm.UcList1VM.SelectedItem.Key; //記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:695:                        char.TryParse(_spvm.UcList2VM.SelectedItem.Key, out _editType);//修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:698:                    //string _isFollowed = _spvm.wCheckBox1; //未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:701:                    //    long.TryParse(_spvm.UcList3VM.SelectedItem.Key, out _groupRid);//組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:706:                        long.TryParse(_spvm.UcList4VM.SelectedItem.Key, out _staffRid); //員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:718:                    //if (_isFollowed == "Y") { //未有跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:728:                    ////記錄-ALL
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1186:                        //if (myReader["業績歸屬戶口號碼"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1187:                        //    myReader["業績歸屬中文名稱"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1188:                        //    myReader["原跟進組別"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1189:                        //    myReader["原跟進同事員工號碼"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1190:                        //    myReader["原跟進同事"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1191:                        //    myReader["跟進組別"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1192:                        //    myReader["跟進同事員工號碼"].ToString() == string.Empty ||
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1193:                        //    myReader["跟進同事"].ToString() == string.Empty
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1329:            //1.同一戶口,同一跟進級別, 不能有相同的跟員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDVIPAgentFollowActionDtlViewModel.cs:1346:            //2.同一戶口,同一跟進級別, 只有一個主跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartRatioViewModel.cs:123:                //    //1 地區-> 本月開工地區分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartRatioViewModel.cs:127:                //    //2 澳門/菲律賓/韓國/澳洲/越南/海外開工概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/MDAgentInfoDtlViewModel.cs:344:        //戶口貸款文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartNoOfDaysViewModel.cs:113:            //1 戶口入場天數走勢
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartNoOfDaysViewModel.cs:121:            //2 入場天數分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartCreditViewModel.cs:121:                //1 地區-> 本月開工地區分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:71:        /// 批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:92:        /// 過期額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:113:        /// 最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:134:        /// 本月批額轉碼倍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:155:        /// 新增批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:172:        /// 新批額使用狀況
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:230:                // 批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:234:                // 過期額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:238:                // 最長過期天數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:242:                // 本月批額轉碼倍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:246:                // 新增批額戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartMarkerViewModel.cs:250:                // 新批額使用狀況
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartLocationViewModel.cs:141:                    //1 地區-> 本月開工地區分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartLocationViewModel.cs:145:                    //2 澳門/菲律賓/韓國/澳洲/越南/海外開工概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:99:        //1.2 產品分佈  Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:117:        //1.3 現金及借貸業績比例  Pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:136:        //1.4 海外團出團次數 Bar
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:151:        //2.1 澳門產品分佈 pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:170:        //2.2 馬尼拉產品分佈 pie
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:190:        //2.3 海外廳轉碼分佈 pie 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:208:        //2.4 海外廳產品分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:265:                // 地區
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:269:                // 產品
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:273:                // 現金及借貸業比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:277:                // 澳門產品
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:281:                // 馬尼拉產品
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:285:                // 海外廳轉碼分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:289:                // 海外廳產品分佈
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAchieveViewModel.cs:293:                // 海外團出團次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartTopInfoV2ViewModel.cs:536:                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CE5263"));// 低於標準 顏色
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartTopInfoV2ViewModel.cs:538:                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ffbe54"));// 標準 顏色
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartTopInfoV2ViewModel.cs:540:                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#84f2cb"));// 高於標準、完美、爆數 顏色
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartTopInfoV2ViewModel.cs:584:        // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAccountStructureViewModel.cs:157:                //1 戶口結構-> 戶口主結構(總結)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAccountStructureViewModel.cs:161:                //2 戶口結構-> 戶口主結構-有效
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartAccountStructureViewModel.cs:166:                //3 戶口結構-> 戶口主結構-不活躍
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartIOURtnRatioViewModel.cs:143:            //    wPointTitle = "過期M"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartIOURtnRatioViewModel.cs:151:            //    wPointTitle = "本月回M"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartIOURtnRatioViewModel.cs:159:            //    wPointTitle = "未過期M"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartIOURtnRatioViewModel.cs:167:            //    wPointTitle = "新批M"
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartIOURtnRatioViewModel.cs:171:            //TestVM.wTitle = "收帳率週期";
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:62:        /// 本月入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:85:        /// 批額入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:107:        /// 現金及借貸入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:130:        /// 類別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:153:        /// 入場禮遇
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:174:        /// 入場記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:237:                //3.1 入場-> 本月入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:243:                //3.2 入場-> 批額入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:250:                //3.3入場-> 現金及借貸入場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:257:                //3.4 入場-> 類別
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:264:                //3.5 入場-> 入場禮遇
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartPlaceInViewModel.cs:270:                //3.6 入場-> 入場記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:117:        //本月回M率
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:270:            //已還款當月
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:274:                    "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:276:                    "{4}: {5}" + Lang.global_txt10k + " ({6}: {7}" + Lang.global_txt10k + ")" +  //當月出M已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:278:                    "{8}: {9}" + Lang.global_txt10k + " ({10}: {11}" + Lang.global_txt10k + ")" + //未收佣金: XX 萬 (未回M數: xx萬 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:280:                     "{12}: {13}" + Lang.global_txt10k + " ({14}: {15}" + Lang.global_txt10k + ")" + //已收佣金: XX 萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:282:                     "{16}: {17}" + Lang.global_txt10k + //當月總可得佣金: 10,7萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:284:                     "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:286:                Lang.txtNonCurMthReturnMCommission, (g.wReturnNonCurMthComm / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, (g.wReturnNonCurMthAmt / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:287:                Lang.txtCurMthReturnMCommission, (g.wReturnCurMthComm / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, (g.wReturnCurMthAmt / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:288:                Lang.txtNotReturnMCommission, ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") , Lang.txtNotReturnM , ((g.wTotIOUAmt - g.wTotRTNAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), //未收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:289:                Lang.txtReturnMCommission, (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") , Lang.txtReturnM , (g.wTotRTNAmt / tenthousand).GetValueOrDefault().ToString("0.##"), //已收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:290:                Lang.txtCurMonthTotalCommission, (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:291:                Lang.txtCurMonthTotalReturnM, (g.wTotIOUAmt / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:301:            //已還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:305:                    "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:307:                    "{4}: {5}" + Lang.global_txt10k + " ({6}: {7}" + Lang.global_txt10k + ")" +  //當月出M已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:309:                    "{8}: {9}" + Lang.global_txt10k + " ({10}: {11}" + Lang.global_txt10k + ")" + //未收佣金: XX 萬 (未回M數: xx萬 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:311:                     "{12}: {13}" + Lang.global_txt10k + " ({14}: {15}" + Lang.global_txt10k + ")" + //已收佣金: XX 萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:313:                     "{16}: {17}" + Lang.global_txt10k + //當月總可得佣金: 10,7萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:315:                     "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:317:                Lang.txtNonCurMthReturnMCommission, (g.wReturnNonCurMthComm / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, (g.wReturnNonCurMthAmt / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:318:                Lang.txtCurMthReturnMCommission, (g.wReturnCurMthComm / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, (g.wReturnCurMthAmt / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:319:                Lang.txtNotReturnMCommission, ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, ((g.wTotIOUAmt - g.wTotRTNAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), //未收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:320:                Lang.txtReturnMCommission, (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.wTotRTNAmt / tenthousand).GetValueOrDefault().ToString("0.##"), //已收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:321:                Lang.txtCurMonthTotalCommission, (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:322:                Lang.txtCurMonthTotalReturnM, (g.wTotIOUAmt / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:332:            //總回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:337:                    "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:339:                    "{4}: {5}" + Lang.global_txt10k + " ({6}: {7}" + Lang.global_txt10k + ")" +  //當月出M已回M佣金: xx萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:341:                    "{8}: {9}" + Lang.global_txt10k + " ({10}: {11}" + Lang.global_txt10k + ")" + //未收佣金: XX 萬 (未回M數: xx萬 )
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:343:                     "{12}: {13}" + Lang.global_txt10k + " ({14}: {15}" + Lang.global_txt10k + ")" + //已收佣金: XX 萬 (已回M數: xx萬)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:345:                     "{16}: {17}" + Lang.global_txt10k + //當月總可得佣金: 10,7萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:347:                     "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:349:                Lang.txtNonCurMthReturnMCommission, (g.wReturnNonCurMthComm / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, (g.wReturnNonCurMthAmt / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:350:                Lang.txtCurMthReturnMCommission, (g.wReturnCurMthComm / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, (g.wReturnCurMthAmt / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:351:                Lang.txtNotReturnMCommission, ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, ((g.wTotIOUAmt - g.wTotRTNAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), //未收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:352:                Lang.txtReturnMCommission, (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.wTotRTNAmt / tenthousand).GetValueOrDefault().ToString("0.##"), //已收佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:353:                Lang.txtCurMonthTotalCommission, (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartReturnMCommSetViewModel.cs:354:                Lang.txtCurMonthTotalReturnM, (g.wTotIOUAmt / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:65:        /// 接觸-> 本月戶口接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:86:        ///  接觸-> 本月接觸類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:107:        ///  接觸-> 累計約見/需求/投訴
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:131:        ///  接觸-> 需求及投訴個案
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:191:                // 本月戶口接觸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:195:                // 本月接觸類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:199:                // 累計約見/需求/投訴
+/root/rollsmary-wpf/RollsMary/RollsMary.Marketing/ViewModel/UserControls/UcMDChartContactViewModel.cs:203:                // 需求及投訴個案

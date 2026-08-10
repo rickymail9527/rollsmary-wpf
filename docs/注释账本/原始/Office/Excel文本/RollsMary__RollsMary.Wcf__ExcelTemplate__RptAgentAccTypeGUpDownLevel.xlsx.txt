@@ -1,0 +1,7 @@
+## xl/worksheets/sheet1.xml
+A1	戶口ID
+B1	戶口編號
+C1	戶口名稱
+D1	最後開工日
+E1	跟進組別
+F1	跟進助理

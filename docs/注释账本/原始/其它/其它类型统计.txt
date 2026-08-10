@@ -1,0 +1,14 @@
+generated: 2026-07-26T01:48:40+02:00
+all-other-chinese-comments.txt: 2800
+aspx-html-chinese-comments.txt: 14
+aspx-html-comments.txt: 304
+css-comments.txt: 157
+js-chinese-comments.txt: 34
+js-comments.txt: 22579
+STATS-other.txt: 7
+svc-feature-comments.txt: 0
+txt-notes-keyword.txt: 1507
+xaml-chinese-comments.txt: 2740
+xaml-html-comments.txt: 7590
+xml-config-chinese-comments.txt: 13
+xml-config-comments.txt: 891

@@ -1,0 +1,74 @@
+publicKey
+ = 
+"BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw=="
+public
+ 
+string
+ Encrypt(
+string
+ 
+publicKey,
+string
+ 
+plainText
+) {
+            
+CspParameters
+ 
+cspParams
+ = 
+new
+ 
+CspParameters
+ 
+{ 
+ProviderType
+ = 24 };
+            
+RSACryptoServiceProvider
+ 
+rsaProvider
+ = 
+new
+ 
+RSACryptoServiceProvider
+(
+cspParams
+);
+            
+rsaProvider.ImportCspBlob
+(
+Convert
+.FromBase64String(
+publicKey
+));
+            
+byte
+[
+] 
+plainBytes
+ = 
+Encoding
+.UTF8.GetBytes(
+plainText
+);
+            
+byte
+[
+] 
+encryptedBytes
+ = 
+rsaProvider.Encrypt
+(
+plainBytes
+, 
+false
+);
+            
+return
+ 
+Convert
+.ToBase64String(
+encryptedBytes
+);
+}

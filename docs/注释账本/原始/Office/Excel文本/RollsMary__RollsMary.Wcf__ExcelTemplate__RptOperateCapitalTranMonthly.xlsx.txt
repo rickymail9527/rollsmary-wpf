@@ -1,0 +1,23 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	股東個人交貨月報表
+M2	銀碼以(萬)為單位
+A3	週期:
+G3	資料包括:
+K3	列印地點：
+M3	列印日期：
+A4	截數日期
+B4	交易編號
+C4	戶口
+D4	名稱
+E4	場地
+F4	貨幣
+G4	匯率
+H4	本金
+I4	成數%
+J4	轉碼
+K4	上下數
+L4	客人實上下(HKD)
+M4	交轉碼量 (HKD)
+N4	碼佣

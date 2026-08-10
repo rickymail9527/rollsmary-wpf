@@ -1,0 +1,391 @@
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSectionTemp.sql:38:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSectionTemp.sql:200:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSectionTemp.sql:203:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetLookUpByTypeLst.sql:10:exec  [spq].[GetLookUpByTypeLst] 'COMMTYPERATE|COMMTYPE|COMMTYPERATE_D'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:10:		exec [spq].[GetSMSOperateCustStatus] 'SMS_OPERATE_RM_OPENCONT',110741, 2, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:11:		exec [spq].[GetSMSOperateCustStatus] 30074
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:12:		exec [spq].[GetSMSOperateCustStatus] 1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetTokenInsert.sql:32:	EXEC [spa].[WriteErrorLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperate.sql:10:		exec  [spq].[GetRptOperate] '', '', NULL, NULL, NULL, NULL, ''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperate.sql:11:		exec  [spq].[GetRptOperate] '227', '1000048649', '2014-05-25', '2014-05-26','2015-06-22', '2015-06-24', 'YTA014167'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRptFollower.sql:11:	exec [apiGet].[OPDB_GetValue_GetRptFollower] '<DataSet> <Record wKey="81" /> <Record wKey="84" /><Record wKey="98" /></DataSet>'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRptFollower.sql:22:		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSettleDtl.sql:35:	  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,@pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSettleDtl.sql:153:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSettleDtl.sql:156:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:10:		exec  [spq].[GetRptOperateWinLossComp] 'COMP', '0', '', '2014-04-30', '2014-05-30', 'O'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:11:		exec  [spq].[GetRptOperateWinLossComp] 'COMP', '0', '', '2014-04-30', '2014-05-30', 'S'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:12:		exec  [spq].[GetRptOperateWinLossComp] 'COMP', '0', '', '2013-05-01', '2017-05-30', 'S','a'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompCredit.sql:44:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompCredit.sql:77:					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompCredit.sql:176:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompCredit.sql:179:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomerFilter.sql:9:		EXEC  [spq].[GetCustomerFilter] '10000000010363','','', '','','','',1,20
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomerFilter.sql:123:	EXEC sp_executesql @sSql;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:90:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:500:            EXEC [spa].[WriteApiLog] @pCompNo = @sMainCompNo, @pApiName = N'OperateTableHisSMSToOpsMan', @pQueryStr = @sURL, @pPostData = @sTemplate_New, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:530:	  	EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:533:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:31:		EXEC spa.SetProcessOperatingApproval @pMainCompNo=0, -- int
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:139:	EXEC [spq].[GetOperatingStatusFlow] @sDbStatusOperate, @pSetStatusPlace,@sStatusPlace OUTPUT, @sStatusOperate OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:351:	EXEC [spa].[ProcessTranLog] 'eOperateTranDtl', NULL, 'U', @sOpTranDtlXmlNew, @sOpTranDtlXmlOrg, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:405:				EXEC [spa].[SetOperateTranSection]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:468:		EXEC [spa].[SetQueProcs] 'OPERATERMSMS', @vXML,@pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:475:		EXEC spa.SetProcessOperateSMSCustWinDoubleToOpsMan @pRefNo = @pRefNo,                 -- varchar(20)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:516:	    EXEC spa.WriteErrorLog -1, -1, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:11:	exec [spa].[GenOperateTableHisSMS]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:88:		EXEC [spa].[SetQueProcs] 'OPERATETABLEHISSMS', @sXML, 0, '';
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPDB_SetOperateTranFaceGroupGuid.sql:14:	EXEC [apiSet].[OPDB_SetOperateTranFaceGroupGuid] @pOperateTranRID,@sGuid
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.CheckOperateGameSite.sql:12:	EXEC [spq].[CheckOperateGameSite] '265',@pReturn OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMS.sql:13:		exec [spq].[GetSMS]  -1, '',0,'','', '', '','', '', '','17/07/2016', '21/07/2016', 'Y','SMS_OPERATE_%',1,15
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMS.sql:14:		exec dbo.spqGetSMS -1, '',0,'','', '', '','', '', '',null, null, 'Y','%SMS_TELB_%'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMS.sql:15:		exec dbo.spqGetSMS -1, '',0,'','', '', '','', '', '','06/01/2015', '06/10/2015', 'Y'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMS.sql:16:		exec [spq].[GetSMS] -1, '',0,'','', '', '','', '', '','20170601', '20170801', 'Y','SMS_OPERATE_%','','',1,900
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetCRMOperateOrForeignPeriod_ByAgentCodeIn.sql:9:	EXEC [apiGet].[OPDB_GetCRMOperateOrForeignPeriod_ByAgentCodeIn] '1000010180'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo.sql:18:	EXEC [apiGet].[OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo] 'YTA100246'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomer.sql:9:		EXEC spq.GetCustomer_UserControl '1000010180', ''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompDtl.sql:37:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompDtl.sql:71:					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompDtl.sql:152:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompDtl.sql:155:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:9:exec [spq].[GetOpsTotalWinLossRollingByDate] NULL,  '2018-06-02 15:15', '2018-07-31 15:15'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:53:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pFxRateXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateLocationMapping.sql:10:	exec  [spq].[GetOperateLocationMapping] ''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetDocumentByRowID.sql:9:	exec [spq].[GetDocumentByRowID] '',-1,20,1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPDB_SetOpTeleBetMonitoringTableInfo.sql:13:	EXEC [apiSet].[OPDB_SetOpTeleBetMonitoringTableInfo] 'YTA100243','2301',12,0,@pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPDB_SetOpTeleBetMonitoringTableInfo.sql:90:	  	EXEC spa.WriteErrorLog 0, 0, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSMSToOpsMan.sql:24:		EXEC [spa].[SetQueProcs] 'OPERATETABLEHISSMS', @sXML, 0, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:11:		exec spq.GetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'N', 'S', 2, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:12:		exec spq.GetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'S', 0, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:13:		exec spq.GetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'S', 0, 9
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:14:		exec spq.GetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'N', 'O', 1, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:15:		exec spq.GetRptOperateWinLossCust '', '01/01/2013', '12/30/2013', 'Y', 'O', 1, 0			
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:16:		exec spq.GetRptOperateWinLossCust '',  '01/01/2013', '12/30/2017', 'Y','O','A', 0, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSettle.sql:35:	  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,@pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSettle.sql:168:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSettle.sql:171:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eSMS.sql:91:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eSMS.sql:107:EXEC sp_addextendedproperty N'MS_Description', N'Q: Queue, H: Hold', 'SCHEMA', N'dbo', 'TABLE', N'eSMS', 'COLUMN', N'wStatus'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPDB_SetDocument.sql:19:		EXEC [spa].[SetDocument] @pXML, @pActionType, @pMainCompNo, @pFile,@pFromRollex,@pErrCode, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSettleSMSToOpsMan.sql:23:		EXEC [spa].[SetQueProcs] 'OPERATETABLEHISSMS', @sXML, 0, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetUseAccessToken.sql:38:	EXEC [spa].[WriteErrorLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:12:		exec [spq].[GetSMSOperateManageTelLst] 92,1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlCapital.sql:34:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlCapital.sql:145:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlCapital.sql:148:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomer.sql:49:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomer.sql:152:					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomer.sql:233:		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomer.sql:236:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.mOperateCompDtl.sql:87:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerList.sql:16:	EXEC  [spq].[GetOperateTranDtl_ByCustomerList] @pXML,'YTA014538',1,30,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerList.sql:41:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteApiLog.sql:8:	EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteApiLog.sql:27:		exec spa.WriteApiLog 10, 'test',N'測試1',N'測試2','O', N'Rollex',N'測試3',0,0,'O',null,'', 0, ''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteApiLog.sql:146:        EXEC spa.GetRowID @pCompNo, @sTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetOperateRollingForCounter.sql:48:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ReadyTo_OpsTotalWinLossRollingByDateSMS.sql:57:		EXEC sp_executesql @sSql
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ReadyTo_OpsTotalWinLossRollingByDateSMS.sql:68:			EXEC spa.GetRowID @sCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ReadyTo_OpsTotalWinLossRollingByDateSMS.sql:114:		EXEC spa.WriteErrorLog 0, 0, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ExecuteQueProcs.sql:60:				EXEC sp_executesql 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ExecuteQueProcs.sql:69:				EXEC sp_executesql 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ExecuteQueProcs.sql:80:				EXEC sp_executesql 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ExecuteQueProcs.sql:93:				EXEC sp_executesql 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ExecuteQueProcs.sql:145:		EXEC spa.WriteErrorLog 0, 0, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTableHisList.sql:9:exec [spq].[GetOperateTableHisList] 20001
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomerByRowID.sql:9:		EXEC spq.GetCustomer_UserControl '1000010180', ''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOperateTranDtl_PLACE.sql:10:	 exec [spq].[OPDB_GetValue_GetOperateTranDtl_PLACE] @pCompNo = 10
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetOperateTranStatus_ByRefNo.sql:23:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateCompCredit.sql:84:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl.sql:10:	EXEC  [spq].[GetOperateTranDtl] NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1,20,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustPhotoByDocument.sql:10:		exec  [spq].[GetCustPhotoByDocument] '<DataSet><Record  RowID="10000000010450"/> <Record  RowID="10000000010638" /><Record  RowID="10000000010758"/></DataSet>',999,1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustPhotoByDocument.sql:42:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptMOperateComp.sql:11:			exec [spq].[GetRptMOperateComp] 3,'','',''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:51:	EXEC sp_xml_preparedocument @sDocKeyValueHandle OUTPUT, @pKeyValueXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:76:	EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:111:						EXEC [spa].[GetSmsSeqNo]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:165:						EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:234:							EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:258:							EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:285:							EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:320:				EXEC [spa].[WriteApiLog]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:378:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranTrip.sql:16:EXEC sp_addextendedproperty N'MS_Description', N'OP#38809 關聯營運單（用來串連同一個客人在同一個trip ）', 'SCHEMA', N'dbo', 'TABLE', N'eOperateTranTrip', 'COLUMN', N'RowID'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranTrip.sql:18:EXEC sp_addextendedproperty N'MS_Description', N'關聯單號', 'SCHEMA', N'dbo', 'TABLE', N'eOperateTranTrip', 'COLUMN', N'wOperateRefNo'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranTrip.sql:20:EXEC sp_addextendedproperty N'MS_Description', N'A/T  A關聯， T取消關聯', 'SCHEMA', N'dbo', 'TABLE', N'eOperateTranTrip', 'COLUMN', N'wStatus'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranTrip.sql:22:EXEC sp_addextendedproperty N'MS_Description', N'系統備註, 關聯的單號', 'SCHEMA', N'dbo', 'TABLE', N'eOperateTranTrip', 'COLUMN', N'wSysRemark'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranTrip.sql:24:EXEC sp_addextendedproperty N'MS_Description', N'GroupNo ， 每次加1', 'SCHEMA', N'dbo', 'TABLE', N'eOperateTranTrip', 'COLUMN', N'wTripGroupNo'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:12:		exec [spq].[GetSMSOperateShareTelLst] 92,null,null
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:13:		exec [spq].[GetSMSOperateShareTelLst] 68,null,null
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:14:		exec [spq].[GetSMSOperateShareTelLst] 173,null,null
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:15:		exec [spq].[GetSMSOperateShareTelLst] 174,null,null
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:16:		exec [spq].[GetSMSOperateShareTelLst] 34281,convert(xml,N'<DataSet><Record wDelOperateCompRID="110019"/></DataSet>')
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:17:		exec [spq].[GetSMSOperateShareTelLst] 45749,convert(xml,N'<DataSet><Record wDelOperateCompRID="110019"/></DataSet>')
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:85:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXMLDelCompRIDLst
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateSMS.sql:13:	  exec  [spq].[GetOperateSMS]  '', 'DAILY', '2013/02/06'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateSMS.sql:14:	  exec  [spq].[GetOperateSMS] '1000010180', 'DAILY', '2013/02/06'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:159:	EXEC sp_xml_preparedocument @sDocSmsHandle OUTPUT, @pSmsXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:160:	EXEC sp_xml_preparedocument @sDocMsgHandle OUTPUT, @pSmsMsgXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:161:	EXEC sp_xml_preparedocument @sDocSmsTelDtlHandle OUTPUT, @pSmsTelDtlXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:162:	EXEC sp_xml_preparedocument @sDocKeyValueHandle OUTPUT, @pKeyValueXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:239:			EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:247:				EXEC spa.GetRowId @pMainCompNo, @sMsgTableName, @sMsgRowId OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:272:						EXEC [spa].[GetOperateDtlSeqNo]						
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:375:								EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:470:						EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:627:												EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:658:													EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:762:												EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:792:												EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:820:												EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:852:												EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:895:							EXEC [spa].[SetSMSDtl]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:971:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:974:	EXEC sp_xml_removedocument @sDocSmsHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:975:	EXEC sp_xml_removedocument @sDocMsgHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:976:	EXEC sp_xml_removedocument @sDocSmsTelDtlHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtl.sql:36:	  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,@pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtl.sql:168:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtl.sql:171:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranCompLst.sql:11:		EXEC [spq].[GetOperateTranCompLst] 57,52,'|wUpdDt_DESC|'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustBlackList.sql:9:		exec [spq].[GetCustBlackList] '',''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustBlackList.sql:72:	EXEC sp_executesql @sSql;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetAutoGenRefNo.sql:35:	EXEC sp_xml_preparedocument @sDocKeyValueHandle OUTPUT, @pKeyValueXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetAutoGenRefNo.sql:75:	EXEC spa.GetRowID @pCompNo
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranIOU.sql:77:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:11:	exec [spa].[GenOpsManTableHisTotalAndDetailSMS]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:19:	EXEC [spa].[GenOperateTableHisSMS]; --Call的時間在每日的 00:30, 8:30, 16:30 執行
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:21:	EXEC [spa].[GenOpsTotalWinLossRollingByShiftSMS]; --Call的時間在每日的 00:30， 8:30， 16:30
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:27:		EXEC [spa].[GenOpsTotalWinLossRollingByDateSMS]   --Call的時間在每日的 8:30
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_PLACE.sql:10:     exec [spq].[GetOperateTranDtl_PLACE] @pCompNo = 10
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateComp.sql:38:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateComp.sql:72:						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateComp.sql:154:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateComp.sql:157:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteSysRetryProcess.sql:69:        EXEC spa.GetRowID @pCompNo, @sTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:25:		EXEC spa.eOperateTempSettleProcess 10, 34067, NULL, 'Y', 'Y', 'N', 0, @sRtnCode OUTPUT , @sErrMessage OUTPUT		-- Is Re-Gen
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:30:		EXEC spa.eOperateTempSettleProcess 10, 34277, NULL, 'Y', 'N', 'N', 0, @sRtnCode OUTPUT , @sErrMessage OUTPUT		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:562:			EXEC [spa].[SetOperateTranSettleDtl] @sXMLStr,'I',@pCompNo, NULL,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:603:        	EXEC spa.writeTableLog 10, N'1000000001', N'', @pOperateRID, @sProc, NULL, @sContentNew, 'i', 0, @sNow
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:633:		EXEC spa.WriteErrorLog @sDefaultMainCompNo, @sDefaultMainCompNo, @sProc, @vLogInfo, @pRtnCode OUTPUT, @pErrMessage OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:32:		EXEC [spa].[SetProcessOperateCustWinDoubleSMS] 'YTA100343', @sXML, @sErrCode OUTPUT, @sErrMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:82:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:247:					EXEC [spa].[WriteApiLog] @pCompNo = @sMainCompNo, @pApiName = N'OperateCustWinDoubleSMSToOpsMan', @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:270:	  	EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:273:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperatingStatusFlow.sql:11:EXEC [spq].[GetOperatingStatusFlow] @pCurStatusOperate, @pSetStatusPlace, @pRefStatusPlace OUTPUT,@pRefStatusOperate OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteErrorLog.sql:13:		exec spa.WriteErrorLog 10, 10, N'測試1', N'測試2',0,0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:12:		exec [spq].[TempGetSMSOperateShareTelLst] 92
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:13:		exec [spq].[TempGetSMSOperateShareTelLst] 68
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:14:		exec [spq].[TempGetSMSOperateShareTelLst] 173		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:15:		exec [spq].[TempGetSMSOperateShareTelLst] 174
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:16:		exec [spq].[TempGetSMSOperateShareTelLst] 34281
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:17:		exec [spq].[TempGetSMSOperateShareTelLst] 1		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTableHis.sql:13:     exec [spa].[SetOperateTableHis] @xml, 10,0,'','Y', '', @pErrMsg output
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTableHis.sql:50:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTableHis.sql:150:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTableHis.sql:153:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eSMSDtl.sql:86:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerRID.sql:10:	EXEC  [spq].[GetOperateTranDtl_ByCustomerRID] 10000000010364,1,30,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranComp.sql:36:	  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,@pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranComp.sql:136:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranComp.sql:139:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:10:		exec [spq].[GetSMSOperateCustStatus] 'SMS_OPERATE_RM_OPENCONT',110741, 2, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:11:		exec [spq].[GetSMSOperateCustStatus] 30074
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:12:		exec [spq].[GetSMSOperateCustStatus] 1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/util.MoveIndexToFileGroup.sql:115:  EXEC sp_executesql @SQL,N'@RetVal Bit OUTPUT',@RetVal OUTPUT 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/util.MoveIndexToFileGroup.sql:131: EXEC sp_executesql @SQL,N'@RetVal Bit OUTPUT',@RetVal OUTPUT 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/util.MoveIndexToFileGroup.sql:181:  EXEC sp_executesql @SQL,N'@RetVal Int OUTPUT',@RetVal OUTPUT 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/util.MoveIndexToFileGroup.sql:202:   EXEC sp_executesql @SQL,N'@RetVal Int OUTPUT',@RetVal OUTPUT 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/util.MoveIndexToFileGroup.sql:255:  EXEC sp_executesql @IndexSQL 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/util.MoveIndexToFileGroup.sql:363:   EXEC sp_executesql @FinalSQL 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranDtlPhoto.sql:78:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomerMapping.sql:10:		EXEC [spa].[SetCustomerMapping]N'<DataSet><Record RowID="0" wCustomerRID="10000000010635" wMappingCustRID="10000000010758" wUpdBy="10000000019732" wUpdDt="0001-01-01 00:00:00.000000" RecordState="I"/></DataSet>',
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomerMapping.sql:48:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomerMapping.sql:102:								EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomerMapping.sql:194:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetCustomerMapping.sql:202:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.mSeqNoSMSDtl.sql:74:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eAppsPushNotificationDtl.sql:78:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompNo.sql:52:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.mLookUp.sql:82:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSMSCustWinDoubleToOpsMan.sql:13:		EXEC [spa].[SetProcessOperateSMSCustWinDoubleToOpsMan] 'YTA100343', @sErrCode OUTPUT, @sErrMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSMSCustWinDoubleToOpsMan.sql:31:			EXEC spa.GetRowID @sCompNo, 'eQueProcs', @sRowID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSMSCustWinDoubleToOpsMan.sql:84:	  	EXEC spa.WriteErrorLog @sCompNo, @sCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranSeqSectionSite.sql:9:	EXEC  [spq].[GetOperateTranSeqSectionSite] 80212
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateTableHis.sql:10:		exec [spq].[GetSMSOperateCustStatus] 'YTA100233'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaffStatus_ByKeyList.sql:21:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranSMS.sql:82:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPAPI_GetOpsCustBlackList_BetTran.sql:8:	exec [apiGet].[OPAPI_GetOpsCustBlackList_BetTran] '<DataSet><Record wAgentCodeIn="1000049452" wCustomerRID="10000000010758" IsFromParam="Y"/><Record wAgentCodeIn="1000049757" wCustomerRID="10000000010450" IsFromParam="N"/>	</DataSet>'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPAPI_GetOpsCustBlackList_BetTran.sql:66:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pCustListXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPAPI_GetOpsCustBlackList_BetTran.sql:202:    EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustWinDouble.sql:10:		exec [spq].[GetSMSOperateCustWinDouble] 'YTA100343'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCustPhotoByDocument.sql:10:	exec  [spq].[GetOperateCustPhotoByDocument] '90216','24000000010049',22,1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSysRetryProcess.sql:12:		EXEC [spq].[GetSysRetryProcess] NULL,NULL,'2016-12-1 10:00',@pCurrDateTime OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.mSeqNoOperateDtl.sql:71:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRptSpecialMarker.sql:13:			exec  [apiGet].[OPDB_GetValue_GetRptSpecialMarker] '<DataSet><Record wKey="YTA014531" /> </DataSet>'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRptSpecialMarker.sql:23:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteTableLog.sql:8:		exec spa.WriteTableLog 0, 0, '', 1234, 'test', N'測試1',N'測試2','i', 0, '2015/05/21 08:33'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCust_TopAnalysis.sql:10:		exec [spq].[GetRptOperateCust_TopAnalysis] '<DataSet><Record wRefNo="YTA051202" /><Record wRefNo="YTA051159" /><Record wRefNo="YTA051197" /><Record wRefNo="YTA051097" /><Record wRefNo="YTA051087" />	</DataSet>'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCust_TopAnalysis.sql:42:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pCustListXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCust_TopAnalysis.sql:172:    EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eAppsRegistrationInfo.sql:77:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranSettle.sql:108:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:10:		exec [spq].[GetRptOperateCapitalByMonthly] '', '201302', null, null, 'Y', 1, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:11:		exec [spq].[GetRptOperateCapitalByMonthly] '', '201302', null, null, 'Y', 2, 0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:12:		exec [spq].[GetRptOperateCapitalByMonthly] '', '201302', '01/31/2013', '02/27/2017', 'N', 0,0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPAPI_SetOperateTableHis.sql:13:     exec [apiSet].[OPAPI_SetOperateTableHis] @xml, 10,0,'','Y', '', @pErrMsg output
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPAPI_SetOperateTableHis.sql:50:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPAPI_SetOperateTableHis.sql:150:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPAPI_SetOperateTableHis.sql:153:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByDateSMS.sql:12: exec [spa].[GenOpsTotalWinLossRollingByDateSMS]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByDateSMS.sql:37:		EXEC [spa].[SetQueProcs] 'READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS', @sXML, 0, '';
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlPhoto.sql:47:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlPhoto.sql:249:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlPhoto.sql:253:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSMS.sql:41:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSMS.sql:72:					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSMS.sql:150:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSMS.sql:153:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRollingLatest3Months.sql:20:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranSettleDtlByOperateTranRID.sql:10:		EXEC [spq].[GetOpearateTranSettleDtlByOperateTranRID] 10123 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranDtlCapital.sql:88:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GetRowID.sql:38:        EXEC sp_executesql @sDynamicSql;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GetRowID.sql:42:   	EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output', @sNextValue OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetDocument.sql:38:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetDocument.sql:54:		EXEC RollsMary_Operate_Doc.spa.SetDocument
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetDocument.sql:94:				EXEC spq.GetDocumentByCategoryType @sRefRID,@sCategory,@sType,'20','1' 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetDocument.sql:109:					EXEC spa.GetRowID @pMainCompNo, 'mCustomerPhoto', @sCustomerPhotoRID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetDocument.sql:145:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:50:	EXEC sp_xml_preparedocument @sDocHandleCompLst OUTPUT, @pXMLOperateTranCompLst;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:143:				 EXEC [spa].[SetOperateTranDtlCapital] @sXMLStr, 'I', @pCompNo, NULL,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:166:				 EXEC [spa].[SetOperateTranDtlCapital] @sXMLStr, 'U', @pCompNo, NULL,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:202:			EXEC [spa].[SetOperateTranSettleDtl] @sXMLStr, 'I', @pCompNo, NULL, @pRtnCode OUTPUT, @pErrMessage OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:222:			EXEC [spa].[eOperateTempSettleProcess] @pCompNo, @sOperateTranRID, @pUpdBy, @pDefaultMainCompNo,@sCurDateTime, @pSettleShift,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:254:			EXEC  [spa].[SetOperateTranComp] @sXMLStr,'I',@pCompNo, NULL,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:310:		   	EXEC [spa].[SetOperateTranDtlCapital] @sXMLStr, 'I', @pCompNo, NULL,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:353:				EXEC [spa].[SetOperateTranDtlCapital] @sXMLStr, 'I', @pCompNo, NULL,@pRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:440:	  		EXEC spa.WriteErrorLog @pDefaultMainCompNo, @pDefaultMainCompNo, @sProcedureName, @pErrMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:443:	EXEC sp_xml_removedocument @sDocHandleCompLst;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTableHis_ByRowID.sql:9:	exec [spq].[GetOperateTableHis_ByRowID] 100000002
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranLst.sql:10:	EXEC  [spq].[GetOperateTranLst] NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1,20,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:34:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:161:			 EXEC [spa].[SetOperateTranDtlCapital] @sXMLStr, 'I', @pCompNo, NULL,@sRtnCode OUTPUT, @pErrMessage OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:239:				EXEC [spa].[SetOperateTranSettleDtl] @sXMLStr, 'I', @pCompNo, NULL, @pRtnCode OUTPUT, @pErrMessage OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:247:				EXEC spa.eOperateTempSettleProcess @pCompNo, @sOperateTranRID, @pUpdBy, @pMainCompNo, @sCurSettleDate, @pSettleShift, @pRtnCode OUTPUT, @pErrMessage OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:289:		EXEC spa.WriteErrorLog @pMainCompNo,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateLocationMapping.sql:41:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateLocationMapping.sql:125:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateLocationMapping.sql:128:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlSection.sql:32:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlSection.sql:64:				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlSection.sql:145:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranDtlSection.sql:148:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetEnquiryTranLog.sql:53:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:8:		EXEC [spq].[GetOpSMSShareTotalAmt] 'SMS_OPERATE_RM_ADDCAPITAL',110578,1,0
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ProcessTranLog.sql:217:		EXEC spa.GetRowId @sCompNo, 'eTranLog', @sLogRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ProcessTranLog.sql:272:	    EXEC spa.WriteErrorLog -1, -1, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranInfo_IdentifyFace.sql:22:	EXEC sp_xml_preparedocument  @sDocHandle OUTPUT,@pXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateDailySMS.sql:10:		exec [spa].[GenOperateDailySMS] '<DataSet></DataSet>','', 'DAILY', '2013/02/06', 'Y', 'mac01', 1000000000
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateDailySMS.sql:11:		exec spaGenOperateDailySMS '1000010180', 'DAILY', '2013/02/06', 'Y', 'mac01', 1000000000
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateDailySMS.sql:12:		exec spaGenOperateDailySMS '1000034042', 'DAILY', '2013/02/06', 'Y', 'mac01', 1000000124
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateDailySMS.sql:99:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateDailySMS.sql:362:	exec spa.WriteTableLog @sDefaultMainCompNo, @sCageCodeIn, @sAgentCodeIn, 0, 'spaGenOperateDailySMS', null, @sContentNew, 'i', @pUpdBy, @sUpdDt, 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranInfo_ByDtlRowID.sql:8:	EXEC [spq].[GetOperateTranInfo_ByDtlRowID] 10
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:56:        EXEC sp_xml_preparedocument @sDocHandleOperateTranDtl OUTPUT, @pXMLOperateTranDtl;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:57:		EXEC sp_xml_preparedocument @sDocHandleOperateTranComp OUTPUT, @pXMLOperateTranCompLst;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:58:		EXEC sp_xml_preparedocument @sDocHandleOperateTranIOU OUTPUT, @pXMLOperateTranIOULst;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:59:		EXEC sp_xml_preparedocument @sDocHandleOperateTranCustHis OUTPUT, @pXMLOperateTranCustHis
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:60:		EXEC sp_xml_preparedocument @sDocHandleKeyValue OUTPUT, @pXMLKeyValue
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:61:		EXEC sp_xml_preparedocument @sDocHandleOperateTranTrip OUTPUT, @pXMLOperateTranTrip
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:606:		    EXEC spq.GetAutoGenRefNo -1, @sLocationCode, 'Y_TRAN', @sKeyValueXml, @sOperateTranRefNo OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1019:			EXEC [spa].[SetProcessOperateTranTrip] @sXML,@pCompNo,0,'N',@pRtnCode OUTPUT, @pMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1529:					EXEC msdb.dbo.sp_send_dbmail 'SUNCITY'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1631:			EXEC [spq].[GetOperateTranStaff]  @sOldOperateTranDtlRID
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1659:				EXEC spa.SetOperateTranStaff 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1696:				EXEC spa.SetOperateTranStaff 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1743:					EXEC spa.SetOperateTranDtlCapital 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1776:						EXEC spa.SetOperateTranDtlCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1842:				EXEC spa.SetOperateTranDtlCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1888:						EXEC spa.SetOperateTranDtlCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1918:						EXEC spa.SetOperateTranDtlCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1951:				EXEC [spa].[SetOperateTranSettleDtl] @sXMLStr, 'I', @pCompNo, NULL, @pRtnCode OUTPUT, @pMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1958:				EXEC spa.eOperateTempSettleProcess @pCompNo, @sOperateTranRID, @sUpdBy, @pDefaultMainCompNo, @pCurSettleDate, @pSettleShift, @pRtnCode OUTPUT, @pMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2035:				EXEC spa.SetProcessOperateSMSCustWinDoubleToOpsMan @pRefNo = @pRefNo,                 -- varchar(20)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2096:		EXEC spa.WriteErrorLog @pMainCompNo
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2107:	EXEC sp_xml_removedocument @sDocHandleOperateTranDtl
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2109:	EXEC sp_xml_removedocument @sDocHandleOperateTranComp
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2111:	EXEC sp_xml_removedocument @sDocHandleOperateTranIOU
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2113:	EXEC sp_xml_removedocument @sDocHandleOperateTranCustHis
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2115:	EXEC sp_xml_removedocument @sDocHandleKeyValue
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2117:	EXEC sp_xml_removedocument @sDocHandleOperateTranTrip
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:105:	EXEC [spq].[GetOperatingStatusFlow] @sDbStatusOperate, @pSetStatusPlace,@sStatusPlace OUTPUT, @sStatusOperate OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:235:		EXEC [spa].[SetOperateTranSection]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:360:	EXEC [spa].[ProcessTranLog] 'eOperateTranDtl', NULL, 'U', @sOpTranDtlXmlNew, @sOpTranDtlXmlOrg, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:401:	    EXEC spa.WriteErrorLog -1, -1, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByShiftSMS.sql:11: exec [spa].[GenOpsTotalWinLossRollingByShiftSMS]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByShiftSMS.sql:32:		EXEC [spa].[SetQueProcs] 'READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS', @sXML, 0, '';
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtlCapital.sql:9:	exec spq.GetOperateTranDtlCapital 80354,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetCntValidOpRefNo_SetTransferCentre.sql:12:	EXEC [apiGet].[OPDB_GetCntValidOpRefNo_SetTransferCentre] 'YTA1002',NULL
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetCntValidOpRefNo_SetTransferCentre.sql:13:	EXEC [apiGet].[OPDB_GetCntValidOpRefNo_SetTransferCentre] 'YTA10029',NULL
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranTrip.sql:15:	EXEC  [spa].[SetOperateTranTrip] 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranTrip.sql:92:		   EXEC sp_xml_preparedocument @sDocHandleBaseTrip OUTPUT, @pBaseTripXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranTrip.sql:93:		   EXEC sp_xml_preparedocument  @sDocHandleTrip OUTPUT, @pTripXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranTrip.sql:140:								EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranTrip.sql:220:					 EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPAPI_GetOperateTranInfo_ByRefNo.sql:10:	EXEC [apiGet].[OPAPI_GetOperateTranInfo_ByRefNo]  YTA010069
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:46:				EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:62:					EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:110: 				EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:129:				EXEC spa.GetRowID @pCompMainNo, 'eQueProcs', @sRowID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:160:                    EXEC sp_xml_preparedocument @vDocHandle OUTPUT,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:181:                            EXEC spa.GetRowID 99,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:248:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:252:        EXEC sp_xml_removedocument @vDocHandle;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eSMSMessage.sql:75:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingPeriodCodeInByDate.sql:14:     EXEC [spq].[GetOpsTotalWinLossRollingPeriodCodeInByDate] @pXML,@pErrCode OUTPUT,@pErrMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingPeriodCodeInByDate.sql:45:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingPeriodCodeInByDate.sql:160:	  	EXEC spa.WriteErrorLog 10, 10, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingPeriodCodeInByDate.sql:163:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.CheckOperateStatusBeforeSettle.sql:14:		exec [spq].[CheckOperateStatusBeforeSettle] 109, @result output
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSysTable_ByItemCode_Report.sql:11:	EXEC [spq].[GetSysTable_ByItemCode_Report]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:25:		exec spa.eOperateSettleProcess 10, 34067, null, 'Y', 'Y', 'N', 0, @sRtnCode output , @sErrMessage output		-- Is Re-Gen
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:30:		exec test.eOperateSettleProcess 10, 34277, null, 'Y', 'N', 'N', 0, @sRtnCode output , @sErrMessage output		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:312:				EXEC spa.writeTableLog 10, N'1000000001', N'', @pOperateRID, @sProc, NULL, @sContentNew, 'i', 0, @sNow
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:319:				EXEC spa.eOperateTempSettleProcess @pCompNo, @pOperateRID, @sUpdBy, @pDefaultMainCompNo, @pCurSettleDate, @pSettleShift, @pRtnCode OUTPUT, @pErrMessage OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:994:        		EXEC spa.writeTableLog 10, N'1000000001', N'', @pOperateRID, @sProc, NULL, @sContentNew, 'i', 0, @sNow
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:1024:		exec spa.WriteErrorLog @sDefaultMainCompNo, @sDefaultMainCompNo, @sProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranSMS.sql:39:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranSMS.sql:93:				EXEC [spa].[SetOperateTranSMS] @pProcessXML,NULL,NULL,@pActionType,@pMainCompNo,@pNonceToken,@pErrCode OUTPUT,@pErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranSMS.sql:139:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranSMS.sql:142:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranTripLst.sql:11:	exec [spq].[GetOperateTranTripLst] 'YTA100350','YTA100349',null, null,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranTripLst.sql:12:	exec [spq].[GetOperateTranTripLst] 'YTA100350','',null, null,''
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_BindingOperateRefNo.sql:16:	EXEC [apiGet].[OPDB_GetValue_BindingOperateRefNo] 'YTA100246'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranDtlSection.sql:95:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:16:	EXEC [spa].[SetProcessOperateTranTrip] 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:76:		EXEC sp_xml_preparedocument @sDocHandleXML OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:176:				 EXEC spa.GetRowID 10,'eOperateTranTripGroupNo',@pReturnRID = @sRID OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:211:			EXEC [spa].[SetOperateTranTrip] @pBaseTripXML = @sBaseXML,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:254:                     EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:260:		EXEC sp_xml_removedocument @sDocHandleXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranComp.sql:80:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranStaff.sql:40:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranStaff.sql:83:				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranStaff.sql:170:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranStaff.sql:173:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.mOperateComp.sql:90:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranCustHis.sql:77:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:19:     EXEC [spa].[SetProcessOpsTotalWinLossRollingByDateSMS] @pXML,@pFxRateXML,@pErrCode OUTPUT,@pErrMsg OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:97:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:159:				EXEC [spq].[GetOpsTotalWinLossRollingByDate] @pFxRateXML,@sThisDayStartDateTime, @sThisDayEndDateTime;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:163:			   EXEC [spq].[GetOpsTotalWinLossRollingByDate] @pFxRateXML,@sThisMonthStartDateTime, @sThisMonthEndDateTime;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:228:				EXEC [spq].[GetOpsTotalWinLossRollingByDate] @pFxRateXML,@sThisDayStartDateTime, @sThisDayEndDateTime;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:259:            EXEC [spa].[WriteApiLog] @pCompNo = @sMainCompNo, @pApiName = N'OpsTotalWinLossRollingToOpsMan', @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:289:	  	EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:292:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTran.sql:107:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranDtl.sql:145:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranDtl.sql:221:            EXEC spa.WriteOperateTranDtlStatusHis  @sOperateTranRID, @sOperateTranDtlRID, @sSeqNo,@sCurDateTime,@sStatusPlace, @sStatusOperate , @sUpdBy, @sUpdDt, @sEventType;
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Tables/dbo.eOperateTranSettleDtl.sql:98:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPAPI_GetOperateTableHisList.sql:9:exec [apiGet].[OPAPI_GetOperateTableHisList] 20001

@@ -1,0 +1,10 @@
+API : 
+OP#17664  
+apisuncrm
+/v1/GetAgentComment 
+加
+referNo
+http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/
+GetAgentComment
+?token&user_id&agent_codein=1000010180&type=R
+效果如下：

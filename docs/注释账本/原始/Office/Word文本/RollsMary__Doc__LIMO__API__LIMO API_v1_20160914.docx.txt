@@ -1,0 +1,593 @@
+1
+.1
+   
+Sync
+ 
+Expense
+SyncExpense
+Method
+P
+ost
+Parameter/return  format
+js
+on
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/
+{version_id}
+/SyncExpense
+Parameter(s)
+version_id
+v1  (
+current version no.)
+A
+c
+sId
+ACS
+ record Id, if
+ 
+valid
+ 
+AcsId
+ is provided, update will be performed.
+LimoSys
+Id
+Limo record system id.
+CompNo
+Rollsmary
+ 
+CompNo
+.
+AgentId
+Rollsmary
+ Agent Id
+.
+CustName
+Customer Name.
+ExpDatetime
+Expense Date Time
+, 
+扣數日期
+ 
+Invoice
+Datetime
+Invoice 
+Date Time, 
+開單日期
+PaymentMethod
+戶口扣數
+, 
+扣存卡
+, 
+現金
+, 
+信用卡
+, BTM
+結帳
+…
+etc
+Currency
+HKD, RMB, PHP
+…
+RefAmount
+Reference expense amount
+.
+ (
+參考消費額
+)
+Exp
+Amount
+Actual e
+xpense amount
+. (
+實際消費額
+)
+ReferecneNo
+Vouc
+her no.
+CardNo
+BTM00000001
+…
+ExtUpdBy
+Record update 
+owner
+Remark
+備註
+Return
+A
+c
+sId
+A
+CS record Id
+. (for update record using)
+wSuccess
+Result
+ status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ApiLIMO
+/
+v1
+/
+SyncExpense
+/
+Param
+:
+{
+    "AcsId":0,
+    "LimoSysId":"32134221",
+    "CompNo":10,
+    "AgentId":"1000010180",
+    "
+CustName
+":"
+陳大文
+",
+    "ExpDatetime":"2015-10-02 00:00:00",
+    "InvoiceDatetime":"2015-10-01 23:11:23",
+    "
+PaymentMethod
+":"
+戶口扣數
+",
+    "
+Currency":"HKD
+",
+    "RefAmount":1000.00,
+    "ExpAmount":1000.00,
+    "ReferenceNo":"CA00000001",
+    "CardNo":"BTM012321",
+    "ExtUpdBy":"01010001",
+    "Remark":"AA9999 
+陳大文
+ 2016/9/1 08:00 
+星際
+ > 
+關閘
+ 
+…
+"
+}
+-------------------------------------------------
+Return:
+{
+  "
+AcsId
+": "10000000010079",
+  "
+wSuccess
+": true,
+  "
+wMsg
+": "",
+  "
+wMachineName
+": "ACS-PC031"
+}
+1.2   
+Get
+ Customer 
+Profile
+Get
+Customer
+Profile
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/
+{version_id}
+/
+GetCustomerProfile
+Parameter(s)
+version_id
+v1  (
+current version no.)
+FromDatetime
+開始日期
+ToDatetime
+結束日期
+Return
+Data
+AgentId
+Rollsmary
+ Agent Id
+AgentName
+Rollsmary
+ Agent Name
+AgentCode
+AgentCodeOld
+AgentCode
+Src
+I
+sShareholder
+AgentLevel
+七層架構
+MarketLevelType
+星級客戶
+StopExp
+是否停止消費
+PhoneNo
+Status
+UpdDatetime
+Record update 
+datetime
+ from 
+Rollsmary
+.
+RemarkHistoryList
+戶口備註記錄
+Id [array]
+DescId
+戶口備註內容
+ [array]
+DescDetail
+戶口備註時間
+ [array]
+DescCreatedOn
+戶口備註經手人
+ [array]
+DescOwner
+戶口備註的狀況
+ [array]
+DescStatus
+Rollsmary
+ Agent Id
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ApiLIMO
+/
+v1
+/
+GetCustomerProfile
+/
+Param
+:
+{
+  
+    
+"
+FromDatetime
+":
+ 
+"2016-09-05 00:00:00",
+"
+ToDatetime
+":
+ 
+"2016-09-05 00:15:00"
+}
+-------------------------------------------------
+Return:
+{
+    "Data": [
+        {
+            "
+AgentId
+": "2100037369",
+            "
+AgentName
+": "
+邱澤坤
+",
+            "
+AgentCode
+": "VVQA201",
+            "
+AgentCodeOld
+": "",
+            "
+AgentCodeSrc
+": "VVQA2011",
+            "
+IsShareholder
+": "N",
+            "
+AgentLevel
+": 4,
+            "
+MarketLevelType
+": "EMPTY",
+            "
+StopExp
+": "N",
+            "
+PhoneNo
+": "63775225",
+            "Status": "T",
+            "
+UpdDatetime
+": "2014-04-12 16:04:49",
+            "
+RemarkHistoryList
+": [
+                {
+                    "
+DescId
+": 46053,
+                    "
+DescDetail
+": "-
+另開戶
+:VVQ201",
+                    "
+DescCreatedOn
+": "2014-04-12 14:49:39",
+                    "
+DescOwner
+": "
+家豪
+",
+                    "
+DescStatus
+": "ACTIVE"
+                },
+                {
+                    "
+DescId
+": 46055,
+                    "
+DescDetail
+": "
+密碼
+:19850724",
+                    "
+DescCreatedOn
+": "2014-04-12 14:53:18",
+                    "
+DescOwner
+": "
+家豪
+",
+                    "
+DescStatus
+": "ACTIVE"
+                }
+            ]
+        },
+        {
+            "
+AgentId
+": "2100037370",
+            "
+AgentName
+": "
+沈鴻
+",
+            "
+AgentCode
+": "VVQA2022",
+            "
+AgentCodeOld
+": "",
+            "
+AgentCodeSrc
+": "VVQA2022",
+            "
+IsShareholder
+": "N",
+            "
+AgentLevel
+": 4,
+            "
+MarketLevelType
+": "EMPTY",
+            "
+StopExp
+": "N",
+            "
+PhoneNo
+": "63775225",
+            "Status": "T",
+            "
+UpdDatetime
+": "2014-04-12 16:12:00",
+            "
+RemarkHistoryList
+": [
+                {
+                    "
+DescId
+": 46054,
+                    "
+DescDetail
+": "PIN:19850725",
+                    "
+DescCreatedOn
+": "2014-04-12 15:00:45",
+                    "
+DescOwner
+": "
+淑貞
+",
+                    "
+DescStatus
+": "ACTIVE"
+                }
+            ]
+        }
+    ],
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "",
+    "
+wMachineName
+": "ACS-PC031"
+}
+1.
+3
+   
+GetCustomerDailyRolling
+GetCustomerDailyRolling
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/
+{version_id}
+/
+GetCustomerDailyRolling
+Parameter(s)
+version_id
+v1  (
+current version no.)
+AgentId
+Start
+Datetime
+開始日期
+Return
+Data
+AgentId
+Rollsmary
+ Agent Id.
+Period
+Rolling period
+RollHeadCount
+當天的場次數
+ (
+依賬房開數
+)
+RollList
+Date
+Rolling Date
+HKDRolling
+A
+數
+ + B
+數的轉碼數
+(
+港幣結算
+)
+UpdDatetime
+Record update 
+datetime
+ from 
+Rollsmary
+.
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ApiLIMO
+/
+v1
+/
+ 
+GetCustomerDailyRolling
+ /
+Param
+:
+{
+    "
+AgentId
+": "",
+    "
+StartDatetime
+": "2016-09-08 00:00:00"
+}
+ -------------------------------------------------
+Return:
+{
+    "Data": [
+        {
+            "
+AgentId
+": "1000010186",
+            "Period": "201510",
+            "
+RollHeadCount
+": 2,
+            "
+RollList
+": [
+                {
+                    "Date": "2015-10-02",
+                    "
+HKDRolling
+": 1000000,
+                    "
+UpdDatetime
+": "2016-09-12 12:35:04"
+                },
+                {
+                    "Date": "2015-10-03",
+                    "
+HKDRolling
+": 0,
+                    "
+UpdDatetime
+": "2016-09-14 16:34:02"
+                }
+            ]
+        },
+        {
+            "
+AgentId
+": "1000010237",
+            "Period": "201510",
+            "
+RollHeadCount
+": 1,
+            "
+RollList
+": [
+                {
+                    "Date": "2015-10-03",
+                    "
+HKDRolling
+": 330000,
+                    "
+UpdDatetime
+": "2016-09-12 15:28:02"
+                }
+            ]
+        }
+    ],
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "",
+    "
+wMachineName
+": "ACS-PC031"
+}

@@ -1,0 +1,8 @@
+## xl/worksheets/sheet1.xml
+A1	資產負責表
+A2	會計周期:
+A3	選項:
+F3	列印日期:
+A4	公司:
+F4	列印地點:
+I6	總計

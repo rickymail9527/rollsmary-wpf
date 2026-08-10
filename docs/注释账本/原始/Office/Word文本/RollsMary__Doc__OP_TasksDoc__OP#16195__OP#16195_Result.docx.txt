@@ -1,0 +1,7 @@
+OP#16
+195
+ 
+[一熊API] 加返回好易投相關的數據
+Branch:GZ-LittleTasks
+1.修改输赢数 从 eCustWinLossTran的wWinLoss 改为mAgentBalRollingDay/mAgentRollingMonth的wWinLossAPlay + wWinLossBPlay
+需要返回類似轉碼卡的wTranNo的，好E投的輸贏數需要用eTelebetTranInfo_EasyBet的wWinLoss

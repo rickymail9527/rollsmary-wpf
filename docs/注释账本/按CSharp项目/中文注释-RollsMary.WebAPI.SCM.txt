@@ -1,0 +1,59 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:257:                                _newSMSTelByUser.wCountryCode = "";//要傳的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:374:                                    _newSMSTelByUser.wCountryCode = "";//要傳的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:677:        /// OP#15556  [SCM] 入場記錄加入資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:756:                    //wTelbCustomer 電投客人
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:887:                    //加上 OP#20113 好E投錢包SMS  -> 電投戶口錢包 2018-07-09
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:888:                    //這個是API Call,  操作成功后要寫到Queue發送"電投戶口錢包SMS"->錢包至電投戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:933:        /// OP#17393  [好e投] 會員管理網, 需要有一個API 比SCM 拎每個AGENT 的錢包金額, 分貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:1047:                    //2018-07-19 Telebet_agent_wallet_tran API, 需要加兩個PARAMETER...pNo, pSize
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:1069:        //OP#20671  電投/好E投實時下水監察訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V2/SCMController.cs:1102:        //OP#21797  營運電投轉枱追蹤訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V3/SCMV3Controller.cs:39:        //對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V3/SCMV3Controller.cs:48:        //設定槍手類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V3/SCMV3Controller.cs:60:        //客人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V3/SCMV3Controller.cs:69:        //客人買賣點數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Controllers/V3/SCMV3Controller.cs:80:        //拎客人List
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:128:        /// 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:167:        /// 設定槍手類型
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:201:        /// 客人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:247:        /// 客人買賣點數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:350:        /// 代理登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:429:        /// 設定Agent 密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:462:        /// 特級會員登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:521:        /// 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:561:        /// Agent Get 客人資料 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:600:        /// UpLevel Customer Get 客人資料 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:650:        /// Cage Get 客人資料 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:683:        /// 查詢代理錢包點數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:720:        /// 加減客人額度(點數)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:768:        /// 加減客人V1上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:802:        /// V2 代理派點
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:844:        /// V2 點數特級會員派點
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:885:        /// 新增電投客人
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1005:                                _newSMSTelByUser.wCountryCode = "";//要傳的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1028:                            //FUND_IN 改用CALL API 不放一個
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1043:        /// 更新電投客人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1121:                                    _newSMSTelByUser.wCountryCode = "";//要傳的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1160:        /// 加減點數報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1195:        /// 代理資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1232:        /// 帳房資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1269:        /// 錢包出入數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1304:        /// 客人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1345:        /// V2 客人部份提取
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1378:        /// V1,V2 客人離場
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1416:        /// V1 客人要求買點數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1458:        /// V2 客人要求買點數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1500:        /// V2 點數轉移去 V1 玩法
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1541:        /// SYNC 投注記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1564:                            // 暫時見 UTC format 就當係 +0800, 上左幾日後可以改番完全跟 timezone 做 translate
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1606:        /// SCM 轉場館
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1654:        /// 設定客人登入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1689:        /// 海外現場路紙機收本金/輸贏數/離枱數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1728:        /// 電投/好E投實時下水監察訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1768:        /// 營運電投轉枱追蹤訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1802:        /// 第一口電投訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1836:        /// 重發密碼（代理戶口/電投戶口）（E城）/ 重設密碼(代理戶口/電投戶口)（E城）/ 新增客人(代理戶口/電投戶口)（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:1869:        /// 代理登入密碼（代理戶口）（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:2005:                    //wTelbCustomer 電投客人
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/TelebetMonitoringSMSRt.cs:6:    /// OP#20671  電投/好E投實時下水監察訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Models/RequestModels/V3/TelebetExitRt.cs:11:        // 客人枱面數

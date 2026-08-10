@@ -1,0 +1,58 @@
+API(OP#11788) 
+積分消費分拆卡消費和加入八折邏輯顯示
+Branch: 
+ 
+TeamB-MemberShip
+API 1.10 
+GetAgentPoint
+1./
+ 
+ApiSUN
+/V1/
+GetAgentPoint
+http://localhost/RollsMary.WebAPI.SUN/ApiSUN/V1/GetAgentPoint/?pData=%7B"agent_codein":"1000010180","yearmth":"201801"%7D
+return
+ Data:
+2.
+ 
+/
+ApiUO
+/V1/
+GetAgentPoint
+http://localhost/RollsMary.WebAPI.UO/ApiUO/V1/GetAgentPoint/?pData=%7B"agent_codein":"1000010180","yearmth":"201801"%7D
+Return Data:
+API 1.6 
+GetAgentExpenseDetail
+1.
+ 
+/
+ApiSUN
+/V1/
+GetAgentExpenseDetail
+http://localhost/RollsMary.WebAPI.SUN/ApiSUN/V1/GetAgentExpenseDetail/?pData=%7B"agent_codein":"1000010180","currency_code":"HKD","yearmth":"201801","exp_type":"Exp"%7D
+Return Data:
+2.
+ /
+ApiUO
+/V1/
+GetAgentExpenseDetail
+http://localhost/RollsMary.WebAPI.UO/ApiUO/V1/GetAgentExpenseDetail/?pData=%7B"agent_codein":"1000010180","yearmth":"201509","exp_type":"EXP","currency_code":""%7D
+API 1.9  
+GetAgentBFExpenseSummary
+/
+ApiSUN
+/V1/
+GetAgentBFExpenseSummary
+/
+http://localhost/RollsMary.WebAPI.SUN/ApiSUN/V1/GetAgentBFExpenseSummary/?pData=%7B"agent_codein":"1000010180","currency_code":"HKD","yearmth":"201801"%7D
+2.
+ /
+ApiUO
+/V1/
+GetAgentBFExpenseSummary
+/
+http://localhost/RollsMary.WebAPI.UO/ApiUO/V1/GetAgentBFExpenseSummary/?pData=%7B"agent_codein":"1000010180","yearmth":"201509","exp_type":"BFExp","currency_code":"HKD"%7D
+四
+.API 1.15 
+GetAgentSummaryInHKD
+http://localhost/RollsMary.WebAPI.UO/ApiUO/V1/GetAgentSummaryInHKD/?pData=%7B"agent_codein":"1000010180","yearmth":"201509","exp_type":"BFExp","currency_code":"HKD"%7D

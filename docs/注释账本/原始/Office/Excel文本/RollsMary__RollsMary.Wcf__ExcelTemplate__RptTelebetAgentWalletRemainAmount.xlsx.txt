@@ -1,0 +1,14 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	好e投結餘點報表
+A2	戶口:
+A3	貨幣:
+E3	列印地點:
+A4	佔成:
+E4	列印日期:
+A6	户口號碼
+B6	戶口名稱
+C6	貨幣
+D6	佔成
+E6	餘點

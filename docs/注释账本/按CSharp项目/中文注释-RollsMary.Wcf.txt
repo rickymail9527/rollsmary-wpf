@@ -1,0 +1,117 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Inspectors/OperationInspector.cs:116:            //Jacky: 因為需要拎 wcflog 做test case, 所以拎走呢三個常變的數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Helpers/DvnApiSec.cs:15:        //从WebConfig读取接口url
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Helpers/DvnApiSec.cs:24:        /// 普通 asp.NET 頁面進行 check
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Helpers/DvnApiSec.cs:48:        /// wcf service 頁面進行 check using HttpRequest
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Helpers/DvnApiSec.cs:72:        /// wcf service 頁面進行 check
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Helpers/DvnApiSec.cs:95:        /// wcf service 頁面進行 check
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Interfaces/IMarkerService.cs:89:        //Marker 貸款管理"
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Interfaces/IMarkerService.cs:117:        //Comment原因：沒有用到，改為Set_TransferCentre
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Interfaces/IMarkerService.cs:417:        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Interfaces/IOperateService.cs:159:        //營運Db Join Rollsmary table相關的Function
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Interfaces/IOperateService.cs:160:        //營運相關的Table放到Rollsmary_Operate，有部分需要訪問Rollsmary的部分寫到以下(Left Join/Inner Join)
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Interfaces/IStoreService.cs:267:        // 2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/StoreService.svc.cs:723:                // 凍單更新成功後CALL SCM
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/OperateDbService.svc.cs:775:        /// 檢測Face，取得頭像相片，或將合影的相片分別取得各人的頭像
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/OperateDbService.svc.cs:796:        /// 傳入FaceId等信息，找到相似的圖，取回Customer信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/OperateDbService.svc.cs:816:        ///  保存face圖,如果是eOperateTran->wFaceGroupGuid有值 ，則調用add_photo，否則add_person
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/OperateDbService.svc.cs:849:        /// 客人的營運記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/BaseService.svc.cs:219:                            AdmissionID = 0,//在sp處理了
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/BaseService.svc.cs:1242:                //為了用Report的，這里new一個
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/BaseService.svc.cs:2363:        //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:287:        //Marker 貸款管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:292:        /// MarkerLst 貸款管理/個人貸款管理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:310:        /// MarkerLst/Dtl Return貸款管理-->還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:341:        /// 貸款管理--記錄--byRowID
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:359:        /// 貸款管理--記錄-Set
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:380:        /// 取得M息,  MarkerDtlViewModel & 	SpecialMarkerDtlViewModel會用到.
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:381:        /// 舊代碼：Wcf.QuerySP.cs-> GetIOUPenalty_Grp  + lo.Entities.OrderBy(q => q.wCompNo).ThenBy(q => q.wRefNo).FirstOrDefault()
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:835:        #region //Marker 月結貸款配置管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/MarkerService.svc.cs:883:        #endregion //Marker 月結貸款配置管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/RollingService.svc.cs:789:                //不帶Time
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/RollingService.svc.cs:867:        /// 櫃數表V2-->晚更及非B櫃數表 保存(SelectedShift == "3" && CounterBalV2Rt.pShowType != "B")
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/OperateService.svc.cs:868:        //營運Db Join Rollsmary table相關的Function
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/OperateService.svc.cs:869:        //營運相關的Table放到Rollsmary_Operate，有部分需要訪問Rollsmary的部分寫到以下(Left Join/Inner Join)
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/AgentService.svc.cs:2153:        //2019-10-18 OP#34202 Add消費總額度
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Rolling/GetCounterBalAuditV2Rp.cs:7:    /// Menu:轉碼->櫃數表V2-->帳戶日結表
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService.svc.cs:1086:                //Step 1 Get Customer 取現 Amount
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Rolling/GetCounterRollInfoV2Rp.cs:7:    /// Menu:轉碼->櫃數表V2-->ListView轉碼列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Rolling/GetCounterCustChipTranRp.cs:7:    /// Menu:轉碼->櫃數表V2-->ListView轉碼列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:31:        /// 版面:Ipad客人詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:32:        /// Remark:20171010 客人詳細 新修改 增加wIpadWinLoss,wIpadStatus,wIpadEndTime ,wIpadRemark 
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:41:                //1.增加wSetType (客人List果到, 新加黃色的定義, 如果果位客人的轉碼卡最後果次係加彩, 就全行show黃色); 增加wRollTranRID --20170622
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:187:        /// 版面:Ipad拖動客人入枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:188:        /// Remark:Task #38389 場面app修改ver3_修改sp(增加移到企位的功能)
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:210:        /// 版面:ipad 客人詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:211:        /// Remar:20171010 客人詳細 新修改,增加wIpadRemark, wIpadWinLoss, wIpadStatus, wIpadEndTime, wIpadCapitalRemark, wIpadLeaveRemark
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:385:        /// 版面:ipad 客人詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:386:        /// Remar:20171010 客人詳細 新修改,增加wInputType
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:425:        /// 版面:Ipad客人詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:426:        /// Remark:20171010 客人詳細 新修改 增加wIpadWinLoss,wIpadStatus,wIpadEndTime ,wIpadRemark,wIpadCapitalRemark,wIpadLeaveRemark
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:557:                //marco: 正常要跟系統, 場面現在的截便時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:576:        /// 版面:ipad 客人詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:577:        /// Remar:20171010 客人詳細 新修改,增加wInputType的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:599:        /// 版面:ipad 客人詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:600:        /// Remar:20171010 客人詳細 新修改,增加wInputType
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:717:        ///版面:IPad抄錶
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:718:        ///Remark: 抄錶上面的戶口,佔成,本金等信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:737:        ///版面：IPAD抄錶
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:738:        ///Remark: 抄錶下面的庄、閒等List
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:757:        /// 抄錶Set
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:776:        /// 版面: Ipad 拖動客人入枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:777:        /// Remark:Task #38389 場面app修改ver3_修改sp(增加移到企位的功能)
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:830:        /// ipad圍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:851:        /// 版面: ipad場面平面圖->交接
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:852:        /// Remark:增加檯面數 wTableAmt_IPad 20171117
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:997:            //對數據進行封裝
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:1048:        /// 版面:Ipad平面圖-> 圍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/PlaceService_NotePad.svc.cs:1069:        /// 版面:Ipad平面圖-> 圍數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:450:        //#region "mCustomer  --- 客人管理"
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:538:        //#endregion "mCustomer  --- 客人管理"
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:543:        /// 有需要用到經手人的，都需要先執行此函數做檢測，當返回的 wStatus = 'PASS' 的情況下才能接着做 save 的流程
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:588:        /// 獲取"公司編號" 的 comboBox 的 datasource 的時候使用
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:626:        /// 獲取國家 list 記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:666:        /// 獲取登錄者的最新信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/Services/CoreService.svc.cs:750:        /// 獲得相對固定的列表 list， 如 部門信息.. wType = 'DEPT'
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/SMS/BaseSMSRp.cs:15:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/Setdb_ivr_queueRp.cs:17:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/SetAPIClickToDialRp.cs:20:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/SetApiAuthDoneRp.cs:17:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/GetQueueMessageByTokenRp.cs:16:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:17:    /// 對原始數據進行封裝，只返回CRM_TopBar所需要的數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:24:        /// 頭像
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:29:        /// 常住地區
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:34:        /// 語言
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:39:        /// 戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:44:        /// 姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:49:        /// 身份
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:54:        /// 戶口類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:59:        /// 生日
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:64:        /// 最近交易時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:69:        /// 最近交易類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:74:        /// 最近交易標籤文字顏色
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:79:        /// 最近交易標籤背景顏色
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:84:        /// 開戶日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:89:        /// 玩家/代理
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:94:        /// 跟進組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:99:        /// 類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:104:        /// 信貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:109:        /// 批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:114:        /// 是否大額批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:119:        /// 是否資深戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:124:        /// 是否特批戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:129:        /// 近12個月Rolling數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:134:        /// 賭博產品，裡面包含A、B、營、電、CYN和殺數欄對應的地區
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:139:        /// 殺數率
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:145:        /// 週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:150:        /// 平局入場金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:155:        /// 累積入場次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:160:        /// 平均每天入場週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:165:        /// 平均逗留天數
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:170:        /// 最近入場日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Place/SUNCRM_GetAgentRp.cs:175:        /// 最近入場金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/Setdb_ivr1_bufferRp.cs:17:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/SetIVRActionVerifyRequestRp.cs:15:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/GetPasswordByTokenRp.cs:16:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/SetProcessIVRActionVerifyRequestRp.cs:16:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/IVR/GetPasswordByToken_QueueRp.cs:16:        /// 返回 OK 或者是 error message
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/ResponseModels/Global/BaseRp.cs:15:        /// 返回 OK 或者是 error message

@@ -1,0 +1,264 @@
+System
+ Flow
+Database
+ 
+[Table]
+[SELECT * FROM 
+SUNERP.dbo.TelebetCompSet
+]
+[SELECT * FROM 
+sunerp.dbo.TelebetPropsChipTran
+]
+[SELECT * FROM 
+RollsMary.dbo.mCompany
+ mc]
+[SELECT * FROM 
+RollsMary.dbo.eRollTran
+ WHERE 
+RowID
+ = 33000000010123]
+[SELECT * FROM 
+RollsMary.dbo.mFlowSet
+ 
+mfs
+ WHERE 
+mfs.wFlowCd
+ = 'SCMv3_PropsChip']
+[SELECT * FROM 
+RollsMary.dbo.mFunction
+ WHERE 
+wDllName
+='RollsMary.TeleBet.dll' 
+AND(
+ 
+wSort
+ = 14 OR 
+wSort
+ = 15)]
+[SELECT * FROM 
+RollsMary.dbo.mQueryNotification
+ WHERE 
+RowID
+ = 10148]
+[SELECT * FROM 
+RollsMary.dbo.mSysTable
+ 
+mst
+ WHERE 
+RowID
+ = 338]
+[SELECT * FROM 
+RollsMary.dbo.eRollTranDtl
+ WHERE 
+wGuid
+ = '20190628121320368_3000_CRL'
+[S
+tored Procedures
+]
+apiSet.SCM_ActionPropsChip
+spa.SetTelebetPropChipByRowId
+spa.SetTelebetPropsChipApprovalAfterCallApiFundInComplete
+spa.SetTelebetPropsChipTran
+  (
+JSON)
+spa.RetryTelebetPropsChipApprovalCallOutComplete
+spq.GetTelebetPropsChipTranList
+spq.GetTelebetPropsChipTranListByRowID
+spq.GetTelebetPropsChipTranListRequest
+spq.GetCountUpdatedTelebetTranFundInRequest
+spq.GetTelebetTranFundInRequestCount
+UI design
+Name
+:SCM
+v3
+出碼確認
+P
+ath
+:
+Rolls
+m
+ary
+ -> 
+電投
+ ->
+ 
+SCM
+v3
+出碼確認
+Name
+:
+E
+城道具碼管理
+v3
+P
+ath
+:
+Rolls
+m
+ary
+ -> 
+電投
+ ->
+ 
+E
+城道具碼管理
+v3
+API
+ - SCM
+fundInComplete
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+ 
+{{
+scmUrl
+}}/
+api
+/v3/common/
+propZoneWallet
+/
+fundInComplete
+Example
+Request body:
+{
+  "
+fundInOutId
+"
+: 10000000010105,
+  "
+externalFundInOutId
+"
+: 33000000010021,
+  "
+isApproved
+"
+: false
+}
+Response:
+{
+}
+API
+ - 
+Rollsmary
+SetTelebetPropsChipTran
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+ {{
+maryUrl
+}}/
+api
+/SCMv3/
+setTelebetPropsChipTran
+Example
+Request body:
+{
+    "
+zoneCd
+"        
+      
+: "OKA"
+    ,"
+yearMth
+"  
+      : "201906"
+    ,"
+eCityPlayType
+"    : "TB"  //TB = 
+電投
+ / EB = 
+好
+E
+投
+    ,"
+cashChipAmt
+"      :1000
+    ,"
+NNChipAmt
+"        :1000
+    ,"
+refRid
+"     
+   
+   :1234
+}
+Response:
+{
+    "
+rollexFundIOLongRowId
+": 12345678
+}
+U
+ser 
+Guide
+1.
+ 
+Get SCM 
+request
+ 
+2.
+ List of ‘
+SCMv3 
+出碼確認
+’
+ request
+3
+.
+ Click ‘
+確認
+’ 
+button 
+Click ‘
+綜合理財
+ -
+ 
+新增
+’ 
+button
+5
+.
+ Choose ‘
+本地
+’ 
+option and click the save button 
+6
+.
+ 
+W
+hen 
+you finish the ‘
+綜合理財
+’
+,
+ 
+t
+he pop-up screen would be change to ‘
+帳房轉碼
+’
+7
+.
+ 
+When you finish above step , you can go to E
+城出碼管理
+v3
+ to check the record
+8
+.
+ 
+When you see the 
+‘
+重新嘗試
+’
+ button , you can 
+retry to 
+reponse the 
+ SCM 
+notification

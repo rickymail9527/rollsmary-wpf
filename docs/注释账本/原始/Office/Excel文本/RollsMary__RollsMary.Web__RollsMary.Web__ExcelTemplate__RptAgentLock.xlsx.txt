@@ -1,0 +1,13 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	二次授權報表
+A2	日期: 由XXXX-YY-ZZ 至 AAAA-BB-DD
+A3	時間
+B3	公司
+C3	功能
+D3	戶口
+E3	戶口名稱
+F3	經手人
+G3	授權人
+H3	備註

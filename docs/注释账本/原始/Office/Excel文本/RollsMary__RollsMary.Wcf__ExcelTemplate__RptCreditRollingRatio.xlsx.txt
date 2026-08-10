@@ -1,0 +1,8 @@
+## xl/worksheets/sheet1.xml
+A1	組別
+B1	SALES
+C1	戶口編號
+D1	戶口名稱
+E1	總轉碼(萬) (三個月)
+F1	總批額(萬) (三個月)
+G1	轉碼批額倍數

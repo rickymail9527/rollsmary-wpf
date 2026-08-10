@@ -182,18 +182,34 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 return _rp;
             } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                // P0: never SerializeObject entire UserLoginRt — pPassword / domain material must not hit logs
+                string _exParam = FormatSafeUserLoginLogParam(rt);
+                if (!string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollsMaryService_UserLogin", _re, _exParam);
                 _rp.msg = _re.Message;
             } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
+                string _exParam = FormatSafeUserLoginLogParam(rt);
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollsMaryService_UserLogin", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
                 _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
             }
             return _rp;
+        }
+
+        /// <summary>
+        /// Safe correlation params for UserLogin error logs: user, company, flags only.
+        /// Never include pPassword, pDomain, pDomainGuid, or full JSON of the request.
+        /// </summary>
+        internal static string FormatSafeUserLoginLogParam(UserLoginRt rt) {
+            if (rt == null)
+                return "@rt=null";
+            return string.Format(
+                "@pUser={0},@pCompNo={1},@hasPassword={2},@hasDomain={3}",
+                rt.pUser ?? string.Empty,
+                rt.pCompNo,
+                !string.IsNullOrEmpty(rt.pPassword),
+                !string.IsNullOrEmpty(rt.pDomain));
         }
 
         public GetUserRp GetUser(GetUserRt pRt) {

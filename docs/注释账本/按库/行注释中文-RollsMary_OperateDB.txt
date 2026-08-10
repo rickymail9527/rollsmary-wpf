@@ -1,0 +1,644 @@
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:6:-- Author:		周偉元
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:8:-- Description:	營運管理SMS來貨人的本金、轉碼數和上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:78:	--開場 包括  第一場第一局的開場  和    每一場修改佔成時的續局
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:88:			--第一場第一局的開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:89:			--開始本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:94:			--2017-07-27 簡化寫法
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:104:		-- 本金：SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:105:		-- 轉碼數：所有場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:106:		-- 上下數：所有場的上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:108:		--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場)）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:114:		 --加上本場所有加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:121:        --所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:129:			--2017-07-28 開工金額用回需要算上上下數的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:141:			--2017-07-27 多次加彩的話，這種寫法有問題
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:155:	-- 離場 包括 第一場的離場  和  修改佔成時的離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:158:		-- 如果是修改佔成的離場則不收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:159:		-- 否則：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:160:		-- 本金：第一場第一局的本金 + 本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:161:		-- 轉碼數：本場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:162:		-- 上下數：本場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:170:			--第一場的離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:171:			--開始本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:182:			--2017-07-27 多次加彩的話，這種寫法有問題
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:191:			--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:203:			--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:220:			--本場的總轉碼數,本場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:231:	-- 修改佔成 包括  修改佔成時的修改佔成 和 續場時的修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:234:		-- 如果是修改佔成時修改佔成則不收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:235:		-- 否則：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:236:		-- 本金：SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:237:		-- 轉碼數：所有場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:238:		-- 上下數：所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:246:			--2017-07-27 這裡應該是進不來的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:247:			--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場)）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:253:			--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:254:			--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:262:				--2017-07-28 開工金額用回需要算上上下數的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:274:	-- 續場： 手動續場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:277:		--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:283:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:291:			--2017-07-28 開工金額用回需要算上上下數的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:302:	-- 包括 除了第一場的離場 後面所有場的手動離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:305:		--本金 ：SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:306:		--轉碼數：本場的總轉碼數(總:所有場的總轉碼數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:307:		--上下數：本場的總上下數(總:所有場的總上下數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:309:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:310:		--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場)）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:316:		----加上本場所有加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:323:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:340:		--本場的總轉碼數,本場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:346:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:351:		--2017-07-13因為可以重發SMS,所以這裡需要改成以前所有場(包括當前場)的轉碼數和上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:359:			--2017-07-28 開工金額用回需要算上上下數的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:371:			--2017-07-27 多次加彩的話，這種寫法有問題
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:384:	-- 結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:387:		--本金 ：最後一場最後一局的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:388:		--轉碼數：所有場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:389:		--上下數：所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:390:		--2017-6-7 改回跟離場本金一樣
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:395:		--2017-6-7 改回跟離場本金一樣,SUM(第一場第一局的本金 + 所有場的加彩 + 續場的時候可以填一個數去修改本金（2017-07-14）)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount.sql:401:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetLogDesc.sql:21:	--存表的屬性和是否為Converter
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetLogDesc.sql:80:				--print(ISNULL(@sOrgVal,N'空白'))
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetLogDesc.sql:133:				--這裡缺少了一個判斷
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:18: -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:19: --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:70:--開場,  所有場內的開場和第一場的開場都是用SMS_OPERATE_RM_OPEN
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:71:--離場，所有場內的離場和第一場的離場都是用SMS_OPERATE_RM_CLOSE
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:167:	--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:196:    --轉碼數/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:197:	--T1.SMS_OPERATE_RM_OPEN  開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:200:	    --剛開場沒有轉碼/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:201:	    --PRINT(N'剛開場沒有轉碼/上下數/開工金額');
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:208:	--T2.SMS_OPERATE_RM_OPENCONT  續場開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:214:			--改成后NULL( 轉碼數/上下數/)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:216:			-- 開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:227:			--本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:236:			--續場開場, @sRolling =  上一場離場Rolling的金額,  @sWinLoss = 上一場離場wWinLoss的金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:244:				--2017-07-13續場的時候,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:245:				--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:260:			--開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:267:	--T3.SMS_OPERATE_RM_ADDCAPITAL  加彩  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:270:	    -- T3.1 加彩來自修改佔成 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:273:			-- 不收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:278:		-- T3.2 續場正常加彩 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:280:			--本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:296:			--正常加彩，如果開場后沒有改局數=1, @sRolling =  上一場離場Rolling的金額,  @sWinLoss = 上一場離場wWinLoss的金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:304:				--續場的時候才需要顯示開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:305:				--開工金額= 開場本金 + 加彩(loop)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:318:			--2017-07-17加彩的時候,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:319:			--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:334:	-- T4.SMS_OPERATE_RM_UPRATIO 修改佔成 Hold
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:338:		 --本金	
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:348:	--開場,  所有場內的開場和第一場的開場都是用 SMS_OPERATE_RM_OPEN
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:349:	--離場，所有場內的離場和第一場的離場都是用  SMS_OPERATE_RM_CLOSE
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:350:	--T5.SMS_OPERATE_RM_CLOSE     第一場第一局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:353:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:354:		----本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:368:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:369:		--本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:390:		--轉碼數/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:391:		 --第一場第一局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:396:		--開工金額 = NULL
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:398:	--T6.SMS_OPERATE_RM_CLOSECONT 第一場第二局或第二場后，續場或續局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:401:		-- T6.1 第一場第二局或第二場后，修改佔成的續場（或續局離場）  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:402:		-- T6.2 第一場第二局或第二場后，正常的續場或續局離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:403:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:416:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:417:		--本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:442:				--第二場后，並且是第一局才需要總轉碼數& 總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:448:				--2017-07-13修改佔成的離場,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:449:				--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:488:			--正常離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:494:			--2017-07-13正常手動離場的時候,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:495:			--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:511:	--  T7.SMS_OPERATE_RM_SETTLE_CU  結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:514:		--結算的股東和管理層不收SMS
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:519:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:526:	--是需要收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount_Resend.sql:529:	--改成數(加彩) 不需要收, 結算管理層也不需要收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:18: -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:19: --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:70:--開場,  所有場內的開場和第一場的開場都是用SMS_OPERATE_RM_OPEN
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:71:--離場，所有場內的離場和第一場的離場都是用SMS_OPERATE_RM_CLOSE
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:158:	--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:187:    --轉碼數/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:188:	--T1.SMS_OPERATE_RM_OPEN  開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:191:	   --剛開場沒有轉碼/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:192:	    --PRINT(N'剛開場沒有轉碼/上下數/開工金額');
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:195:		-- 本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:198:	--T2.SMS_OPERATE_RM_OPENCONT  續場開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:204:			--改成后NULL( 轉碼數/上下數/)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:207:			-- 本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:212:			-- 本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:215:			--續場開場, @sRolling =  上一場離場Rolling的金額,  @sWinLoss = 上一場離場wWinLoss的金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:223:				--2017-07-13續場的時候,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:224:				--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:239:			--開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:246:	--T3.SMS_OPERATE_RM_ADDCAPITAL  加彩  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:249:	    -- T3.1 加彩來自修改佔成 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:252:			-- 不收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:257:		-- T3.2 續場正常加彩 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:259:			--本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:275:			--正常加彩，如果開場后沒有改局數=1, @sRolling =  上一場離場Rolling的金額,  @sWinLoss = 上一場離場wWinLoss的金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:283:				--開工金額= 開場本金 + 加彩(loop)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:296:			--2017-07-17加彩的時候,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:297:			--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:312:	-- T4.SMS_OPERATE_RM_UPRATIO 修改佔成 Hold
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:317:		--本金			 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:320:	--開場,  所有場內的開場和第一場的開場都是用 SMS_OPERATE_RM_OPEN
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:321:	--離場，所有場內的離場和第一場的離場都是用  SMS_OPERATE_RM_CLOSE
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:322:	--T5.SMS_OPERATE_RM_CLOSE     第一場第一局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:325:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:326:		----本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:340:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:341:		--本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:362:		--轉碼數/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:363:		 --第一場第一局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:368:		--開工金額 = NULL
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:370:	--T6.SMS_OPERATE_RM_CLOSECONT 第一場第二局或第二場后，續場或續局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:373:		-- T6.1 第一場第二局或第二場后，修改佔成的續場（或續局離場）  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:374:		-- T6.2 第一場第二局或第二場后，正常的續場或續局離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:375:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:388:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:389:		--本金要用wCompCapital減掉加彩,後面的加彩用加號分開
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:414:				--第二場后，並且是第一局才需要總轉碼數& 總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:420:				--2017-07-13修改佔成的離場,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:421:				--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:459:			--正常離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:465:			--2017-07-13正常手動離場的時候,股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:466:			--2017-10-13 R#38527 修改佔成不可以直接用wSectionNo>1判斷，因為續場的時候也可能修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:482:	--  T7.SMS_OPERATE_RM_SETTLE_CU  結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:485:		--結算的股東和管理層不收SMS
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:490:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:497:	--是需要收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOpSMSManageAmount.sql:500:	--改成數(加彩) 不需要收, 結算管理層也不需要收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:6:-- Description:	營運管理SMS來貨人的本金、轉碼數和上下數(重發)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:83:	--開場 包括  第一場第一局的開場  和    每一場修改佔成時的續局
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:93:			--第一場第一局的開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:94:			--開始本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:106:		-- 本金：SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:107:		-- 轉碼數：所有場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:108:		-- 上下數：所有場的上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:110:		--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場)）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:116:		 --加上本場所有加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:123:        --所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:147:	-- 離場 包括 第一場的離場  和  修改佔成時的離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:150:		-- 如果是修改佔成的離場則不收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:151:		-- 否則：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:152:		-- 本金：第一場第一局的本金 + 本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:153:		-- 轉碼數：本場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:154:		-- 上下數：本場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:162:			--第一場的離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:163:			--開始本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:174:			--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:186:			--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:203:			--本場的總轉碼數,本場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:214:	-- 修改佔成 包括  修改佔成時的修改佔成 和 續場時的修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:217:		-- 如果是修改佔成時修改佔成則不收
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:218:		-- 否則：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:219:		-- 本金：SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:220:		-- 轉碼數：所有場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:221:		-- 上下數：所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:229:			--修改佔成的時候@pIsUpdateRatio = 1,所以這裡應該是進不來的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:230:			--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場)）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:236:			--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:237:			--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:256:	-- 續場： 手動續場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:259:		--SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:265:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:283:	-- 包括 除了第一場的離場 後面所有場的手動離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:286:		--本金 ：SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場) + 續場的時候可以填一個數去修改本金（2017-07-14）） +　本場所有的加彩（用+隔開）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:287:		--轉碼數：本場的總轉碼數(總:所有場的總轉碼數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:288:		--上下數：本場的總上下數(總:所有場的總上下數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:290:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:291:		----SUM(第一場第一局的本金 + 以前所有場的加彩(不包括當前場)）
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:297:		----加上本場所有加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:304:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:321:		--本場的總轉碼數,本場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:327:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:332:		--2017-07-13因為可以重發SMS,所以這裡需要改成以前所有場(包括當前場)的轉碼數和上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:356:	-- 結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:359:		--本金 ：最後一場最後一局的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:360:		--轉碼數：所有場的總轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:361:		--上下數：所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:362:		--2017-6-7 改回跟離場本金一樣
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:367:		--2017-6-7 改回跟離場本金一樣,SUM(第一場第一局的本金 + 所有場的加彩 + 續場的時候可以填一個數去修改本金（2017-07-14）)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Functions/dbo.fnGetOperateSMSIntroduceAmount_Resend.sql:373:		--所有場的總轉碼數,所有場的總上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByDateSMS.sql:36:			--OP#20440 等Check到Details完成后, 再改wProcsType為 'OPSTOTALWINLOSSROLLINGBYDATESMS'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetLookUpByTypeLst.sql:12:--2019-11-28 R#66140,OP#34857,營運"還款天數"增加
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetLookUpByTypeLst.sql:13:--2020-01-13 R#67922,OP#36187,營運代理佣金率及SMS修改
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:43:				--WHERE oc.wCName <> N'管理層'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:45:					--eOperateCompCredit occ ON oc.RowID = occ.wOperateCompRID AND occ.wStatus = 'O'   --保證金移除eOperateCompCredit相關的Table不用
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:47:			--營運部和海外部已經放到mOperateComp裡面了,wIsSystem = 'Y'來區分
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:50:			--	99998, N'營運部', 'O', getdate(), '' as wRemark, 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:58:			--	99999, N'海外部', 'O', getdate(), '' as wRemark, 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:78:		--IF @sDbStatusOperate <> 7 --7:要求修改佔成  ---12 :修改佔成後,需要確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:81:		--	SET @pErrMessage = N'營運狀態不是要求修改佔成，不能保存';
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:99:		--局數加1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:113:			--更新eOperateTranDtlSection
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:117:					--wCapital = wCapital + ISNULL(@pCurrentSectionWinLoss,0), --2017-04-13 eOperateTranDtlSection表中的本金改为用来货人本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:124:		   --eOperateTranDtlCapital 上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:134:		   --有記錄則更新
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:151:				 --更新
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:174:			--更新當前局Rolling, WinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:193:			--新增記錄到 eOperateTranSettleDtl， 以記錄當前的Rolling, WinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:206:			--要改為xml
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:211:			--update eOperateTranDtlCapital和 eOperateTranSettleDtl中的wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:221:			--結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:228:			--更新eOperateTranDtl  wRolling,  wWinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:245:			--New 局佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:259:			----New 局eOperateTranSettleDtl
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:268:			--更新局數(要改為xml)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:271:				-- 2017-4-12  續局不算上下數 營運記錄頁面顯示的是來貨人的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:272:					--wCapital =  wCapital +  ISNULL(@pCurrentSectionWinLoss,0),  --#26336 營運本金修改(根據上下數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:282:			 --New局			
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:303:      	   --eOperateTranDtlCapital 新局
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:316:			--加彩（不用確認） 要改為xml
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:323:					    ----要求修改佔成的加彩需要顯示開場時的本金，即最原始本金,所以要减去最后一局的轉碼數wLastWinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:325:						----改成顯示最後一局的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:328:						--wRemark = (CASE WHEN LEN(wRemark) > 0 THEN ISNULL(wRemark + CHAR(13), '') ELSE '' end) +  N'加彩' + CAST(dbo.FormatNumber(@pNextCapitalTemp/10000,2,2) as NVARCHAR(30)) + N'萬, ',  -- + @pNextCapitalTempRemark,枱面數備註不加到備註裡面 2017-03-09 --自動生成的系統備註已經去掉 2017-04-05
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:346:	           --eOperateTranDtlCapital 加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:362:		--更新eOperateTran wRollingHKD,  wWinLossHKD
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:376:					-- 最後一場的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:404:			--發SMS的時候用
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:14:		--2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:241:	--來貨人
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:264:	--管理層/股東
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:294:	--結算SMS需要顯示總局數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:298:	--返回
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:312:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:450:			--wCapital本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:454:		   --wRolling轉碼
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:464:          --WinLoss上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:507:			--OP#2323 營運跟單員工改為可以同時多人跟單
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:524:		   -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:525:		   --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:526:		   --R#32100 轉mCustomer table到RollsMary_Operate @2017-5-24
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:550:	-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:639:	--因為修改佔成的時候發的SMS,離場是上一局的,加彩、修成、續場都是新局，所以如果是上一局，需要注意wRolling和wLastSectionRolling和wLastRoling之間的關係,還有wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:669:	--@pOperateStatus 1 已確認, 5 已離場計數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:739:		   -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:740:		   --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus_Resend.sql:751:	-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:52:	-- 有營運綁定
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:55:		-- 檢查營運狀態
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:109:		-- 檢查訊息狀態, 是否已發離場訊息
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:146:			--eOperateTranDtlCapital 上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:183:			--- Update 營運
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:224:				--刪除舊的記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:230:				--新增記錄到 eOperateTranSettleDtl， 以記錄當前的Rolling, WinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaffStatus_ByKeyList.sql:9:	--在Client處理Group:  GROUP BY wDutyCompNo,wDate,wShift,wUserRID,wCName, wUsrId, wName, wStatus
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetQueProcs.sql:120:				--OP#20440 OPSMAN SMS 的發送次序調整 等發送完Detail再發送Total
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:17:--wStatusOperate 營運單的狀態有：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:19:--   在場: 3,5,6,7,8 / 4(要區分第一次場或第二場后)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:20:--     離場: 10,11
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:20:	--開場,  所有場內的開場和第一場的開場都是用SMS_OPERATE_RM_OPEN
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:21:	--離場，所有場內的離場和第一場的離場都是用SMS_OPERATE_RM_CLOSE
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:69: --   --轉碼數/上下數/開工金額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:70:	----T1.SMS_OPERATE_RM_OPEN  開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:71:	--IF @pTemplateType = 'SMS_OPERATE_RM_OPEN' AND  @sCurrentSeqNo = 1 AND @pCurrentSectionNo = 1 --開場(第一場第一局)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:75:	----T2.SMS_OPERATE_RM_OPENCONT  續場開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:76:	--ELSE IF @pTemplateType = 'SMS_OPERATE_RM_OPENCONT' OR @pTemplateType = 'SMS_OPERATE_RM_OPEN' --續場/局 開場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:90:	--T3.SMS_OPERATE_RM_ADDCAPITAL  加彩  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:91:	--ELSE IF @pTemplateType = 'SMS_OPERATE_RM_ADDCAPITAL' --加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:93:	--    -- T3.1 加彩來自修改佔成 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:100:	--	-- T3.2 續場正常加彩 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpSMSShareTotalAmt.sql:104:	----T6.SMS_OPERATE_RM_CLOSECONT 第一場第二局或第二場后，續場或續局離場  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:257:			-- For Operate Tran Only (Get Status SMS status and 場次, Update 場次), Status = 'Q' Send SMS
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:261:				--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:312:					--營運Lst中wStatusSMS 需要分局 2017-04-18
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:321:					--如果是結算的話，eOperateTranDtl和eOperateTranDtlSection中的wStatusSMS都得Set為結算 --2017-04-18
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:351:						--,@sdTel = CASE WHEN @pType = 'SMS_TABLEROLL' THEN ISNULL(a.wTelSMS_Roll, '')  --轉碼號碼
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:352:						--			WHEN @pType IN ('SMS_IOU', 'SMS_IOURTN', 'SMS_IOU_FOREIGN', 'SMS_IOURTN_FOREIGN', 'SMS_IOU_OPERATE', 'SMS_IOURTN_OPERATE') THEN ISNULL(a.wTelSMS_IOU, '') --借貸號碼
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:358:						--														 , ISNULL(a.wTelSMS_OpIntroducer, '')) -- 營運來貨人Tel號碼
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:359:						--			ELSE ISNULL(wTelSMS, '') -- 存款號碼
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:411:															  --AND wType IN ('SYS', 'SYS_SMS','COMP_CTRL') --這部分已經放到RollsMary-->OP_GetValue_SetProcessSMS
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:422:						-- 在 TEL 的國家區號後面加上 '-'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:739:											-- Special for this 華哥Tel No not recevice Rolling Cash SMS (20151219 marco)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:847:												--管理層傳進的@cSMSDtlItem為 "+=bw5AE"
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:851:												--SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '') --2017-05-10,Candy反映UAT營運收不到管理層信息，發現寫到eSMSDtl的沒有SMSProvider='SUNPPL',只是多了一條'INT'，因此修改，先Replate再去判斷
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:23:	--早更 8:30 的時間范圍內才執行
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:14:		--2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改	
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:106:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:164:					--LEFT JOIN @sOperateShareTelList st ON st.RowID =mcDtl.RowID --重複數據就不需要插入了,  這個暫時不需要了, 因為這個sp不需要Get股東
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:171:	--如果管理層無數據，需要加一條，正常不會
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:203:	--用於判斷營運公司是否要為新加入
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:204:	--R#41059,OP#11281營運新食貨公司獨立處理場次, 從修改佔成開始算場次 2017-12-28
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateManageTelLst.sql:205:	--如果食貨公司第一場佔成，第二場沒有，第三場係不會比佢食，意思是唔比佢玩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranStaff.sql:66:			--check是否重複
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranStaff.sql:111:			--OP#2323 改為可以多人同時跟單 20170322
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetOperateRollingForCounter.sql:131:		-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:18:--wStatusOperate 營運單的狀態有：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:20:--   在場: 3,5,6,7,8 / 4(要區分第一次場或第二場后)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:21:--     離場: 10,11
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:67:	--取得營運記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:133:		--正常取eOperateTranDtlCapital到哪一局，就是發哪一局的記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:185:			--case 1: 如果已離場，無報數，顯示 Mary枱號，枱紅空
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:186:			--case 2: 如果已離場，有報數，優先顯示 Mary 枱號，如果Mary枱號空，顯示報數枱號，  枱紅 顯示 報數枱紅
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:187:			--case 3: 如果未離場，有報數，顯示 報數枱號，報數枱紅
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:188:			--case 4: 如果未離場，無報數，顯示 Mary枱號，枱紅空
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:200:		   --2018-08-02 OP#20933  Feature OPSMAN ArticleV2 SMS 修改   續場SMS(即時), 改用之前場數的結數 winloss and rolling 累計數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingByDate.sql:219:			--股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:46:	--正常取eOperateTranDtlCapital到哪一局，就是發哪一局的記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:132:		--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:153:		--股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:181:		--2018-08-02 OP#20933 OPSMAN ArticleV2 SMS 修改,續場的時候，如果沒填報數，需要用累計的轉碼數和上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:196:	--如果本局沒加彩，並且沒離場的話， 即是 剛開場，需要找到最開始的本金來跟出碼本金判斷
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:204:	----------------------------------------------------Begin 取出各公司佔成，參考sp:[spq].[GetSMSOperateShareTelLst]------------------------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:217:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:253:	----------------------------------------------------End 取出各公司佔成，參考sp:[spq].[GetSMSOperateShareTelLst]------------------------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHis.sql:9:		-- OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHis.sql:10:		-- sp: [spa].[GenOperateTableHisSMS] call [spa].[SetQueProcs] 后 eQueProcs 要一個觸發
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:10:		--2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改	
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:139:			--wStatusOperate 營運單的狀態有：
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:141:			--   在場: 3,4,5,6,7,8
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:142:			--   離場: 10,11,S1,S2
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:152:		--正常取eOperateTranDtlCapital到哪一局，就是發哪一局的記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:251:			--case 1: 如果已離場，無報數，顯示 Mary枱號，枱紅空
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:252:			--case 2: 如果已離場，有報數，優先顯示 Mary 枱號，如果Mary枱號空，顯示報數枱號，  枱紅 顯示 報數枱紅
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:253:			--case 3: 如果未離場，有報數，顯示 報數枱號，報數枱紅
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:254:			--case 4: 如果未離場，無報數，顯示 Mary枱號，枱紅空
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:271:			--2017-08-10 R#35690 SMS離場本金更改 為 加號後面只需要顯示最後一次加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:292:			--股東的總轉碼數和總輸贏數要從最後一次修改佔成開始累計
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:300:			--已經離場的枱面數等於最新一局的wCompCapital 最後一次修改佔成的之後所有的輸贏數，其實就是eOperateTranDtlCapital的最後一條記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:306:			--结算和離場都會有wUpdDt的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:332:			--2018-08-02 OP#20933 OPSMAN ArticleV2 SMS 修改,續場的時候，如果沒填報數，需要用累計的轉碼數和上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:343:			--2018-10-06 OP#22485,續場訊息新修改
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:344:			--（1）如果是界面操作續場的話，枱面數(wCompCapital)、上下數、轉碼數 用新的需求
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:345:			--（2）如果是定時發送，並且單的狀態是續場的話，需要判斷續場之後是否有填過報數， 如果有填過報數，用報數Logic，如果沒填過報數，用新的Logic
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:357:				--如果續場之後沒報數，用新的Logic, 有填報數的話，前面已經賦值了
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:360:					--續場沒報數枱面數要計算輸贏數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:379:		--如果本局沒加彩，並且沒離場的話， 即是 剛開場，需要找到最開始的本金來跟出碼本金判斷
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:387:		----------------------------------------------------Begin 取出各公司佔成，參考sp:[spq].[GetSMSOperateShareTelLst]------------------------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:400:			--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTableHisSMS.sql:436:		----------------------------------------------------End 取出各公司佔成，參考sp:[spq].[GetSMSOperateShareTelLst]------------------------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:158:	--	WHERE wType <> 'WINLOSS' --算加彩后的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:164:	--2017-07-15改为显示来货人本金(不算上下數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:172:				--2017-4-13 OP#8261 凡開左YTA單的營運數, 除左已結算同已取消的,都要在未結算報表出現
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:180:			         --2017-4-13 OP#8261 凡開左YTA單的營運數, 除左已結算同已取消的,都要在未結算報表出現
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:263:						--' (場次: ' + (Select top 1 convert(nvarchar(15), wMainDailySeqNoMax) from cteOperateTran) + N'場), ' +
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:270:				--(Select '是日取消單數: ' + convert(nvarchar(15), count(*)) from eOperateTranDtl Where isnull(wMainDailySeqNo,0) != 0 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:271:				--		And (wStatusOperate In (1,9) or (wStatusOperate=2 and wStatusPlace=1)) and wDate = @pTDate) + N'單, ' +
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:112:		--返回NULL
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:129:  --  StatusOperate Logic跟 [spq].[GetOperateTranDtl_PLACE]的一樣, 直接從db上取, 不拿Client傳的, 因爲DB的才準確  2019-09-09 14:48:25
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:141:	--轉碼數和上下數不可修改 2017-03-09
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:150:	--要求加彩並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:162:					 --wRemark=(CASE WHEN LEN(wRemark) > 0 THEN ISNULL(wRemark + CHAR(13), '') ELSE '' end) + N'加彩' + CAST(dbo.FormatNumber(wCapitalTemp / 10000, 2, 2) AS NVARCHAR(30)) + N'萬, ' --已經不需要自動生成的系統備註 2017-04-05
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:165:		--加彩同時加CREDIT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:176:		--eOperateTranDtlCapital 加彩確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:191:		-- 營運管理暫時不需要處理 eOperateCompCredit ---------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:192:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:228:		----接收[SetOperateCompCredit]返回的RowID，避免外面出現Error
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:239:	--要求離場並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:246:	-- 營運管理暫時不需要處理 eOperateCompCredit ---------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:247:	--要求取消並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:249:	--eOperateCompCredit已經暫時不需要處理了
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:261:	--	--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:297:	--END --end 要求取消並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:307:	--轉碼數和上下數不可修改 2017-03-09
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:325:    --轉碼數和上下數不可修改 2017-03-09
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:365:	--修改佔成後的確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:453:	--2019-04-17 OP#27076,營運確認及SMS
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:454:	-- 2019-09-09 14:48:25 StatusOperate Logic跟 [spq].[GetOperateTranDtl_PLACE]的一樣, 直接從db上取, 不拿Client傳的, 因爲DB的才準確 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval.sql:472:	--2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetDocumentByRowID.sql:25:	--    要通過WebApi從RollsMary取出 wCName LEFT JOIN mUsr s ON doc.wUpdBy = s.RowID
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_CheckBindingOperateRefNo.sql:68:		-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_CheckBindingOperateRefNo.sql:72:		      --(ot.wRefNo LIKE @pOperateRefNo + '%' AND LEN(ot.wRefNo) = ISNULL(LEN(@pOperateRefNo),0) + 1 AND UPPER(SUBSTRING(ot.wRefNo,LEN(ot.wRefNo),1))>='A' AND UPPER(SUBSTRING(ot.wRefNo,LEN(ot.wRefNo),1))<='Z') --2017-07-11 營運貸款管理的營運單編號可以不填最後一個字母   --2017-07-24 因為會計要求拎走根據結算貨幣加在單號後面的R/P,所以不需要了
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ProcessTranLog.sql:104:			--這裡應該是刪除的情況，如果是沒有RowId的Table,這裡先不用處理
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl.sql:177:	-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerRID.sql:117:	-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteApiLog.sql:48:	-- Add this at 2015/02/18 Marco, this API call from CRM, 1個月 2百幾萬次call, 所以唔 keep log
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerList.sql:20:	--@pCustomerRID	  AS BIGINT,--要改為@pXML，接收多個參數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:162:	--;WITH cteMaxStep AS( --2017-04-13改为显示来货人本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:165:	--	WHERE wType <> 'WINLOSS' --算加彩后的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:172:	  --2017-07-15改为显示来货人本金(不算上下數)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:180:				--2017-4-13 OP#8261 凡開左YTA單的營運數, 除左已結算同已取消的,都要在未結算報表出現
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:190:					    --2017-4-13 OP#8261 凡開左YTA單的營運數, 除左已結算同已取消的,都要在未結算報表出現
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:237:	--,cteOperateList AS (   --2017-07-24 去掉cteOperateList 的原因：fixed 已結算的時候需要看到未結算的單數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:269:	--- **** the 累積未結單數 not correct if some record cancelled but have not update header, header status still 4 ****
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:273:				--'來貨: ' + (CASE WHEN m.wAgentCodeIn is null THEN '其他' ELSE m.wAgentCode + ' ('+m.wCName +')' END) + ', '+
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:278:				--'總交易單數: ' + convert(nvarchar(15), pc.wTotPlayCount) + N'單, ' +
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:414:		--公司的金額要顯示小數點后兩位
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ReadyTo_OpsTotalWinLossRollingByDateSMS.sql:82:			--需要更新時間，不然的話下次get不到
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_PLACE.sql:30:		-- wGameStatus 是Extent取得: Rollex->WcfExtent.shared.cs
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_PLACE.sql:31:		 --wCapital=wCapitalAmt? 舊版沒有找到wCapitalAmt，只看到wCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_PLACE.sql:46:		--2017-4-12 場面 當修改佔成時...,所顯示的其實係以股東的角度來看的,所以需要SHOW 返 本局本金, 轉碼, 輸贏, 以及下局開場本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_PLACE.sql:63:										     ----要求離場不用確認, 因為改成場面離場, 自動營運離場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_PLACE.sql:64:													  --2017-1-8 增加wStatusOperate=7，要求修改佔成
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:34:		--2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:176:			--戶口信息、來貨人、成數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:206:			--本金、轉碼數、上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:216:			--上下數 + 佣金 (eOperateTranSettle在計算的過程中已經有乘拖數了)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateCustWinDoubleSMS.sql:223:			--上下數 + 佣金 > 本金的2倍才發送
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.UpdateQueProcs.sql:7:  -- 當ExecuteQueProcs出現Error, e.g. Timeout時，會產生Record沒有更新的情況，而下次也漏掉這條Record,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.UpdateQueProcs.sql:8:  -- 這個sp是為了Fix這個Bug.(因為之前異常更新會寫到ExecuteQueProcs裏面)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:184:			---刪除海外部的結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:213:		--- Get DEFAULT Company commission Rate (if Rolling < 10萬, Then Comp Commission is zero)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:215:		--- Get Customer Commission Rate, Capital CurrCode, Cust CurrCode AND FxRate (IF Rolling < 10萬, THEN Cust Commission is zero)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:226:		--因為不同場有不同局了,所以拖數用回eOperateTranSettleDtl
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:232:		--改為  OP#4531 每場有可以轉變佔成比例 UPDATE ON 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:297:					-- 即出, 2.4佣金, AND customer loss, THEN 扣1% profit for suncity
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:319:					-- 即出, 2.4佣金, AND customer loss, THEN 扣1% profit for suncity
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:348:		--參考舊版，做相應的改變
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:370:		--END 改為  OP#4531 每場有可以轉變佔成比例 UPDATE ON 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:464:        --插入eOperateTranSettle表的wCommRate(佣金率) 和 wRatio（佔成），因為每場的佔成和佣金率可以不同，所以這個佣金率和佔成其實是沒有意義的現在		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:474:			--合并不同局的wRatio
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:494:		--2017-03-13 加上用于報表的各種差額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:575:			--- 營運單 [use credit & 現金〕
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:576:			--- 營運單暫存 [負數, if customer need return but not know which 單,need to add 暫存 AND account will settle at morning〕
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTempSettleProcess.sql:577:			--- 凍結單 [hold 存卡]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranTripLst.sql:88:		--在場 或  已離場/已結算的YTA單不超過5天才能關聯(同一個貨幣)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranTripLst.sql:100:			--已有關聯
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranTripLst.sql:109:		   --新關聯
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:12:	--2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:149:					    --OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOpsTotalWinLossRollingPeriodCodeInByDate.sql:67:	--包含月日期,則取月的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaff.sql:16:			-- 因為分DB,  wFollowByCName要從RollsMary取得，即SELECT wCName FROM RollsMary.dbo.mUsr WHERE RowID = wFollowBy
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByShiftSMS.sql:31:		--OP#20440 等Check到Details完成后, 再改wProcsType為 'OPSTOTALWINLOSSROLLINGBYDATESMS'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:14:		--2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:241:	--來貨人
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:264:	--管理層/股東
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:294:	--結算SMS需要顯示總局數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:298:	--返回
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:312:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:450:			--wCapital本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:454:		   --wRolling轉碼
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:464:          --WinLoss上下數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:507:			--OP#2323 營運跟單員工改為可以同時多人跟單
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:524:		   -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:525:		   --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:526:		   --R#32100 轉mCustomer table到RollsMary_Operate @2017-5-24
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:548:	-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:637:	--因為修改佔成的時候發的SMS,離場是上一局的,加彩、修成、續場都是新局，所以如果是上一局，需要注意wRolling和wLastSectionRolling和wLastRoling之間的關係,還有wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:667:	--@pOperateStatus 1 已確認, 5 已離場計數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:737:		   -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:738:		   --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateCustStatus.sql:749:	-- #26556 移到Mary 的db
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:426:    --- ** Remark: 食貨剎數只計負數，不用包括正數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:493:            --SELECT (case WHEN wSort=1 THEN '股東' ELSE '' END), w.wIntroducerCode, w.wIntroducerCode_Old,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:89:	--營運管理在開單 / 結算時不用 新增/更新 "eOperateCompCredit" update on 2016-10-27
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:156:	--為了不影響dbml的返回
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:177:	--	set @pErrMessage = N'有營運單未離場.'		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:235:		--營運管理在開單 / 結算時不用 新增/更新 "eOperateCompCredit" update on 2016-10-27
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:245:		--				  THEN isnull((op.wCapitalHKD * oc.wCreditHoldMultiple * (opc.wRatio/100)),0) ELSE 0 END) as wTranCreditUse,  -- 三倍封頂
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:261:					--營運管理在開單 / 結算時不用 新增/更新 "eOperateCompCredit" update on 2016-10-27
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:268:					------spaGetRowID 改成 GetRowID 后 需要循環來插入數據
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:281:					--		wNewCredit as wCreditHKD, wNewCreditBal as wCreditBalHKD, @sUpdBy, @sCurrentDt, N'單號:'+ @sOpearateRefNo + N'- 刪除結算'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:293:					--- 刪除海外部的結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:313:				--這裡只是為了dbml可以Get到
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:318:				--刪除結算之後，需要重新變回臨時結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:334:			--- Get Default Company commission Rate (if Rolling < 10萬, then Comp Commission is zero)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:336:			--- Get Customer Commission Rate, Capital CurrCode, Cust CurrCode and FxRate (if Rolling < 10萬, then Cust Commission is zero)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:347:			--因為不同場有不同局了,所以拖數用回eOperateTranSettleDtl
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:371:			--未改前的 Start
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:428:					   -- 即出, 2.4佣金, And customer loss, then 扣1% profit for suncity
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:450:					   -- 即出, 2.4佣金, And customer loss, then 扣1% profit for suncity
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:485:			--End 未改前的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:488:			--改為  OP#4531 每場有可以轉變佔成比例 Update on 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:553:						-- 即出, 2.4佣金, AND customer loss, THEN 扣1% profit for suncity
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:575:						-- 即出, 2.4佣金, AND customer loss, THEN 扣1% profit for suncity
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:604:			--參考舊版，做相應的改變
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:625:			--End 改為  OP#4531 每場有可以轉變佔成比例 Update on 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:719:            --插入eOperateTranSettle表的wCommRate(佣金率) 和 wRatio（佔成），因為每場的佔成和佣金率可以不同，所以這個佣金率和佔成其實是沒有意義的現在		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:729:				--合并不同局的wRatio
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:749:			--2017-03-13 加上用于報表的各種差額
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:778:				--營運管理在開單 / 結算時不用 新增/更新 "eOperateCompCredit" update on 2016-10-27
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:787:		        ----改成 spaGetRowID 改成 GetRowID之後需要循環來插入數據
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:800:				--			N'單號:'+ @sOpearateRefNo +'- '+ 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:801:				--				(CASE WHEN (Select count(*) From eOperateTranSettle Where wOperateTranRID = @pOperateRID) >0 THEN N'重新結算' ELSE N'結算' END),
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:840:				--- 刪除海外部的結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:858:				--把執行的結果放到臨時表是為了不影響dbml的返回
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:881:				--- 營運單 [use credit & 現金〕
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:882:				--- 營運單暫存 [負數, if customer need return but not know which 單,need to add 暫存 and account will settle at morning〕
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:883:				--- 凍結單 [hold 存卡]
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:891:                --R#32670  選擇其他時(mLookup天期=0), 可手入天期和佣金率 ,SO 天期直接從eOperateTranDtl 讀取 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:901:				--- Update 營運單
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:918:				--				  N'[系統修改, ' + CONVERT(VARCHAR(50), GETDATE(), 21) + N' 結算金額:' + 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:919:				--				  (CASE WHEN @sCustRealWinLossHKD <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(NUMERIC(18,4),@sCustRealWinLossHKD/10000)) AS VARCHAR(50)) + N'萬]',
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:932:				--- 凍結存單
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:951:				--	--,'[系統修改, ' + CONVERT(VARCHAR(50), GETDATE(), 21) + ' 結算金額:' + 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:952:				--	--			  (CASE WHEN @sCustRealWinLossHKD <0 THEN '客下' ELSE '客上' END) + ' ' + CAST(abs(CONVERT(NUMERIC(18,4),@sCustRealWinLossHKD/10000)) AS VARCHAR(50)) + '萬]' as wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:969:				--				  N'[系統修改, ' + CONVERT(VARCHAR(50), GETDATE(), 21) + N' 結算金額:' + 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateSettleProcess.sql:970:				--				  (CASE WHEN @sCustRealWinLossHKD <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(NUMERIC(18,4),@sCustRealWinLossHKD/10000)) AS VARCHAR(50)) + N'萬]',
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranCompLst.sql:41:			--eOperateCompCredit occ ON otc.wOperateCompRID = occ.wOperateCompRID AND occ.wStatus = 'O'  --保證金移除eOperateCompCredit相關的Table不用
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:19:		--2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改		
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:136:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:196:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:203:		--R#25037 去掉佔成的營運公司
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:267:	--SMS中的備註不用自動生成的系統備註 2017-04-05
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:270:	--	SELECT  c.wOperateCompRID,c.wOperateTranDtlRID--,wRemark= N'加彩'+[dbo].[FormatNumber] ( cap.wOpAmount /10000,4,0)+N'萬,' 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:288:	--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:297:	-- select * from OperateCompIncluded (公司, 股東)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:369:	--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:398:	--- Add 戶口 Record -----------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:399:	-- 戶口
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:416:	--用於判斷營運公司是否要為新加入
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:417:	--R#41059,OP#11281營運新食貨公司獨立處理場次, 從修改佔成開始算場次 2017-12-28
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:418:	--如果食貨公司第一場佔成，第二場沒有，第三場係不會比佢食，意思是唔比佢玩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:217:	-- select * from OperateCompIncluded (公司, 股東)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:302:	--- Add 戶口 Record -----------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.TempGetSMSOperateShareTelLst.sql:303:	-- 戶口
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:170:			     --已有GroupNo
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:175:			     --沒有GroupNo，新加一個
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateTranTrip.sql:192:			--已有關係刪除
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:229:		-- 檢查Status是否可以改
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:364:		--mLookUp(2017.2.7用回RollsMary的mLookUp)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:375:		--IF (@sOperateCompCommRate = 0) BEGIN	--- Cancel this, if Rolling less than 10 萬, will set comprate to zero
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:389:		--為了判斷是否有新場
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:393:		--判斷是否修改的是已經結束的局
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:414:				-- 已結算就唔轉PlaceStatus
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:425:			-- NOT suncity cage 外場 OR 沒有太股佔成 ------------------------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:450:				--,wRemark = CASE WHEN (wStatusOperate = '5' AND ISNULL(wCapitalTemp,0) > 0 ) THEN (CASE WHEN LEN(wRemark) > 0 THEN ISNULL(wRemark + CHAR(13), '') ELSE '' end) + N'加彩' + CAST(dbo.FormatNumber(wCapitalTemp / 10000, 2, 2) AS NVARCHAR(30)) + N'萬, ' ELSE wRemark END  -- + wCapitalTempRemark本金備註不加到備註裡面 2017-03-09 --已經去掉自動生成的系統備註 2017-04-05
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:458:			-- 加完彩清番個數佢
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:465:			--如果狀態不是要求加彩的話，需要清空wCapitalTemp
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:473:		-- END NOT suncity cage 外場 OR 沒有太股佔成 ------------------------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:501:		--2017.02.07 mLookUp 要用回RollsMary的，RollsMary_Operate的mLookUp要刪掉的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:522:	 --           VALUES ('OPERATESITE', @sGameSiteCode, @sGameSiteSeqNo, @sOperateSite, N'營運地點', 'Y', 0, @sCurrentDateTime, @pUserLineGrp)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:562:  --          VALUES ('OPERATESITETAX', @sGameSiteCode, ISNULL(@sGameSiteSeqNo, 1), @sOperateSiteTax, N'營運地點稅率', 'Y', 0, @sCurrentDateTime, @pUserLineGrp)
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:571:          --2017.02.07 mLookUp 要用回RollsMary的，RollsMary_Operate的mLookUp要刪掉的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:590:			--這裡調用GetAutoGenRefNo，因為現在mSeqNo沒用了
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:619:			-- 會計要求拎走 R / P 2017-07-12
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:674:			--如果是已經有新場不可以修改的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:775:            -- 續場更新 IOU * 拖數 = SIOU Amount --------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:801:            -- END 續場更新 IOU * 拖數 = SIOU Amount ----------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:811:				--如果是已經有新局不可以修改的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:818:				--如果是已經有新場不可以修改的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:855:				--如果是要求開場的修改,eOperateTranDtlCapital要判斷是否修改了本金，所以需要保留原來的本金值
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:889:					-- 如果由設定中去要求取消, 就直接轉做取消, 唔洗確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:901:				   -- wRolling = tmp.wRolling, 某場局數SUM，所以不能再改
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1015:		--2020-06-18 OP#38809, 保存關聯單號
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1074:			-- 直接用最後狀態
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1086:									--WHEN '6' THEN '10'		-- 外場, 離場 => 已離場		--Task #36154  check admin模式問題 & 修改 20170807 	
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1101:																																																																																										----營運管理在開單 / 結算時不用 新增/更新 "eOperateCompCredit" update on 2016-10-27
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1102:		-- 取消 eOperateCompCredit ---------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1124:		--	--這裡有點特殊,直接改成GetRowID
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1133:		--	--WHILE (@sCurCount <= @sRecCount) 這裡把等於號去掉，因為 @sCurCount是從0開始的，並且判斷ID = @sCurCount + 1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1146:		--		--每次都要獲取一個Id再插入
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1182:		--			,'單號:' + wRefNo + '- 刪除單' AS wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1194:		-- eOperateTranComp, Rollex System AND (Admin Mode OR 首場) -------------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1197:		--  OP#4531 每場有可以轉變佔成比例 remove @sOperateTranDtlSeqNo <= 1 AND  Update on 2016-10-21  
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1225:			--改為wOperateTranDtlRID, WHERE wOperateTranRID = @sOperateTranRID
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1254:				--以下Only For print
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1291:			--營運管理在開單 / 結算時不用 新增/更新 "eOperateCompCredit" update on 2016-10-27
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1347:			----WHILE (@sCurCount <= @sRecCount) 這裡把等於號去掉，因為 @sCurCount是從0開始的，並且判斷ID = @sCurCount + 1
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1396:			--		CASE WHEN wRowStatus = 'INSERT' THEN N'單號:' + @sOperateTranRefNo + N'- 新增' WHEN wRowStatus = 'MODIFYR' THEN N'單號:' + wRefNo + N'- 修改' WHEN wRowStatus = 'DELETE' THEN N'單號:' + wRefNo + N'- 刪除' ELSE N'單號:' + wRefNo + N'- 修改' END AS wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1438:			--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21 ，加上每局可以佔成比例不一樣
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1457:					-- 最後一場的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1461:					-- 第一場的來貨人
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1528:					--這裡缺少
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1542:			-- When ot.wStatus updated to 1 CALL SP TO REMOVE SIOU & 凍結存款 -------------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1543:			-- END When ot.wStatus updated to 1 CALL SP TO REMOVE SIOU & 凍結存款 ---------------------------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1607:			---跟單員工 OperateTran Follow Staff begin
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1636:			--續場時,跟單員工自動更新至下一局
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1639:				--選取上一局自動結束的跟單員工
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1674:			--離場或結算後,跟單員工自動更新狀態
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1676:				--OP#2323 自動結束的狀態為F
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1719:			--要求開場就插入數據到eOperateTranDtlCapital,不需要確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1758:					--如果有修改本金才插數據到eOperateTranDtlCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1791:				--2020-1-7 R#61966,OP#27923 營運新增及修改問題，續場的時候修改了佔成需要Reset wCompCapital
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1831:			--不需要確認場地的加彩
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1856:			--如果是要求離場的話，需要臨時結算
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1859:			   --刪除舊的記錄
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1871:				--有改输赢数的时候
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1941:			  --新增記錄到 eOperateTranSettleDtl， 以記錄當前的Rolling, WinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1964:				--更新eOperateTranDtl  wRolling,  wWinLoss
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1979:				--更新eOperateTran wRollingHKD,  wWinLossHKD
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:1993:						-- 最後一場的本金
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2019:			--update eOperateTranDtlCapital 和 eOperateTranSettleDtl中的wRemark
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2032:			--2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2047:			-- 已經結束的局可以修改的地方
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2048:			-- 外線戶口,枱號,投注特徵,開場金額備註,本場出碼本金,本局出碼本金,來貨人備註,備註,
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql:2049:			-- 可以最近5場記錄 --前面已經處理
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateDailySMS.sql:223:		--Set @sTemplate_Hdr = '<wOperateCompName><txtOperateDateTime>報表:'
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:21:	 --2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:72:	 -- This Day全日
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:83:	-- This Month全月
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:157:				--全日
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:161:			--全月
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:165:			---獲取全日的數據
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:174:			--獲取全月的數據
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:183:			   --  N'上下數：',CONCAT(IIF(@sWinLoss > 0,N'客上 ',N'客下 '), [dbo].[FormatNumber] (ABS(@sWinLoss)/10000,4,0)),'\n',
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:184:			   --  N'轉碼：',[dbo].[FormatNumber] (@sRolling/10000,4,0),'\n',
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:193:						--拼全月的字符串
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:226:			---全日的
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:230:			---獲取全日的數據
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOpsTotalWinLossRollingByDateSMS.sql:238:			---拼全日的字符串
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:84:		--返回NULL
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:107:	--轉碼數和上下數不可修改 2017-03-09
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:116:	--要求加彩並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:130:		--加彩同時加CREDIT
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:141:		--eOperateTranDtlCapital 加彩確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:156:		-- 營運管理暫時不需要處理 eOperateCompCredit ---------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:157:		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21 
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:193:		----接收[SetOperateCompCredit]返回的RowID，避免外面出現Error
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:204:	--要求離場並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:211:	--修改佔成後的確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:260:	-- 營運管理暫時不需要處理 eOperateCompCredit ---------------------
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:261:	--要求取消並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:263:	--eOperateCompCredit已經暫時不需要處理了
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:275:	--	--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:311:	--END --end 要求取消並得到確認
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:321:	--轉碼數和上下數不可修改 2017-03-09
+/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperatingApproval_test.sql:337:    --轉碼數和上下數不可修改 2017-03-09

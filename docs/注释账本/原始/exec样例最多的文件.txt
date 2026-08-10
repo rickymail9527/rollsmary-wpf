@@ -1,0 +1,100 @@
+    203 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettleInstantInfo_Old.sql
+    110 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcs.sql
+     96 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleInstant.sql
+     94 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetSettleInstant.sql
+     94 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetSettleInstant.sql
+     90 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstant.sql
+     87 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetSettleInstant_Lego.sql
+     87 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetSettleInstant_Lego_20160721.sql
+     87 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstant_Lego.sql
+     79 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetSettleInstant_Old.sql
+     77 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettleInstantInfo_Test.sql
+     77 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettleInstantInfo.sql
+     77 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetSettleInstantInfo.sql
+     77 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetSettleInstantInfo.sql
+     77 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetSettleInstantInfo_old.sql
+     75 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleInstantV2.sql
+     71 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetSettleInstantV2.sql
+     71 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstantV2.sql
+     71 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstantV2_Marco.sql
+     67 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetSettleInstantInfo.sql
+     64 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantInfo.sql
+     63 /root/rollsmary-wpf/RollsMary/Rollex.Db/spq/Stored Procedures/GetSettleInstantInfo.sql
+     53 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetMthEndInfo.sql
+     51 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo.sql
+     49 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo.sql
+     47 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_Nick.sql
+     47 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_Mark.sql
+     47 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_Marco.sql
+     47 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_LMF.sql
+     47 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_LMF2.sql
+     46 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Mark.sql
+     46 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo.sql
+     46 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Jay.sql
+     46 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMthEndInfo.sql
+     45 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/spqGetMthEndInfo_Mark.sql
+     45 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo_Thomas.sql
+     45 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo_OrgVer.sql
+     45 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco_OrgVer.sql
+     45 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_Thomas.sql
+     45 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_OrgVer.sql
+     44 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Marco_bak.sql
+     43 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Marco.sql
+     41 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/spqGetMthEndInfo_Marco.sql
+     41 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo.sql
+     41 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo_Marco.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Thomas.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco2.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleInstantV3.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_test.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_Marco.sql
+     41 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_201509Ver.sql
+     38 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql
+     36 /root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetTran.sql
+     36 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.mAgentInsert.sql
+     35 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMthEndInfo.sql
+     34 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetTransferCentre.sql
+     33 /root/rollsmary-wpf/RollsMary/Rollex.Db/spq/Stored Procedures/GetMthEndInfo.sql
+     33 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo_New2.sql
+     33 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_New2.sql
+     32 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo_New.sql
+     32 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSCMv3_BPlayExchange.sql
+     32 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP.sql
+     32 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_New.sql
+     31 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spqGetMthEndInfo_Old.sql
+     31 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP_Offline.sql
+     31 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_Old.sql
+     30 /root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetPit.sql
+     29 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetProcessRollingAgentForMonthlyAdjust.sql
+     29 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetAgentInsert.sql
+     29 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetTransferCentre.sql
+     29 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessRollingAgentForMonthlyAdjust.sql
+     27 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetTransferCentre.sql
+     27 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetTransferCentre.sql
+     27 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/mAgentInsert.sql
+     27 /root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.eOperateTranInsertUpdate.sql
+     27 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreExchangeV2.sql
+     26 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetBPlayExchange.sql
+     26 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetBPlayExchange.sql
+     25 /root/rollsmary-wpf/RollsMary/Rollex.Db/util/Stored Procedures/spzOperateMove.sql
+     25 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetPenaltyCentre.sql
+     25 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.spzOperateMove.sql
+     24 /root/rollsmary-wpf/RollsMary/Rollex.Db/util/Stored Procedures/spzCreateCompany.sql
+     24 /root/rollsmary-wpf/RollsMary/Rollex.Db/test/Stored Procedures/SetPenaltyCentre.sql
+     24 /root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTran_Offline.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.spzCreateCompany.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.eRollTranRecordInsertXML_OP.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetPenaltyCentre.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetForeignV2.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetForeign.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.DailyAgentAccountTypeUpDownV2.sql
+     24 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.DailyAgentAccountTypeUpDown.sql
+     23 /root/rollsmary-wpf/RollsMary/RollsMary_Operate.Db/spa/Stored Procedures/eOperateTranInsertUpdate.sql
+     23 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetForeignV2.sql
+     23 /root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionTelebetExit.sql
+     23 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingV2.sql
+     22 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetQueProcs.sql
+     22 /root/rollsmary-wpf/RollsMary/Rollex.Db/spa/Stored Procedures/SetForeign.sql
+     22 /root/rollsmary-wpf/RollsMary/Rollex.Db/dbo/Stored Procedures/spaChipMovementCentre.sql

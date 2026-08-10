@@ -1,0 +1,17 @@
+OP#16290 
+[UO API] 
+貴賓廳返回地區
+  
+Result
+2018-02-07 16:24:06
+修改
+API
+后的運行結果
+.
+Data
+都加了
+City
+CageVIPRoom
+http://localhost/RollsMary.WebAPI/Api_For_UO/AgentInfo/AgentSummary.aspx?system_id=ACSUORollEx&license_key=slkdfh-dkas-1892363-ksajhdads-d8hdgfk&apiName=CageVIPRoom
+CageVIPRoomDtl
+http://localhost/RollsMary.WebAPI/Api_For_UO/AgentInfo/AgentSummary.aspx?system_id=ACSUORollEx&license_key=slkdfh-dkas-1892363-ksajhdads-d8hdgfk&apiName=CageVIPRoomDtl&compNo=10

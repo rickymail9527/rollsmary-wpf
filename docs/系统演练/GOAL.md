@@ -1,5 +1,9 @@
 # GOAL：在不动原始目录的前提下，把 RollsMary「跑通、跑明白」
 
+> **续目标（全功能页自动化）**：见 **`GOAL-全功能页面自动化测试.md`**  
+> 菜单清单：**`清单/全菜单页-FunctionCd清单.md`**（101 MENU）  
+> 基线：Drill CLI + 客户端 `DrillAutoLogin`（`VERIFY-Drill-CLI-AutoLogin.md`）
+
 ## 硬约束
 
 | 允许 | 禁止 |

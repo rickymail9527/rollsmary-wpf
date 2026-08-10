@@ -1,0 +1,63 @@
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:69:    EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pVou
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:70:	EXEC sp_xml_preparedocument @vDocHandle2 OUTPUT, @pVouDtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:127:		exec spa.GetSeqNo @vVouItem, 1, @wVouNo output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:128:		exec spa.GetSeqNo 'VouId', 1, @wVouIdHdr output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:172:			exec spa.BalUpdate 'add', @wVouYearMth, @wCompNo, @wDeptCode, @wAcctCode, @wVouIdHdr,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:189:			exec spa.BalUpdate 'delete', @wOldVouYearMth, @wOldCompNo, @wOldDeptCode, @wOldAcctCode, @wVouIdHdr,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:194:			exec spa.BalUpdate 'add', @wVouYearMth, @wCompNo, @wDeptCode, @wAcctCode, @wVouIdHdr,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:218:			exec spa.BalUpdate 'delete', @wVouYearMth, @wOldCompNo, @wOldDeptCode, @wOldAcctCode, @wVouIdHdr,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:241:    EXEC sp_xml_removedocument @vDocHandle
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GetProfitAndLossReport.sql:4:	exec spq.GetProfitAndLossReport 0, '', '2015-01-01', '2015-01-31', '', 'MAIN', 'mac01'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GetProfitAndLossReport.sql:5:	exec spq.GetProfitAndLossReport 10, '', '2015-01-01', '2015-01-31', '', 'MAIN', 'mac01'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp1.sql:16:			EXEC dbo.sp2 @trip = @trip;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouList.sql:6:	exec spq.GetRptVouList -1, '201501', '', 'mac01'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptLatestCurrent.sql:6:	exec spq.GetLatestCurrent '201501'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetVoucherReviewStatus.sql:49:	  	EXEC spa.WriteErrorLog 0, 0, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:29:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:137:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:140:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlVouDtl_ByVouID.sql:3:	  exec [spq].[GetGlVouDtl_ByVouID] 101
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetBalanceSheetReport.sql:6:   EXEC [spq].[GetBalanceSheetReport] 0, '', null, null, ''
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetProfitAndLossReport.sql:4:	exec spq.GetProfitAndLossReport 0, '', '2015-01-01', '2015-01-31', '', 'MAIN', 'mac01', ''
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetProfitAndLossReport.sql:5:	exec spq.GetProfitAndLossReport 10, '', '2015-01-01', '2015-01-31', '', 'MAIN', 'mac01'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:6:	exec spq.GetVouList -1, '201501', '', 'mac01'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:32:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:194:	  	EXEC spa.WriteErrorLog  @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:197:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:29:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:128:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:131:	EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:52:    EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pGlCoa
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:110:    EXEC sp_xml_removedocument @vDocHandle
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:145:    exec spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetLatestCurrent.sql:6:	exec spq.GetLatestCurrent '201501'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlVou_ByRowID.sql:3:	  exec [spq].[GetGlVou_ByVouID] 30
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:102:        EXEC sp_xml_preparedocument @vDocHandleVou OUTPUT, @pVou
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:103:        EXEC sp_xml_preparedocument @vDocHandleVouDtl OUTPUT, @pVouDtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:104:        EXEC sp_xml_preparedocument @vDocHandleVouImage OUTPUT, @pVouImage
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:235:                EXEC spa.GetSeqNo @vVouItem, 1, @wVouNo OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:236:                EXEC spa.GetSeqNo 'VouId', 1, @wVouIdHdr OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:270:					EXEC spa.GetSeqNo @vVouItem, 1, @wVouNo OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:346:                        EXEC spa.BalUpdate 'add', @wVouYearMth, @wCompNo,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:379:                        EXEC spa.BalUpdate 'delete', @wOldVouYearMth,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:387:                        EXEC spa.BalUpdate 'add', @wVouYearMth, @wCompNo,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:444:                        EXEC spa.BalUpdate 'delete', @wVouYearMth, @wOldCompNo,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:543:        EXEC sp_xml_removedocument @vDocHandleVou
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:544:        EXEC sp_xml_removedocument @vDocHandleVouDtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:545:        EXEC sp_xml_removedocument @vDocHandleVouImage
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:570:        EXEC spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode OUTPUT,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalCreateProcess.sql:76:    exec spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:31:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:135:	  		EXEC spa.WriteErrorLog  @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:138:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:101:    exec spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/ReCalCoa.sql:71:			EXEC spa.BalUpdate 'add', @wVouYearMth, @wCompNo, @wDeptCode, @wAcctCode, @wVouIdHdr, @wBalType,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/ReCalCoa.sql:103:        EXEC spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode OUTPUT,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:58:		exec spa.BalCreateProcess @vVouYearNum, @pCompNo, @pDeptCode, @pAcctCode, @pCurrCode, @pUpdBy, @pLocationGrp, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:64:		exec spa.BalUpdateProcess 1, @pVouYearMth, @vCurYearMth, @pCompNo, @pDeptCode, @pAcctCode, @pVouAmt, @pCurrCode, 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:72:		exec spa.BalCreateProcess @vVouYearNum, @pCompNo, @vCompDept, @vCurYrProAcct, @pCurrCode, @pUpdBy, @pLocationGrp, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:76:		exec spa.BalCreateProcess @vVouYearNum, @pCompNo, @vCompDept, @vRetProAcct , @pCurrCode, @pUpdBy, @pLocationGrp, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:85:		exec spa.BalUpdateProcess 1, @pVouYearMth, @vUpdateYearMthEnd, @pCompNo, @pDeptCode, @pAcctCode, @pVouAmt, @pCurrCode, 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:96:		exec spa.BalUpdateProcess 1, @pVouYearMth, @vUpdateYearMthEnd, @pCompNo, @vCompDept, @vCurYrProAcct, @pVouAmt, @pCurrCode, 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:102:			exec spa.BalUpdateProcess 0, @vUpdateYearMthStart, @vCurYearMth, @pCompNo, @vCompDept, @vRetProAcct, @pVouAmt, @pCurrCode, 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:133:    exec spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output

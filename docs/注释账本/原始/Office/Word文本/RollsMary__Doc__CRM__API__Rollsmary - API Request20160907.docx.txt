@@ -1,0 +1,841 @@
+SyncExpense2015
+Method
+P
+ost
+Parameter/return format
+json
+Request URL (http/https)
+http://
+{api_domain}/apiCRM
+/
+{version_id}
+/
+SyncExpense2015
+Parameter
+version_id
+: 
+V
+1
+Parameter(Request Body)
+{
+ 
+ 
+ "AcsId":0,
+    "RefSysId":"32134221",
+    "CompNo":10,
+    "AgentId":"1000010180",
+    "
+CustName
+":"TESTER",
+    "ExpDatetime":"2015-10-01",
+    "InvoiceDatetime":"2015-10-01",
+    "Type":"9",
+    "
+RoomNo
+":"",
+    "Unit":1,
+    "UnitPrice":1,
+    "
+ExpDesc
+":"Test",
+    "RefAmount":10,
+    "ExpAmount":10,
+    "ReferecneNo":"TT022",
+    "CardNo":"MBNO12321",
+    "ExtUpdBy":"12345678",
+    "
+Remark":"testing
+ remark"
+,
+"
+AuthorizerName
+":"
+Authorizer 
+Test"
+}
+Parameters
+Name
+Value
+Description
+A
+c
+sId
+BIGINT
+ACS
+ record Id, if
+ 
+valid
+ 
+AcsId
+ is provided, update will be performed.
+RefSys
+Id
+GUID
+ (not allow null)
+O
+ther 
+external system id.
+ (CRM
+ 
+record Id)
+CompNo
+10, 20
+…
+Rollsmary
+ 
+CompNo
+.
+AgentId
+100000001
+Rollsmary
+ Agent Id
+.
+CustName
+Text(20
+0)
+Customer Name.
+ExpDatetime
+y
+yyy
+-
+mm-
+dd
+ 
+hh:mm:ss
+Expense Date Time
+.
+ 
+Invoice
+Datetime
+y
+yyy
+-
+mm-
+dd
+ 
+hh:mm:ss
+Invoice 
+Date Time.
+Type
+1,
+ 
+2,
+ 
+3,
+ 
+4,
+ 
+5
+…
+Expense Type
+.
+RoomNo
+Text
+(200)
+Hotel Room No
+.
+Unit
+I
+nt
+Expense Unit.
+UnitPrice
+N
+umeric(
+20,2)
+Expense Price.
+ExpDesc
+Text(200)
+戶口扣數
+, 
+扣存卡
+, 
+現金
+, 
+信用卡
+, 
+銀河黑卡
+, BTM
+結帳
+…
+etc
+RefAmount
+N
+umeric(
+20,2)
+Reference expense amount
+.
+ (
+參考消費額
+)
+Exp
+Amount
+N
+umeric(
+20,2)
+Actual e
+xpense amount
+. (
+實際消費額
+)
+ReferecneNo
+Text(200)
+Vouc
+her no.
+CardNo
+Text(100)
+BTM00000001
+…
+ExtUpdBy
+Text(200)
+Record update 
+owner
+ (
+O
+ther 
+external system)
+Remark
+Text(500)
+備註
+AuthorizerName
+Text(200)
+確認戶主
+/
+授權人
+Return
+ Data
+Name
+Value
+Description
+AcsId
+BIGINT
+A
+CS
+ record Id
+. (for update record using)
+w
+Success
+Text(10
+)
+Success
+ = 
+true
+, Fail
+ =
+false
+w
+Msg
+Text(800)
+If Success = 
+true
+, please also 
+provide the error message
+ to external system side.
+wMachineName
+Text(200)
+電腦名稱
+(
+從那部電腦
+Call API)
+Update date
+: 
+2015/
+10/07
+AccountOverview2015
+Method
+P
+ost
+Parameter/return format
+json
+Request URL (http/https)
+http://
+{api_domain}/apiCRM
+/
+{version_id}
+/
+AccountOverview2015
+Parameter
+version_id
+: 
+V
+1
+Parameter(Request Body)
+{
+  
+ "AgentId":"1000010180"
+  
+ }
+Parameters
+Name
+Value
+Description
+AgentId
+100000001
+Rollsmary
+ Agent Id
+.
+Return
+Name
+Value
+Description
+AgentId
+100000001
+Rollsmary
+ Agent Id
+.
+Currency
+HKD, CNY
+…
+Current
+Chip
+TranB
+n
+umeric(
+20,4)
+存卡數
+Current
+F
+reezeCredit
+n
+umeric(
+20,4)
+凍結存卡數
+CurrentChipTran
+I
+n
+umeric(
+20,4)
+存單數
+Current
+Marker
+n
+umeric(
+20,4)
+借貸數
+E
+xpenseThisMonth
+n
+umeric(
+20,4)
+本月消費數
+ExpenseLastMonth
+n
+umeric(
+20,4)
+上月消費數
+ExpensePast2Month
+n
+umeric(
+20,4)
+上兩月消費數
+RollingThisMonth
+n
+umeric(
+20,4)
+本月轉碼數
+RollingLastMonth
+n
+umeric(
+20,4)
+上月轉碼數
+RollingPast2Month
+n
+umeric(
+20,4)
+上兩月消費數
+CRM need below data.
+ (condition is 
+全選
+ +
+集團
+)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+R
+equest 
+date :
+ 
+2015/
+9
+/7
+AccountPointBal2015
+Method
+P
+ost
+Parameter/return format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/apiCRM
+/
+{version_id}
+/
+ AccountPointBal2015
+Parameter
+version_id
+: 
+V
+1
+Parameter(Request Body)
+{ "AgentId":"1000010180" }
+Parameters
+Name
+Value
+Description
+AgentId
+100000001
+Rollsmary
+ Agent Id
+.
+Return
+Name
+Value
+Description
+AgentId
+100000001
+Rollsmary
+ Agent Id
+.
+Currency
+HKD, CNY
+…
+Type
+v
+archar(
+20)
+共用績分
+, 
+不共用績分
+,
+ 
+贈送績分
+…
+etc
+PointBalance
+n
+umeric(
+20,4)
+R
+equest 
+date :
+ 
+2015/9/7
+Account&Contact2015
+Method
+P
+ost
+Parameter/return format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/apiCRM
+/
+{version_id}
+/Account
+Contact2015
+Parameter
+version_id
+: 
+V
+1
+Parameter(Request Body)
+{ "Ag
+entId"
+:
+"
+1000010595
+" }
+{ "Agen
+Code
+":"
+169
+組
+ 9
+" }
+Parameters
+Name
+Value
+Description
+AgentId
+1000010595
+Rollsmary
+ Agent Id
+.
+AgentCode
+169
+組
+ 9
+Rollsmary
+ 
+mAgent.
+wAgentCode
+ 
+*CRM will pass 
+AgentId
+ or 
+AgentCode
+ to 
+Rollsmary
+.
+Return
+Name
+Value
+Description
+AgentId
+1000010595
+Rollsmary
+ Agent Id
+.
+AgentCode
+169
+組
+ 9
+戶口
+號
+A
+gentCodeOld
+ZG9
+舊
+戶口
+號
+ParentAgentId
+1000010160
+上線
+I
+sShareholder
+股東
+ (
+是
+/
+否
+)
+Agent
+Name
+周焯華
+A
+ccountType
+1, 2, 3, 4, 5, 6, 7
+7
+層架構
+A
+gentType
+A
+GENT
+/
+G
+AMBLERS
+L
+evelType
+DEVELOPING
+/
+ROLLING
+/
+COMPOSITEDEV
+Type
+玩
+0%|0%
+代
+freetext
+CreatedOn
+D
+atetime
+LastUpdated
+D
+atetime
+CompanyNo
+10, 20, 30
+…
+etc
+S
+tatus
+A, I
+Nationality
+中國
+國藉
+Province
+浙江省
+省份
+BirthDate
+1967-05-22
+出生日期
+Address
+浙江省東陽市吳寧街道愛國路
+322
+號
+聯絡地址
+Desc
+Id
+901000001
+戶口備註記錄
+Id
+Desc
+Detail
+戶口備註內容
+DescCreate
+d
+On
+Datetime
+戶口備註時間
+DescOwner
+SCCAGE
+戶口備註經手人
+DescStatus
+戶口備註
+的狀況
+ContactId
+100000001
+授權人身份
+I
+d
+AuthIdentity
+OWNER, BOSS
+…
+etc
+只需要的身份
+ (
+戶主
+/
+授權人
+/
+幕後老闆
+/
+伙計
+/
+家人
+/
+拍檔
+/
+借貸擔保人
+/
+客人
+)
+eName
+英文名稱
+cName
+中文名稱
+Nickname
+別名
+Phone
+SMS
+RollingPhone
+IdT
+ype
+證件類型
+IdNo
+證件號碼
+IdExpiryDate
+證件到期日
+Spoken
+Lang
+主語言
+Written
+Lang
+文字訊息
+Sex
+性別
+DateOfBirth
+D
+ate
+出生年月日
+AuComm
+N/Y
+取拥
+AuS
+hopping
+N/Y
+購物
+AuIOU
+N/Y
+簽貸款
+AuRoom
+N/Y
+取房
+AuTicket
+N/Y
+取飛
+AuExp
+N/Y
+簽單
+AuStore
+N/Y
+取存碼
+AuOther
+N/Y
+其他
+AuOtherRemark
+freetext
+Contact
+Status
+A,I
+C
+ontact
+的狀況
+SMSGrp
+SMS_GRP_STORE
+,
+ SMS_GRP_
+COMMISSION
+  
+…
+…
+DialCode
+853,852
+…
+..
+Tel
+62270066
+ 
+…
+..
+AgentLevel
+層數
+ExpenseAutoTransfer
+N/Y
+消費自動轉帳
+ (
+是
+/
+否
+)
+CardType
+卡型
+ 
+Card
+No
+卡號
+   
+1680268800088393
+CardExpiryDate
+Date
+卡
+ 
+有效日期
+*the fields highlight to 
+green 
+or
+ 
+red 
+mean layer 2
+ record (multi records)
+AgentBalRollingMth
+Method
+P
+ost
+Parameter/return format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/apiCRM
+/
+{version_id}
+/
+AgentBalRollingMth
+ 
+Parameter
+version_id
+: 
+V
+1
+Parameter(Request Body)
+{ "
+StartDateTime
+":"
+2015-12-01 00:00:00
+"
+,
+"
+End
+DateTime
+":"
+2015-12-31 23:59:59
+" }
+Parameters
+Name
+Value
+Description
+StartDateTime
+yyyy
+-mm-
+dd
+ 
+hh:mm:ss
+Start Date Time
+ (
+必須輸入
+)
+EndDateTime
+yyyy
+-mm-
+dd
+ 
+hh:mm:ss
+End Date Time
+ 
+(
+必須輸入
+)
+Return
+Name
+Value
+Description
+YearMth
+ 
+AgentCodeIn
+ 
+CompNo
+ 
+CurrCode
+ 
+Rolling 
+RollingHKD
+ 
+RollingKey
+ 
+RollingKeyHKD
+ 
+RollingClosed
+ 
+RollingClosedHKD
+ 
+RollingInstantSettled
+ 
+RollingInstantSettledHKD
+RollingBPlay
+ 
+RollingBPlayHKD
+201512
+1000010180
+10
+HKD
+2320000
+2320000
+Year and Month
+Agent Code In
+Company No.
+Currency Code
+Rolling Amount
+Rolling Amount In HKD
+加彩
+加彩
+HKD
+離場
+Rolling 
+數
+離場
+Rolling 
+數
+(HKD)
+即出
+Rolling 
+數
+即出
+Rolling 
+數
+(HKD)
+Rolling 
+B
+數
+Rolling B
+數
+(HKD)

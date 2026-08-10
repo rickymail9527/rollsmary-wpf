@@ -1,0 +1,186 @@
+1
+.1
+   
+Get Available Balance
+GetAvailableBalByCardNo
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiEMI/V1/GetAvailableBalByCardNo
+Parameter(s)
+version_id
+v1  (current version no.)
+pCardNo
+BTM00000001
+…
+Return
+wMsgNo
+Message No.
+wCardNo
+BTM00000001
+…
+wCapitalBal
+月息結餘
+wChipBal
+wSuccess
+Result
+ status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ApiEMI/V1/GetAvailableBalByCardNo
+/
+Param:
+{
+    "
+pCardNo
+":
+"1680278854361281
+”
+}
+-------------------------------------------------
+Return:
+{
+  "wMsgNo": 0,
+  "wCardNo": "1680278854361281",
+  "wCapitalBal": 1000000,
+  "wChipBal": 20000,
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "ACS-PC031"
+}
+1.2   
+Perform
+ 
+Expense
+PerformExpense
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiEMI/V1/PerformExpense
+Parameter(s)
+version_id
+v1  (current version no.)
+pCardNo
+BTM00000001
+…
+pAmount
+消費額
+pCurrCode
+貨幣
+pTxToken
+Token for reverse 
+(if empty, returned wAcsId will be used as a reverse token)
+pCompany
+公司名稱
+pShop
+商店名稱
+Return
+wMsgNo
+Message No.
+wAcsId
+Row ID created by system
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ApiEMI/V1/PerformExpense
+Param:
+{
+    "pCardNo": "1680278854361281",
+    "pAmount": "100",
+    "pCurrCode": "HKD",
+    "pTxToken": "",
+    "pCompany": "
+香港食神集團有限公司
+",
+    "pShop": "
+香港食神海鮮舫
+"
+  }
+-------------------------------------------------
+Return:
+{
+  "wMsgNo": 0,
+  "wAcsId": 950000000100
+01
+,
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "ACS-PC031"
+}
+1.
+3
+   
+Reverse
+ 
+Expense
+ReverseExpense
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiEMI/V1/ReverseExpense
+Parameter(s)
+version_id
+v1  (current version no.)
+pTxToken
+Return
+wMsgNo
+Message No.
+wAcsId
+N/A
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://{api_domain}/ApiEMI/V1/ReverseExpense
+Param:
+{
+    "
+pTxToken
+": "123456789"
+}
+ -------------------------------------------------
+Return:
+{
+  "wMsgNo": 0,
+  "wAcsId":
+ 0
+,
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "ACS-PC031"
+}

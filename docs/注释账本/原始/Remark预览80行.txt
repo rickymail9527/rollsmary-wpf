@@ -1,0 +1,80 @@
+DB-Source Control/SunERPDB/Functions/dbo.fnGetPitTranLogType.sql:8:	版面: 
+DB-Source Control/SunERPDB/Functions/dbo.fnGetPitTranLogType.sql:9:	Remark : Task #35630 日誌log 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompCredit.sql:10:		版面:	營運公司保證金Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompCredit.sql:11:		Remark:  用於SaveData		@SaveData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:8:	版面:改為由[spa].[GenOpsManTableHisTotalAndDetailSMS] 調用,  系統每日自動於00:30, 8:30, 16:30發送該時段內還在場/已離場狀態訊息
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOperateTableHisSMS.sql:10:	Remark:2018-07-10 OP#20440 OPSMAN SMS 的發送次序調整, 改為由[spa].[GenOpsManTableHisTotalAndDetailSMS] 調用 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompDtl.sql:9:	版面:	營運公司管理Dtl->營運公司股東記錄
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateCompDtl.sql:10:	Remark:  用於SaveData		@SaveData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessSMS.sql:8:		版面:營運Menu下所有有關發送SMS的
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS.sql:9:	Remark: RollsMary的 GenOpTeleBetMonitoringSMS call完Queue之後，Queue 訪問 RollsMary_Operate時用的
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtlPhotoLst.sql:8:	版面:	運營管理Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtlPhotoLst.sql:9:	Remark: 		@LoadOpTranDtlPhoto  function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:8:	版面:  	job call sp系統每日自動於00:30, 8:30, 16:30 執行
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsManTableHisTotalAndDetailSMS.sql:10:	Remark:2018-07-10 OP#20440 OPSMAN SMS 的發送次序調整, 改為由[spa].[GenOpsManTableHisTotalAndDetailSMS] 調用 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSettleSMSToOpsMan.sql:7:		版面:	OP#20297,營運管理層報數信息優化第一點:如營運數[結算]時實時用新格式 #19876 發送到OPSMAN, 內容和報數結算信息收到的要一樣
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetProcessOperateSettleSMSToOpsMan.sql:8:		Remark: 用於插入數據到eApiLog,然後發出SMS
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_CheckBindingOperateRefNo.sql:8:	版面:	罰息調整管理-->罰息調整（營運）,貸款-->營運貸款管理-->新增貸款/修改貸款/歸還貸款,
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_CheckBindingOperateRefNo.sql:9:	Remark: RollsMary(GetSpecialIOUTran_ByRefNoType,GetSpecialIOUTran_ByRowId,GetSpIOUTran_BySearch)調用RollsMary_Operate的時候公用
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompNo.sql:19:	版面:	運營管理,運營管理Dtl,運營管理Dtl->結算
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompNo.sql:20:	Remark:  		@BaseSetSMS @SendSMS  function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerList.sql:7:	版面:	運營客人
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranDtl_ByCustomerList.sql:8:	Remark:  是加多兩個參數 @pXML,  @
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRptSpecialMarker.sql:11:	版面:	報表->轉碼系統->營運借貸報表->借貸現況表
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRptSpecialMarker.sql:12:	Remark: 用於關聯eOperateTran的wRefNo和wStatus 		@ExportExcelReport @ExportPDFReport  function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.ReadyTo_OpsTotalWinLossRollingByDateSMS.sql:7:		版面: OP#20440,OPSMAN SMS 的發送次序調整
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSMS.sql:10:		版面:	營運每日訊息表
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSMS.sql:11:		Remark:  用於SaveData		@SaveData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaffStatus_ByKeyList.sql:7:	版面:跟單員工List->搜尋  
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaffStatus_ByKeyList.sql:8:	Remark:  For RollsMary Join [apiGet].[OP_GetAllShiftUser]
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:9:	版面:	SMS查詢(營運)
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetSMSDtl.sql:10:	Remark:  重發,		@OnResendSMS  function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCustPhotoByDocument.sql:8:	版面:	營運管理Dtl-> 客人相片
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCustPhotoByDocument.sql:9:	Remark:  營運單客人照片位置要顯示埋所選擇客人名稱對應照片
+DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCommRate_Settlement.sql:152:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranSectionTempForCheck.sql:7:	Remark:	 	保存前檢查是否有修改佔成		@Before_SaveCommand 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranLst.sql:7:	版面:	運營管理Lst
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranLst.sql:8:	Remark:  用於初始化數據		@LoadOperateTranDtl,@LoadOperateTranSite,@LoadData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranLst.sql:15:	@pNickName		  AS NVARCHAR(80),				-- Task #37422 別名搜索 20171019
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranLst.sql:74:			AND (ISNULL(@pNickName,'') = '' OR wNickName LIKE '%' + @pNickName + '%' ) -- Task #37422 別名搜索 20171019
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateComp.sql:10:		版面:	營運公司管理Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateComp.sql:11:		Remark:  用於SaveData		@SaveData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSection.sql:7:  版面: 營運記錄Dtl->修改佔成
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetCustomerByRowID.sql:7:		版面:	運營管理Dtl->客人控件
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetRollingLatest3Months.sql:8:	  Remark:這個sp是為了GetRollingLastest3Months分Operate DB
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.UpdateSysRetryProcess.sql:7:		版面:RollsMary.SysRetryProcess
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:7:		版面:場面管理-->離場輸贏
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_SetPlaceQuitRollTran.sql:8:		Remark:這個sp是RollsMary的SetPlaceQuitRollTran分Operate db的時候加上的
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:9:		版面:	營運管理Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSOperateShareTelLst.sql:10:		Remark:				 @SetTransferSMS_Operate function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperateCust_TopAnalysis.sql:8:		版面:	報表->營運客人 --> Export 營運客人前5場分析
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranCompLst.sql:9:		Remark: 因為同一張單，不同局的時候佔成可以不同，所以表eOperateTranComp加了一個wOperateTranDtlRID的字段
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByDateSMS.sql:7:  版面:  改為由[spa].[GenOpsManTableHisTotalAndDetailSMS] 調用(每日的 8:30),  ob call sp為不再直接調這個SP	
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.GenOpsTotalWinLossRollingByDateSMS.sql:9: Remark:2018-07-10 OP#20440 OPSMAN SMS 的發送次序調整, 改為由[spa].[GenOpsManTableHisTotalAndDetailSMS] 調用 ,
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:7:版面:	營運公司管理,營運公司管理Dtl,營運管理Dtl->詳情,營運公司保證金Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateCompLst.sql:8:Remark:  用於初始化數據		@LoadData,@LoadOpComp,@LoadOpCompLst,   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetReportOperateCompOptLst_REPORT.sql:7:版面:	報表-->營運公司上/下數報表
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetReportOperateCompOptLst_REPORT.sql:8:Remark:  用於獲取公司列表
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiSet.OPAPI_SetOperateTableHis.sql:9:	 版面: 營運單記錄版面 ->  报数 Set
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranSectionTemp.sql:7:	Remark:	 要求修改佔成,確認後發SMS調用			@ProcessUpdateRatioSMS 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetEnquiryTranLogLstByIsSetLineGrp.sql:12:	版面:	查询,资料日志查询(運營)
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetEnquiryTranLogLstByIsSetLineGrp.sql:13:	Remark: 讀取 RollsMary_Operate 中 eTranLog 表的 wAgentCodeIn ,where:  wIsSetLineGrp <> 1
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranIOULst.sql:8:	版面:	運營管理Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranIOULst.sql:9:	Remark: 		@LoadOpTranIOU  function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSectionTemp.sql:8:	版面:	營運管理Dtl--> 修改佔成
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.SetOperateTranSectionTemp.sql:9:	Remark:  用於SaveData		@SaveData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetAppsRegistrationInfoByAppsID.sql:8:版面:	運營管理Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetAppsRegistrationInfoByAppsID.sql:9:Remark:  用於SaveData		@SaveData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetLookUpByTypeLst.sql:8:版面:	運營管理Dtl
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetLookUpByTypeLst.sql:9:Remark:  用於Preload		@Preload   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateSMS.sql:11:	 版面:	營運每日訊息表
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateSMS.sql:12:	 Remark:  用於初始化數據		@LoadData   function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranStaff_ForGetFollowBy.sql:9:	Remark: For 傳入 [apiGet].[OP_GetShiftUser_OperateFollow]  過濾掉有跟單的員工
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOperateRollingForCounter.sql:7:	版面:	轉碼-->櫃數表-->月息存/取單總數，轉碼-->營運櫃數表-->轉碼總數
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOperateRollingForCounter.sql:8:	Remark: 初始化數據時用於讀取RollsMary 的Table: mAgent, mUsr
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperate.sql:8:		版面: R#60323,OP#30418 報表 --> 營運系統 -->營運報表 
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetRptOperate.sql:9:		Remark: 		@ExportPDFReport,  function
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetShiftRollingAmt_GetOperationCounterBalAudit.sql:8:	版面: 轉碼->營運櫃數表 [spq].[GetOperationCounterBalAudit]->ShiftRollingAmt
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranInfo_IdentifyFace.sql:8:	Remark: 取得識別信息
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetOperateTranInfo_IdentifyFace.sql:33:			ISNULL(c.wIsBlackList,'N') AS wIsBlackList,c.wBlackListRemark,  -- Task #37422加黑名單SETTING, REMARK 20171130
+DB-Source Control/RollsMary_OperateDB/Stored Procedures/spq.GetSMSDtlById.sql:9:	版面:	SMS查詢(營運)

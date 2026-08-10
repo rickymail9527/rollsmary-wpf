@@ -1,0 +1,517 @@
+Suncity CRM 2015 System API Specifications
+Version 0.2
+ITOPIA Limited
+Suncity
+ CRM 2015 System API Specifications
+Version 0.2
+ITOPIA Limited
+2015
+2015
+Table of Contents
+1)
+Parameters and Submitted Data for all API Function Calls
+1
+2)
+Return data for all API Function Calls
+3
+3)
+戶口資料
+建立
+/
+更新
+ (updateAgent)
+4
+4)
+建立即出消費
+ (updateExpense)
+6
+Revision History
+Date
+Version
+Updated By
+Description
+2 November
+ 2015
+0.1
+Chris Chan
+updaetAgent function added
+27 November 2015
+0.2
+Andy Yeung
+updateExpense function added
+Parameters
+ 
+and Submitted Data 
+for all API Function Calls
+Authentication
+Pass as parameters in URL
+Name 
+(Case Sensitive)
+Value
+ 
+(Case Sensitive)
+Remark
+k
+ey
+3f
+47
+bs
+fea27345
+312
+2
+bd
+159
+fh9
+25fa3a7f
+If key does not match the one stored in CRM, the request would not be processed
+Get
+ 
+http://webservices
+/api/json/
+XXXXX?key=xxxxx
+Additional Filtering 
+Parameters
+ 
+Pass as parameters in URL
+, usually after key parameter
+Name 
+(Case Sensitive)
+Value
+ 
+(Case Sensitive)
+Remark
+XXXParam1
+123
+XXXParam2
+456
+G
+ET
+ 
+http://webservices
+/api/json/
+XXXXX?key=xxxxx&XXXParam1=123&XXXParam2=456
+Data
+ to be submitted to API
+submitted
+ d
+ata
+ as 
+json
+ (content-type: application/
+json
+)
+POST 
+http://webservices/api/json/YYYYY?key=xxxxx
+Headers:
+Content-Type: application/json;charset=utf-8
+Body:
+{
+“FirstName”:”Tai Man”,
+“Lastname”: “Chan”,
+“Email”: “abc@abcd.com”
+,
+"Data": [
+        {
+            "Name": "
+BrandA
+",
+            "RecordKey": "4933dcd2-9156-e411-9465-005056954aaa"
+        },
+        {
+            "Name": "
+BrandB”
+,
+            "RecordKey": "667b92e6-9156-e411-9465-005056954aaa"
+        },
+        {
+            "Name": "
+BrandC
+",
+            "RecordKey": "f43ec15f-9256-e411-9465-005056954aaa"
+        }
+]
+}
+Return data for all API Function Calls
+Data Structure
+ for R
+eturn 
+D
+ata
+Name
+(Case Sensitive)
+Value(Case Sensitive)
+Remark
+Code
+0, 
+1
+, 2
+0
+ 
+–
+ Success
+1 or above -error
+Message
+Description for success or error in calling the api function
+Date
+T
+ime
+Return Datetime in yyyy-MM-dd HH:mm:ss
+:ffff
+Count
+1
+Number of 
+record return
+ed (0 or above)
+Data
+Return Data if Code is 
+0
+ and has record(s) to return.  This section will be skipped if no record returned by the api function.
+Return Data
+{
+    "Code": 0
+,
+    "
+M
+essage
+": "Success",
+    "DateTime": "2015-03-
+01
+ 
+00
+:
+00
+:
+00
+:
+0000
+",
+    "Count": 10,
+    "Data": [
+        {
+            "
+ReturnData1
+": "
+xxxxx
+",
+            "
+ReturnData2
+": "
+xxxxx
+"
+        },
+        {
+            "
+ReturnData1
+": " 
+xxxxx
+ ",
+            "
+ReturnData2
+": " 
+xxxxx
+ "
+        },
+        {
+            "
+ReturnData1
+": " 
+xxxxx
+ ",
+            "
+ReturnData2
+": " 
+xxxxx
+ "
+        }
+]
+}
+戶口資料
+建立/更新
+ (
+updateAgent
+)
+Description
+This 
+function 
+is used to 
+create and update 
+公司
+,
+ 
+授權人
+ and 
+戶口備註
+entities in CRM system;
+If a new AgentId is passed to CRM, new 
+公司
+records will be created, if an existing record is found, the records will be updated;
+Since inactive 
+授權人
+and 
+戶口備註
+records will not be passed to CRM again.  Hence, when an existing 
+公司
+is found, 
+CRM API function will first set all existing related 
+授權人
+and 
+戶口備註
+records to Inactive, update all the matching records status as well as create new records received for 
+授權人
+and 
+戶口備註
+;
+Data Structure
+ for
+ 
+Parameters
+Name 
+(Case Sensitive)
+Field Type
+Example
+Remark
+Agent 
+公司
+AgentId*
+Text
+100000001
+Rollsmary Agent Id, if no existing key is found in CRM, new 
+公司
+ record will be created
+Data Structure for Return Data
+Field
+Field Type
+Example
+Remarks
+Code
+Integer
+0
+0 –
+ success
+99
+ – 
+Error
+Message
+Text(200)
+Description of success or error in calling the api function
+Date
+T
+ime
+Date/Time
+2015-08-20- 15:18:00
+Return Datetime in yyyy-MM-dd HH:mm:ss
+:ffff
+Count
+Integer
+1
+No. 
+of 
+agent 
+records successfully updated
+Data
+Data section for returning successfully processed record list
+RecordKey
+GUID (Text)
+GUID of the successfully created record
+Data Exchange
+Web Service Call:
+POST
+ 
+http://webservices
+/api/updateAgent?key=xxxxx
+Request Data
+ as 
+json
+ 
+(content-type: application/
+json
+)
+{
+    "
+AgentID
+": "
+100000001
+"
+}
+Success: 
+Return Data
+ as 
+json
+ 
+(content-type: application/
+json
+)
+{
+"
+Code
+": 0
+,
+“Message”: “Success”,
+“DateTime”: “
+2015-08-20 15:18:00
+”,
+“Count”: 
+1,
+“Data”: 
+[
+{
+ 
+“
+RecordKey
+”
+: “
+f9bc035c-104a-e511-947e-005056954aaa
+”
+ 
+}
+]
+}
+Error: 
+Return Data
+ as 
+json
+ (content-type: application/
+json
+)
+{
+"
+Code": 1,
+“Message”: “
+Invalid agent Id
+”,
+“DateTime”: “
+2015-08-20 15:18:00
+”,
+“Count”: 0
+}
+建立即出消費
+ 
+(updateExpense)
+Description
+Create 
+即出
+other expense and corresponding expense record which will not be synchronized to Rollex.
+Data Structure
+ for
+ 
+Parameters
+Name 
+(Case Sensitive)
+Field Type
+Example
+Remark
+RollexId
+Text
+Rollex record Id
+AgentId*
+Text
+100000001
+Rollsmary Agent Id, if no existing key is found in CRM, new 
+公司
+ record will be created
+CompNo
+Int
+場館號碼
+ExpenseDate
+DateTime
+2015-11-30 20:00:00
+yyyy-MM-dd HH:mm:ss
+Amount
+Number
+Description
+Text
+Reference No
+Text
+消費單號
+Data Structure for Return Data
+Field
+Field Type
+Example
+Remarks
+Code
+Integer
+0
+0 – success
+99
+ – 
+Error
+Message
+Text(200)
+Description of success or error in calling the api function
+Date
+T
+ime
+Date/Time
+2015-08-20- 15:18:00
+Return Datetime in yyyy-MM-dd HH:mm:ss
+:ffff
+Count
+Integer
+1
+No. 
+of agent records successfully updated
+Data
+Data section for returning successfully processed record list
+RecordKey
+GUID (Text)
+GUID of the successfully created record
+Data Exchange
+Web Service Call:
+POST
+ 
+http://webservices
+/api/updateExpense?key=xxxxx
+Request Data
+ as 
+json
+ (content-type: application/
+json
+)
+{
+  "RollexId": "12345678",
+  "AgentId": "1000010180",
+  "CompNo": "10",
+  "ExpenseDate": "2015-12-10 11:00:00",
+  "Amount": "657",
+  "Description": "sample string 6",
+  "ReferenceNo": "sample string 7"
+}
+Success: 
+Return Data
+ as 
+json
+ (content-type: application/
+json
+)
+{
+"
+Code": 0,
+“Message”: “Success”,
+“DateTime”: “
+2015-08-20 15:18:00
+”,
+“Count”: 1,
+“Data”: [
+{ “RecordKey”: “
+f9bc035c-104a-e511-947e-005056954aaa
+” }
+]
+}
+Error: 
+Return Data
+ as 
+json
+ (content-type: application/
+json
+)
+{
+"
+Code": 1,
+“Message”: “
+Invalid format of Comp No
+”,
+“DateTime”: “
+2015-08-20 15:18:00
+”,
+“Count”: 0
+}

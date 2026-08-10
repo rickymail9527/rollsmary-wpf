@@ -1,0 +1,299 @@
+Get Caller Info
+Get Call in Caller Info
+URL format
+{API_Service_URL}/V1/
+get_caller_info
+Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+di
+al_
+C
+ode
+S
+tring
+86
+Dial Code
+t
+e
+l
+S
+tring
+87654321
+Telephone No
+l
+icense_
+key
+S
+tring
+“
+007h934ad8-0df32-0g47-ab093trfd7564
+”
+License Key
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+GetCallerInfoDataLst
+[
+   
+{
+      
+"
+type
+": "
+agent
+"
+,
+      
+"
+tel_no
+": "
+85312345678
+"
+,
+      
+"agent_code": "
+(AA) 
+001
+組
+ 9999"
+,
+"agent_cn
+ame
+": 
+"
+測試
+7788
+"
+,
+"agent_
+i
+dentity
+": 
+"
+ 
+[
+股東
+] | [
+戶主
+]
+ "
+,
+"agent_
+i
+dentityRemark
+": "
+test123
+",
+"staff_name": 
+""
+,
+      
+"
+staff_extno
+"
+:
+""
+,
+"
+staff_position
+ "
+:
+""
+"
+staff_Dept
+"
+:
+""
+"sex
+": "
+M
+",
+"spoken_lang
+": "
+廣東話
+",
+      "record_count": 1
+    }
+”
+]
+[
+   
+{
+      
+"
+type
+": "
+staff
+"
+,
+      
+"
+tel_no
+": "
+85312345678
+"
+,
+      
+"agent_code": ""
+,
+"agent_cn
+ame
+": 
+""
+,
+"agent_Identity
+": 
+""
+,
+"ag
+ent_IdentityRemark": "",
+"staff_name":
+"
+泰臣
+"
+,
+      
+"
+staff_extno
+"
+:
+"
+1333
+"
+,
+"
+staff_position
+ "
+:
+"
+ IT 
+Manager
+ 
+"
+"
+staff_Dept
+"
+:
+"
+IT Department
+"
+"sex
+": "
+M
+",
+"spoken_lang
+": "
+廣東話
+",
+      "record_count": 1
+    }
+”
+]
+Action data 
+list
+t
+ype
+ –
+ 
+類型
+ (agent/staff)
+tel_no – 
+電話號碼
+a
+gent_code
+ 
+–
+代理
+編號
+agent_
+c
+name 
+–
+ 
+代理
+名稱
+agent_identity
+ - 
+身份
+agent_identity
+R
+emark
+ - 
+身份備註
+ 
+staff_name
+ 
+–
+員工
+名
+稱
+staff_extno-
+ 
+電話內線
+staff_position- 
+職稱
+staff_dept- 
+部門
+sex- 
+性別
+spoken_lang- 
+語言
+record_count 
+–
+ 
+資料項數
+wC
+ode
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+wM
+sg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+ 

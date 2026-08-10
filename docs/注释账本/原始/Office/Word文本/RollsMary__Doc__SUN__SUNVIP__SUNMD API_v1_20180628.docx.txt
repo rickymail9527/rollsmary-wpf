@@ -1,0 +1,1072 @@
+1
+.
+2
+  
+getVIPLiveOnSiteRollTranList
+G
+etVIPLiveOnSiteRollTranList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+G
+etVIPLiveOnSiteRollTranList
+Parameter(s)
+compNo
+10
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUN
+VIP
+/v1/
+ 
+G
+etVIPLiveOnSiteRollTranList
+Param
+:
+{
+"
+compNo
+": 10
+}
+-------------------------------------------------
+Return:
+{
+   
+"result": [{
+"
+agentCodeIn
+": "1000031235",
+"
+agentCodeDisplay
+": "(AA)001
+組
+ 9999",
+"name": "
+陳大文
+",
+"
+nickName
+": "
+陳總
+",
+"
+agentLevel
+": "
+卓越
+",
+"
+agentType
+": "
+二線股東
+",
+"
+agentIdentity
+": [{
+"
+dept
+": "MD",
+"type": "HIGHLY_VALUED",
+"
+typeName
+": "
+高度重視
+"
+}, {
+"
+dept
+": "MD",
+"type": "STAR",
+"
+typeName
+": "
+星級
+"
+}],
+"
+compNo
+": 10,
+"
+compName
+": "
+星際
+",
+"
+rollTranNo
+": "10000000010113",
+"
+inDateTime
+": "2016-01-05
+ 
+11:00:28",
+"
+outDateTime
+": null,
+"currency": "HKD",
+"
+rollingKey
+": 120000,
+"
+totalRolling
+": 0,
+"
+winLoss
+": 0,
+"
+inTouchStatus
+": "NOT_TOUCHED
+”
+ "
+"
+followUpPerson
+": [{
+"
+cName
+": "
+陳丁丁
+",
+"
+eName
+": "Din",
+"
+isMainContact
+": "Y",
+"
+teamName
+": "T Team"
+}, {
+"
+cName
+": "
+高小小
+",
+"
+eName
+": "Siu",
+"
+isMainContact
+": "N",
+"
+teamName
+": "T Team"
+}]
+}],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+3
+  
+getVIPRollTranInTouchList
+G
+etVIPRollTranInTouchList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+G
+etVIPLiveOnSiteRollTranList
+Parameter(s)
+rollTranNo
+10000000010113
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUN
+VIP
+/v1/
+ 
+G
+etVIPLiveOnSiteRollTranList
+Param
+:
+{
+"
+rollTranNo
+": 
+10000000010113
+}
+-------------------------------------------------
+Return:
+{
+   "result": {
+"recordDatetime":"2018-06-12 12:00:00",
+"
+agentCodeIn
+": "1000031235",
+"
+agentCodeDisplay
+": "(AA)001
+組
+ 9999",
+"name": "
+陳大文
+",
+"
+nickName
+": "
+陳總
+",
+"
+agentLevel
+": "
+卓越
+",
+"
+agentType
+": "
+二線股東
+",
+"
+agentIdentity
+": [{
+"
+dept
+": "MD",
+"type": "HIGHLY_VALUED",
+"
+typeName
+": "
+高度重視
+"
+}, {
+"
+dept
+": "MD",
+"type": "STAR",
+"
+typeName
+": "
+星級
+"
+}],
+"
+compNo
+": 10,
+"
+compName
+": "
+星際
+",
+"
+rollTranNo
+": "10000000010113",
+"
+inDateTime
+": "2016-01-05
+ 
+11:00:28",
+"
+outDateTime
+": null,
+"currency": "HKD",
+"
+rollingKey
+": 120000,
+"
+totalRolling
+": 0,
+"
+winLoss
+": 0,
+"status": " NOT_TOUCHED" 
+,
+"
+statusName
+": "
+已離場
+",
+"
+followUpPerson
+": [{
+"
+cName
+": "
+陳丁丁
+",
+"
+eName
+": "Din",
+"
+isMainContact
+": "Y",
+"
+teamName
+": "T Team"
+}, {
+"
+cName
+": "
+高小小
+",
+"
+eName
+": "Siu",
+"
+isMainContact
+": "N",
+"
+teamName
+": "T Team"
+}],
+"
+inTouchList
+": [{
+"
+rowid
+": 100000000123,
+"
+inTouchAgentIdentityList
+": [{
+"
+inTouchAgentIdentity
+": "AUTH",   
+"
+inTouchAgentIdentityName
+": "
+授權人
+",
+}, {
+"
+inTouchAgentIdentity
+": "BOSS",
+"
+inTouchAgentIdentityName
+": "
+幕老
+",
+}],
+"remark": "
+問候左幕老兩句
+",
+"status": "NOTTOUCHED",  
+        
+            
+"
+statusName
+": "
+未接觸
+",
+            
+"
+staffList
+": [{
+"
+usrId
+": 1000000234,
+"
+usrCName
+": "
+陳丁丁
+",
+"
+usrEName
+": "Mary Chan"
+}, {
+"
+usrId
+": 1000000244,
+"
+usrCName
+": "
+高小小
+",
+"
+usrEName
+": "Cherry Kou"
+}],
+"
+updDatetime
+": "2018-06-01 00:00:00",
+"
+updUsrId
+": 1000000234,
+"
+updUsrEmpNo
+": "01080099",
+"
+updUsrCName
+": "
+陳丁丁
+",
+"
+updUsrEName
+": "Mary Chan"
+}]
+},
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+10
+  
+getVIPInTouchOptionSet
+G
+etVIPInTouchOptionSet
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+G
+etVIPInTouchOptionSet
+Parameter(s)
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUN
+VIP
+/v1/
+ 
+G
+etVIPInTouchOptionSet
+-------------------------------------------------
+Return:
+{
+   "
+compNo
+": [{
+"code": "10",
+"name": "
+星際
+",
+"sorting": 10
+}, {
+"code": "16",
+"name": "MGM1",
+"sorting": 90
+}],
+"
+onFloorStatus
+": [{
+"code": "ONSITE",
+"name": "
+駐場
+",
+"sorting": 1
+}, {
+"code": "ONGOING",
+"name": "
+前往中
+",
+"sorting": 2
+}, {
+"code": "ARRIVED",
+"name": "
+到達目的地
+",
+"sorting": 3
+}],
+"region": [{
+"code": "MFM",
+"name": "
+澳門
+",
+"sorting": 9,
+"location": [{
+"code": "MACAU",
+"name": "
+澳門半島
+",
+"sorting": 1
+}, {
+"code": "TAIPA",
+"name": "
+氹仔
+",
+"sorting": 2
+}]
+},
+{
+"code": "HKG",
+"name": "
+香港
+",
+"sorting": 10,
+"location": []
+}
+],
+"
+inTouchStatus
+": [{
+"code": "NOT_TOUCHED",
+"name": "
+未接觸
+",
+"sorting": 1
+}, {
+"code": "TOUCHED",
+"name": "
+已接觸
+",
+"sorting": 2
+}, {
+"code": "DONT_DISTURB",
+"name": "
+不便打擾
+",
+"sorting": 3
+}, {
+"code": "LEFT",
+"name": "
+已離場
+",
+"sorting": 4
+}],
+"
+inTouchAgentIdentity
+": [{
+"code": "BOSS",
+"name": "
+幕老
+",
+"sorting": 1
+},
+{
+"code": "OWNER",
+"name": "
+戶主
+",
+"sorting": 2
+},
+{
+"code": "AUTH",
+"name": "
+授權人
+",
+"sorting": 3
+},
+{
+"code": "STAFF",
+"name": "
+伙記
+",
+"sorting": 4
+},
+{
+"code": "CLIENT",
+"name": "
+客人
+",
+"sorting": 5
+}
+],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+11
+  
+getVIPServicesOptionSet
+G
+etVIPServicesOptionSet
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+G
+etVIPServicesOptionSet
+Parameter(s)
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUN
+VIP
+/v1/
+ 
+G
+etVIPServicesOptionSet
+-------------------------------------------------
+Return:
+{
+   "
+compNo
+": [{
+"code": "10",
+"name": "
+星際
+",
+"sorting": 10
+}, {
+"code": "16",
+"name": "MGM1",
+"sorting": 90
+}],
+"
+inTouchAgentIdentity
+": [{
+"code": "BOSS",
+"name": "
+幕老
+",
+"sorting": 1
+},
+{
+"code": "OWNER",
+"name": "
+戶主
+",
+"sorting": 2
+},
+{
+"code": "AUTH",
+"name": "
+授權人
+",
+"sorting": 3
+},
+{
+"code": "STAFF",
+"name": "
+伙記
+",
+"sorting": 4
+},
+{
+"code": "CLIENT",
+"name": "
+客人
+",
+"sorting": 5
+}
+],
+"
+inTouchType
+": [{
+"code": "ONSITE",
+"name": "
+現場接觸
+",
+"sorting": 1
+},
+{
+"code": "PHONE",
+"name": "
+電話
+",
+"sorting": 2
+}
+],
+"
+servicesCategory
+": [{
+"code": "01",
+"name": "
+接觸聯絡
+",
+"sorting": 1,
+"
+servicesSubCategory
+": [{
+"code": "0101",
+"name": "
+見客
+",
+"sorting": 1
+}, {
+"code": "0102",
+"name": "
+不便打擾
+",
+"sorting": 2
+}]
+}],
+"
+serviceRecordStatus
+": [{
+"code": "PROCESS",
+"name": "
+處理中
+",
+"sorting": 1
+}, {
+"code": "COMPLETE",
+"name": "
+已完成
+",
+"sorting": 2
+}, {
+"code": "CANCEL",
+"name": "
+已取消
+",
+"sorting": 3
+}],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+12
+  
+getVIPRealTimeWorkOptionSet
+G
+etVIPRealTimeWorkOptionSet
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+G
+etVIPRealTimeWorkOptionSet
+Parameter(s)
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUN
+VIP
+/v1/
+ 
+G
+etVIPRealTimeWorkOptionSet
+-------------------------------------------------
+Return:
+{
+   "
+realTimeWorkType
+": [{
+"code": "ONDUTY",
+"name": "
+上班
+",
+"sorting": 1
+}, {
+"code": "OFFDUTY",
+"name": "
+下班
+",
+"sorting": 2
+}, {
+"code": "BREAK",
+"name": "
+休息
+",
+"sorting": 3
+}],
+"
+breakType
+": [{
+"code": "START",
+"name": "
+開始
+",
+"sorting": 1
+}, {
+"code": "END",
+"name": "
+結束
+",
+"sorting": 2
+}],
+"
+locationType
+": [{
+"code": "COMPNO",
+"name": "
+場館
+",
+"sorting": 1
+}, {
+"code": "OFFICE",
+"name": "OFFICE",
+"sorting": 2
+}, {
+"code": "HOTEL",
+"name": "
+酒店
+",
+"sorting": 3
+}, {
+"code": "OTHER",
+"name": "
+其他
+",
+"sorting": 4
+}],
+"
+compNo
+": [{
+"code": "10",
+"name": "
+星際
+",
+"sorting": 10
+}, {
+"code": "16",
+"name": "MGM1",
+"sorting": 90
+}],
+"
+nonAgentJobType
+": [{
+"code": "BRIEFING",
+"name": "BRIEFING",
+"sorting": 1
+}, {
+"code": "PREPARE",
+"name": "
+準備物資
+",
+"sorting": 2
+}, {
+"code": "COLDCALL",
+"name": "Cold Call",
+"sorting": 3
+}, {
+"code": "OTHER",
+"name": "
+其他
+",
+"sorting": 4
+}],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+1
+.
+13
+  
+GetVIPLiveSt
+affMonitorList
+ 
+GetVIPLiveStaffMonitorList
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNMD/v1/
+ 
+GetVIPLiveStaffMonitorList
+Parameter(s)
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+ 
+ApiSUN
+VIP
+/v1/
+ 
+GetVIPLiveStaffMonitorList
+-------------------------------------------------
+Return:
+{
+    "result": [
+        {
+            "
+recordDatetime
+": "2018-07-12T12:04:17.64",
+            "
+usrId
+": 1000001551,
+            "
+usrEmpNo
+": "02040002",
+            "
+usrCName
+": "
+莉萍
+",
+            "
+usrEName
+": "Dorothy 
+wong
+",
+            "
+isOnDuty
+": "Y",
+            "type": "ATTENDANCE",
+            "
+TypeName
+": "
+工作打卡
+",
+            "break": null,
+            "attendance": 
+ {
+"
+compNo
+": 10,
+"
+compName
+": "
+星際
+",
+"
+reamrk
+": "allow null" 
+}
+,
+            "move": null,
+            "
+nonAgentJob
+": null,
+            "meet": null,
+            "other": null,
+            "24hr": null,
+            "onsite": null
+        }
+    ],
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}

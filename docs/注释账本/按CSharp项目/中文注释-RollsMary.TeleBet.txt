@@ -1,0 +1,132 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/View/SCMv3TelbApprovalDtlView.xaml.cs:35:            //if (SysInfo.GetLoginInfoSysParam("SCMV3_SHOW_EASYBET_COMPLST", "").Split(',').Contains(LoginInfo.wCompNo.ToString())) {//R#56462,OP#25694,好E投部分需要處理所有Request 都到菲律賓中央確認,所以暫時E城出碼部分只有菲律賓中央確認可以顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbApprovalDtlViewModel.cs:643:                                            pIsVoiceCall = _Result.wIsVoiceCall//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:111:        //由于单纯赋值wAgentCodeIn给UcAgentVM会导致wAgentCodeIn最后变为空,所以暂时用临时变量
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:236:                        //wHavephoto = "N",//沒有這個字段
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:377:                //由於異步的原因，再寫一個方法
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:382:        //舊版本是分成兩個的，當時New的時候要Check是否重複，當時Edit的時候要Check是否Double
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:517:                //  2018-05-24 R#48313  電投客人記錄 - wTelbPw, wTelbShadowLoginPw 搬回wcf 產生, 現時發現重覆產生了
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:538:                //绑定就好
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:550:                //调用Set的sp
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbDtlViewModel.cs:709:                if (pType == "CreateLogin" || pType == "ResetPw") { //重設關注戶口密碼已經取消了
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerChipTranBLstViewModel.cs:55:                    //戶口， 狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerChipTranBLstViewModel.cs:101:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:49:                    //上線， 中文姓名，登入戶口，狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:123:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:126:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:129:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:132:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:135:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerTelbLstViewModel.cs:138:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:54:        //2019-02-25 OP#25666 IS_ENABLE_SCMV3="ON"時才出現遊戲類等新功能， 否則Live上線時照舊（不Update SP & Data時不影響原來的）
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:60:        //好E投場館 也是只有 卡卡灣, 晨2, 柬埔寨西港,OKADA,2019-05-03 好E投加多一個場館:柬埔寨西港(CompNo = 54)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:76:                //2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:80:                    //排除重複 wChipCode
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:127:                //OP#25666  自動選擇出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:145:            //2019-02-25 OP#25666 IS_ENABLE_SCMV3="ON"時才出現遊戲類等新功能， 否則Live上線時照舊（不Update SP & Data時不影響原來的）
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:148:            //SCM_V3 OFF時，wEPlayType設置爲Empty 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:163:        //OP#25666  自動選擇出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:179:                //2019-04-24  看LIVE 的DATA... 除了卡卡灣是CNY 其他都是HKD
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:180:                //所以作出修改, 所有場都是HKD, 除了卡卡灣是CNY 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranDtlViewModel.cs:182:                if (LoginInfo.wCompNo == 30) { //"30"爲卡卡灣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranLstViewModel.cs:407:                        //    //_requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranLstViewModel.cs:490:                //2019-01-20 OP#19874 , R#55304電投記錄V3 B數單處理  
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranLstViewModel.cs:523:                            //2019-01-23 那個應該不用處理, 因為交易一定是白卡, 用原本的綜合SMS 去處理,所以Comment掉下面三句 (Quote From Mark)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetPropsChipTranLstViewModel.cs:524:                            //if (TelebetTranDtlLstResult.Where(s => s.AdmissionID == pData.AdmissionID && s.ActionType == "PLAY_EXIT").Count() > 0) { //PLAY_EXIT = 客人離場
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbTranLstViewModel.cs:49:                    //上線， 中文姓名，登入戶口，狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranLstViewModel.cs:20:    /// OP#17393 好E投錢包管理 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranLstViewModel.cs:61:                    //上線， 中文姓名，登入戶口，狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranLstViewModel.cs:65:                    //過濾器要加:   3.地區 場館; 4. 時間段;5.貨幣; 6.佔成數  20180518
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranLstViewModel.cs:87:                    //2018-09-13 OP#20969,好e投錢包管理貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranLstViewModel.cs:436:                        //2018-09-13 OP#20969,好e投錢包管理貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:80:                //2019-05-10  如果是"CHIPB_MARKER",則顯示卡錢、出M
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:109:        //2019-05-13  顯示卡錢和出M
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:167:                    //不做限制,都可以Save
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:171:                    ////2019-03-10 R#56560 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:196:                //Check金額是否一致
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:264:                //目前只有SCMv3_APlay才會Save 出碼類型, 卡錢金額, 出M金額
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:268:                    _isSaveExtOK = false; //Save成功後, 設置爲true,否則不讓過
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:269:                    //  2019-05-13   保存卡钱、出M数据
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:271:                        //頁面上填
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:299:                if (_isSaveExtOK) { //通過上面的一步, 才會Close, 進入step(Run_CloseCommand)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:319:                            //2.1 Save  OperateRefNo後, 直接進入下一個Step
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalInfoViewModel.cs:325:                        //2.2  OperateRefNo不需要Save時, 直接進入下一個Step
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranLstViewModel.cs:20:    /// 好E投錢包管理V3
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranLstViewModel.cs:59:                    //上線， 中文姓名，登入戶口，狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranLstViewModel.cs:77:                    //2018-09-13 OP#20969,好e投錢包管理貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranLstViewModel.cs:343:                  pTelebetTranDtlRowID = pTelebetTranDtlRID //用於判斷是否已經被聯盟E城出碼確認綁定了
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranLstViewModel.cs:407:                        //2018-09-13 OP#20969,好e投錢包管理貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbTranLstViewModel.cs:49:                    //戶口，地點，時間段，電投登入戶口，入場編號，狀態， 入場狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbTranLstViewModel.cs:524:                //2019-01-20 OP#19874 , R#55304電投記錄V3 B數單處理  
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbTranLstViewModel.cs:557:                            //2019-01-23 那個應該不用處理, 因為交易一定是白卡, 用原本的綜合SMS 去處理,所以Comment掉下面三句 (Quote From Mark)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbTranLstViewModel.cs:558:                            //if (TelebetTranDtlLstResult.Where(s => s.AdmissionID == pData.AdmissionID && s.ActionType == "PLAY_EXIT").Count() > 0) { //PLAY_EXIT = 客人離場
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelebetAdjustRollingViewModel.cs:102:        //OP#24353,2019-03-11 由於每個場每個玩法的CHIPCODE 都不一樣,增加籌碼
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:20:    /// 好E投錢包記錄V3
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:100:                //改用 Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options 顯示 20180518
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:104:                //2018-09-13 OP#20969,好e投錢包管理貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:113:                //因為Logout后登入不同的公司, 不能Refresh,所以不能從Share來讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:291:            //OP#20970, [好e投] 錢包提取金額必須為5千倍數或全部提取
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:350:                        //已經被聯盟E城好E投出碼確認綁定了，不可以直接在這裡修改
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:358:                            if (_result.RecType == "ADDCAPITAL") {//E城出碼加彩時不可以改Ratio
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:374:                        TelebetWalletTranByRowID.UUID = "";//GenGuid("TelebetAgentWalletTran");改成在db gen
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:393:                                TelebetWalletTranByRowID.Ratio = _result.TelbBPlayRatio;//佔成要用電投客人的預設值
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:397:                            if(_result.RecType == "ADDCAPITAL") {//E城出碼加彩時不可以改Ratio
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:421:                //已經被聯盟E城好E投出碼確認綁定了，不可以Save
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:503:                    _type = "SCMv3EasyBetApproval";//因為出碼確認popup到好E投錢包管理整個flow完成之後要call一下sp和api，所以要加一個Type去判斷是否是出碼確認操作的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:642:                case "CR": //提款
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:653:        //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:682:        //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetWalletTranDtlViewModel.cs:697:                                pTelebetTranDtlRowID = IsFlow && FlowCd != "SCMv3_EasyBet" ? (TelebetWalletTranByRowID.TelebetTranDtlRID ?? 0) : 0 //判斷是否已經被聯盟E城好E投出碼確認綁定了，如果綁定了左手邊的新增button不可用
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:57:        //2019-02-25 OP#25666 IS_ENABLE_SCMV3="ON"時才出現遊戲類等新功能， 否則Live上線時照舊（不Update SP & Data時不影響原來的）
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:63:        //好E投場館 也是只有 卡卡灣, 晨2, 柬埔寨西港,OKADA,2019-05-03 好E投加多一個場館:柬埔寨西港(CompNo = 54)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:64:        //2019-08-20 15:12:55  UE系統2019-08-22 晨麗1(33)  加好運來(好E投), 要處理出柴, 櫃數表  (EC:好運來碼)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:81:                //2019-02-23 ,OP#25666 晨麗1 和 晨麗2 只顯示 E城碼
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:85:                    //排除重複 wChipCode
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:150:                //OP#25666  自動選擇出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:170:            //2019-02-25 OP#25666 IS_ENABLE_SCMV3="ON"時才出現遊戲類等新功能， 否則Live上線時照舊（不Update SP & Data時不影響原來的）
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:173:            //SCM_V3 OFF時，wEPlayType設置爲Empty 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:190:        //OP#25666  自動選擇出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:209:                //2019-04-24  看LIVE 的DATA... 除了卡卡灣是CNY 其他都是HKD
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:210:                //所以作出修改, 所有場都是HKD, 除了卡卡灣是CNY 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/PropsChipTranDtlViewModel.cs:212:                if (LoginInfo.wCompNo == 30) { //"30"爲卡卡灣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbOneTimeViewModel.cs:111:        private string __regexSMSCountry = @"\+(" + string.Join("|", SysInfo.CountryCode.Select(q => q.wDialCode)) + ")"; // SCM 一次性買碼 CHECK 電話 DIAL CODE 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbOneTimeViewModel.cs:136:            //2018-08-03 Check CountryCode（SCM 一次性買碼 CHECK 電話 DIAL CODE ）
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbOneTimeViewModel.cs:159:                TelbOneTimeResult.pIsVoiceCall = "Y";//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbOneTimeViewModel.cs:169:                TelbOneTimeResult.pIsVoiceCall = "Y";//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbOneTimeViewModel.cs:186:                TelbOneTimeResult.pIsVoiceCall = GetCustomerTelebetReservation_TelebetResult.wIsVoiceCall;//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/CustomerChipTranBDtlViewModel.cs:445:            //舊版本暫時沒做這個模塊的處理
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:21:    /// OP#17393 好E投錢包記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:103:                //改用 Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options 顯示 20180518
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:107:                //2018-09-13 OP#20969,好e投錢包管理貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:116:                //因為Logout后登入不同的公司, 不能Refresh,所以不能從Share來讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:280:            //OP#20970, [好e投] 錢包提取金額必須為5千倍數或全部提取
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:350:                        TelebetAgentWalletTranByRowID.wGuid = "";//GenGuid("TelebetAgentWalletTran");改成在db gen
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:534:                case "CR": //提款
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:545:        //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelbAgentWalletTranDtlViewModel.cs:598:        //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/TelebetRollingRequestLstViewModel.cs:44:                    //上線， 中文姓名，登入戶口，狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/Model/GetTelebetAgentWalletTranByRowIDResult.cs:23:                //好E投 代理佣金(18年8月1日起) CNY 從88-->85,   HKD 從86-->80,
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/Model/GetTelebetAgentWalletTranByRowIDResult.cs:24:                //新增的存點只有新的佔比例, 存點時舊數據還給保存,提點時兩個佔比例都有,
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:209:            IsShowEasyBet = false;//20190409 fix 從菲律賓中央轉場到晨麗2 晨麗2顯示好E投部分的bug
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:210:            if (SysInfo.GetLoginInfoSysParam("SCMV3_SHOW_EASYBET_COMPLST", "").Split(',').Contains(LoginInfo.wCompNo.ToString())) {//R#56462,OP#25694,好E投部分需要處理所有Request 都到菲律賓中央確認,所以暫時E城出碼部分只有菲律賓中央確認可以顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:456:                        //    //_requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:527:                //019-03-19 Mary問題PART8.docx->2.按完確認，自動幫我tick 跟進中
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:543:                    //電投確認，取消的時候要直接call api，確認的時候,放在綜合理財完全做完才call api
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:576:                                    RecType = _fundInRequestResult.RecType //2019-03-10 R#56560 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:590:                    if (__TelbOption == TelbOption.GroupMarker) {//R#56964,OP#26234,團M確認
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:624:                                    SendSCMv3BuyChipSMS(_fundInRequestResult.RowID);//需要發送買碼的SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:626:                                    //IsBusy = false;//Run_ResetCommand這個裡面已經包含了IsBusy
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:671:                    //取消的時候,V1和V2可以直接call api，確認的時候需要分別流程走完之後再call api
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:689:                ////這裡隻是demo,需要傳參數的
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/SCMv3TelbApprovalDtlViewModel.cs:717:                            _requestResult.ResponseStatus = 'S';//call api 成功之後不可以再選擇不批准
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelbCageBuyChipViewModel.cs:48:                //2019-05-06 卡卡灣 語音投注 Enable(原本是Disable)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelbCageBuyChipViewModel.cs:91:        private string __regexSMSCountry = @"\+(" + string.Join("|", SysInfo.CountryCode.Select(q => q.wDialCode)) + ")"; // SCM 一次性買碼 CHECK 電話 DIAL CODE 
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelbCageBuyChipViewModel.cs:118:            //2018-08-03 Check CountryCode（SCM 一次性買碼 CHECK 電話 DIAL CODE ）
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelbCageBuyChipViewModel.cs:147:                    IsVoiceBetting = true;//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/Model/SCMv3TelbApprovalModel.cs:7:        ///2019-03-10 R#56560 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelebetTranPlayTypeInfoViewModel.cs:154:                        RefNo = string.IsNullOrEmpty(OperateRefNo) ? "" : OperateRefNo,//如果一開始有記錄，清空的話，update為Empty
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelebetTranPlayTypeInfoViewModel.cs:189:                        RefNo = BPlayRefNo,//如果一開始有記錄，清空的話，update為Empty
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelebetGameHistViewModel.cs:23:        //2019-04-28 添加匯出/全部匯出數據
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelebetGameHistViewModel.cs:48:                //2019-04-28 電投記錄V3 點數, 匯出所有
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/ViewModel/Popup/PopupSCMv3TelebetGameHistViewModel.cs:83:        //2019-04-28 添加匯出/全部匯出數據 END
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/Model/GetTelebetWalletTranByRowIDResult.cs:24:                //好E投 代理佣金(18年8月1日起) CNY 從88-->85,   HKD 從86-->80,
+/root/rollsmary-wpf/RollsMary/RollsMary.TeleBet/Model/GetTelebetWalletTranByRowIDResult.cs:25:                //新增的存點只有新的佔比例, 存點時舊數據還給保存,提點時兩個佔比例都有,

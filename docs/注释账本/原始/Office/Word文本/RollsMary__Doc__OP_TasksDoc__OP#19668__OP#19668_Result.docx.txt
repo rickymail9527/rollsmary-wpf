@@ -1,0 +1,7 @@
+OP#19668, 扣減積分顯示負數問題
+ B
+ranch: 
+[GZ-LittleTask
+-Complete
+]
+效果如下：

@@ -1,0 +1,813 @@
+{
+  "count": 101,
+  "items": [
+    {
+      "functionCd": "AGENT",
+      "viewNamespace": "RollsMary.Agent",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "AGENTLST",
+      "viewNamespace": "RollsMary.Agent.View.AgentLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetAgentList"
+    },
+    {
+      "functionCd": "AGENTREMARKHISLST",
+      "viewNamespace": "RollsMary.Agent.View.AgentRemarkHisLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetAgentRemarkHisLst"
+    },
+    {
+      "functionCd": "AGENTROVELST",
+      "viewNamespace": "RollsMary.Agent.View.AgentRoveLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetAgentRoveList"
+    },
+    {
+      "functionCd": "AGENTROVETRANLST",
+      "viewNamespace": "RollsMary.Agent.View.AgentRoveTranLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetRoveTranList"
+    },
+    {
+      "functionCd": "BONUSPOINTSLST",
+      "viewNamespace": "RollsMary.Settlement.View.BonusPointsLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetBFTran"
+    },
+    {
+      "functionCd": "BONUSPOINTSWORKLST",
+      "viewNamespace": "RollsMary.Settlement.View.BonusPointsWorkLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetBFTranOutStanding"
+    },
+    {
+      "functionCd": "BPLAYSMSENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.SMSEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "BPLAY_LST",
+      "viewNamespace": "RollsMary.BPlay.View.BPlayLstView",
+      "dllHint": "RollsMary.BPlay.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "BPLAY_ROOT",
+      "viewNamespace": "",
+      "dllHint": "RollsMary.BPlay.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "BPLAY_SETTING",
+      "viewNamespace": "RollsMary.BPlay.View.BPlaySettingView",
+      "dllHint": "RollsMary.BPlay.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "CAPITALTRAN_C_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_FF_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_FY_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_F_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_H_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranHLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_M_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranMLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_O_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_S_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CAPITALTRAN_Y_LST",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCapitalTran"
+    },
+    {
+      "functionCd": "CHIPTRAN_B_LST",
+      "viewNamespace": "RollsMary.Store.View.ChipTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetChipTran"
+    },
+    {
+      "functionCd": "CHIPTRAN_I_LST",
+      "viewNamespace": "RollsMary.Store.View.ChipTranILstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetChipTran"
+    },
+    {
+      "functionCd": "COMPANYLST",
+      "viewNamespace": "RollsMary.Master.View.CompanyLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetCompany"
+    },
+    {
+      "functionCd": "COUNTERBAL",
+      "viewNamespace": "RollsMary.Rolling.View.CounterBalView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCounterBal"
+    },
+    {
+      "functionCd": "COUNTERBAL_B",
+      "viewNamespace": "RollsMary.Rolling.View.CounterBalView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCounterBal"
+    },
+    {
+      "functionCd": "COUNTERROLLING",
+      "viewNamespace": "RollsMary.Rolling.View.CounterRollingView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCounterRollingRollTran"
+    },
+    {
+      "functionCd": "CREDITCONTROLLST",
+      "viewNamespace": "RollsMary.CreditControl.View.CreditControlLstView",
+      "dllHint": "RollsMary.CreditControl.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "CREDITCONTROL_ROOT",
+      "viewNamespace": "",
+      "dllHint": "RollsMary.CreditControl.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "CREDITLST",
+      "viewNamespace": "RollsMary.Marker.View.CreditLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetAgentCredit"
+    },
+    {
+      "functionCd": "CURRENCY_RATE_LST",
+      "viewNamespace": "RollsMary.Master.View.CurrencyRateLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetCurrencyRate"
+    },
+    {
+      "functionCd": "CUSTOMERCHIPTRANBLST",
+      "viewNamespace": "RollsMary.Store.View.CustomerChipTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCustomerChipTranForCounter"
+    },
+    {
+      "functionCd": "CUSTOMERLST",
+      "viewNamespace": "RollsMary.Agent.View.CustomerLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetCustomerLst"
+    },
+    {
+      "functionCd": "CUSTOMERTELBLST",
+      "viewNamespace": "RollsMary.Others.View.CustomerTelbLstView",
+      "dllHint": "RollsMary.Others.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "DEVICELST",
+      "viewNamespace": "RollsMary.Master.View.DeviceLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetDeviceList"
+    },
+    {
+      "functionCd": "DRINKBFLST",
+      "viewNamespace": "RollsMary.Settlement.View.DrinkBFLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetBFTran"
+    },
+    {
+      "functionCd": "ENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "EXPENSE",
+      "viewNamespace": "RollsMary.Expense",
+      "dllHint": "RollsMary.Expense.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "EXPTRANCARDLST",
+      "viewNamespace": "RollsMary.Expense.View.ExpTranCardLstView",
+      "dllHint": "RollsMary.Expense.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetExpTranCard"
+    },
+    {
+      "functionCd": "EXPTRANLST",
+      "viewNamespace": "RollsMary.Expense.View.ExpTranLstView",
+      "dllHint": "RollsMary.Expense.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetExpenseManagement"
+    },
+    {
+      "functionCd": "EXPTRANOTHERLST",
+      "viewNamespace": "RollsMary.Expense.View.ExpTranOtherLstView",
+      "dllHint": "RollsMary.Expense.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "FOREIGN",
+      "viewNamespace": "RollsMary.Foreign",
+      "dllHint": "RollsMary.Foreign",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "FOREIGNGAMESITELST",
+      "viewNamespace": "RollsMary.Foreign.View.ForeignGameSiteLstView",
+      "dllHint": "RollsMary.Foreign.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "FOREIGNSMSENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.SMSEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "FOREIGNTOURLST",
+      "viewNamespace": "RollsMary.Foreign.View.ForeignTourLstView",
+      "dllHint": "RollsMary.Foreign.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "INTERESTRATELST",
+      "viewNamespace": "RollsMary.Master.View.InterestRateLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetInterestRateLst"
+    },
+    {
+      "functionCd": "IOUBONUSLST",
+      "viewNamespace": "RollsMary.Marker.View.IOUBonusLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUBonusWorkList"
+    },
+    {
+      "functionCd": "IOUPENALTYADJLST_F",
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltyAdjLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUPenaltyList"
+    },
+    {
+      "functionCd": "IOUPENALTYADJLST_IOU",
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltyAdjLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUPenaltyList"
+    },
+    {
+      "functionCd": "IOUPENALTYADJLST_Y",
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltyAdjLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUPenaltyList"
+    },
+    {
+      "functionCd": "IOUPENALTYSETLST",
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltySetLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUPenaltySetList"
+    },
+    {
+      "functionCd": "IOUPENALTYSTATUS",
+      "viewNamespace": "RollsMary.Marker.View.IOUPenaltyStatusView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUPenaltyList"
+    },
+    {
+      "functionCd": "IOUWARNLST",
+      "viewNamespace": "RollsMary.Others.View.IOUWarnLstView",
+      "dllHint": "RollsMary.Others.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "IOUWARNLST_F",
+      "viewNamespace": "RollsMary.Others.View.IOUWarnLstView",
+      "dllHint": "RollsMary.Others.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "IOUWARNLST_Y",
+      "viewNamespace": "RollsMary.Others.View.IOUWarnLstView",
+      "dllHint": "RollsMary.Others.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "IOU_IOENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.IOU_IOEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetIOEnquiry"
+    },
+    {
+      "functionCd": "MARKER",
+      "viewNamespace": "RollsMary.Marker",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "MARKERLST",
+      "viewNamespace": "RollsMary.Marker.View.MarkerLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUTran_ByCage"
+    },
+    {
+      "functionCd": "MARKERLST_C",
+      "viewNamespace": "RollsMary.Marker.View.MarkerLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetIOUTran_ByCage"
+    },
+    {
+      "functionCd": "MONTHENDADJUST",
+      "viewNamespace": "RollsMary.Settlement.View.MonthEndAdjustView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetSettleTran"
+    },
+    {
+      "functionCd": "MTHINTERWORKLST",
+      "viewNamespace": "RollsMary.Store.View.MthInterWorkLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetMonthlyInterestWorkList"
+    },
+    {
+      "functionCd": "NEWAGENTCODELST",
+      "viewNamespace": "RollsMary.Agent.View.NewAgentCodeLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetNewAgentCodeList"
+    },
+    {
+      "functionCd": "OPERATE",
+      "viewNamespace": "RollsMary.Operate",
+      "dllHint": "RollsMary.Operate.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "OPERATECOMPCREDIT",
+      "viewNamespace": "RollsMary.Operate.View.OperateCompCreditView",
+      "dllHint": "RollsMary.Operate.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "OPERATECOMPLST",
+      "viewNamespace": "RollsMary.Operate.View.OperateCompLstView",
+      "dllHint": "RollsMary.Operate.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "OPERATECOMPSHAREDTL",
+      "viewNamespace": "RollsMary.Operate.View.OperateCompShareDtlView",
+      "dllHint": "RollsMary.Operate.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "OPERATESMSENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.SMSEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "OPERATETRANSMSLST",
+      "viewNamespace": "RollsMary.Operate.View.OperateTranSMSLstView",
+      "dllHint": "RollsMary.Operate.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "OPERATIONCOUNTERBAL",
+      "viewNamespace": "RollsMary.Rolling.View.OperationCounterBalView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetOperationCounterBalAudit"
+    },
+    {
+      "functionCd": "OTHERS",
+      "viewNamespace": "RollsMary.Others",
+      "dllHint": "RollsMary.Others",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "PLACE",
+      "viewNamespace": "RollsMary.Place.View.PlaceView",
+      "dllHint": "RollsMary.Place.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "PLACE_FLOOR_PLAN",
+      "viewNamespace": "RollsMary.Place.View.PlaceFloorPlanView",
+      "dllHint": "RollsMary.Place.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "PLACE_ROOT",
+      "viewNamespace": "",
+      "dllHint": "RollsMary.Place.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "POTEROLLINGAGENENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.PoteRollingAgenEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "REMITTANCETRANLST",
+      "viewNamespace": "RollsMary.Others.View.RemittanceTranLstView",
+      "dllHint": "RollsMary.Others.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "REPORT",
+      "viewNamespace": "RollsMary.Report.View.ReportSummaryView",
+      "dllHint": "RollsMary.Report.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "ROLELST",
+      "viewNamespace": "RollsMary.Master.View.RoleLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetRoleLst"
+    },
+    {
+      "functionCd": "ROLLING",
+      "viewNamespace": "RollsMary.Rolling",
+      "dllHint": "RollsMary.Rolling.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "ROLLINGDAILY",
+      "viewNamespace": "RollsMary.Others.View.RollingDailyView",
+      "dllHint": "RollsMary.Others.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "ROLLINGENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.RollingEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetRollEnq"
+    },
+    {
+      "functionCd": "ROLLINGMONTHLYADJUSTLST",
+      "viewNamespace": "RollsMary.Settlement.View.RollingMonthlyAdjustLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": true,
+      "mapTier": "P0",
+      "mapMethod": "GetRollingAgentForMonthlyAdjust"
+    },
+    {
+      "functionCd": "ROLLTRANMGMLST",
+      "viewNamespace": "RollsMary.Rolling.View.RollTranMgmLstView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "ROVECUSTOMERLST",
+      "viewNamespace": "RollsMary.Agent.View.CustomerLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SALARYSETTLEMENTLST",
+      "viewNamespace": "RollsMary.Settlement.View.SalarySettlementLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLEINSTANTSETLST",
+      "viewNamespace": "RollsMary.Settlement.View.SettleInstantSetLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLEINTERESTRATELST",
+      "viewNamespace": "RollsMary.Settlement.View.InterestRateLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLEITEMSETDRINKLST",
+      "viewNamespace": "RollsMary.Settlement.View.SettleItemSetDrinkLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLEITEMSETLST",
+      "viewNamespace": "RollsMary.Settlement.View.SettleItemSetLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLEITEMSETOTHERLST",
+      "viewNamespace": "RollsMary.Settlement.View.SettleItemSetOtherLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLEMENT",
+      "viewNamespace": "RollsMary.Settlement",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLETRANINSTANTLST",
+      "viewNamespace": "RollsMary.Settlement.View.SettleTranInstantLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SETTLETRANLST",
+      "viewNamespace": "RollsMary.Settlement.View.SettleTranLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SHIFTAUTHLST",
+      "viewNamespace": "RollsMary.Master.View.ShiftAuthLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SMSENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.SMSEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SPECIALMARKERLST_F",
+      "viewNamespace": "RollsMary.Marker.View.SpecialMarkerLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SPECIALMARKERLST_Y",
+      "viewNamespace": "RollsMary.Marker.View.SpecialMarkerLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "STORE",
+      "viewNamespace": "RollsMary.Store",
+      "dllHint": "RollsMary.Store.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "SYSTEM",
+      "viewNamespace": "RollsMary.System",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "TABLETRANLST",
+      "viewNamespace": "RollsMary.Place.View.TableTranLstView",
+      "dllHint": "RollsMary.Place.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "TELBSMSENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.SMSEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "TRANLOGENQUIRY",
+      "viewNamespace": "RollsMary.Enquiry.View.TranLogEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "mapped": false,
+      "mapTier": null,
+      "mapMethod": null
+    },
+    {
+      "functionCd": "USRLST",
+      "viewNamespace": "RollsMary.Master.View.UsrLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "mapped": true,
+      "mapTier": "P1",
+      "mapMethod": "GetUserLst"
+    }
+  ]
+}

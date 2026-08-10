@@ -1,0 +1,24 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	戶口編號
+B1	戶口號碼
+C1	跟進組別
+D1	同事員工號碼
+E1	行動代碼
+F2	行動代碼
+G2	效果
+F3	DELETE GROUP
+G3	删除戶口下所有VIP Group and Codng
+F4	DELETE ALL MEMBER
+G4	删除戶口下該Group的所有VIP Group and Codng
+F5	DELETE MEMBER
+G5	删除戶口下該Group的那個跟進人
+F6	ADD
+G6	新增戶口下的Group 及 跟進人
+F7	SET MAIN
+G7	更新該跟進人為主要負責人
+F8	CANCEL MAIN
+G8	取消該跟進人為主要負責人
+F9	ADD AND SET MAIN
+G9	新增戶口下的Group 及 跟進人+更新該跟進人為主要負責人

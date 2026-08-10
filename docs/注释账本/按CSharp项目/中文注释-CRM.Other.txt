@@ -1,0 +1,14 @@
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/AdviceFollowDtlViewModel.cs:149:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintDtlViewModel.cs:22:    /// CRM > 其他 > 投訴管理 
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintDtlViewModel.cs:883:            //接收部門
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintDtlViewModel.cs:900:            //投訴部門
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintDtlViewModel.cs:916:            //投訴場館
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingHistoryDtlViewModel.cs:18:    /// CRM > 其他 > 積分買賣管理> 成交記錄
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintFollowDtlViewModel.cs:16:    /// CRM > 其他 > 投訴管理 
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingRemarksDtlViewModel.cs:14:    /// CRM > 其他  積分買賣管理 >  積分備註
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingDtlViewModel.cs:24:    /// CRM > 其他 > 積分買賣記錄
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingDtlViewModel.cs:327:        // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/PointsTradingDtlViewModel.cs:389:            // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/ComplaintRequestSummaryViewModel.cs:16:    //2019-07-15 [CRM]投訴意見需求
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/AdviceDtlViewModel.cs:19:    /// CRM > 其他 > 集團建議記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Other/ViewModel/AdviceDtlViewModel.cs:427:            //收集部門

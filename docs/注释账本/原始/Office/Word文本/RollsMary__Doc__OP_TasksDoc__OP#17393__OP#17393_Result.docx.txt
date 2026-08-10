@@ -1,0 +1,7 @@
+ OP#17393, [好e投] 會員管理網
+Branch:MD
+_
+V2 
+修改效果如下:
+ 需要有一個API 比SCM 拎每個AGENT 的錢包金額, 分貨幣
+Url: http://localhost/RollsMary.WebAPI.SCM/SCMApi/telebet_agent_walletBal/?pData={"agentCodeIn":"1000010180"} 

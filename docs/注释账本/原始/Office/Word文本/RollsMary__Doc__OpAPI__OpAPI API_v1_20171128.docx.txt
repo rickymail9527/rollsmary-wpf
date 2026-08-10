@@ -1,0 +1,218 @@
+1.
+1
+   
+Get
+OpsCustBlackListInfo
+GetOpsCustBlackListInfo
+Comment
+根據
+AgentCodeIn
+(or AgentCode) & CustName,
+查找客人出來
+, 
+如果客人是黑名單
+, 
+則從客人的圖片
+,
+找相似圖片的客人
+.
+取得相似客人的相關的列表
+, 
+投注信息
+.
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+htt
+p://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetOpsCustBlackListInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+AgentCodeIn
+戶口
+AgentCode
+"AgentCode" or "AgentCodeIn"...
+兩個都有入就用
+"AgentCodeIn"
+CustName
+客人名稱
+/
+別名
+Return
+Data
+CustList
+客人記錄
+[array]
+AgentCodeIn
+戶口
+ [array]
+AgentDisplay
+戶口顯示內容
+ [array]
+CustomerID
+客人
+ID
+ [array]
+CustCName
+客人名稱
+ [array]
+PhotoList
+圖片記錄
+ [array]
+Photo
+圖片
+[array]
+BetTranList
+投注記錄
+[array]
+Index
+投注記錄序號
+ [array]
+RefNo
+營運單號
+ [array]
+Capital
+本金
+ [array]
+Date
+日期
+ [array]
+WinLoss
+上下數
+ [array]
+Rolling
+轉碼
+ [array]
+Multiply
+總佔成
+ [array]
+OccupiedRatio
+佔成公司的佔成
+ [array]
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+GetOpsCustBlackListInfo
+/
+Param:
+{
+  
+    "
+AgentCodeIn
+": "
+1000049452
+",
+"
+CustName
+": "
+test_1_new_10
+"
+}
+-------------------------------------------------
+Return:
+{
+    "
+CustList
+": [
+        {
+            
+"
+AgentCodeIn
+": "
+1000049452
+",
+            "
+AgentDisplay
+": "
+(AA) 001
+組
+ 9002
+",
+            "CustomerID": 10000000010638,
+            "
+CustCName
+": "
+TEST_1_new_10
+"
+}
+],
+“PhotoList”
+:[
+   {
+     "Photo":"/9j/4AAQSkZJRg..............ABAQI4Ok8M//Z"
+   }
+],
+“BetTranList”
+:[
+   {
+     "Index":1,
+     "RefNo":"YTA100313",
+     "Capital":0.0000,
+     "Date":"2017-05-31T09:09:06.9924141",
+     "WinLoss":112000.0000,
+     "Rolling":111000.0000,
+     "Multiply":33.0000,
+     "OccupiedRatio":"test_
+管理層
+, 
+前海
+_y, 
+測試
+4
+各
+11%/24"
+   },
+    {
+     "Index":2,
+     "RefNo":"YTA100314",
+     "Capital":0.0000,
+     "Date":"2017-05-31T09:48:08.2551094",
+     "WinLoss":113000.0000,
+     "Rolling":111000.0000,
+     "Multiply":33.0000,
+     "OccupiedRatio":"test_
+管理層
+, 
+前海
+_y, 
+測試
+4
+各
+11%/24"
+   },
+   {
+     "Index":3,
+     "RefNo":"YTA100316",
+     "Capital":0.0000,
+     "Date":"2017-05-31T10:53:59.0607734",
+     "WinLoss":115000.0000,
+     "Rolling":111000.0000,
+     "Multiply":11.0000,
+     "OccupiedRatio":"
+測試
+4 11%/24"
+   }
+],
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}

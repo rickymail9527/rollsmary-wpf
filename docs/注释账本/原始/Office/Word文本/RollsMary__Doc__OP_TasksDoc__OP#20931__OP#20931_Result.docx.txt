@@ -1,0 +1,8 @@
+OP#
+22220
+, 優化轉碼報表連下線條件
+B
+ranch: 
+[GZ-LittleTask]
+效果如下：
+測試結果用uat的，因為沒sync sp，所以只能看db data

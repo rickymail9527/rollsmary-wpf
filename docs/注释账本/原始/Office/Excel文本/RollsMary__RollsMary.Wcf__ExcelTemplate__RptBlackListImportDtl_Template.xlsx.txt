@@ -1,0 +1,28 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	黑名單來源
+B1	場館
+C1	名單(名稱)
+D1	譯音
+E1	出生日期
+F1	證件類別
+G1	編號
+H1	禁止期限
+I1	備註
+A2	DICJ黑名單
+C2	陳大文
+D2	Chen Da Wen
+E2	1
+F2	SCC
+G2	C123456
+H2	43801
+I2	testing
+A3	DICJ黑名單
+C3	陳小文
+D3	Chen Da Wen
+E3	36526
+F3	BIRM
+G3	1234567(2)
+H3	43801
+I3	如有賭博需扣押有關籌碼，並驅逐離場 APENAS APREENDER AS FICHAS E MANDAR RETIRAR-SE DO CASINO

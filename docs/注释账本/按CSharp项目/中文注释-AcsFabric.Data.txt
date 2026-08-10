@@ -1,0 +1,2 @@
+/root/rollsmary-wpf/RollsMary/AcsFabric.Data/Convert.cs:54:        /// 可以將Dictionary<string, object>轉為Xml, e.g.將Lang偉入Sp <DataSet><Record key1=\"value1\" key2=\"value2\" /></DataSet>
+/root/rollsmary-wpf/RollsMary/AcsFabric.Data/Convert.cs:94:        /// XElement转换为XmlElement     

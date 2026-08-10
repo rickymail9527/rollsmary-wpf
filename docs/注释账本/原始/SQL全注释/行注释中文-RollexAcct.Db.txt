@@ -1,0 +1,12 @@
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetReportAccountingOptLst_REPORT.sql:5:-- 用於Report Project Accounting的Data: ReportAccountingOptLst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptProfitAndLoss.sql:66:					-- the amount will not show in 什支表
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetFxRate_ByRowID.sql:3:--會計 -> 貨幣匯率 -> Dtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlCoaLst.sql:1:--帳項資料圖 Lst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlDeptList.sql:3:-- 會計 - >部門設定List
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtlList.sql:3:--會計 ->票單查詢
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShareList.sql:2:-- 會計 -> 公司比例設定(Only RollsMary)
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetFxRateList.sql:3:-- 會計->匯率管理List
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtl.sql:4:  --會計 ->票單管理
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShare_ByRowID.sql:3:-- 會計->公司比例設定 - > Dtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetProfitAndLossReport.sql:70:					-- the amount will not show in 什支表
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpGrp.sql:2:--會計->公司比例設定-->公司組Combox

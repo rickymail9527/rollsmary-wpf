@@ -1,0 +1,111 @@
+## xl/worksheets/sheet1.xml
+B1	Application
+C1	IP
+D1	Port
+E1	domain
+F1	Token
+G1	URL
+A2	Suncityapps Live
+A3	一熊API
+B4	Rollsmary IVR
+C4	sunappapi01.suncity-group.com
+D4	7047
+E4	http://sunappapi01.suncity-group.com:7047
+F4	sw07wh-m3e8r-ktvvs-8wzz-hmly1h-l88v
+G4	http://sunappapi01.suncity-group.com:7047/suncitygroup/apiSunApps/SetIVRAction
+B5	Rollsmary IVR
+G5	http://sunappapi01.suncity-group.com:7047/suncitygroup/apiSunApps/GetAppsLatestStatus
+B6	轉賬通知
+G6	http://sunappapi01.suncity-group.com:7047/suncitygroup/transfer/notify
+B7	离线消息API
+G7	http://sunappapi01.suncity-group.com:7047/suncitygroup/apiSunApps/offlineNum
+B8	户口同步
+G8	http://sunappapi01.suncity-group.com:7047/suncitygroup/account/sync
+B9	CRM讯息同步
+G9	http://sunappapi01.suncity-group.com:7047/suncitygroup/sms/syncCrm
+B10	ACS讯息同步
+G10	http://sunappapi01.suncity-group.com:7047/suncitygroup/sms/sync
+B11	抽奖券
+G11	http://sunappapi01.suncity-group.com:7047/suncitygroup/Luckydraw
+B12	登录接口
+G12	http://sunappapi01.suncity-group.com:7047/suncitygroup/login
+A14	其他parties API
+B15	ACS
+C15	10. 201.86.11
+D15	8911
+E15	rollsmary-api.suncity-group.com
+G15	http://rollsmary-api.suncity-group.com:8911
+B16	Rollsmary IVR
+C16	10. 201.86.11
+D16	8902
+E16	rollsmary-api.suncity-group.com
+G16	http://rollsmary-api.suncity-group.com:8902/apiSC/v1/SetVerifyAllPass
+B17	SCService
+C17	-
+D17	443
+E17	iapplication.suncity-group.com
+G17	https://iapplication.suncity-group.com/SC_V1/api/setRequestID
+B18	sms
+C18	-
+D18	8083
+E18	sms-gw.suncity-group.com
+G18	http://sms-gw.suncity-group.com:8083
+B19	CRM sms
+C19	-
+D19	1080
+E19	crm2015.suncity-group.com
+G19	http://crm2015.suncity-group.com:1080/api/getAgentSMSv3?key=2EC33D97D3CE485188D29C03E90F7CE8
+B20	Chat&My moments
+C20	-
+D20	443
+E20	vipapps.suntravel.com.mo
+G20	https://vipapps.suntravel.com.mo
+A22	Suncity UAT
+A23	一熊API
+B24	Rollsmary IVR
+C24	10.201.102.36
+D24	8888
+E24	-
+F24	sw07wh-m3e8r-ktvvs-8wzz-hmly1h-l88v
+G24	http://10.201.102.36:8888/suncitygroup/apiSunApps/SetIVRAction
+B25	Rollsmary IVR
+G25	http://10.201.102.36:8888/suncitygroup/apiSunApps/GetAppsLatestStatus
+B26	轉賬通知
+G26	http://10.201.102.36:8888/suncitygroup/transfer/notify
+B27	离线消息API
+G27	http://10.201.102.36:8888/suncitygroup/apiSunApps/offlineNum
+B28	户口同步
+G28	http://10.201.102.36:8888/suncitygroup/account/sync
+B29	CRM讯息同步
+G29	http://10.201.102.36:8888/suncitygroup/sms/syncCrm
+B30	ACS讯息同步
+G30	http://10.201.102.36:8888/suncitygroup/sms/sync
+B31	抽奖券
+G31	http://10.201.102.36:8888/suncitygroup/Luckydraw
+B32	登录接口
+G32	http://10.201.102.36:8888/suncitygroup/login
+A34	其他parties API
+B35	ACS
+C35	10. 201.80.11
+D35	8911
+G35	http://10.201.80.11:8911
+B36	Rollsmary IVR
+C36	10. 201.80.11
+D36	8902
+G36	http://10.201.80.11:8902/apiSC/v1/SetVerifyAllPass
+B37	SCService
+C37	iapplication.suncity-group.com
+D37	443
+G37	https://iapplication.suncity-group.com/SC/api
+B38	sms
+C38	sms-gw.suncity-group.com
+D38	8083
+G38	http://sms-gw.suncity-group.com:8083
+B39	CRM sms
+C39	crm2015uat.suncity-group.com
+D39	1080
+G39	http://crm2015uat.suncity-group.com:1080/api/getAgentSMSv3?key=F0819B38847740A3A822D975CAA7E30A
+B40	Chat&My moments
+C40	vipapps.suntravel.com.mo
+D40	80
+G40	http://dev-vipapps.suncity-group.com

@@ -1,0 +1,12 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	貴賓房使用率報表
+A2	公司:
+A3	日期:
+A4	廳名
+B4	貴賓廳
+C4	代理
+D4	日期
+E4	開始日期
+F4	完成日期

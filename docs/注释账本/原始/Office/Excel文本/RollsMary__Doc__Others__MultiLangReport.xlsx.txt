@@ -1,0 +1,136 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	Multi Languages多語言Report
+E1	Status=doing是指已經加上Language，可以build，但未詳細Check,運行可能會有問題的
+A2	Report
+B2	Status
+C2	Report
+/Excel
+D2	Rollex Page
+E2	Rollex pReport
+F2	RollsMary Page
+G2	Mary pReport
+H2	Remark
+A3	01.借貸報表
+A4	01.1借貸現況表
+B4	done
+C4	both
+D4	借款現況表-借款現況表-列印(匯出)
+E4	rMarkerReport
+F4	報表>借貸報表>借款現況表
+A5	01.2借貸提存表
+B5	done
+C5	Excel
+D5	借款現況表-借款提存表-匯出
+E5	rMarkerTran
+F5	報表>借貸報表>借貸提存表
+A6	01.3借貸現況列表
+B6	done
+C6	Excel
+D6	借款現況表-借款現況列表-匯出
+E6	rMarkerLstReport
+F6	報表>借貸報表>借款現況列表
+A7	01.4借貸還款列表
+B7	done
+C7	Excel
+D7	借款現況表-借款還款列表-匯出
+E7	rMarkerLstTranReport
+F7	報表>借貸報表>借款歸還列表
+A8	01.5借貸歸還類別報表
+B8	done
+C8	Excel
+D8	借款現況表-借款歸還類別報表-匯出
+E8	rMarkerReturnTypeList
+F8	報表>借貸報表>借貸歸還類別報表
+A9	02.轉碼報表
+A10	02.1轉碼總數表
+B10	done
+C10	Excel
+D10	轉碼報表-轉碼總數表-列印轉碼總數表
+E10	Rolling1
+F10	報表>轉碼報表>轉碼總數表
+A11	02.2轉碼細數表
+B11	done
+C11	Report
+D11	轉碼報表-轉碼細數表-列印轉碼細數表
+E11	Rolling2
+F11	報表>轉碼報表>轉碼細數表
+A12	02.3轉碼細數列表
+B12	done
+C12	Excel
+D12	轉碼報表-轉碼細數列表-列印轉碼細數列表
+E12	rRollingListDtl
+F12	報表>轉碼報表>轉碼細數列表
+A13	02.4太陽城轉碼日報表
+B13	done
+C13	Excel
+D13	轉碼報表-轉碼日報表-匯出
+E13	rRollingDaily
+F13	報表>轉碼報表>轉碼日報表
+A14	03.存碼報表
+H14	存碼報表- 簡單來說就是存碼報表內 全部都要翻成多語言, 4個tab , 入面每個類型都需要
+A15	03.1存碼現況總數表
+C15	Excel
+D15	存碼報表-存碼現況總數表-匯出
+F15	報表>存碼報表>存碼現況總數表
+A16	03.1.1 凍M存卡
+B16	done
+C16	Excel
+D16	搜尋類型選擇凍M存卡
+E16	ChipStore2_F
+F16	搜尋類型選擇下列印
+A17	03.1.2 電投客人存卡
+D17	搜尋類型選擇電投客人存卡
+E17	ChipStore2
+F17	搜尋類型選擇下列印
+A18	03.1.3 月息存單
+D18	搜尋類型選擇月息存單
+E18	ChipStore2
+F18	搜尋類型選擇下列印
+A19	03.1.4 其他
+D19	搜尋類型選擇非上述
+E19	ChipStore2
+F19	搜尋類型選擇下列印
+A20	03.2太陽城存碼細數表
+A21	03.2.1 存卡, 電投客人存卡
+B21	done
+C21	Report
+D21	存碼報表-存碼細數表-列印
+E21	ChipStore1
+F21	報表>存碼報表>存碼細數表
+A22	03.2.2 其他
+D22	存碼報表-存碼細數表-列印
+E22	ChipStore1
+F22	報表>存碼報表>存碼細數表
+A23	03.2.3 已派月息報表
+B23	done
+C23	Excel
+D23	已派息報表-匯出
+E23	rRptMthInterest
+F23	報表>存碼報表>已派息報表
+A24	04.存卡報表 (存卡管理-列印)
+B24	done
+C24	Excel
+D24	存卡管理-列印
+E24	rChipTranBReport
+F24	報表>存碼出入數表>選存卡
+H24	報表>存碼出入數表>選存卡
+也是同一份EXCEL
+A25	05.碼佣報表 (出糧管理-列印)
+B25	done
+C25	Report
+D25	月結-出糧管理
+E25	rSalarySummary
+A26	05.1 下線佣金收益表
+A27	05.2 積分表
+A28	05.3 借貸現況表
+A29	05.4 欠前消費表
+A30	05.5 月結消費單
+A31	06.上下數報表
+B31	done
+D31	上下數報表
+E31	CustWinLoss
+F31	上下數報表>上下數報表>匯出
+H31	上下數報表: 總表, 非總表都要處理, 程式上會分開, data上總表包含了全部翻譯
+A35	* 出Active Report 還是Excel 完全跟據Rollex上的設定, ie. 如果版面有列印和匯出按鈕，就是Active Report 及Excel都需要多語言功能

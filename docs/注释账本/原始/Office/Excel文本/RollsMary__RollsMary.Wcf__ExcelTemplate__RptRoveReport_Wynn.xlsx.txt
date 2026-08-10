@@ -1,0 +1,210 @@
+## xl/worksheets/sheet4.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet1.xml
+B1	Wynn Macau Junkets ROVE Report 永利澳門賭廳巨額交易報告書
+B3	1.) Participants (參與實體)
+B4	Junket Name (賭廳名稱):
+N4	License No. (牌照號碼):
+Y4	ROVE #
+B5	太陽城貴賓會
+N5	E281
+B7	2.) Identification of Guest (客戶身份資料)
+B8	Customer Name (姓名):
+S8	Account Number (帳戶號碼)：
+B9	Type of ID (證件類別):
+I9	Macau ID
+M9	HK ID
+Q9	PRC ID
+T9	Passport
+X9	Visa
+AA9	Other
+B10	ID Number (證件號碼):
+S10	Sex (性別):
+X10	M (男)
+AA10	F (女)
+B11	Date of Birth and Place (出生日期和地點):
+S11	Nationality (國籍):
+B13	DD(日)/ MMM (月) / YY (年)
+H13	Place地點
+B15	Profession Type (職業性質): **Please tick one box and fill where appropriate **
+C16	Company Executive/ Management 管理層
+N16	Professionals 專業人仕
+AA16	Gaming Collaborators 合作人
+B17	(Industry 行業:
+K17	)
+M17	(Industry 行業:
+Y17	)
+C18	Business Owner 私營生意人
+N18	Company Employee 受僱
+AA18	Other (Please Specify) 其它(請註明)
+B19	(Industry 行業:
+F19	#N/A
+K19	)
+M19	(Industry 行業:
+Y19	)
+AA19	(
+AH19	)
+B21	Permanent Address (Hotel room is not applicable) 請提供永久地址 (不接受酒店住址):
+B22	國家 Country
+H22	省 Province
+R22	市 City
+Z22	街道 Street
+B23	門牌 No
+H23	大廈名稱 Bldg
+R23	樓層 Floor
+Z23	單位 Flat
+B25	Attachments: for ID and transaction verification (附件: 用作核對身份資料及交易之文件):
+C26	ID/Passport/Visa Copy 身份證/謢照/通行證副本
+P26	Bank Doc (Check/Cashier Order/TT, etc) 銀行票據 (支票/本票/匯款, 等)
+C27	Rolling Card 轉碼記錄卡
+P27	Win/loss Slip上落數紙
+Z27	Settlement Sheet 佣金單
+C28	Deposit/Withdrawal Slip 存/提款單
+P28	Marker Slips 借貸單
+Z28	Others 其它
+B30	3.) Transaction Detail (交易詳情)
+B31	Transaction Date (交易日期):
+I31	Transaction Method (有關交易方式之類別以供在下列適當欄位填寫)
+B32	2017/9/
+I32	HKD Cash 港幣現金
+N32	Personal Check 個人支票
+U32	Cashier Order 銀行本票
+AA32	Other Casino Chips 其他賭場籌碼
+I33	NN Chips 泥碼
+N33	Company Check 公司支票
+U33	Cash Chips 現金碼
+AA33	Other - specify 其他 - 說明
+B34	DD (日) / MMM (月) / YY (年)
+B36	Type of Transaction (交易類別)- Inflow(收入)
+N36	Amount (金額) - HKD
+V36	Transaction Method 交易方式
+C37	(A) 銷售現金碼 Sales of cash chips
+N37	$
+C38	(B) 銷售泥碼 Sales of non-negotiable chips
+N38	$
+C39	(D) 博彩戶口存入 Front Money Deposit
+N39	$
+C40	(E) 博彩信貸的贖回 Redemption of Marker
+N40	$
+C41	(H) 其他流入-請指明 Other inflow – pls specify
+N41	$
+B44	Type of Transaction (交易類別)- Outflow(支出)
+N44	Amount (金額) - HKD
+V44	Transaction Method 交易方式
+C45	(K) 贖回現金碼 Redemption of cash chips
+N45	$
+C46	(L) 贖回泥碼 Redemption of non-negotiable chips
+N46	$
+C47	(N) 博彩戶口提取 Front Money Withdrawal
+N47	$
+C48	(O) 博彩結算 Commission Settlement
+N48	$
+C49	(P) 提供博彩信貸 Granting gaming credit
+N49	$
+C50	(Q) 贖回賭檯嬴取之籌碼 Table Verified Winnings
+N50	$
+C51	(U) 其他流出 - 請指明 Other outflow - pls specify
+N51	$
+B55	4.) Third Party Involved (交易的其它參與者)
+D56	Not Applicable (不適用)
+K56	Applicable for mutli-third party, also see appendix A (適用於交易其它參與者多於一人, 請同時參閱附件A )
+B58	Role in Transaction (交易中的身份):
+C59	A/C holder 戶主
+H59	Agent/Runner 代理人
+O59	Beneficiary owner/user 實際受益人
+X59	Fund Provider 資金提供者
+AF59	Guarantor 擔保人
+C60	Ultimate owner of the business company  公司持有人
+O60	Others 其它 (pls. specify 請註明
+AH60	)
+B62	Description of the Party Disclosed (身份詳述):
+C63	A/C by which rolling is compiled
+K63	Ones who carry out the transaction on behalf of the patron reported in ROVE
+AB63	Person shown and sign on the marker
+C64	Refers to guarantors of gaming credit shown on marker slip of junket
+S64	The name shown on the marker
+AB64	The name shown on the supporting doc.
+C65	Others 其它 (pls. specify 請註明
+AH65	)
+B67	Identification (身份資料):
+B68	Customer Name (姓名):
+S68	Account Number (帳戶號碼)：
+B69	Type of ID (証件類別):
+I69	Macau ID
+M69	HK ID
+Q69	PRC ID
+T69	Passport
+X69	Visa
+AA69	Other
+B70	ID Number(証件號碼):
+S70	Sex (性別):
+X70	M (男)
+AA70	F (女)
+B71	Date of Birth and Place (出生日期和地點):
+S71	Nationality (國籍):
+B73	DD(日)/ MMM (月) / YY (年)
+H73	Place地點
+B75	Profession Type (職業性質): **Please tick one box and fill where appropriate **
+C76	Company Executive/ Management 管理層
+N76	Professionals 專業人仕
+AA76	Gaming Collaborators 合作人
+B77	(Industry 行業:
+K77	)
+M77	(Industry 行業:
+Y77	)
+C78	Business Owner 私營生意人
+N78	Company Employee 受僱
+AA78	Other (Please Specify) 其它(請註明)
+B79	(Industry 行業:
+K79	)
+M79	(Industry 行業:
+Y79	)
+B81	Permanent Address (Hotel room is not applicable) 請提供永久地址 (不接受酒店住址):
+B82	國家 Country
+H82	省 Province
+R82	市 City
+Z82	街道 Street
+B83	門牌 No
+H83	大廈名稱 Bldg
+R83	樓層 Floor
+Z83	單位 Flat
+B85	Attachments: for ID and transaction verification (附件: 用作核對身份資料及交易之文件):
+C86	ID/Passport/Visa Copy 身份證/謢照/通行證副本
+P86	Bank Doc (Check/Cashier Order/TT, etc) 銀行票據 (支票/本票/匯款, 等)
+C87	Rolling Card 轉碼記錄卡
+P87	Win/loss Slip 上落數紙
+Z87	Settlement Sheet 佣金單
+C88	Deposit/Withdrawal Slip 存/提款單
+P88	Marker Slips 借貸單
+Z88	Others 其它
+B90	5.) Source of Funds 款項來源 **Please tick one box and fill where appropriate **
+C91	Personal Savings 個人存款
+N91	Unused chips previously purchased 之前購買而未使用過的籌碼
+C92	Earnings from business 商業獲利
+N92	Marker from Collaborator 第三者所簽的博彩借貸單 - Name 姓名:
+C93	Marker from Junket 賭廳簽發的博彩借貸單
+N93	A/C Withdrawal 帳戶提取 - Previous deposit date 原先存入的日期
+AG93	(DD/MMM/YY)
+C94	Gaming Commission 賭場佣金
+N94	Table Winnings 賭枱贏利
+T94	($
+AA94	)
+C95	Other (specify) 其它(請註明):
+B97	6.) Name of Junket Compliance Representative:
+N97	Signature :
+U97	Date of Reporting:
+AB97	Contact Tel No:
+B98	賭廳法規遵循職員姓名:
+N98	簽名:
+U98	提交報告日期:
+AB98	聯絡電話:
+U100	DD (日) / MMM (月) / YY (年)
+B102	7.) Wynn Macau Compliance Officer:
+N102	Signature :
+U102	Date of Review:
+B103	永利澳門合規主任姓名:
+N103	簽名:
+U103	檢查報告日期:
+U105	DD (日) / MMM (月) / YY (年)
+## xl/worksheets/sheet5.xml

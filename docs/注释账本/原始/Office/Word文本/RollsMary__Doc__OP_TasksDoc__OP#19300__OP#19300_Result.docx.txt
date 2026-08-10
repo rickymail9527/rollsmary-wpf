@@ -1,0 +1,71 @@
+20180528 
+OP#19300 Feature[
+一熊
+API] 
+加返回轉碼數
+, 
+即出轉碼和上下數
+ A, B
+數
+Type
+B
+ranch: 
+[
+Production
+]
+效果如下：
+Get Agent Summary (
+戶口概況
+)
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummary?pData={"agent_codein":"1000010180","yearmth":"201510"}
+1.2.1  Get Agent Rolling Detail (
+戶口概況
+- 
+轉碼明細
+)           - ROLL
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummaryDetail?pData={"agent_codein":"1000010180","currency_code":"HKD","show_type":"ROLL","show_sub":"N","yearmth":"201510"}
+1.2.2  Get Agent Win Loss Detail  (
+戶口概況
+-
+上下數明細
+)   - WIN
+1.2.3  Get Agent Rolling Detail (
+戶口概況
+- 
+即出轉碼明細
+)  - ROLL_INS
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummaryDetail?pData={"agent_codein":"1000010180","currency_code":"HKD","show_type":"ROLL_INS","show_sub":"Y","yearmth":"201510"}
+1.13   Get Agent Summary In HKD (
+戶口概況
+-
+折算成
+HKD)
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummaryInHKD?pData={"agent_codein":"1000010180","yearmth":"201510"}
+3.2   Get Agent In House SummaryByCage (
+戶口動態
+)
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummaryByCage?pData={"agent_codein":"1000010180"}
+7.1 Get Sub Agent Latest (
+下線管理列表
+-
+依類型
+) - - agent 
+輸入自己
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentLatest?pData={"agent_codein":"1000010180","agentcode":"","show_type":"R"}
+7.4 Get Sub Agent Rolling By Months 
+(
+下線管理–下線戶口資料
+ – 
+最近
+3
+個月轉碼
+) 
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentRollingByMonths?pData={"agent_codein":"1000010180","show_months":"
+3
+"}
+8.2 Get Sub Agent Rolling (
+下線管理
+ - 
+下線轉碼
+)
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentRolling?pData={"agent_codein":"1000010180","currency_code":"","include_under":"A"}

@@ -1,0 +1,33 @@
+## xl/worksheets/sheet1.xml
+C6	致：[Supplier]
+H6	[invoice no]
+C8	客人姓名 
+Guest Name
+E8	[Guest Name]
+H8	戶口
+Account
+I8	[account Number]
+C9	酒店名稱    
+Hotel
+E9	[Hotel]
+H9	房間種類
+Room Type
+I9	[Room Type]
+C10	入住日期  
+Check-In Date
+E10	[check in date]
+H10	退房日期  
+Check-Out Date
+I10	[Check out date]
+C11	房數 / 晚數 
+Room / Nite
+E11	[Room QTY]
+C12	備註
+Remark
+E12	[Remark]
+C15	經手人：
+G15	旅行社經手人：
+C16	[Authority Name]
+C18	澳門宋玉生廣場263號中土大廈16樓I座
+Alameda Dr.Carlos D’Assumpcao No.263, 16Andar I Edif.China Civil Plaza Macau
+phone: +853 88911988 fax: +853 2872 2983 mobile: +853 6380 8866
