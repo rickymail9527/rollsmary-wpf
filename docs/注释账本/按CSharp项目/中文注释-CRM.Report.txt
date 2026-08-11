@@ -1,0 +1,48 @@
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:317:        /// async 從db取得Data & 將Data加載頁面參數
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:319:        /// <param name="pFunctionCd">需要Load的functionCode</param>
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:323:                //async 從db取得數據   
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:325:                //Fix Click多次的數據與選擇不一致的問題
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:326:                //FunctionCd =左邊選擇的，pFunctionCd=Get的數據,  一致才加載頁面&初始Report code, Title
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:328:                    //__crtFunCd為Report匯出引用的Code
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:330:                    // 加Title  
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:332:                    //清空右邊的頁面
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:335:                    //真正加載頁面參數
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:357:        //解析參數類型
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:496:                                    //IsShowTime= false會去掉日期時間，加上這一句，再初始化日期
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:669:        //是否顯示篩選參數
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:676:        //是否顯示“戶口”篩選條件
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:683:        //日期範圍
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:690:        //是否顯示多選列表
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:697:        //是否顯示下拉列表
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:706:        //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:713:        //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:720:        //日期範圍
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:729:        //當前選中報表命名
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1037:                //左邊菜單選擇的functionCode
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1042:                //async 從db取得Data & 將Data加載頁面參數
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1045:                //用了幾個ListBox，將其它系統的Listbox Un Select(不同系統：轉碼系統，會計系統)
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1048:                //剛打開Report，還沒選擇報表時，右邊清空.
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1059:        ///用了幾個ListBox，將其它系統的Listbox Un Select(不同系統：轉碼系統，會計系統)
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1282:                                if (__crtFunCd != "RSPECIALMARKERRPT") {//報表-->營運借貸報表單獨處理
+/root/rollsmary-wpf/RollsMary/CRM.Report/ViewModel/ReportSummaryViewModel.cs:1391:                //報表-->營運借貸表 這個比較特殊，選擇下線的時候必須填戶口，這個單獨處理
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:6:        /// 單選橫排的  listbox
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:14:        /// 公司組件 多選   UcCompanyView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:18:        /// 公司組件 單選  UcCompanyView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:22:        /// 只顯示地區內容 UcCompanyView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:26:        /// agent 組件    UcAgentView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:30:        /// agent 組件 即出咭   UcAgentView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:34:        ///  sub agent levelset 選擇組件  UcLevelSetView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:38:        /// 週期控件  UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:42:        /// date period 包含更數  UcDateTimePeriodView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:46:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:50:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:54:        /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:58:        /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:62:        /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..(不顯示時間)
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:66:        /// 搜尋類型, 月息單 UcDepositSearchView.xaml 帶有月息日的輸入
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:70:        /// 搜尋類型, 當類型為 M,H,I 時有 text box 用於輸入單編號 UcDepositSearchView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:74:        /// 搜尋類型, UcIntRangeView
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:78:        /// 客人組件, UcCustomerIDView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:82:        /// 匯率, UcMthEndFxRateView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:86:        /// 查數易上面的Credit Label, UcAgentSummaryLabelListView.xaml
+/root/rollsmary-wpf/RollsMary/CRM.Report/Helpers/Enums.cs:90:        /// 查數易上面的Label, UcAgentSummaryLabelListView.xaml

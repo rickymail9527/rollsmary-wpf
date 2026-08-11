@@ -1,0 +1,80 @@
+# Project-local Reasonix overrides for rollsmary-wpf
+# Resolution: flag > ./reasonix.toml > ~/.reasonix/config.toml > defaults
+# Secrets stay in ~/.reasonix/.env — never commit keys.
+
+config_version = 5
+
+# Prefer flash for daily work; deep tasks: --model deepseek-pro
+# default_model inherited from user config unless set here.
+
+[agent]
+reasoning_language = "zh"
+recovery_model = "deepseek-pro"
+# Large monorepo: keep cache-friendly compaction
+compact_ratio = 0.78
+compact_force_ratio = 0.9
+tool_result_snip_ratio = 0.55
+cold_resume_prune = true
+subagent_model = "deepseek-pro"
+subagent_models = { review = "deepseek-pro", security_review = "deepseek-pro" }
+max_subagent_depth = 2
+
+[environment]
+enabled = true
+offline = false
+
+[tools]
+bash_timeout_seconds = 240
+mcp_startup_timeout_seconds = 60
+mcp_call_timeout_seconds = 300
+
+[skills]
+# Global skills + convention roots (.agents/skills, AGENTS.md)
+paths = ["~/.reasonix/skills"]
+max_depth = 3
+
+[permissions]
+# Project inherits user deny list; prefer ask. Batch: --permission-mode acceptEdits
+mode = "ask"
+allow = [
+  "Bash(git status*)",
+  "Bash(git diff*)",
+  "Bash(git log*)",
+  "Bash(git branch*)",
+  "Bash(ls*)",
+  "Bash(rg*)",
+  "Bash(find*)",
+  "Bash(wc*)",
+  "Bash(head*)",
+  "Bash(tail*)",
+  "Bash(dotnet*)",
+  "Bash(python3*.*)",
+  "Bash(reasonix doctor*)",
+  "Bash(bash docs/系统演练/工具/验证离线收口.sh*)",
+  "Bash(bash docs/系统演练/工具/gha_offline_deploy.sh*)",
+  "Bash(python3 docs/系统演练/工具/*)",
+  "Bash(python3 scripts/*)",
+  "Edit(docs/**)",
+  "Write(docs/**)",
+  "Edit(CHANGELOG.md)",
+  "Write(CHANGELOG.md)",
+  "Edit(.env.example)",
+  "Write(.env.example)",
+]
+deny = [
+  "Bash(rm -rf /*)",
+  "Bash(git push --force*)",
+  "Bash(git reset --hard*)",
+  "Read(.env)",
+  "Read(**/secrets.local.config)",
+  "Read(**/DbConfigForAll.drill.config)",
+]
+
+
+[lsp]
+enabled = true
+
+[sandbox]
+bash = "enforce"
+network = "allow"
+write_roots = ["~", "/tmp"]

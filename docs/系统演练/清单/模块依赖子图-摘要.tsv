@@ -1,0 +1,7 @@
+module	nodes	edges_internal	edges_out	edges_in_from_other	top_ext_target	top_ext_target_n
+Login	40	32	37	1980	RollsMary.dbo.spa	10
+Agent	2043	3030	11203	3099	RollsMary.dbo.mUsr	303
+Rolling	656	1281	3922	2035	RollsMary.dbo.mAgent	212
+Marker_IOU	500	820	2296	1108	RollsMary.dbo.mAgent	166
+SMS	622	513	4312	211	RollsMary.dbo.mAgent	215
+Shift_Period	57	37	507	782	RollsMary.dbo.spa	13

@@ -1,0 +1,16 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/ViewTypes.cs:19:        public const string UcAgentCodeInView = "UcAgentCodeInView"; // 不在数据库
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/ViewTypes.cs:30:        public const string PopupOperateTranCompSelection = "PopupOperateTranCompSelection"; // 不在数据库
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/ViewTypes.cs:31:        public const string RoleProgClone = "RoleProgClone"; // 不在数据库
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/ViewTypes.cs:33:        public const string PopupAgentManager = "PopupAgentManager"; // 不在数据库
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/ViewTypes.cs:35:        public const string PopupOperateTranSettle = "PopupOperateTranSettle"; // 不在数据库
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/Enum.cs:4:    /// 系统消息
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/Enum.cs:17:    /// 执行 sp 后的返回的消息值
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/Enum.cs:24:        /// 傳入函數中的參數有錯誤
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/MsgBoxActionMessage.cs:4:    /// viewModel向windows发送一个需要“确定、取消”的消息
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/MsgBoxActionMessage.cs:5:    /// “确定”后通过Callback回调ViewModel的Fn
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/AcsShared.cs:80:        /// 最小, 一般為Get一條記錄,而database記錄數比較小,暫定20s(millisecondsDelay 毫秒為單位)
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/AcsShared.cs:85:        /// 一般，數據量相對比較小的List/Save時間不需要太長, database記錄數也不多，暫定30s (millisecondsDelay 毫秒為單位)
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/AcsShared.cs:90:        /// 超過一般，數據量相對比較多，或需要Save的時間比較長,斬定300s (millisecondsDelay 毫秒為單位)
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Helper/AcsShared.cs:95:        /// 需要非常長的時間，暫定600s(millisecondsDelay 毫秒為單位)
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Interfaces/IOperateModel.cs:17:        /// 獲取營運公司列表的股東列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Models/Interfaces/IOperateModel.cs:24:        /// 獲取營運公司管理的公司列表

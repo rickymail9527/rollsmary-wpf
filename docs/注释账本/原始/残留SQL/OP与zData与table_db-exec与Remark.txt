@@ -1,0 +1,283 @@
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#19742/Related SP.txt:23:exec [util].[Sync_eMDContactNotes_To_eMDContactNotesHist]
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201211_Benjamin_Insert_eUsrSMSGroupSet.sql:51:        EXEC spa.GetRowID_MutV2
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201211_Benjamin_Insert_eUsrSMSGroupSet.sql:117:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210129_Benjamin_Insert_SMSGroup_AgentSummaryMonitor.sql:25:EXEC spa.SetSMSFlowSet @pXML = @sUsrSMSFlowSetXml,                 -- xml
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210129_Benjamin_Insert_SMSGroup_AgentSummaryMonitor.sql:71:EXEC [spa].[SetUsrSMSGroupSet] @pXML = @sUsrSMSGroupSetXml,                  -- xml
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210129_Benjamin_Insert_SMSGroup_AgentSummaryMonitor.sql:105:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201223_Benjamin_Insert_eUsrSMSTel.sql:58:        EXEC spa.GetRowID_MutV2
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20201223_Benjamin_Insert_eUsrSMSTel.sql:139:	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200629_Alex_Update_eUsrSMSGroupSet.sql:97:EXEC spa.SetUsrSMSGroupSet @XMLUsrSMSGroupSet,10,NULL,@pRtnCode OUTPUT,@pErrMessage OUTPUT, 'N'
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210219_Benjamin_SQLAgent_CFAppSum.sql:4:EXEC SUNERP.spa.SetMonthlyCFApplicationSummary @pRecDate = NULL,
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27408/Related SP&Table.txt:17: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#27408/Related SP&Table.txt:26: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55694/Related SP&Table.txt:17: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55694/Related SP&Table.txt:26: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190327_David_Insert_mChipCurrencyPeriod_mChip.sql:2:EXEC spa.GetRowID @pCompNo = 10,
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190327_David_Insert_mChipCurrencyPeriod_mChip.sql:34:EXEC spa.GetRowID @pCompNo = 10,
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190327_David_Insert_mChipCurrencyPeriod_mChip.sql:72:EXEC spa.GetRowID @pCompNo = 90,
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20200629_Alex_Update_eUsrSMSTel.sql:87:EXEC spa.SetUsrSMSTel @XMLSetUsrSMSTel,10,NULL,@pRtnCode OUTPUT,@pErrMessage OUTPUT,'N'     
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190311_Alex_UPDATE_UsrSMSTel(SUNERP).sql:8:EXEC [spa].[SetUsrSMSTel] @UsrRecord,10,null,@pErrCode=0, @pErrMsg='', @pRtnTable= 'Y'
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/Done/20190117_Tony_Insert_eUsrSMSTel.sql:76:	 EXEC RollsMary.spa.GetRowID @pMainCompNo, 'eUsrSMSTel', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210219_Benjamin_Insert_SMSGroup_CF_Application_Summary.sql:25:EXEC spa.SetSMSFlowSet @pXML = @sUsrSMSFlowSetXml,                 -- xml
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210219_Benjamin_Insert_SMSGroup_CF_Application_Summary.sql:71:EXEC [spa].[SetUsrSMSGroupSet] @pXML = @sUsrSMSGroupSetXml,                  -- xml
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamA/20210219_Benjamin_Insert_SMSGroup_CF_Application_Summary.sql:105:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#54739/Related SP&Table.txt:60:Remark: <wRemark>
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:69:		EXEC RollsMary.spa.GetRowID_Mut @pCompNo = 10,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:88: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:93: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:98: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:103: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:108: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:113: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:118: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:123: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:128: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:133: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:138: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:143: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:148: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:153: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:158: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:163: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:168: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:173: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:178: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:183: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:188: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:193: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:198: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:203: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:208: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:213: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:218: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:223: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:228: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:233: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:238: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#23490/R#55695/Related SP&Table.txt:243: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36926/OP#36926.sql:48:exec Rollsmary.[spa].[ManualChangeAgentAccountTypeUpDownV4] @pBaseJson = @sBaseJson,
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18741/20180507_David_SMS_GRP_SUNPEOPLE_CUSTWINLOSS_GAMBLERS_TRIP_V2.sql:36:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18741/20180507_David_SMS_GRP_SUNPEOPLE_CUSTWINLOSS_GAMBLERS_TRIP_V2.sql:62:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18316/20180816_David_SMS_GRP_MDMONITOR_LIST.sql:128:EXEC spa.SetUsrSMSGroupSet @pXML = @sUsrSMSGroupSetXml,
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18316/20180816_David_SMS_GRP_MDMONITOR_LIST.sql:193:EXEC spa.SetUsrSMSTel @pXML = @sUsrSMSTelXml,
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:176:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:188:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:200:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:212:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:224:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:236:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:248:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:327:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:409:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:427:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:452:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:464:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:476:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:488:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:500:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18228/Related Table.txt:554:EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:4:	版面: 報表->MD殺數報表
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:5:	Remark:
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:6:	exec [spq].[GetRptMDWinLossMthDtl] '','N'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180419_xiaozhen_Insert_mUsrSMSGroup.sql:168:						EXEC spa.GetRowId 10, 'eUsrSMSGroupSet', @sRowID OUTPUT					
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180419_xiaozhen_Insert_mUsrSMSGroup.sql:234:						EXEC spa.GetRowId 10, 'eUsrSMSTel', @sRowID_2 OUTPUT					
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180824_xiaozhen_Insert_mUsrSMSGroup.sql:37:						EXEC spa.GetRowId 10, 'eUsrSMSGroupSet', @sRowID OUTPUT					
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180824_xiaozhen_Insert_mUsrSMSGroup.sql:81:						EXEC spa.GetRowId 10, 'eUsrSMSTel', @sRowID_2 OUTPUT					
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180422_Jay_ChangeRequestLogTableStructure.sql:11:exec @sql;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt:45:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt:127:								EXEC spa.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt:227:					EXEC [spa].[SetQueProcs] 'RECALROLLTRANDTLFXRATE', @vXML, @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt:256:						EXEC [spa].[WriteApiLog] 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt:322:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19077/[spa].[SetCurrencyPeriodBatch].txt:326:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/新開戶代理I及股東下線（4-9層）/Related SP&Table.txt:34: EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16177/新開戶代理I及股東下線（4-9層）/Related SP&Table.txt:43: EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16169/Related SP.txt:13:EXEC  [util].[Sync_TripRelated_Data_To_AgentActivies] '2017-08-31',NULL,''
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31878/R#60557_Related SP&Table.txt:17: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#31878/R#60557_Related SP&Table.txt:26: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38332/20200630_EDWINCHUI_Agent_Application_CA_migration.sql:106:		EXEC spa.GetRowID @sMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#38332/20200630_EDWINCHUI_Agent_Application_CA_migration.sql:195:		EXEC spa.GetRowID @sMainCompNo, @sThisDtlTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15894/GetCustomerTelebetLog.sql:18:		EXEC [spq].[GetCustomerTelebetLog] NULL, null, NULL, NULL, 5000428, 'CUSTLOG', NULL
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170303_Marco_CreateSofitel.sql:76:			exec spqGetCompPeriod 41, 41, '2017/03/03', 'Y', 'Y'	
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170818_David_SMS_GRP_SUNPEOPLE_ROLLING.sql:54:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170818_David_SMS_GRP_SUNPEOPLE_ROLLING.sql:80:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161012_Marco_CreateViewGrp_ZCD.sql:39:		EXEC spa.GetRowID_Mut 10, 'mRole',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161012_Marco_CreateViewGrp_ZCD.sql:66:		EXEC spa.GetRowID_Mut 10, 'mUsr',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161011_1138_Mark_DBJob_Telb_DailySMS.sql:4:EXEC [spa].[SetQueProcsTelebetAgentDailySum] '', @sDate, 0, ''
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/EasyBet-Enhancement/20180109_Alex_Insert_SMS_Group.sql:45:	EXEC [spa].[SetUsrSMSGroupSet] @pXML = @sUsrSMSGroupSetXml
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/EasyBet-Enhancement/20180109_Alex_Insert_SMS_Group.sql:72:	EXEC [spa].[SetUsrSMSTel] @pXML = @sUsrSMSTelXml
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_VIETNAM.sql:25:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_VIETNAM.sql:45:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SunPeople_TelSet.sql:46:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SunPeople_TelSet.sql:94:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#50144/apiGet.SCM_GetTelebetAgentWalletTran.txt:8:		exec [apiGet].[SCM_GetTelebetAgentWalletTran] '','HKD','2018-03-01 00:00:00.000','2018-05-15 00:00:00.000',N''
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#50144/apiGet.SCM_GetTelebetAgentWalletTran.txt:9:		exec [apiGet].[SCM_GetTelebetAgentWalletTran] 'AA1','HKD','2018-03-01 00:00:00.000','2018-05-15 00:00:00.000',N''
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/R#50144/apiGet.SCM_GetTelebetAgentWalletTran.txt:10:		exec [apiGet].[SCM_GetTelebetAgentWalletTran] 'AA9006','HKD','2018-03-01 00:00:00.000','2018-05-15 00:00:00.000',N''
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161209_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161209_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170908_Carey_SMS_GRP_SUNPEOPLE_EASYBETDAILY.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170908_Carey_SMS_GRP_SUNPEOPLE_EASYBETDAILY.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11OP#39009_Import_BlackList_DICJ_2020_05_31.sql:58:EXEC [SUNERP].spa.GetRowID_MutV2 10, 'BlackList', @sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_FOREIGN_INT.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_FOREIGN_INT.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291300CustWinLoss_Mange_Tel.sql:47:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291300CustWinLoss_Mange_Tel.sql:61:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291300CustWinLoss_Mange_Tel.sql:75:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291300CustWinLoss_Mange_Tel.sql:140:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:109:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:156:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:203:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161215_Carey_SMS_GRP_SUNPEOPLE_OUTSTORE_LIMIT.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161215_Carey_SMS_GRP_SUNPEOPLE_OUTSTORE_LIMIT.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_AUSTRALIA.sql:25:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_AUSTRALIA.sql:45:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/spa.SetCompanyPublicIP.sql:34:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/spa.SetCompanyPublicIP.sql:146:	  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/spa.SetCompanyPublicIP.sql:149:	    EXEC sp_xml_removedocument @sDocHandle
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170103_Marco_OP6602_加回戶口收短信電話.sql:354:	EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160703_Marco_Create_ViewGrp_VYZ_Cancel.sql:156:			EXEC spa.GetRowId 10, 'mRole', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160703_Marco_Create_ViewGrp_VYZ_Cancel.sql:194:			EXEC spa.GetRowId 10, 'mRole', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160703_Marco_Create_ViewGrp_VYZ_Cancel.sql:305:		EXEC spa.GetRowId 10, 'mUsr', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160703_Marco_Create_ViewGrp_VYZ_Cancel.sql:381:		EXEC spa.GetRowId 10, 'mUsr', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:6:		EXEC [apiSet].[SUNMD_SetProcessMDContactNotes] N'<DataSet>
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:43:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:63:	EXEC sp_xml_preparedocument @sDtlDocHandle OUTPUT, @pDtlXML
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:155:		EXEC spa.SetMDContactNotes 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:194:		EXEC spa.SetMDContactNotesDtl @pXML = @pDtlXML, -- xml
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:236:    EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_MigrateEMIToMary.sql:75:	EXEC spa.SetUsr @sUsrXML, 'U', 10, '', @pErrCode OUTPUT, @pErrMsg OUTPUT, 0;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_MigrateEMIToMary.sql:135:	EXEC spa.SetUsr @sUsrXML, 'I', 10, '', @pErrCode OUTPUT, @pErrMsg OUTPUT, 0;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_MigrateEMIToMary.sql:253:		EXEC spa.GetRowID 10, 'eUsrChipTran', @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:76:	 EXEC SUNERP.spa.GetRowId 99, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:334:	EXEC SUNERP.spa.GetRowID_Mut @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:537:	EXEC SUNERP.spa.GetRowID_Mut @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:1312:	 EXEC SUNERP.spa.GetRowId 99, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:1348:	 EXEC SUNERP.spa.GetRowId 99, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:1465:	EXEC SUNERP.spa.GetRowID_Mut @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:2237:	EXEC SUNERP.spa.GetRowID_Mut @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:3009:	EXEC SUNERP.spa.GetRowID_Mut @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180306_Marco_CreateComp_悉尼星城.sql:109:		EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180306_Marco_CreateComp_悉尼星城.sql:201:	EXEC spa.GetRowID_Mut 10, 'mChipCurrencyPeriod', 1, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37302/Import_DICJ黑名單29-02-2020.sql:51:EXEC [SUNERP].spa.GetRowID_MutV2 10, 'BlackList', @sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180502_Marco_Add_mAgentCompRelate.sql:156:            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/201601291259LineGrpSMS_updateLst.sql:18:EXEC [util].[RecalAgentBalWithLineGrp] 'Y'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql:13:		EXEC [apiSet].[SUNMD_SetProcessMDContactNotes] N'<DataSet>
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql:50:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql:70:	EXEC sp_xml_preparedocument @sDtlDocHandle OUTPUT, @pDtlXML
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql:148:		EXEC spa.SetMDContactNotes 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql:187:		EXEC spa.SetMDContactNotesDtl @pXML = @pDtlXML, -- xml
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes.sql:229:    EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160408_Thomas_CreditControl.sql:39:	EXEC spaGetRowID 10, 'mFunctionFilter', @sRecCount, @rtn = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_KOREA.sql:27:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170728_Carey_SMS_GRP_SUNPEOPLE_PLACE_KOREA.sql:47:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170406_Carey_New_eIOUPenaltySet.sql:59:exec [spa].[GetRowID_Mut] 95, 'eIOUPenaltySet', @sRecordCount, @sCTRowNo output
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160405_Carey_Gen_IOUPenaltyAgentDtlTran.sql:72:		exec [spa].[GetRowID_Mut] 95, 'eIOUPenaltyAgentDtlTran', @sRecordCount, @sCTRowNo output
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Marco_CreateCompany_CrownePlazaDanang.sql:101:	EXEC [util].[RecalSequences] 'mBank,mChip,mSettlePeriod,mRollType,mAgent,mExpense,eCompShift,ePlaceShift,eSettleItemSet'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Marco_CreateCompany_CrownePlazaDanang.sql:112:			EXEC spa.GetRowID_Mut @pCreateCompNo, 'mChip', 3, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Marco_CreateCompany_CrownePlazaDanang.sql:122:			EXEC spa.GetRowID_Mut 10, 'mChipCurrencyPeriod', 1, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Marco_CreateCompany_CrownePlazaDanang.sql:152:			EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Marco_CreateCompany_CrownePlazaDanang.sql:181:			EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_AGENT.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_AGENT.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161019_Nick_DBJob_SetCreditTranPreset.sql:1:EXEC [spa].[SetCreditTranPresetProcess] @pDate = null, @pIsUpdate = 'Y', @pErrCode = 0, @pErrMsg = N'' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160519_Nick_Insert_eSettleItemSet_MI_Item.sql:91:	EXEC spaGetRowID 10, 'eSettleItemSet', @sRecCount, @rtn = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180118_Marco_MergeData_eUserEnquiryLog.sql:10:	EXEC sp_rename 'eUserEnquiryLog', 'eUserEnquiryLog_Old'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180118_Marco_MergeData_eUserEnquiryLog.sql:11:	EXEC sp_rename 'eUserEnquiryLog_Import', 'eUserEnquiryLog'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:11:	版面:		報表:   月息&即出積分調配報表 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:12:	Remark:		OP#4953  月息&即出積分調配報表 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:13:	exec  [spq].[GetRptPointTransfer] '201405','','',''
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170714_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_TEL.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170714_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_TEL.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180221_Marco_CreateComp_柬埔寨金界.sql:91:		 exec spq.GetCompPeriod 52, 52, '5200000001', '2018/02/21', 'Y', 'Y'	
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180221_Marco_CreateComp_柬埔寨金界.sql:109:	EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptMonthlyIntDtlSum.sql:12:	Remark:		OP#4953  �뮧&�Y�X�n���հt���� 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptMonthlyIntDtlSum.sql:13:	exec  [spq].[GetRptMonthlyIntDtlSum] '201802','','',''
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161107_Marco_Update_ChipSetting.sql:17:		EXEC spa.GetRowID_Mut @pCreateCompNo, 'mChip', 1, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#7072.txt:189:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#7072.txt:215:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_RollTran_SqlDependency_DeadLock.sql:28:		EXEC [spa].[SetSqlDependencyNotice] 'eRollTran', @sRollTranRowNo, @wUpdDt;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_RollTran_SqlDependency_DeadLock.sql:36:		EXEC [spa].[SetSqlDependencyNotice] 'eRollTran', @sRollTranRID_Notice, NULL;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_RollTran_SqlDependency_DeadLock.sql:44:		EXEC [spa].[SetSqlDependencyNotice] 'eRollTran', @sRollTranRID_Notice, NULL;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160531_Carey_Gen_IOUPenaltyAgentDtlTran.sql:96:		exec [spa].[GetRowID_Mut] 95, 'eIOUPenaltyAgentDtlTran', @sRecordCount, @sCTRowNo output
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_GAMBLERS.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_GAMBLERS.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180801_Marco_Create_NewSet_PhilipCommSet.sql:64:	EXEC spa.GetRowID_Mut @pCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170606_David_InsertEMIRole.sql:4:EXEC spa.GetRowID 10, 'mRole', @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180114_Marco_AgentLevelMove_AA1.sql:939:	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A-Active, T-Terminate, I-InActive' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'mAgent', @level2type=N'COLUMN',@level2name=N'wStatus'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180114_Marco_AgentLevelMove_AA1.sql:941:	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'AUTH,BOSS,STAFF' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'mAgent', @level2type=N'COLUMN',@level2name=N'wAuthIdentity'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180114_Marco_AgentLevelMove_AA1.sql:943:	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'[1] - Have Counter, 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170504_Marco_CreateOtherLineGrp.sql:27:		EXEC spa.GetRowID_Mut 10, 'mRole',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170504_Marco_CreateOtherLineGrp.sql:36:	exec util.GetRoleFunctionList 'Administrator'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170504_Marco_CreateOtherLineGrp.sql:78:		EXEC spa.GetRowID_Mut 10, 'mUsr',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15326/related SP.sql:11:		exec [spq].[GetAgentCredit_AgentSummary] '1000010180','HKD','CREDITCAPITAL'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15326/related SP.sql:12:		exec [spq].[GetAgentCredit_AgentSummary] '1000010180','HKD','CREDIT'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15326/related SP.sql:13:		exec [spq].[GetAgentCredit_AgentSummary] '1000010180','HKD','CASHLOAN'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15326/related SP.sql:14:		exec [spq].[GetAgentCredit_AgentSummary] '1000010180','HKD','CREDITAMTFOREIGN'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15326/related SP.sql:15:		exec [spq].[GetAgentCredit_AgentSummary] '1000010180','HKD','CREDITAMTYELLOW'
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39021/Related SP&Table.txt:6:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39021/Related SP&Table.txt:53:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39021/Related SP&Table.txt:100:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15096/Related SP.txt:1: --OP#15096  Task #41044  戶口( Feature 編輯戶口通訊資訊)
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_COMP.sql:30:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_COMP.sql:85:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170818_David_SMS_GRP_SUNPEOPLE_IOU.sql:87:EXEC spa.SetUsrSMSGroupSet
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170818_David_SMS_GRP_SUNPEOPLE_IOU.sql:121:EXEC spa.SetUsrSMSTel
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171115_David_SMS_GRP_SUNPEOPLE_FOLLOW_UPD.sql:36:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171115_David_SMS_GRP_SUNPEOPLE_FOLLOW_UPD.sql:62:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16849/Related SP && Table.txt:188: EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16849/Related SP && Table.txt:197: EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171207_Marco_CreateComp_OKADA.sql:180:		EXEC spa.GetRowID_Mut @sCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161212_Carey_SMS_GRP_SUNPEOPLE_FOREIGN.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161212_Carey_SMS_GRP_SUNPEOPLE_FOREIGN.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_GAMBLERS.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_GAMBLERS.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16758/GetRptVIPInOutTime.sql:14:		EXEC [spq].[GetRptVIPInOutTime] 0, '', '1000028669', NULL, NULL, 1, 1, 1
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#16758/GetRptVIPInOutTime.sql:15:		EXEC [dbo].[spqGetVIPInOutTime] 21, 'ZU', '', NULL, NULL, 1, 1, 1
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170727_Carey_SMS_GAMBLERS_FOLLOW.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170727_Carey_SMS_GAMBLERS_FOLLOW.sql:48:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170628_Marco_AgentLevelMove.sql:915:	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A-Active, T-Terminate, I-InActive' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'mAgent', @level2type=N'COLUMN',@level2name=N'wStatus'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170628_Marco_AgentLevelMove.sql:917:	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'AUTH,BOSS,STAFF' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'mAgent', @level2type=N'COLUMN',@level2name=N'wAuthIdentity'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170628_Marco_AgentLevelMove.sql:919:	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'[1] - Have Counter, 
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34369/Related SP.txt:16: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#34369/Related SP.txt:26: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160531_AddMissingMiItemSet_Nick.sql:111:	EXEC [spa].[GetRowID_Mut] 10, 'eSettleItemSet', @sRecCount, @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:3:EXEC spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 15
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:4:EXEC spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 42
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:5:EXEC spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 1111
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:6:exec spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 34
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:7:exec spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 51
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:8:exec spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 31
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180123_Marco_CISCO_URL_Setting.sql:9:exec spq.GetSysTable_IVR 'CISCO_API_KEY', 0
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170915_Carey_SMS_GRP_SUNPEOPLE_IOU_XZ.sql:14:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170915_Carey_SMS_GRP_SUNPEOPLE_IOU_XZ.sql:32:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_AGENT.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170213_Carey_SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_AGENT.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170418_Marco_CreateIncheon.sql:76:			exec spq.GetCompPeriod 42, 42, '4200000001', '2017/04/18', 'Y', 'Y'	
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161024_Nick_DBJob_SetAgentCredit.sql:1:EXEC [spa].[SetAgentCredit] NULL, 'Y'
+/root/rollsmary-wpf/RollsMary/OP Tasks/R#60707/Related SP&Table.txt:34:	EXEC RollsMary.spa.WriteApiLog @pCompNo = 0,                       -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15883/Related SP && TABLE.txt:43:	EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#15883/Related SP && TABLE.txt:52:	EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161229_Carey_SMS_GRP_SUNPEOPLE_AGENTTYPE.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161229_Carey_SMS_GRP_SUNPEOPLE_AGENTTYPE.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#20576/Related SP&Table.txt:224: EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#20576/Related SP&Table.txt:233: EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161230_Marco_CreateSolaire3.sql:85:			exec spqGetCompPeriod 39, 39, '2016/12/30', 'Y', 'Y'	
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170413_Cal_eChipTranMapping.sql:12:EXEC spa.GetRowID_Mut '99', 'eChipTranMapping',@sRecCount, @pReturnRID = @sRID output;
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170814_Carey_SMS_PLACE_FIRST.sql:28:EXEC [spa].[SetUsrSMSGroupSet]
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20170814_Carey_SMS_PLACE_FIRST.sql:49:EXEC [spa].[SetUsrSMSTel]
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35776/[data].[ToLive_Data_201912_OP#35776_UpdateDateToTable].txt:11:exec [data].[ToLive_Data_201912_OP#35776_UpdateDateToTable] 1 --try
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#35776/[data].[ToLive_Data_201912_OP#35776_UpdateDateToTable].txt:12:exec [data].[ToLive_Data_201912_OP#35776_UpdateDateToTable] 0 --run
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#40052/Related SP&Table.txt:6:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#40052/Related SP&Table.txt:53:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#40052/Related SP&Table.txt:100:	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#36697/OP#36697_Update_AccountType_Manual.sql:59:exec Rollsmary.[spa].[ManualChangeAgentAccountTypeUpDownV4] @pBaseJson = @sBaseJson,
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32467/Related SP.txt:20: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#32467/Related SP.txt:30: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30680/R#59991 Related SP&Table.txt:17: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#30680/R#59991 Related SP&Table.txt:26: EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/Rollex.Db/zData/InitSQL2015_08_12/UpdateSeq.sql:34:	   EXEC sp_executesql @sSql, N'@sRowID AS BIGINT OUTPUT', @sRowID = @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/Rollex.Db/zData/InitSQL2015_08_12/UpdateSeq.sql:41:		  EXEC spa.GetRowID @sCompNo,@sTableName,NULL
+/root/rollsmary-wpf/RollsMary/Rollex.Db/zData/InitSQL2015_08_12/UpdateSeq.sql:50:		  EXEC sp_executesql @sSql;
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39009/OP#39009_Import_BlackList_DICJ_2020_05_31.sql:55:EXEC [SUNERP].spa.GetRowID_MutV2 10, 'BlackList', @sRecCount, @pReturnRID = @sRID output;

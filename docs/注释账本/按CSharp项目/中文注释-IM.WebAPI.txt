@@ -1,0 +1,23 @@
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPHelper.cs:19:        /// 默認登錄密碼
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPHelper.cs:67:            //openfire create chatroom 用小写的
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPHelper.cs:77:        /// 创建XMPP用户
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPHelper.cs:79:        /// <param name="userid">建议用Mary的UserID</param>
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPHelper.cs:80:        /// <param name="password">密码</param>
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/Controllers/V1/ApiSUNVIPController.cs:76:                var nickname = deptCd + "_" + userId + "_" + userCName + "_imapi";//加上_imapi区别resource name，能够mary，sun, imapi同时在线
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:37:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:85:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:97:            __xmppClient.AutoResolveConnectServer = false;//true 有overflow error
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:99:            __xmppClient.Resource = "imapi";//为了区别resouce name，不踢mary的同一账号下线
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:158:        /// 进入聊天室
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:160:        /// <param name="nickname">聊天室里使用的昵称</param>
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:181:        /// 离开现有聊天室
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:206:        ///// 单对单发信息
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:208:        ///// <param name="recepient">收件人userid</param>
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:209:        ///// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:223:        /// 进入聊天室后，发群组讯息
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:225:        /// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:281:                //进入房间有错误的话
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:292:            ////用户离开chatroom
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:352:            if (__nickname == msg.From.Resource)//驗證自己發的消息
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/Infos/IMInfo.cs:200:        //未使用
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/Infos/IMInfo.cs:222:        //未使用

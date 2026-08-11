@@ -1,0 +1,1 @@
+/root/rollsmary-wpf/RollsMary/CRM.Wcf/ResponseModels/Global/BaseRp.cs:15:        /// 返回 OK 或者是 error message

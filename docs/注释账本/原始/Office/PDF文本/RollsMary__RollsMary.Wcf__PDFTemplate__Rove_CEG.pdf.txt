@@ -1,0 +1,142 @@
+                                                                               1. Transaction Date:                          ( DD / MM / YYYY )         2. Property 所屬娛樂場:
+                                     ROVE
+                                                                                   交易日期:         - select -    /    - select -     /   - select -           Galaxy Macau
+                       Transaction Report of Great Value
+                                                                               3. Promoter Room Name 貴賓廳:
+                                巨額交易報告書                                            Venus Suncity VIP Club 金星太陽城貴賓會
+
+  PART I   Individual / Person(s) on Whose Behalf Conducting The Transaction(s) 個人交易/代表交易的人
+ 4. Membership No.:                                 (If applicable)
+        會員編號:                                                    (如適用)
+ 5. Collaborator Name:                                           (If applicable)                         6. Collaborator ID No:
+        合作人姓名:                                                   (如適用)                                        合作人身份證明文件號碼:
+
+
+ 7. Family Name:                                                             8. Given Names:                                                        9. Gender:     Male      Female
+       姓氏:                                                                         名字:                                                                性別:          男         女
+ 10. Chinese Name:                                                 11.Date of Birth:                                 ( DD / MM / YYYY )     12. Identification 身份証明文件:
+       中文姓名:                                                          出生日期:         - select -      / - select -     /                       -- Please select --
+ 13. Place of Birth 出生地點:                                                                   14. Identification Issued In 身份証明文件發出地點:
+ - Please select -                                                                           - Please select -
+
+ 15. Identification No. 身份証明文件號碼:                                            16. Occupation (Please define business nature) 職業 (請說明業務性質):
+
+
+ 17. Address (PO Box and Hotel Address are not acceptable)
+        住址 (並不接納提供郵箱及酒店住址):                                                                               City, Street, Building, Floor & Flat 城市, 街名, 大廈名稱, 樓數及座號:
+
+        Country/Location 國家/地區:
+         - Please select -
+
+
+ 18. Source Of Fund:              Personal Income         Business Profit           Marker/IOU                Savings            Other (Please Specify:                               )
+        資金來源:                     薪金                      企業盈利                      借貸                        儲蓄                 其他 (請註明:                                             )
+ PART II            Type And Amount Of Transaction(s) 交易類別及金額
+ 19. INFLOW Type 款項存入/ OUTFLOW Type 款項支付:
+ 1. Transaction Code 交易碼(Please use one input section for each transaction code 此欄只可填寫壹個交易碼)                  Currency 貨幣種類                 Transaction Amount 交易金額
+      -- Please select --                                                                                     HKD                           0
+         Tender Type         Amount          Bank/Concessionaires                                             Reference #                 Name of Payer/ Recipient/Remitter Fund
+         資金種類                金額              銀行名稱/其他館之籌碼                                                      票據號碼 #                      付款人/收款人/匯款人姓名                     Transfer
+                                                                                                                                                                             飛碼
+1.1 ---Select/Input---                       --Please select--
+
+1.2 ---Select/Input---                       --Please select--
+
+1.3 ---Select/Input---                       --Please select--
+
+1.4     ---Select/Input---                   --Please select--
+
+1.5 ---Select/Input---                       --Please select--
+
+ 2.     Transaction Code 交易碼(Please use one input section for each transaction code 此欄只可填寫壹個交易碼)              Currency 貨幣種類                 Transaction Amount 交易金額
+      -- Please select --                                                                                     HKD                           0
+         Tender Type         Amount           Bank/Concessionaires                                            Reference #                 Name of Payer/ Recipient/Remitter Fund
+         資金種類                金額               銀行名稱/其他館之籌碼                                                     票據號碼 #                      付款人/收款人/匯款人姓名                     Transfer
+                                                                                                                                                                             飛碼
+ 2.1 ---Select/Input---                      --Please select--
+
+ 2.2    ---Select/Input---                   --Please select--
+
+ 2.3 ---Select/Input---                      --Please select--
+
+ 2.4 ---Select/Input---                      --Please select--
+
+ 2.5 ---Select/Input---                      --Please select--
+
+ 3.     Transaction Code 交易碼(Please use one input section for each transaction code 此欄只可填寫壹個交易碼)              Currency 貨幣種類                 Transaction Amount 交易金額
+      -- Please select --                                                                                     HKD                           0
+         Tender Type         Amount           Bank/Concessionaires                                            Reference #                 Name of Payer/ Recipient/Remitter Fund
+         資金種類                金額               銀行名稱/其他館之籌碼                                                     票據號碼 #                      付款人/收款人/匯款人姓名                     Transfer
+                                                                                                                                                                             飛碼
+ 3.1 ---Select/Input---                      --Please select--
+
+ 3.2 ---Select/Input---                      --Please select--
+
+ 3.3 ---Select/Input---                      --Please select--
+
+ 3.4 ---Select/Input---                      --Please select--
+
+ 3.5 ---Select/Input---                      --Please select--
+
+
+
+
+ROVE Form v4.0 - Junket
+ 4.     Transaction Code 交易碼(Please use one input section for each transaction code 此欄只可填寫壹個交易碼)   Currency 貨幣種類            Transaction Amount 交易金額
+      -- Please select --                                                                          HKD                       0
+
+         Tender Type         Amount          Bank/Concessionaires                                  Reference #            Name of Payer/ Recipient/Remitter Fund
+         資金種類                金額              銀行名稱/其他館之籌碼                                           票據號碼 #                 付款人/收款人/匯款人姓名                     Transfer
+                                                                                                                                                            飛碼
+ 4.1 ---Select/Input---                      --Please select--
+
+ 4.2 ---Select/Input---                      --Please select--
+
+ 4.3 ---Select/Input---                      --Please select--
+
+ 4.4 ---Select/Input---                      --Please select--
+
+ 4.5 ---Select/Input---                      --Please select--
+
+ 5.     Transaction Code 交易碼(Please use one input section for each transaction code 此欄只可填寫壹個交易碼)   Currency 貨幣種類            Transaction Amount 交易金額
+      -- Please select --                                                                          HKD                       0
+         Tender Type         Amount           Bank/Concessionaires                                 Reference #            Name of Payer/ Recipient/Remitter Fund
+         資金種類                金額               銀行名稱/其他館之籌碼                                          票據號碼 #                 付款人/收款人/匯款人姓名                     Transfer
+                                                                                                                                                            飛碼
+ 5.1 ---Select/Input---                      --Please select--
+
+ 5.2 ---Select/Input---                      --Please select--
+
+ 5.3    ---Select/Input---                   --Please select--
+
+ 5.4 ---Select/Input---                      --Please select--
+
+ 5.5 ---Select/Input---                      --Please select--
+
+ 6.     Transaction Code 交易碼(Please use one input section for each transaction code 此欄只可填寫壹個交易碼)   Currency 貨幣種類            Transaction Amount 交易金額
+      -- Please select --                                                                          HKD                       0
+         Tender Type         Amount           Bank/Concessionaires                                 Reference #            Name of Payer/ Recipient/Remitter Fund
+         資金種類                金額               銀行名稱/其他館之籌碼                                          票據號碼 #                 付款人/收款人/匯款人姓名                     Transfer
+                                                                                                                                                            飛碼
+ 6.1 ---Select/Input---                      --Please select--
+
+ 6.2 ---Select/Input---                      --Please select--
+
+ 6.3 ---Select/Input---                      --Please select--
+
+ 6.4 ---Select/Input---                      --Please select--
+
+ 6.5    ---Select/Input---                   --Please select--
+
+  PART III         To be completed by Promoter’s Personnel or Galaxy Casino Personnel只適合博彩中介人職員或銀河娛樂場職員填寫
+  Ϯ0͘ ŽŵŵĞŶƚƐ͗                                                 Ϯ1͘dŚŝƐƌĞƉŽƌƚŝƐƉƌĞƉĂƌĞĚďǇ͗                    Ϯ2͘ ^ƚĂĨĨ/͗
+         註解͗                                                         報告書製作人員姓名͗                                        職員號碼͗
+
+                                                                 Ϯ3͘^ŝŐŶĂƚƵƌĞŽĨWƌŽŵŽƚĞƌ͛ƐWĞƌƐŽŶŶĞůͬ'ĂůĂǆǇĂƐŝŶŽWĞƌƐŽŶŶĞů͗
+                                                                     博彩中介人職員ͬ銀河娛樂場職員簽名͗
+
+
+
+
+ROVE Form v4.0 - Junket
+

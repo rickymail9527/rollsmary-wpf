@@ -1,0 +1,57 @@
+catalog	schema	name	kind	inbound_refs	in_inventory	path
+RollsMary	dbo	mUsr	table	1278	1	DB-Source Control/RollsmaryDB/Tables/dbo.mUsr.sql
+RollsMary	dbo	spa	security	1093	1	DB-Source Control/RollsmaryDB/Security/Schemas/spa.sql
+RollsMary	dbo	mCompany	table	1069	1	DB-Source Control/RollsmaryDB/Tables/dbo.mCompany.sql
+RollsMary	spa	WriteErrorLog	procedure	826	1	DB-Source Control/RollsmaryDB/Stored Procedures/spa.WriteErrorLog.sql
+RollsMary	dbo	fnUTC8Now	function	759	1	DB-Source Control/RollsmaryDB/Functions/dbo.fnUTC8Now.sql
+SUNERP	dbo	fnUTC8Now	function	687	1	DB-Source Control/SunERPDB/Functions/dbo.fnUTC8Now.sql
+SUNERP	dbo	spa	security	632	1	DB-Source Control/SunERPDB/Security/Schemas/spa.sql
+RollsMary	dbo	mCage	table	608	1	DB-Source Control/RollsmaryDB/Tables/dbo.mCage.sql
+RollsMary	dbo	mSettlePeriod	table	575	1	DB-Source Control/RollsmaryDB/Tables/dbo.mSettlePeriod.sql
+SUNERP	spa	WriteErrorLog	procedure	553	1	DB-Source Control/SunERPDB/Stored Procedures/spa.WriteErrorLog.sql
+RollsMary	dbo	mLookUp	table	426	1	DB-Source Control/RollsmaryDB/Tables/dbo.mLookUp.sql
+RollsMary	dbo	mSysTable	table	357	1	DB-Source Control/RollsmaryDB/Tables/dbo.mSysTable.sql
+RollsMary	dbo	mDepartment	table	330	1	DB-Source Control/RollsmaryDB/Tables/dbo.mDepartment.sql
+sunerp	dbo	musr	external_or_unresolved	313	0	
+CRM	spa	WriteErrorLog	procedure	212	1	DB-Source Control/CrmDB/Stored Procedures/spa.WriteErrorLog.sql
+RollsMary	dbo	mCurrency	table	195	1	DB-Source Control/RollsmaryDB/Tables/dbo.mCurrency.sql
+RollsMary	dbo	mCompanyLineGrp	table	180	1	DB-Source Control/RollsmaryDB/Tables/dbo.mCompanyLineGrp.sql
+RollsMary	dbo	mTeam	table	174	1	DB-Source Control/RollsmaryDB/Tables/dbo.mTeam.sql
+RollsMary	dbo	eCompShift	table	163	1	DB-Source Control/RollsmaryDB/Tables/dbo.eCompShift.sql
+RollsMary	spa	WriteTableLog	procedure	160	1	DB-Source Control/RollsmaryDB/Stored Procedures/spa.WriteTableLog.sql
+RollsMary	dbo	eSettleTran	table	147	1	DB-Source Control/RollsmaryDB/Tables/dbo.eSettleTran.sql
+RollsMary	dbo	eTeamMembers	table	137	1	DB-Source Control/RollsmaryDB/Tables/dbo.eTeamMembers.sql
+RollsMary	dbo	spaGetRowID	procedure	131	1	DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaGetRowID.sql
+rollsmary	dbo	sp_addextendedproperty	external_or_unresolved	85	0	
+RollsMary	dbo	fnIsOverseaLocation	function	81	1	DB-Source Control/RollsmaryDB/Functions/dbo.fnIsOverseaLocation.sql
+SUNERP	spa	WriteTableLog	procedure	64	1	DB-Source Control/SunERPDB/Stored Procedures/spa.WriteTableLog.sql
+SUNERP	dbo	PitShift	table	63	1	DB-Source Control/SunERPDB/Tables/dbo.PitShift.sql
+RollsMary_Operate	spa	WriteErrorLog	procedure	39	1	DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteErrorLog.sql
+RollsMary	dbo	mChip	table	33	1	DB-Source Control/RollsmaryDB/Tables/dbo.mChip.sql
+SUNERP	dbo	fnShiftCurrEndDT	function	33	1	DB-Source Control/SunERPDB/Functions/dbo.fnShiftCurrEndDT.sql
+rollsmary	dbo	writeerrorlog	external_or_unresolved	24	0	
+RollsMary	dbo	ePlaceShift	table	23	1	DB-Source Control/RollsmaryDB/Tables/dbo.ePlaceShift.sql
+RollsMary_Operate	spa	WriteTableLog	procedure	23	1	DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteTableLog.sql
+RollsMary	dbo	mRoleFunction	table	20	1	DB-Source Control/RollsmaryDB/Tables/dbo.mRoleFunction.sql
+RollsMary	dbo	mFunction	table	17	1	DB-Source Control/RollsmaryDB/Tables/dbo.mFunction.sql
+RollsMary	dbo	mRole	table	12	1	DB-Source Control/RollsmaryDB/Tables/dbo.mRole.sql
+RollexAcct	spa	WriteErrorLog	procedure	11	1	RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql
+rollsmary	dbo	pitshift	external_or_unresolved	11	0	
+sunerp	dbo	mfunction	external_or_unresolved	7	0	
+sunerp	dbo	mrolefunction	external_or_unresolved	7	0	
+SUNERP	spq	GetRoleFunctionList	procedure	4	1	DB-Source Control/SunERPDB/Stored Procedures/spq.GetRoleFunctionList.sql
+sunerp	dbo	dbo	external_or_unresolved	3	0	
+RollsMary	spa	ProcessLogin	procedure	2	1	DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql
+RollsMary	dbo	mSeqNo	table	2	1	DB-Source Control/RollsmaryDB/Tables/dbo.mSeqNo.sql
+RollexAcct	dbo	SysErrorLog	table	1	1	RollsMary/RollexAcct.Db/dbo/Tables/SysErrorLog.sql
+RollsMary	dbo	eRemoteOperation	table	1	1	DB-Source Control/RollsmaryDB/Tables/dbo.eRemoteOperation.sql
+RollsMary	dbo	mFunctionNaming	table	1	1	DB-Source Control/RollsmaryDB/Tables/dbo.mFunctionNaming.sql
+RollsMary	dbo	mSeqNoRollTran	table	1	1	DB-Source Control/RollsmaryDB/Tables/dbo.mSeqNoRollTran.sql
+rollsmary	dbo	etablelog	external_or_unresolved	1	0	
+rollsmary	dbo	fnshiftcurrenddt	external_or_unresolved	1	0	
+sunerp	dbo	errorlog	external_or_unresolved	1	0	
+RollsMary	spq	GetLoginInfo	procedure	0	1	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql
+RollsMary	spq	GetRoleFunctionList	procedure	0	1	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoleFunctionList.sql
+RollsMary	util	GetRoleFunctionList	procedure	0	1	DB-Source Control/RollsmaryDB/Stored Procedures/util.GetRoleFunctionList.sql
+RollsMary	dbo	mDomain	table	0	1	DB-Source Control/RollsmaryDB/Tables/dbo.mDomain.sql
+RollsMary	dbo	spqGetLoginInfo	procedure	0	1	DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql

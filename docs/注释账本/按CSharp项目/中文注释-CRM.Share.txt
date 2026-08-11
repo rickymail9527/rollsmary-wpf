@@ -1,0 +1,116 @@
+/root/rollsmary-wpf/RollsMary/CRM.Share/Controls/TreeListView/TreeListView.xaml.cs:24:            this.Unloaded += (sender, e) => this.View = null; // 此處不能用Clear（依賴屬性、引用類型）
+/root/rollsmary-wpf/RollsMary/CRM.Share/Helper/ExportExcel.cs:15:        // 初始化，什么也不做
+/root/rollsmary-wpf/RollsMary/CRM.Share/Model/AdditionalExpensesDetails.cs:8:        //关联客户消费
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:302:            //部門
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:318:            //服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:335:            //原因
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:590:                    //其他消費 RefNo like 'D%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:594:                    //機票預訂  RefNo like 'A%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:598:                    //流動登機  RefNo like 'C%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:602:                    //船票訂務  RefNo like 'F%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:606:                    //直升機票預訂  RefNo like 'L%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:610:                    //酒店預訂  RefNo like 'H%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:614:                    //警察開路預訂  RefNo like 'E%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:618:                    //機場貴賓服務  RefNo like 'U%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:622:                    //私人飛機預訂  RefNo like 'P%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:626:                    //餐廳預訂  RefNo like 'R'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:630:                    //表演門票預訂  RefNo like 'S%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:634:                    //導遊預訂  RefNo like 'G%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:638:                    //旅遊套票  RefNo like 'K%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:642:                    //簽證  RefNo like 'V%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:646:                    //投訴管理  RefNo  like 'CAS%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:650:                    //房間預訂
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UnqualifiedDtlViewModel.cs:654:                    //酒店查詢
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/eVoucherLstViewModel.cs:41:        private List<string> __usedVoucherNoLst; //已被訂單使用的消費券
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/eVoucherLstViewModel.cs:130:            // 清空已使用過的消費券，Save通過些值回傳到訂單
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/eVoucherLstViewModel.cs:135:            // 默認選中登錄的服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/eVoucherLstViewModel.cs:238:                    // 不顯示已被使用的消費券
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:29:    /// CRM > 其他 > 工作日誌管理
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:220:                if (!__isFirstLoad && string.IsNullOrEmpty(TaskSheetResult?.wTaskType))//类别改变副类也应该清空
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:460:                //其他消費 RefNo like 'D%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:464:                //機票預訂  RefNo like 'A%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:468:                //流動登機  RefNo like 'C%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:472:                //船票訂務  RefNo like 'F%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:476:                //直升機票預訂  RefNo like 'L%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:480:                //酒店預訂  RefNo like 'H%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:484:                //警察開路預訂  RefNo like 'E%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:488:                //機場貴賓服務  RefNo like 'U%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:492:                //私人飛機預訂  RefNo like 'P%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:496:                //餐廳預訂  RefNo like 'R'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:500:                //表演門票預訂  RefNo like 'S%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:504:                //導遊預訂  RefNo like 'G%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:508:                //旅遊套票  RefNo like 'K%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:512:                //簽證  RefNo like 'V%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:516:                //投訴管理  RefNo  like 'CAS%'
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:520:                //房間預訂 eBookingRoom.RowID
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:524:                //酒店查詢
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:528:                //採購
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:532:                //銷售
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:607:                        //从查询列表进入
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:617:                        //从酒店查询-- 拒绝派房 进入
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:663:                // 刪除前一個Popup的ActionCode權限，否則會用到前一個，Save時不用輸入行動碼也可以保存
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:795:                pParentCode = "L", // 取全部
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:1079:            //服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:1096:            //類別
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/TaskSheetDtlViewModel.cs:1112:            //副類別
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupUploadFileViewModel.cs:227:            // 不允許同時進行多次保存
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcDocumentLstViewModel.cs:204:            //    FileName = _rec.wDocName //默认文件名
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcDocumentLstViewModel.cs:206:            // 2019-04-16: OP#27288，docx的檔案下載後會變成.jpg
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcDocumentLstViewModel.cs:211:                FileName = _rec.wDocName //默认文件名
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:44:        // Send SunPeople需要用到戶口，SMS不需要
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:45:        // 保存一份緩存 
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:208:                    // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:242:            // 如果顯示電話號碼的時候才Check電話是否為空
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:513:                        //庫存採購 短訊預覽界面 添加貨到通知人
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:658:                //酒店房間和房間相關的其他消費要發送到sunpeople 其他訂務不要發送到sunpeople
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:667:                    //其他消費要判斷是否是房間的其他消費，如果是就要添加發送到 sunpeople 否則不用
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:676:                // 添加發送到 sunpeople 的功能 navin --2018-01-05
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:684:                    //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:727:                        //--- 添加 group 的 Dtl 從 db 讀取 sunpeople 的 group id 會靈活很多
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:731:                        //如有管理層
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:733:                            //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:748:                        //--- 添加 group 的 dtl
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:780:                    //為smsdtl的wLang賦值
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:787:                    //__eSMSLst與__smsMsgLst值必須一樣
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:788:                    // 把__eSMSLst的數據複製到__smsMsgLst
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:812:                // end 添加發送到 sunpeople 的功能 navin --2018-01-05
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/Popup/PopupCRMSMSPreviewViewModel.cs:878:                //為smsdtl的wLang賦值
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:46:        private bool __isMDAgent; // MD轉介玩家戶口
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:47:        private bool __isMDFollow; // MD跟進戶口
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:94:        // 旅遊套票需要用到時活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:193:                //ComboBox不需要過濾授權人
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:370:                //OP#32969，自動填入要求客人
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:375:                // OP#25327 Booking SMS 抬頭優化
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:396:                // OP#25327 Booking SMS 抬頭優化
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:459:                // 初始化時，不執行自動關聯
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1231:                // 每次只能有一個線程在LoadData，否則可能會產生線程衝突
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1316:        // 此api不能用異步，否則Save后，跟進部門、跟進同事、電話會變成空
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1367:                    // 異步加載戶口代理跟進人RollsMary.dbo.mAgentFollow
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1372:                        // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1384:                            //不能在非UI线程更改绑定集合
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1476:                //控制確認戶主/授權人显示和隐藏
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1495:                        // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1550:            // 必須LoadData完成后才能運行後面的值，否則有可能會被 初始化數據覆蓋
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1555:            //即使被T掉的数据也能显示出来
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1559:            //即使被T掉的数据也能显示出来
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1595:            // 1. 戶口更新，默認同步的方式獲取戶口資料（如果時間過長，界面會出現長時間的無響應），此處改為異步賦值
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1596:            // 2. 要先給使用戶口賦值，再給扣數戶口賦值，否則扣數戶口可能會被使用戶口覆蓋（聯動，兩個戶口不一樣的時候會顯示錯誤）
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1597:            // 此處需要把IsInitState初始化為True后再給UcAgentVM.wAgentCodeIn賦值（不產生聯動關係，UcAgentVM1.wAgentCodeIn有屬於自己的值），最後再還原原來的IsInitState值
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1598:            // 否則在Save之後，因為異步、戶口聯動關係，當【退出】Window時，總是提示叫保存
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1619:                        //因为代订人可以跟要求同事不一样，从服务器取到的数据，不就在此处对代订人再进行刷新，否则用户另外输入不一样的代订人会被覆盖或显示不出来
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1864:                    // MD轉介玩家
+/root/rollsmary-wpf/RollsMary/CRM.Share/ViewModel/UserControls/UcStrCounterAndAccountViewModel.cs:1866:                    // MD跟進戶口
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/Common.cs:64:        // 清空緩存部門員工，重新Get db數據
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/Common.cs:69:        // 線程同步，防止同時多次同一部門Call WCF
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/Common.cs:78:                    // 如果是返回所有部門同事，添加一條全部同事的記錄
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/Common.cs:84:                    // 當pDeptCd = NULL 時，返回所有部門同事，此處應分組
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/Common.cs:86:                        // 刪除舊數據后再添加新數據
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/HotelLst.cs:21:        // 線程同步，防止同時多次Call WCF
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/TicketCollectionPointList.cs:16:        // 清空緩存，重新Get db數據
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:12:        // 清空緩存部門員工，重新Get db數據
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:18:        // 線程同步，防止同時多次同一部門Call WCF
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:34:                    // 如果是返回所有部門同事，添加一條全部同事的記錄
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:40:                    // 當pDeptCd = NULL 時，返回所有部門同事，此處應分組
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:42:                        // 刪除舊數據后再添加新數據
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:57:                // 如果部門員工已經此員工，就不再去Call sp
+/root/rollsmary-wpf/RollsMary/CRM.Share/Global/OptionLst/UserLst.cs:69:                } else { // 如果沒有些員工，Call sp直接獲取此員工，不管wStatus狀態

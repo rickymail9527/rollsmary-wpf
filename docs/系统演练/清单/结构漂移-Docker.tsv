@@ -1,0 +1,52 @@
+scope	catalog	db	schema	name	kind	expect_present	present	object_id	path
+login_closure	RollsMary	RollsMary	dbo	eCompShift	table	1	1	1648060957	DB-Source Control/RollsmaryDB/Tables/dbo.eCompShift.sql
+login_closure	RollsMary	RollsMary	dbo	ePlaceShift	table	1	1	320772250	DB-Source Control/RollsmaryDB/Tables/dbo.ePlaceShift.sql
+login_closure	RollsMary	RollsMary	dbo	eRemoteOperation	table	1	1	1648776981	DB-Source Control/RollsmaryDB/Tables/dbo.eRemoteOperation.sql
+login_closure	RollsMary	RollsMary	dbo	eSettleTran	table	1	1	402868552	DB-Source Control/RollsmaryDB/Tables/dbo.eSettleTran.sql
+login_closure	RollsMary	RollsMary	dbo	eTeamMembers	table	1	1	132963600	DB-Source Control/RollsmaryDB/Tables/dbo.eTeamMembers.sql
+login_closure	RollsMary	RollsMary	dbo	mCage	table	1	1	252632043	DB-Source Control/RollsmaryDB/Tables/dbo.mCage.sql
+login_closure	RollsMary	RollsMary	dbo	mChip	table	1	1	396632556	DB-Source Control/RollsmaryDB/Tables/dbo.mChip.sql
+login_closure	RollsMary	RollsMary	dbo	mCompany	table	1	1	2056394395	DB-Source Control/RollsmaryDB/Tables/dbo.mCompany.sql
+login_closure	RollsMary	RollsMary	dbo	mCompanyLineGrp	table	1	1	828634095	DB-Source Control/RollsmaryDB/Tables/dbo.mCompanyLineGrp.sql
+login_closure	RollsMary	RollsMary	dbo	mCurrency	table	1	1	1724637287	DB-Source Control/RollsmaryDB/Tables/dbo.mCurrency.sql
+login_closure	RollsMary	RollsMary	dbo	mDepartment	table	1	1	937158484	DB-Source Control/RollsmaryDB/Tables/dbo.mDepartment.sql
+login_closure	RollsMary	RollsMary	dbo	mDomain	table	1	1	1305159795	DB-Source Control/RollsmaryDB/Tables/dbo.mDomain.sql
+login_closure	RollsMary	RollsMary	dbo	mFunction	table	1	1	165679738	DB-Source Control/RollsmaryDB/Tables/dbo.mFunction.sql
+login_closure	RollsMary	RollsMary	dbo	mFunctionNaming	table	1	1	597681277	DB-Source Control/RollsmaryDB/Tables/dbo.mFunctionNaming.sql
+login_closure	RollsMary	RollsMary	dbo	mLookUp	table	1	1	1525684583	DB-Source Control/RollsmaryDB/Tables/dbo.mLookUp.sql
+login_closure	RollsMary	RollsMary	dbo	mRole	table	1	1	1426208231	DB-Source Control/RollsmaryDB/Tables/dbo.mRole.sql
+login_closure	RollsMary	RollsMary	dbo	mRoleFunction	table	1	1	1538208630	DB-Source Control/RollsmaryDB/Tables/dbo.mRoleFunction.sql
+login_closure	RollsMary	RollsMary	dbo	mSeqNo	table	1	1	142727661	DB-Source Control/RollsmaryDB/Tables/dbo.mSeqNo.sql
+login_closure	RollsMary	RollsMary	dbo	mSeqNoRollTran	table	1	1	270728117	DB-Source Control/RollsmaryDB/Tables/dbo.mSeqNoRollTran.sql
+login_closure	RollsMary	RollsMary	dbo	mSettlePeriod	table	1	1	926730454	DB-Source Control/RollsmaryDB/Tables/dbo.mSettlePeriod.sql
+login_closure	RollsMary	RollsMary	dbo	mSysTable	table	1	1	1230731537	DB-Source Control/RollsmaryDB/Tables/dbo.mSysTable.sql
+login_closure	RollsMary	RollsMary	dbo	mTeam	table	1	1	1422732221	DB-Source Control/RollsmaryDB/Tables/dbo.mTeam.sql
+login_closure	RollsMary	RollsMary	dbo	mUsr	table	1	1	1800393483	DB-Source Control/RollsmaryDB/Tables/dbo.mUsr.sql
+login_closure	RollexAcct	RollexAcct	dbo	SysErrorLog	table	1	1	1573580644	RollsMary/RollexAcct.Db/dbo/Tables/SysErrorLog.sql
+login_closure	SUNERP	SUNERP	dbo	PitShift	table	1	1	1874821741	DB-Source Control/SunERPDB/Tables/dbo.PitShift.sql
+login_closure	RollsMary	RollsMary	dbo	fnIsOverseaLocation	function	1	1	930102354	DB-Source Control/RollsmaryDB/Functions/dbo.fnIsOverseaLocation.sql
+login_closure	RollsMary	RollsMary	dbo	fnUTC8Now	function	1	1	1170103209	DB-Source Control/RollsmaryDB/Functions/dbo.fnUTC8Now.sql
+login_closure	SUNERP	SUNERP	dbo	fnShiftCurrEndDT	function	1	1	1349579846	DB-Source Control/SunERPDB/Functions/dbo.fnShiftCurrEndDT.sql
+login_closure	SUNERP	SUNERP	dbo	fnUTC8Now	function	1	1	1413580074	DB-Source Control/SunERPDB/Functions/dbo.fnUTC8Now.sql
+login_closure	RollsMary	RollsMary	spq	GetLoginInfo	procedure	1	1	918398441	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql
+login_closure	RollsMary	RollsMary	spq	GetRoleFunctionList	procedure	1	1	934398498	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoleFunctionList.sql
+login_closure	RollsMary	RollsMary	util	GetRoleFunctionList	procedure	1	1	1014398783	DB-Source Control/RollsmaryDB/Stored Procedures/util.GetRoleFunctionList.sql
+login_closure	RollsMary	RollsMary	spa	ProcessLogin	procedure	1	1	854398213	DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql
+login_closure	RollsMary	RollsMary	spa	WriteErrorLog	procedure	1	1	1621020956	DB-Source Control/RollsmaryDB/Stored Procedures/spa.WriteErrorLog.sql
+login_closure	RollsMary	RollsMary	spa	WriteTableLog	procedure	1	1	1733021355	DB-Source Control/RollsmaryDB/Stored Procedures/spa.WriteTableLog.sql
+login_closure	RollsMary	RollsMary	dbo	spaGetRowID	procedure	1	1	1462452434	DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaGetRowID.sql
+login_closure	RollsMary	RollsMary	dbo	spqGetLoginInfo	procedure	1	1	902398384	DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetLoginInfo.sql
+login_closure	CRM	CRM	spa	WriteErrorLog	procedure	1	1	2815072	DB-Source Control/CrmDB/Stored Procedures/spa.WriteErrorLog.sql
+login_closure	RollexAcct	RollexAcct	spa	WriteErrorLog	procedure	1	1	754101727	RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql
+login_closure	RollsMary_Operate	RollsMary_Operate	spa	WriteErrorLog	procedure	1	1	1982630106	DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteErrorLog.sql
+login_closure	RollsMary_Operate	RollsMary_Operate	spa	WriteTableLog	procedure	1	1	2030630277	DB-Source Control/RollsMary_OperateDB/Stored Procedures/spa.WriteTableLog.sql
+login_closure	SUNERP	SUNERP	spq	GetRoleFunctionList	procedure	1	1	1178487277	DB-Source Control/SunERPDB/Stored Procedures/spq.GetRoleFunctionList.sql
+login_closure	SUNERP	SUNERP	spa	WriteErrorLog	procedure	1	1	412580558	DB-Source Control/SunERPDB/Stored Procedures/spa.WriteErrorLog.sql
+login_closure	SUNERP	SUNERP	spa	WriteTableLog	procedure	1	1	460580729	DB-Source Control/SunERPDB/Stored Procedures/spa.WriteTableLog.sql
+hub	RollsMary	RollsMary	dbo	mAgent	hub	0	1	228911887	
+hub	RollsMary	RollsMary	dbo	eRollTran	hub	0	1	1984778178	
+hub	RollsMary	RollsMary	dbo	eIOUTran	hub	0	1	1003202674	
+hub	RollsMary	RollsMary	dbo	eSMS	hub	1	1	134343593	
+hub	RollsMary	RollsMary	dbo	mParam	hub	1	1	130203614	
+hub	RollsMary	RollsMary	dbo	mCurrency	hub	1	1	1724637287	
+hub	RollsMary_Sync	RollsMary_Sync	dbo	eTableLog	hub	1	1	901578250	

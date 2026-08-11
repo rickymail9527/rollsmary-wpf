@@ -1,0 +1,270 @@
+## xl/worksheets/sheet1.xml
+M1	ROVE
+Transaction Report of Great Value
+AT1	1.
+AV1	Internal Report No.:
+AV2	内部報告書編號:
+M3	巨額交易報告書
+AT3	2.
+AV3	Transaction Date:
+BH3	( DD  /   MM   /    YYYY  )
+AW4	交易日期:
+BE4	/
+BH4	/
+A5	3.
+E5	This form is submitted to amend a prior ROVE report (Pls attach a copy of the original ROVE report)
+AU5	4.
+AW5	Promoter Room Name: 貴賓廳
+BV6	0
+F8	修正已提交之報告書(請提交原有巨額交易報告書之副本)
+A10	PART I
+F10	Individual/ Person(s) on Whose Behalf Conducting The Transaction(s)  個人交易/代表交易的人
+A12	5.
+C12	Known Patron:
+M12	No
+R12	Yes(Membership No.:
+BK12	(If applicable)
+BV13	1
+BW13	0
+C15	已知投注客人:
+K15	否
+P15	是  (會員編號:
+BK15	(如適用)
+A17	6.
+C17	Location:
+M17	MGF Cage
+V17	Jinmen Cage
+AH17	VIP Cage
+BV18	0
+BW18	0
+BX18	1
+C20	地點
+K20	銀河管帳房
+T20	銀河貴賓會管帳房
+AF20	貴賓會管帳房
+A21	7.
+C21	Promoter Name:
+AC21	(If applicable)
+AL21	8.
+AN21	Promoter License No.:
+BJ21	(If applicable)
+C22	博彩中介人名字：
+AC22	(如適用)
+AN22	博彩中介人准照號碼:
+BJ22	(如適用)
+A23	9.
+C23	Collaborator Name:
+BF23	(If applicable)
+C24	合作人姓名:
+BF24	(如適用)
+A25	10.
+C25	Customer Type:
+N25	Galaxy Mass Gaming
+AB25	Galaxy Premium
+AO25	Promoter with Galaxy
+BE25	Promoter's Player
+BV26	0
+BW26	0
+BX26	0
+BY26	1
+Y28	(Jinmen Player)
+C29	顧客類別：
+L29	銀河中場投注客人
+Y29	銀河優越會投注客人
+AL29	博彩中介人與銀河
+BC29	貴賓會的投注客人
+A30	11.
+C30	Family Name:
+Z30	12.
+AB30	Given Names:
+BA30	13.
+BC30	Gender:
+BI30	Male
+BM30	Female
+BV31	0
+BW31	0
+C33	姓氏：
+AB33	名字：
+BC33	性別：
+BI33	男
+BM33	女
+A34	14.
+C34	Chinese Name:
+AT34	15.
+AV34	Date of Birth
+BH34	（DD/MM/YYYY）
+C35	中文姓名：
+AV35	出生日期：
+BD35	/
+BG35	/
+A36	16.
+C36	Place of Birth:
+K36	出生地點：
+Y36	17.
+AA36	Identification:
+AJ36	身份證明文件：
+AU36	18.
+AW36	Identification Issued in:
+BH36	身份證明文件發出地點：
+A39	19.
+C39	Identification No.:
+AA39	20.
+AC39	Occupation(Please define business nature):
+C40	身份證明文件號碼：
+AC40	職業（請說明業務性質)：
+A41	21.
+C41	Address(PO Box and Hotel Address are not acceptable):
+AE41	City 城市：
+C42	住址(並不接納提供郵箱及酒店住址)：
+A43	Country/Location  國家/地區：
+AE43	Street,Building，Floor & Flat :
+AE44	街名，大廈名稱，樓數及座號：
+BX45	）
+A46	22.
+C46	Source Of Fund：
+M46	Personal Income
+Y46	Business Profit
+AK46	Marker/IOU
+AR46	Savings
+AX46	Other
+BB46	(Please Specify:
+BR47	)
+BV47	0
+BW47	0
+BX47	0
+BY47	0
+BZ47	0
+E49	資金來源：
+M49	薪金
+Y49	企業盈利
+AK49	借貸
+AR49	儲蓄
+AY49	其他（請註明：
+BR49	)
+A93	PART II
+F93	Type And Amount Of Transaction(s)
+Z93	23.
+AB93	Multiple Transactions:
+AO93	No
+AS93	Yes(Please provide information for all transactions)
+BV93	0
+BW93	0
+F94	交易類別及金額
+AB94	多項交易
+AO94	否
+AS94	是（請提供所有涉及交易的証明文件）
+A95	24.
+C95	INFLOW Type  款項存入：
+AI95	25.
+AK95	OUTFLOW Type 款項支付：
+X96	Currency
+BI96	Currency
+A97	A.
+C97	Sales of cash chips and or tokens
+AI97	K.
+AK97	Redemption of cash chips and / or tokens
+C98	銷售現金碼或代用碼
+X98	HKD
+AA98	$
+AK98	兌換現金碼（本金）或代幣
+BI98	HKD
+BL98	$
+A99	B.
+C99	Sales of non-negotiable chips
+AI99	L.
+AK99	Redemption of non-negotiable chips
+C100	銷售泥碼
+X100	HKD
+AA100	$
+AK100	兌現泥碼
+BI100	HKD
+BL100	$
+C101	(No of cheques received )
+AI101	M.
+AK101	Redemption of CPV or other gaming instruments
+A102	C.
+C102	Sales of CPV and other gaming instruments
+AK102	兌現買碼券和其他代用券
+BI102	HKD
+BL102	$
+C103	銷售買碼券和其他代用券
+X103	HKD
+AA103	$
+AI103	N.
+AK103	Front money withdrawal
+A104	D.
+C104	Front money deposit
+AK104	提取定金
+BI104	HKD
+BL104	$
+C105	存入定金
+X105	HKD
+AA105	$
+AI105	O.
+AK105	Gaming settlement  paid (including commission)
+A106	E.
+C106	Marker redemption/Repayment of gaming credit
+AK106	中介人與娛樂場結帳
+BI106	HKD
+BL106	$
+C107	贖回借據/償還賒帳
+X107	HKD
+AA107	$
+AI107	p.
+AK107	Granting of gaming credit (for junket only)
+A108	F.
+C108	Tournament/Contest entrance fee
+AK108	中介人貸款予客人
+BI108	HKD
+BL108	$
+C109	錦標賽/競賽入場費
+X109	HKD
+AA109	$
+AI109	Q.
+AK109	Table verified winning
+A110	G.
+C110	Gaming Settlement received
+AK110	娛樂桌凈贏支付
+BI110	HKD
+BL110	$
+C111	博彩結帳收入
+X111	HKD
+AA111	$
+AI111	R.
+AK111	Slot machine jackpots payout
+A112	H.
+C112	Other inflow (Please specify:                                                 )
+AK112	角子機累積大獎支付
+BI112	HKD
+BL112	$
+C113	其他存入（請註明：                                          ）
+X113	HKD
+AA113	$
+AI113	S.
+AK113	Slot machine handpay / cancelled credit
+AK114	角子機帳面餘額支付/取消
+BI114	HKD
+BL114	$
+AI115	T.
+AK115	Tournament / contest payment
+AK116	錦標賽/競賽支出
+BI116	HKD
+BL116	$
+AI117	U.
+AK117	Other outflow (Please specify：                                           )
+AK118	其他支付 (請註明：
+BG118	)
+BI118	HKD
+BL118	$
+A119	PART Ill
+F119	To be completed by Promoter's Personnel or Galaxy Casino Personnel 只適合博彩中介人職員或銀河娛樂場職員填寫
+A120	29.Comments:
+AI120	26.
+AK120	This report is prepared by:
+BG120	27.
+BI120	Staff ID：
+AK121	報告書製作人員姓名
+BG121	職員號碼：
+AI122	28.
+AK122	Signature of Promoter‘s Personnel/Galaxy Casino Personnel:
+AK123	博彩中介人職員/銀河娛樂場職員簽名：

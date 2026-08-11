@@ -1,0 +1,1416 @@
+取
+員工月息
+存卡
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key
+*
+licenseKey
+Text
+f00362d6-4f81-4580-896b-a958f2cab5de
+Api
+ Name*
+apiName
+Text
+ChipTran
+C
+ustomer Name*
+customerName
+Text
+CANDY
+Company No.
+*
+companyNo
+Int
+10
+A
+mount
+*
+amount
+Decimal
+1
+23456789
+R
+emark
+remark
+Text
+Remark
+User ID *
+userid
+Text
+staff008
+*compulsory field
+Xml
+POST 
+ http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=ChipTran&customerName=11&companyNo=10&amount=10000&remark=%E6%8B%BF%E9%8C%A2%E7%9A%84
+&userid=staff008
+Request as xml (content-type: application/xml)
+<?xml
+ version="1.0" encoding="UTF-8"?>
+<
+chiptran
+>
+<
+systemId
+>
+ACSRollex
+</
+systemId
+>
+<
+licenseKey
+>
+f00362d6-4f81-4580-896b-a958f2cab5de
+</
+licenseKey
+>
+<
+apiName
+>
+ChipTran
+</
+apiName
+>
+<
+customerName
+>
+陳大文
+</
+customerName
+>
+<
+companyNo
+>
+10
+</
+companyNo
+>
+<
+amount
+>
+1
+000000
+<
+/
+amount
+>
+<
+remark
+>
+星際貴賓廳
+<
+/
+remark
+>
+      
+<
+userid
+>
+staff008></
+userid
+>
+</
+chiptran
+>
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage
+msg
+Text
+Success
+Success, or explanation if error
+C
+urrent Date Time
+dateTime
+DateTime
+2014-12-01 11:37:31.131
+current date time
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<
+result
+>
+  <
+resultCode
+>
+1</
+resultCode
+>
+  <
+msg
+>
+Success</
+msg
+>
+  <
+dateTime
+>
+2014-11-27 17:59:53.827</
+dateTime
+>
+</result>
+存入月息單
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+f00362d6-4f81-4580-896b-a958f2cab5de
+Api
+ Name*
+apiName
+Text
+MonthlyInterestTranIn
+C
+ustomer Name
+customerName
+Text
+CANDY
+C
+ompany Number
+*
+companyNo
+Int
+10
+Amount
+*
+amount
+Decimal
+1
+23456789
+E
+xchange Rate
+fxRate
+Decimal
+1
+If empty, will get default from system
+Original Date
+orgDate
+DateTime
+2014-07-07
+If empty, will get current date
+R
+emark
+remark
+Text
+Remark
+User ID*
+userid
+Text
+staff008
+*compulsory field
+Xml
+POST 
+ http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=MonthlyInterestTranIn&customerName=testtest111&companyNo=23&amount=1000000&remark=10%E8%90%AC&userid=staff008
+Request as xml (content-type: application/xml)
+<?xml
+ version="1.0" encoding="UTF-8"?>
+<
+MonthlyInterestTranIn
+>
+<
+systemId
+>
+ACSRollex
+</
+systemId
+>
+<
+licenseKey
+>
+f00362d6-4f81-4580-896b-a958f2cab5de
+</
+licenseKey
+>
+<
+apiName
+>
+MonthlyInterestTranIn
+</
+apiName
+>
+<
+customerName
+>
+陳大文
+</
+customerName
+>
+<
+companyNo
+>
+10
+</
+companyNo
+>
+<
+amount
+>
+10000
+</
+amount
+>
+<
+remark
+>
+remark remark
+</
+remark
+>
+<
+rate
+>
+1
+</
+rate
+>
+<
+fxRate
+>
+1</
+fxRate
+>
+<
+orgDate
+>
+2014-07-07
+</
+orgDate
+>
+<
+remark
+>
+星際貴賓廳
+</
+remark
+>
+     
+<
+userid
+>
+staff008></
+userid
+>
+</
+MonthlyInterestTranIn
+>
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Customer Name.
+customerName
+Text
+李曉輝
+Reference No.
+refNo
+Text
+MI001741
+取
+月息單
+需要
+用到
+Original Date
+orgDate
+DateTime
+2014-07-07
+If empty, will get current date
+C
+urrent Date Time
+dateTime
+DateTime
+2014-12-01 11:37:31.131
+current date time
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<
+result
+>
+  <
+resultCode
+>
+1</
+resultCode
+>
+  <
+msg
+>
+Success</
+msg
+>
+<
+customerName
+>
+陳大文
+</
+customerName
+>
+<
+refNo
+>
+ MI001741
+</
+refNo
+>
+<
+orgDate
+>
+2014-07-07
+</
+orgDate
+>
+  <
+dateTime
+>
+2014-11-27 17:59:53.827</
+dateTime
+>
+</result>
+取出月息單
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+f00362d6-4f81-4580-896b-a958f2cab5de
+Api
+ Name*
+apiName
+Text
+MonthlyInterestTranOut
+C
+ustomer Name
+customerName
+Text
+CANDY
+C
+ompany No.
+*
+companyNo
+Int
+10
+A
+mount
+*
+amount
+Decimal
+1
+23456789
+Reference No.
+*
+refNo
+Text
+MI001741
+取
+月息單
+需要
+用到
+R
+emark
+remark
+Text
+R
+emark
+Text
+User ID
+userid
+Text
+staff008
+*compulsory field
+Xml
+POST 
+ 
+http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=MonthlyInterestTranOut&customerName=01010001(%E6%9D%8E%E5%B0%8F%E6%85%A7)&companyNo=31&amount=200000&remark=20%E8%90%AC&refNo=MI001808-A
+&userid=staff008
+Request as xml (content-type: application/xml)
+<?xml
+ version="1.0" encoding="UTF-8"?>
+<
+MonthlyInterestTranOut
+>
+<
+systemId
+>
+ACSRollex
+</
+systemId
+>
+<
+licenseKey
+>
+f00362d6-4f81-4580-896b-a958f2cab5de
+</
+licenseKey
+>
+<
+apiName
+>
+ChipTran
+</
+apiName
+>
+<
+customerName
+>
+陳大文
+</
+customerName
+>
+<
+companyNo
+>
+10
+</
+companyNo
+>
+<
+amount
+>
+10000
+</
+amount
+>
+<
+refNo
+>
+MI001741
+</
+refNo
+>
+<
+remark
+>
+星際貴賓廳
+</
+remark
+>
+<
+userid
+>
+staff008></
+userid
+>
+</
+MonthlyInterestTranOut
+>
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Reference No.
+refNo
+Text
+MI001741
+取
+月息單
+需要
+用到
+Customer Name.
+customerName
+Text
+李曉輝
+Original Date
+orgDate
+DateTime
+2014-07-07
+If empty, will get current date
+C
+urrent Date Time
+dateTime
+DateTime
+2014-12-01 11:37:31.131
+current 
+datetime
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<
+result
+>
+  <
+resultCode
+>
+1</
+resultCode
+>
+  <
+msg
+>
+Success</
+msg
+>
+<
+refNo
+>
+ MI001741
+</
+refNo
+>
+<
+customerName
+>
+陳大文
+</
+customerName
+>
+<
+orgDate
+>
+2014-07-07
+</
+orgDate
+>
+  <
+dateTime
+>
+2014-11-27 17:59:53.827</
+dateTime
+>
+</result>
+顯示
+員工
+月
+息
+派發
+Data Stru
+c
+t
+ur
+e
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+f00362d6-4f81-4580-896b-a958f2cab5de
+Api
+ Name*
+apiName
+Text
+MonthlyInterestList
+C
+ompany No.
+*
+companyNo
+Int
+10
+User ID
+*
+userid
+Text
+staff008
+Interest Date*
+interestdate
+DateTime
+2015-05-28
+Status
+S
+tatus
+Text
+I
+A=
+尚未派息
+   
+S=
+已派息派息
+T=只顯示取消派息
+I=
+顯示未派息及已派息
+*compulsory field
+Xml
+POST 
+http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=MonthlyInterestList&companyNo=10&userid=
+staff008
+&interestDate=2015-0
+3
+-
+03&status=I
+Request as xml (content-type: application/xml)
+<?xml
+ version="1.0" encoding="UTF-8"?>
+<
+MonthlyInterest
+List
+>
+<
+systemId
+>
+ACSRollex
+</
+systemId
+>
+<
+licenseKey
+>
+f00362d6-4f81-4580-896b-a958f2cab5de
+</
+licenseKey
+>
+<
+apiName
+>
+ 
+MonthlyInterestList
+</
+apiName
+>
+<
+companyNo
+>
+10
+</
+companyNo
+>
+<
+userid
+>
+staff008
+</
+userid
+>
+<
+interestdate
+>
+2015-05-28
+</
+interestdate
+>
+<
+status>
+I</status>
+</
+MonthlyInterest
+List
+>
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+C
+urrent Date Time
+dateTime
+DateTime
+2015-03-05 12:06:49
+.1215014
+C
+urrent 
+Date Time
+C
+ount
+count
+Int
+1
+Total number of records
+Agent Name
+agentName
+Text
+員工介紹新客戶轉碼戶口
+戶口
+Agent Code 
+agentCode
+Text
+(ZZS) 
+公司
+5
+組
+ 1
+戶口
+號碼
+Currency Code
+currCode
+Text
+HKD
+Customer Name
+customerName
+Text
+01010001(
+李小慧
+)
+Company Name
+companyName
+Text
+星際
+公司
+Ref No.
+refno
+Text
+M1001725
+月息單編號
+Original
+ Date
+orgDate
+DateTime
+2014-11-28
+原單日期
+Interest Date
+interestDate
+DateTime
+2015-03-03
+派息日期
+Capital Amount
+capitalAmount
+Decimal
+1230000.0000
+本金
+Interest Rate
+R
+ate
+Decimal
+1.0000
+月息率
+(%)
+Interest Amount
+interestAmount
+Decimal
+1230000.0000
+確認派息金額
+Remark
+R
+emark
+Text
+Status
+S
+tatus
+Text
+已派息
+已派息/
+尚未派息/
+取消派息
+Update By
+updBy
+Text
+陳大文
+經手人
+Update Date
+up
+dD
+ate
+DateTime
+2015-03-04 13:14:22.4667600
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<
+result
+>
+  <
+resultC
+ode
+>
+1
+</
+result
+Code
+>
+  <
+m
+sg
+>
+Success</
+m
+sg
+>
+  <
+Datetime
+>2015-03-05 12:06:49
+.8431783
+</
+Datetime
+>
+  <
+c
+ount>
+1</Count>
+  <
+d
+ata
+>
+   
+<
+agentName
+>
+員工介紹新客戶轉碼戶口
+</
+agentName
+>
+    <
+agentCode
+>(ZZS) 
+公司
+5
+組
+ 1</
+agentCode
+>
+    <
+currCode
+>
+HKD</
+currCode
+>
+    <
+customerName
+>
+01010001(
+李小慧
+)</
+customerName
+>
+    <
+companyName
+>
+星際
+</
+companyName
+>
+    <
+refNo
+>
+MI001725</
+refNo
+>
+    <
+orgDate
+>
+2014-11-28</
+orgDate
+>
+    <
+interestDate
+>
+2015-0
+3
+-
+03
+</
+interestDate
+>
+    <
+capitalAmount
+>
+1230000.0000</
+capitalAmount
+>
+    <
+rate>
+1.0000</rate>
+    <
+interestAmount
+>
+12300.0000</
+interestAmount
+>
+    <
+remark
+></remark>
+    <
+status>
+已派息
+</status>
+    <
+updBy
+>
+陳大文
+</
+updBy
+>
+    <
+updDate
+>
+2015-03-04 13:14:22.4667600</
+updDate
+>
+  </Data>
+</result>
+確認員工
+月
+息
+派發
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+f00362d6-4f81-4580-896b-a958f2cab5de
+Api
+ Name*
+apiName
+Text
+MonthlyInterest
+Confirm
+C
+ompany No.
+*
+companyNo
+Int
+10
+User ID
+*
+userid
+Text
+staff008
+Interest Date*
+interestdate
+DateTime
+2015-0
+3-
+13
+*compulsory field
+^ 
+當
+執行時
+, 
+可能會出現網路等問題
+, 
+請再次執行直至傳回
+Result =
+Success
+ 
+Xml
+POST 
+http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=MonthlyInterest
+Confirm
+&companyNo=10&userid=
+staff008
+&interestDate=2015-0
+3
+-
+13
+Request as xml (content-type: application/xml)
+<?xml
+ version="1.0" encoding="UTF-8"?>
+<
+MonthlyInterest
+Confirm
+>
+<
+systemId
+>
+ACSRollex
+</
+systemId
+>
+<
+licenseKey
+>
+f00362d6-4f81-4580-896b-a958f2cab5de
+</
+licenseKey
+>
+<
+apiName
+>
+ 
+MonthlyInterest
+Confirm
+</
+apiName
+>
+<
+companyNo
+>
+10
+</
+companyNo
+>
+<
+userid
+>
+staff008
+</
+userid
+>
+<
+interestdate
+>
+2015-03-
+13
+</
+interestdate
+>
+</
+MonthlyInterest
+Confirm
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage
+M
+sg
+Text
+Success
+Success, or explanation if error
+C
+urrent Date Time
+dateTime
+DateTime
+201
+5
+-
+03
+-
+08
+ 11:37:31.131
+current date time
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<
+result
+>
+  <
+resultCode
+>
+1</
+resultCode
+>
+  <
+msg
+>
+Success</
+msg
+>
+  <
+dateTime
+>
+2014-11-27 17:59:53.827</
+dateTime
+>
+</result>
+取消
+員工月息派發
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+f00362d6-4f81-4580-896b-a958f2cab5de
+Api
+ Name*
+apiName
+Text
+MonthlyInterest
+Void
+C
+ompany No.
+*
+companyNo
+Int
+10
+User ID
+*
+userid
+Text
+staff008
+Interest Date*
+interestdate
+DateTime
+2015-03-13
+Ref. No. 
+refNo
+Text
+M23213
+*compulsory field
+^ 
+當
+執行時
+, 
+可能會出現網路等問題
+, 
+請再次執行直至傳回
+Result =
+Success
+ 
+XML
+取消
+ 
+派息日
+ (
+所有
+) 
+交易
+POST 
+http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=MonthlyInterest
+Void
+&companyNo=10&userid=
+staff008
+&interestDate=2015-0
+3
+-
+13
+O
+r
+取消
+ 
+派息日
+ (
+指定某張月息單
+) 
+交易
+POST 
+http://10.200.88.12:20429/Api_For_SunCity/EmployeeCapitalChipTran.aspx?systemId=ACSRollex&licenseKey=f00362d6-4f81-4580-896b-a958f2cab5de&apiName=MonthlyInterest
+Void
+&companyNo=10&userid=
+staff008
+&interestDate=2015-0
+3
+-
+13&refNo=M23213
+Request as xml (content-type: application/xml)
+<?xml
+ version="1.0" encoding="UTF-8"?>
+<
+MonthlyInterest
+Void
+>
+<
+systemId
+>
+ACSRollex
+</
+systemId
+>
+<
+licenseKey
+>
+f00362d6-4f81-4580-896b-a958f2cab5de
+</
+licenseKey
+>
+<
+apiName
+>
+ 
+MonthlyInterest
+Void
+</
+apiName
+>
+<
+companyNo
+>
+10
+</
+companyNo
+>
+<
+userid
+>
+staff008
+</
+userid
+>
+<
+interestdate
+>
+2015-03-13
+</
+interestdate
+>
+<
+refNo
+>
+M23213</
+refNo
+>
+</
+MonthlyInterest
+Void
+>
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<
+result
+>
+  <
+resultCode
+>
+1</
+resultCode
+>
+  <
+msg
+>
+Success</
+msg
+>
+  <
+dateTime
+>
+2014-11-27 17:59:53.827</
+dateTime
+>
+</result>

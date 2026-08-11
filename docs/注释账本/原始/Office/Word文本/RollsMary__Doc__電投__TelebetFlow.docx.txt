@@ -1,0 +1,281 @@
+RollsMary.web
+ 
+API
+買碼
+ 
+–
+ 
+“
+CustBuyChip
+”
+Step
+Operation
+Details
+1
+Update 
+“
+RESERVATION
+”
+ record status to 
+”
+S
+”
+如有
+reserveRollingRowId
+, 
+先會行
+Step 1
+.
+2
+Insert 
+“
+BUYCHIP
+”
+ record in 
+mCustomerTelebetLog
+ 
+table
+3
+Get 
+ExtNo
+4
+Update 
+ExtNo
+ data to 
+“
+BUYCHIP
+”
+ record 
+5
+Call Cisco API map the telephone number
+檢查只有一條
+ExtNo
+正在使用
+, 
+否則返回
+step 3.
+6
+Update 
+BPlay
+ transaction 
+wTelebetSession
+ID
+如果是加彩需要將
+B
+數記錄
+wTelebetSessionID
+ 
+更新
+, 
+因為需要在
+Popup flow 
+顯示
+.
+7
+Write API Log 
+“
+ActionTelebetMovement_WebApi
+”
+離場
+ 
+–
+ 
+“
+CustPlayExit
+”
+Step
+Operation
+Details
+1
+Insert 
+TelebetFundTran
+ 
+Winloss
+ record
+2
+Insert 
+“
+PLAYEXIT
+”
+ record in 
+mCustomerTelebetLog
+ 
+table
+U
+pdate 
+“
+CUSTLOG
+”
+ = 2
+Update 
+“
+ExtNo
+”
+ = 0
+3
+Call Cisco API map
+ 
+ExtNo
+ to 
+“
+00000000
+”
+等於重置短號
+.
+4
+Write API Log 
+“
+ActionTelebetMovement_WebApi
+”
+RollsMary
+ Client
+確認買碼
+/
+加彩
+Step
+Operation
+Details
+1
+按
+”
+確認
+”
+, 
+“
+B
+數確認
+”
+,
+Call SCM 
+FundInReadyFastStart
+.
+Write API Log 
+“
+FundInReadyFastStart
+”
+令
+SCM IPad 
+已有轉碼本金可以落注
+2
+轉碼確認後
+, 
+Update 
+mCustomerTelebetLog
+ 
+table
+.
+Call SCM 
+FundInReadyFastSuccess
+.
+U
+pdate 
+mCustomerTelebetLog
+ 
+table
+ Call back status
+.
+Write API Log 
+“
+FundInReadyFastSuccess
+”
+.
+Call SCM 
+FundInReadyFastSuccess
+ fail, 
+會加一條
+Retry request 
+去
+API LOG.
+確認
+一次性買碼
+Step
+Operation
+Details
+1
+按
+”
+確認
+”
+, 
+“
+B
+數確認
+”
+,
+Call SCM 
+PreFundInFastStart
+.
+Write API Log 
+“
+PreFundInFastStart
+”
+令
+SCM IPad 
+已有轉碼本金可以落注
+2
+轉碼確認後
+, 
+Update 
+mCustomerTelebetLog
+ 
+table
+.
+Call SCM 
+PreFundInFastSuccess
+.
+U
+pdate 
+mCustomerTelebetLog
+ 
+table
+ Call back status.
+Write API Log 
+“
+PreFundInFastSuccess
+”
+.
+Call SCM 
+PreFundInFastSuccess
+ 
+fail, 
+會加一條
+Retry request 
+去
+API LOG.
+新增一次性買碼
+Step
+Operation
+Details
+1
+Insert 
+“
+BUYCHIP
+ONCE
+”
+ record in 
+mCustomerTelebetLog
+ 
+table
+2
+Get 
+ExtNo
+3
+Call Cisco API map the telephone number
+4
+Update 
+ExtNo
+ data to 
+“
+BUYCHIP
+ONCE
+”
+ record 
+5
+Call SCM 
+PreFundInRequest
+.
+6
+Write API Log 
+“
+PreFundInRequest
+”

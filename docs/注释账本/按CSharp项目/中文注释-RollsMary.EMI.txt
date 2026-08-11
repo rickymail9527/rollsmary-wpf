@@ -1,0 +1,11 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:117:        private bool IsSameRefNoloading = false;//用来判断是否调用过SameRefNo判断是否正在加载的sp
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:125:        /// 是否新增
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:246:                    wType = 'B',//這裡舊版是直接賦值的，可是_data.wType是string,這里就先轉換一下
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:295:            //調用完成之後
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:297:                //未處理
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:310:            ////這裡差SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/Popup/UsrChipTranWithdrawViewModel.cs:320:            //    //這裡差SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/UsrChipTranDtlViewModel.cs:394:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/UsrChipTranDtlViewModel.cs:526:            //if (_printObjData.wLst.wType == (char?)'I') {//存單
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/UsrChipTranDtlViewModel.cs:546:            //else {//存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/UsrCapitalTranDtlViewModel.cs:459:            //MVVM不存在這個問題

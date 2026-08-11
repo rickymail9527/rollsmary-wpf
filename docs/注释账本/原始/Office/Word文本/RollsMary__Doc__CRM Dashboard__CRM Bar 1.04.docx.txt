@@ -1,0 +1,3815 @@
+Information Technology
+Suncity
+ Group Ltd.
+Information Technology
+Suncity
+ Group Ltd.
+     
+     
+CRM BAR
+System API Reference
+CRM BAR
+System API Reference
+Table of Content
+0
+CRM BAR
+0
+System API Reference
+0
+Table of Content
+1
+VERSION HISTORY
+3
+API REFERENCE
+4
+1.1 GetAgentcodein
+4
+1.2 GetAgentProfile
+4
+1.3 GetAgentImage
+6
+1.4 GetAgentPerformance
+7
+1.5 GetAgentCredit
+8
+1.6 GetAgentCheckin
+8
+1.7 GetAgentGamingProducts
+9
+1.8 GetAgentExpenses
+11
+1.9 GetAgentLastActivity
+12
+1.10 GetAgentCheckinActivities
+13
+1.11 GetAgentFavoriteVIPHotel
+14
+1.12 GetAgentSchedule
+15
+1.13 GetAgentTreeView
+16
+1.14 GetAgentComment
+17
+1.15 GetAgentMeetUp
+18
+1.16 GetAgentPreferenceAndInterest
+19
+1.17 GetAgentShoppingRecord
+20
+SunPeople CRM UI Mapping
+22
+1. Agent CRM Profile
+22
+2. Agent Performance
+22
+3. Agent Credit
+23
+4. Agent Checkin
+25
+5. Gaming Products
+25
+6. Agent Expenses
+26
+7. Agent Last Activity
+27
+8. Agent Checkin Activities
+28
+9. Agent Schedule
+29
+10. Agent Complementary & Meet
+31
+11. Agent Comment & Request
+32
+12. Agent Complain
+33
+13. Agent Shopping Records
+34
+14. Agent Preferences & Interests
+35
+15. Agent Favorite VIP & Hotel
+36
+16. Sub Agent Accounts
+37
+APPENDIX
+38
+REF#A Card Image
+38
+VERSION HISTORY
+Version #
+Revision Date
+Author
+Reason
+1.0
+2017-04-
+2
+6
+Luis L.
+Initial design definition draft
+1.01
+2017-05-17
+Terry W.
+a
+m
+e
+nd 
+API : 1.1, 1.2, 1.5, 1.6, 1.8, 1.9
+1.02
+2017-06-01
+T
+erry W.
+A
+mend 
+API 
+:
+ 
+1.12
+1.03
+2017-06-01
+T
+erry W.
+A
+mend 
+API 
+:
+ 
+1.12
+1.04
+2017-06-06
+T
+erry W.
+A
+dd 
+new API 
+: 
+1.17
+ 
+GetAgentShoppingRecord
+API 
+REFERENCE
+API #
+1.1
+ 
+GetAgentcodein
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+codein
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_
+query_key
+Rollsmary
+ 
+: 
+wAgentCode
+,
+ 
+wAgentCode_Old
+,
+ 
+wAgentCode_Src
+,
+ 
+wCName
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent
+_list
+Dataset of images in 
+bytes
+ array
+agent
+_
+list
+ :
+ { 
+   { 
+      “
+agent_codein
+” :
+ “
+wAgentcodein
+”,
+      “
+agent_code
+” :
+ “
+wAgentcode_display
+”,
+      “
+agent_name
+” :
+ "
+wCName
+” 
+   }, {
+     …
+   }
+}
+NOTE: If input agent level 2, return all the shareholders
+ in level 3
+ within the same agent line. 
+Example
+API #
+1.2
+ 
+GetAgentProfile
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgentProfile
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_code
+Rollsmary
+ 
+wAgentcode_display
+ format (e.g. (AA) 001
+組
+ 9999)
+agent_codein
+Rollsmary
+ agent unique id
+agent_name
+agent name
+ 
+agent_nick
+nam
+e
+a
+gent 
+nickname
+agent_level
+“1” = 
+太陽客戶
+ 
+(APPENDIX_A - Card_1png)
+“2” = 
+金太陽
+ 
+(APPENDIX_A - Card_2png)
+“3” = 
+卓越
+ 
+(APPENDIX_A - Card_3png)
+“4” = 
+非凡
+ 
+(APPENDIX_A - Card_4png)
+“5” = 
+奇蹟
+ 
+(APPENDIX_A - Card_5png)
+“6” = 
+傳奇
+ 
+(APPENDIX_A - Card_6png)
+“7” = 
+至尊
+ 
+(APPENDIX_A - Card_7png)
+agent_level_name
+_tag
+agent level display name in words
+agent_level_name
+_
+tag
+ :
+ {
+      
+“nam
+e”: “
+傳奇
+”
+,
+      “
+bg_color
+”: ”137191117”,
+      “
+txt_color
+” 
+:
+ “
+255245245
+”
+}
+agent_identity
+_tag
+agent identity [
+股東
+]
+ 
+/
+ 
+[
+二線股東
+]
+ 
+/
+ 
+[
+直接授信
+]
+ 
+agent_identity
+_
+tag
+ :
+ {
+      
+“nam
+e”: “
+股東
+”,
+      “
+bg_color
+”: ”137191117”,
+      “
+txt_color
+” 
+:
+ “
+255245245
+”
+}
+agent_identity_detail
+_tag
+AGENT: [
+代理
+] / [
+批額代理
+] / [
+二線代理
+] / [
+二級批額代理
+]
+PLAYER: [
+玩家
+] / [
+批額玩家
+]
+ 
+/
+ 
+[
+二線玩家
+] / [
+二線批額玩家
+]
+agent_identity_detail
+_tag
+: {
+      
+“nam
+e”: “
+代理
+”,
+      “
+bg_color
+”: ”137191117”,
+      “
+txt_color
+” 
+:
+ “
+255245245
+”
+}
+agent_type
+_AP
+“A” = “AGENT”
+“P” = “PLAYER”
+agent_type
+_tag
+Agent 
+type 
+[
+大額
+]
+ 
+/
+ 
+[
+月息
+] / [
+名人
+]
+ / [
+星級
+]
+ / [
+人頭
+]
+ / [
+活躍
+]
+ 
+/
+ 
+[
+不活躍
+]
+ 
+/
+ 
+[
+停用戶口
+]
+ 
+/
+ 
+[
+失聯戶口
+]
+agent_type
+_
+tag
+ :
+ [
+   { 
+     “nam
+e” : “
+大額
+”,
+     “
+bg
+_color
+” :
+ “
+137191117
+”,
+     “
+txt_color
+” :
+ “
+255245245
+”
+   }, {
+     …
+   }
+]
+has_direct_credit
+“Y” = “
+直接授信
+”
+“N” = “
+非直接授信
+”
+gender
+“M” = Male
+“F” = Female
+language
+Language in words (e.g. “
+廣東話
+”
+,
+ “
+英語
+” 
+etc
+)
+nationality
+agent 
+nationality
+ (show 
+省
+/
+縣
+ if nationality = “CHINA”
+)
+dob
+agent date of birth
+account_
+registration
+_date
+agent account registration date 
+is_new_registered
+[today] 
+-
+ {
+account_registration_date
+} <= 15 days
+related_accounts
+Rollsmary
+ agent related/linked accounts display in (
+wAgentcode_display
+ format)
+last_HL_checkin_date
+Rollsmary
+ last high limit check-in date (
+上次大額入場日期
+)
+agent_r
+epresentative
+_list
+Dataset of representative
+agent_representative_
+list
+ :
+ {
+    “team” : “
+組別
+”
+,
+    “department” : “
+部門
+”
+    “members
+” :
+  { 
+       {
+          “name” : “
+成員名稱
+”
+,
+          “phone” : “
+成員電話
+”
+,
+           
+“
+is_main_in_charge”
+:”Y
+”
+        }, {
+          …
+        } 
+    }, {
+    …
+}
+uplevel_agent_code
+upper level agent code (
+wAgentcode_display
+) 
+uplevel_agent_name
+upper level agent name & nickname
+Example
+API #
+1.3
+ 
+GetAgentImage
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Image
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+image_list
+Dataset of images
+ in 
+bytes
+ array
+image_
+list
+ :
+ {
+ 
+   
+{ 
+      “
+DocType
+” :
+ “ID”,
+      
+“
+DocName
+” :
+ “
+document_name
+”,
+   
+   
+“
+DocExtension
+” :
+ “document extension”,
+   
+   
+“
+ImageBytes
+” :
+ "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX”
+ 
+   
+}, {
+   
+  
+…
+   }
+}
+Example
+API #
+1.4
+ 
+GetAgentPerformance
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Performance
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+agent_type_AP
+“A” = “AGENT”
+“P” = “PLAYER”
+monthly_rolling_list
+monthly_rolling_
+list
+ :
+ {
+   { 
+      “period” : “
+週期
+”,
+      “
+rolling_amount_HKD
+” :
+ 99999
+   }, {
+   …
+   }
+}
+NOTES: return last 12 months; AGENT shows only last 6 months on UI and PLAYER shows last 12 months with only active months (in 10K)
+; including (A / B / 
+電
+ / 
+營
+) and also 
+即出
+highest_rolling_HKD
+highest rolling amount in HKD
+NOTES: AGENT 
+counts only last 
+6 months and 
+PLAYER
+ 
+counts from last 12 months
+avg_rolling_HKD
+average rolling amount per months
+NOTES: AGE
+NT divides by 6 months and PLAYER
+ divides by number of active months 
+from last 12 months 
+credit_rolling_ratio
+{
+avg_rolling_HKD
+} / [total credit amount in HKD] x 100 (%)
+active_period_in_days
+average 
+checkin
+ period in days
+winloss_ratio_all
+agent accumulated win loss ratio in %
+winloss_ratio_last_month
+agent current month + last month win loss ratio in %
+is_
+high_deposit_credit
+agent 
+with
+ [high deposit] & [direct credit]
+is_senior_account
+agent account registered with 30-months+
+is_special_approved_credit
+agent with special approved credit
+Example
+API #
+1.
+5
+ 
+GetAgentCredit
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Credit
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+is_large_deposit
+Rollsmary
+ one of the {
+agent_type
+} [
+大額
+]
+“
+Y
+” 
+=
+ 
+YES
+“
+N
+” 
+=
+ 
+NO
+c
+ommission_
+c
+ondition
+_tags
+C
+ommission 
+condition 
+type :
+[
+股東佣金條件
+]/
+ 
+[
+代
+理
+佣金條件
+] /
+ 
+[
+特別佣金條件
+]
+c
+ommission_
+c
+ondition
+_
+tags
+ :
+ {
+      
+“name”: “
+股東佣金條件
+”,
+      “
+bg_color
+”: ”137191117”,
+      “
+txt_color
+” 
+:
+ “
+255245245
+”
+}
+credit_amount_HKD
+total credit amount in HKD
+expired_credit_amount_HKD
+total expired credit amount in HKD
+non_expired_credit_amount_HKD
+total non-expired credit amount in HKD
+已簽額
+(
+萬
+) - 
+過期
+(
+萬
+)
+credit_tag
+s
+credit rating tag
+s
+credit_
+tags
+ :
+ [
+   { 
+     “
+name
+” : “
+欠
+M
+有轉碼
+30
+天無回數
+”,
+     “
+bg
+_
+color
+” :
+ “
+137191117
+”
+,
+     “
+txt_color
+” :
+ “
+255245245
+”
+   }, {
+     
+…
+   }
+]
+Example
+API #
+1.
+6
+ 
+GetAgentCheckin
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Checkin
+/
+Method
+POST 
+Format
+J
+son
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+active_period_in_days
+average 
+checkin
+ period in days
+avg_checkin_stay_in_days
+average 
+checkin
+ stay in days
+avg_checkin_amount_HKD
+average 
+checkin
+ capital amount in HKD
+total
+_checkin_times
+total
+ 
+checkin
+ times
+checkin_status
+_tags
+checkin_status
+_
+tags
+ :
+ [
+   {
+     “
+name
+” : “
+本月入場
+N
+次
+”,
+     
+“
+bg
+_color
+” :
+ “137191117”,
+     “
+txt_color
+” :
+ “255245245”
+   
+}, {
+     …
+   }
+]
+Example
+API #
+1.
+7
+ 
+GetAgentGaming
+Products
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Gaming
+Products
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+p
+roduct
+_dataset
+l
+ocation 
+:
+ Australia/Foreign/Korea/Macau/Manila/Vietnam
+has_location
+, 
+has_
+CNY
+, 
+has_APlay
+, 
+has_BPlay
+, 
+has_
+Operate
+,  
+has
+_Telebet
+  : “
+Y
+” 
+or 
+“N”
+“
+p
+roduct
+_dataset
+”:[
+{
+“location”
+:”
+australia
+”, 
+“
+has_l
+ocation
+” :
+ “
+Y
+”, 
+“
+has_
+CNY
+” 
+:
+ ”
+Y
+”
+,
+“
+has_APlay
+” :
+ “Y”,
+“
+has_BPlay
+” :
+ “N”,
+“
+has_Operate”
+:”N
+”,
+“has_
+Telebet
+”
+:”N
+”
+}
+, 
+…
+]
+p
+roduct_
+detail_dataset
+l
+ocation
+ :
+  ALL/Australia/Foreign/Korea/Macau/Manila/Vietnam
+curr_
+code
+ :
+ ALL/CNY
+type :
+ A, B, T, Y
+winloss_
+ratio
+ :
+  agent accumulated win loss ratio in %
+winloss_ratio_last_
+mth
+ :
+  agent current month + last month win loss ratio in %
+“
+p
+roduct_
+detail_dataset
+”: [
+{
+“
+location”
+:”ALL
+”,
+“
+curr_code”
+:”ALL
+”,
+“
+type”
+:”A
+”
+“
+winloss_ratio
+”: 0.123
+“winloss_ratio_last_mth”:0.221
+},
+{
+“
+location”
+:”ALL
+”,
+“
+curr_code”
+:”ALL
+”,
+“
+type”
+:”B
+”
+“
+winloss_ratio
+”: 0.123
+“winloss_ratio_last_mth”:0.123
+}, …
+]
+*the
+ dataset structure as 
+below :
+Example
+API #
+1.
+8
+ 
+GetAgentExpenses
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgentExpenses
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+avg_expense_HKD
+average account expenses amount in HKD
+NOTES: AGENT divides by 6 months and 
+PLAYER
+ divides by number of active months 
+from last 12 months
+eat_amount_HKD
+average EAT type expenses amount in HKD
+NOTES: AGENT divides by 6 months and 
+PLAYER
+ divides by number of active months 
+from last 12 months
+stay_amount_HKD
+average STAY type expenses amount in HKD
+NOTES: AGENT divides by 6 months and 
+PLAYER
+ divides by number of active months 
+from last 12 months
+transport
+_amount_HKD
+average TRANSPORT type expenses amount in HKD
+NOTES: AGENT divides by 6 months and 
+PLAYER
+ divides by number of active months 
+from last 12 months
+shop_amount_HKD
+average SHOP type expenses amount in HKD
+NOTES: AGENT divides by 6 months and 
+PLAYER
+ divides by number of active months 
+from last 12 months
+entertain_amount_HKD
+average ENTERTAIN type expenses amount in HKD
+NOTES: AGENT divides by 6 months and 
+PLAYER
+ divides by number of active months 
+from last 12 months
+suggest_comp_amount_HKD
+Reference to OP#9188
+Example
+API #
+1.
+9
+ 
+GetAgentLastActivity
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgentLastActivity
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+last_transaction_datetime
+Rollsmary
+ last transaction 
+datetime
+last_transaction_action_tag
+Rollsmary
+ last transaction action
+[
+入場
+] / [
+存
+/
+取款
+] / [
+消費
+] / [
+出
+M] 
+last_transaction_action_
+tag
+ :
+ {
+      
+“name”: “
+入場
+”,
+      “
+bg_color
+”: ”137191117”,
+      “
+txt_color
+” 
+:
+ “
+255245245
+”
+}
+last
+_checkin_datetime
+Rollsmary
+ last 
+checkin
+ 
+datetime
+last_checkin_days
+Rollsmary
+ [today] - {
+last
+_checkin_datetime
+} show in days
+last_checkin_amount
+_HKD
+Rollsmary
+ last 
+checkin
+ capital amount
+ in HKD
+last_checkin_winloss
+_HKD
+Rollsmary
+ last 
+checkin
+ win loss amount in HKD
+last_checkin_rolling
+_HKD
+Rollsmary
+ last 
+checkin
+ rolling amount in HKD
+comp_times
+CRM c
+omplementary
+ times
+comp_amount_HKD
+CRM complementary amounts in HKD
+deposit_withdraw_times
+_last_year
+Rollsmary
+ deposit and withdraw times last 12 months 
+checkin_times_last_year
+Rollsmary
+ 
+checkin
+ times last 12 months
+checkin_times_all
+Rollsmary
+ accumulated 
+checkin
+ times 
+rolling_amount_HKD_last_year
+Rollsmary
+ rolling amount in HKD last 12 months
+rolling_amount_HKD_all
+Rollsmary
+ accumulated rolling amount in HKD
+winloss_amount_HKD_last_year
+Rollsmary
+ win loss amount in HKD last 12 months
+winloss_amount_HKD_all
+Rollsmary
+ accumulated win loss amount in HKD
+Example
+API #
+1.
+10
+ 
+GetAgentCheckinActivities
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Che
+c
+kin
+Ac
+tivities
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+activities
+activities :
+ [
+{
+   
+“
+company_no
+” :
+ 10,
+   “
+company_name
+” : “
+星際
+”,
+   “
+agent_code
+”: “(AA) 001
+組
+ 9999”,
+   “
+agent_codein
+” :
+ 0108042454,
+  “
+agent_name
+” : “
+陳大文
+”
+,
+  “
+customer_name
+” : “
+周大富
+”,
+  “
+currency_code
+” :
+ “HKD”,
+  “
+currency_name
+” : “
+港幣
+”,
+  “
+t
+ype_AP
+” :
+ “P”
+,
+  “
+rolling_amount
+” :
+ 9999999,
+  “
+winloss
+” :
+ 99999,
+  “
+capital_amount
+” :
+ 100, 
+  “
+checkin_datetime
+” :
+ 2017-04-22 12:00:00,
+  “
+checkout_datetime
+” :
+ 2017-04-23 23:00:00,
+  “
+is_BPlay
+”
+ 
+:
+ “N”,
+  “
+is_Telebet
+” :
+ “N”,
+  “
+is_Operation
+”: “N”,
+  “
+customer_count
+” :
+ 1,
+  “
+capital_remark
+” :
+ [
+    {
+    
+    
+“date
+” :
+ 2017-04-22,
+        “time
+” :
+ 12:00,
+        “
+io
+” :
+ “I
+N
+”
+        “remark” : “
+10
+卡
+C
+”
+    }
+,
+ 
+{
+        “date
+” :
+ 2017-04-22,
+        “time
+” :
+ 12:00,
+        “
+io
+” :
+ “
+OUT
+”
+        “remark” : “
+存
+10
+現
+”
+    
+}
+  ]
+} , {
+  …
+}
+]
+NOTES: all value amount display in 10
+K
+; AGENT
+ shows last 48hours 
+checkin
+(s) including over 48hours active 
+checkin
+ activities
+; PLAYER shows last 3 records including active 
+checkin
+Type_AP
+:
+“A” = AGENT
+“P” = PLAYER
+Example
+API #
+1.
+11
+ 
+GetAgentFavoriteVIPHotel
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+F
+avorite
+VIPHotel
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+VIP_rank1
+_name
+t
+op most 
+checkin
+ VIP room name
+VIP_rank1_times
+t
+op most 
+checkin
+ VIP room times
+VIP_rank2
+_name
+s
+econd most 
+checkin
+ VIP room name
+VIP_rank2_times
+s
+econd most 
+checkin
+ VIP room times
+VIP_rank3
+_name
+t
+hird most 
+checkin
+ VIP room name
+VIP_rank3_times
+t
+hird most 
+checkin
+ VIP room times
+VIP_rank4
+_name
+f
+orth most 
+checkin
+ VIP room name
+VIP_rank4_times
+f
+orth most 
+checkin
+ VIP room times
+VIP_rank5
+_name
+f
+ifth most 
+checkin
+ VIP room name
+VIP_rank5_times
+f
+ifth most 
+checkin
+ VIP room times
+hotel_rank1
+_name
+top most used hotel name
+hotel_rank1_times
+t
+op most used hotel times
+hotel_rank2
+_name
+second most used hotel name
+hotel_rank2_times
+second most used hotel times
+hotel_rank3
+_name
+third most used hotel name
+hotel_rank3_times
+third most used hotel times
+hotel_rank4
+_name
+forth most used hotel name
+hotel_rank4_times
+forth most used hotel times
+hote
+l
+_rank5
+_name
+fifth most used hotel name
+hotel_rank5_times
+fifth most used hotel times
+Example
+API #
+1.
+12
+ 
+GetAgentSchedule
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Schedule
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+task_list
+CRM schedule task list
+task_
+list
+ :
+ [
+  {
+      
+“
+set
+” :
+ “
+P
+”
+,
+      
+“
+datetime
+”: 
+“
+2017-04-24 09:00:00
+”
+,
+      
+“
+end_datetime
+”:” 2017-04-24 09:00:00”, 
+      “
+category_type
+” :
+ “BOOKING”,
+      “
+category_name
+” : “
+餐飲
+”
+,
+      “
+location_name
+” : “
+四季
+”, 
+      “remark” : “
+嗚詩餐廳
+(
+2
+位包房
+)”
+      “status
+” :
+ “ACCEPT”
+  }, {
+     …
+  }
+]
+NOTES:
+ records show
+ + / - 24hours and also up-coming invited events.
+s
+et 
+:
+P =
+ 
+之前最近十個
+行程
+  
+C =
+ 
+今日參與的行程
+F =
+ 
+將會參與的行程
+status:
+“PENDING” = “
+考慮中
+”
+“ACCEPT” = “
+參與
+”
+“
+REJECT
+” 
+=
+ 
+拒絕
+“COMPLETED” = 
+完成
+Example
+API #
+1.
+13
+ 
+GetAgentTreeView
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+TreeView
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+sub_agent
+_list
+sub_agent
+_
+list
+ :
+ [
+  {
+      “
+sub_agent_level
+” :
+ 4,
+      “
+sub_agent_codein
+”: 
+0105424424
+,
+      “
+sub_agent_code
+” : “
+(AA) 001
+組
+99999
+”,
+      “
+sub_agent_name
+” : “
+周大富
+”
+,
+      “
+sub_agent_type_AP
+” :
+ “A”
+,
+      “
+number_of_customers
+” :
+ 
+805
+,
+      “
+up_agent_codein
+” :
+ 010542221,
+ 
+      “
+up_agent_code
+” : “
+(AA) 001
+組
+ 9999
+”
+,
+      “
+up_agent_name
+” : “
+李哥
+”
+  }, {
+     …
+  }
+]
+NOTES:
+sub_agent_type_AP
+:
+“A” = AGENT
+“P” = PLAYER
+Example
+API #
+1.
+14
+ 
+GetAgentComment
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Comment
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+type
+“A” = ALL
+“R” = REQUEST
+“C” = COMPLAIN
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+comment
+_list
+comment
+_
+list
+ :
+ [
+  {
+      “
+type
+” :
+ 
+“R”
+,
+      “
+create_datetime
+”: 
+2017-04-20 12:00:00
+,
+      “
+create_by
+” : “
+李大吉
+”,
+      “
+last_modify_datetime
+” :
+ 
+2017-04-20 12:00:00
+,
+      “
+last_modify_by
+” : “
+李小吉
+”
+,
+      “
+subject
+” : 
+“
+酒店房需求
+”
+,
+      “
+comment
+” : 
+“1/10
+至
+3/10
+需要
+5
+間銀河房
+”
+, 
+      “
+status
+” :
+ “
+PENDING
+”
+  }, {
+     …
+  }
+]
+NOTES:
+status
+:
+“
+P
+” = 
+PENDING
+“
+S
+” = 
+SETTLED
+“C”
+ = CA
+NCELED
+Example
+API #
+1.
+15
+ 
+GetAgentMeetUp
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgent
+Meet
+Up
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+comment_list
+comment_
+list
+ :
+ [
+  {
+      “type
+” :
+ “
+MD
+_
+FLOOR
+”,
+      “
+create_datetime
+”: 2017-04-20 12:00:00,
+      “
+create_by
+” : “
+李大吉
+”,
+      “
+last_modify_datetime
+” :
+ 2017-04-20 1
+3
+:00:00
+,
+      “
+last_modify_by
+” : “
+李小吉
+”,
+      “subject” : “
+酒店房需求
+”
+,
+      “
+follow_list
+” :
+ 
+[
+          {
+              “comment” : 
+“
+意見
+1
+”,
+              “
+create_datetime
+” :
+ 2017-04-20 12:00:00,
+             
+ 
+“
+create_by
+” : “
+李大吉
+”
+          
+}
+ 
+,
+ 
+          {
+              “comment” : “
+意見
+2
+”,
+              “
+create_datetime
+” :
+ 2017-04-20 1
+2
+:00:00,
+              “
+create_by
+” : “
+李大吉
+”
+          
+}
+      
+]
+      “status
+” :
+ “PENDING”
+  }, {
+     …
+  }
+]
+NOTES:
+TYPE
+:
+“
+MD_
+FLOOR
+” = 
+[MD 
+駐場接觸
+]
+“
+MD_REP
+” 
+=
+ 
+[MD
+原跟進接觸
+]
+“
+COLD_CALL
+” = 
+[
+電話推銷
+]
+“
+COMP
+” = 
+[
+禮遇
+]
+Example
+API #
+1.
+1
+6
+ 
+GetAgent
+PreferenceA
+nd
+I
+nterest
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgentPreferenceAndInterest
+ 
+/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+"dataset": [{
+"code": "05",
+"
+expType
+": "
+食
+",
+"type": "
+飲食喜好
+",
+"
+typeId
+": 5,
+"
+nagative
+": 0,
+"
+catgory
+S
+et
+": [{
+"category": "
+蛋白質
+",
+"
+subcategorySet
+": [{
+"subcategory": "
+豬
+",
+"
+subcategoryId
+": "1212",
+"sorting": 66
+},
+{
+"subcategory": "
+牛
+",
+"
+subcategoryId
+": "1212",
+"sorting": 102
+}]
+}, {
+"category": "
+酒類
+",
+"
+subcategorySet
+": [{
+"subcategory": "
+啤酒
+",
+"
+subcategoryId
+": "1212",
+"sorting": 21
+},
+{
+"subcategory": "
+威士忌
+",
+"
+subcategoryId
+": "1223",
+"sorting": 33
+},
+{
+"subcategory": "
+茅台
+",
+"
+subcategoryId
+": "3222",
+"sorting": 12
+}]
+}]
+}, {
+"code": "08",
+"
+expType
+": "
+住
+",
+"type": "
+住宿喜好
+",
+"
+typeId
+": 8,
+"
+nagative
+": 0,
+"
+catgory
+S
+et
+": [{
+"category": "
+房間樓層
+",
+"
+subcategorySet
+": [{
+"subcategory": "
+高
+",
+"
+subcategoryId
+": "1400",
+"sorting": 3
+},
+{
+"subcategory": "
+中
+",
+"
+subcategoryId
+": "1401",
+"sorting": 4
+}]
+}, {
+"category": "
+陽台
+",
+"
+subcategorySet
+": [{
+"subcategory": "
+沒所謂
+",
+"
+subcategoryId
+": "1642",
+"sorting": 6
+}]
+}]
+}]
+}
+Example
+API #
+1.
+1
+7
+ 
+Get
+Agent
+ShoppingRecord
+Service
+ACS
+API
+{host}/
+api_for_CRMBar
+/
+GetAgentShopping
+R
+ecord
+/
+Method
+POST 
+Format
+J
+son
+Parameter(s)
+T
+oken
+unique token for different source (e.g. 
+Rollsmary
+ / 
+SunPeople
+)
+user_id
+Rollsmary
+ user account id for audit log 
+purpose
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+C
+ode
+“01” = SUCCESS
+“02” = ERROR
+M
+essage
+Error message when code = “02”
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+"dataset": [{
+   "order_datetime":"2016-09-10 15:00",
+   "p
+u
+rchase_order_no":"100000000123",
+   "
+warehouse_name
+":"
+永利
+",
+   "
+item_list
+":[{"name":"iPhone6s", "qty":2},{"name":"
+奇華老婆餅
+", "qty":2}],
+   
+"
+last_modify_datetime
+":"
+2016-09-11 14:00
+"
+,
+   
+"
+last_modify_by
+":"
+陳小明
+"
+,
+   
+"status":" PENDING"
+}, …]
+NOTES:
+STATUS
+:
+“
+PENDING
+”
+ =
+可領取
+“
+SETTLED
+” 
+=
+ 
+已領取
+“
+CANCELED
+” 
+=
+ 
+已取消
+Example
+SunPeople
+ CRM
+ UI
+ Mapping
+1. 
+Agent CRM Profile
+API-#1.3
+圖片
+ = API-#
+1.3 <= {
+DocType
+} = 
+“
+PHOTO
+”
+API-#1.2
+戶口編號
+ =
+ 
+{
+agent_code
+}
+戶主姓名
+ = {
+agent_name
+}
+ + ({
+agent_nickname
+}) 
+ 
+if 
+agent_nickname
+ is not blank
+性別
+ = {gender}
+出生日期
+ =
+ 
+{
+dob
+}
+ 
+(
+尚餘
+N
+日
+) <- 
+只顯示
+<=30
+日
+常位地區
+ = {
+nationality
+}
+語言
+ = {language}
+開戶日期
+ = {
+account_registration_date
+}
+ 
+(
+Y
+年
+N
+月
+) <- shows YEAR & MONTHS
+;
+ 
+if < 30 days then show (D
+日
+)
+身份
+ | 
+層級
+ = {
+agent_identity
+_tag
+} | {
+agent_level_name
+_tag
+}
+代理
+ | 
+玩家
+ = {
+agent_identity_detail
+_tag
+}
+類型
+ = {
+agent_type
+_tag
+}
+跟進組別
+ = {
+agent_representative_list
+}
+  
+[MD
+轉介
+]
+ <- {
+agent_representative_list.department
+} only MD
+上線戶口
+ = {
+uplevel_agent_code
+} {
+uplevel_agent_name
+}
+關連戶口
+ = {
+related_accounts
+}
+  
+API-#
+1.14
+ 
+ = 
+number of {status} = “PENDING”
+API-#
+1.12
+ 
+ 
+= 
+number of 
+{
+datetime
+} between + [now] 24hrs
+ and {status} <> “COMPLETED”
+API-#
+1.11
+ 
+  = 
+number of {status} = “PENDING”
+2. Agent Performance
+API-#
+1.4
+FIGURE 
+& 
+近
+12
+個月活躍月份
+ 
+=
+ 
+{
+monthly_rolling_list
+}
+近
+N
+個月最高轉碼數
+ = 
+{
+highest_rolling_HKD
+}
+平均轉碼數
+(
+XX)
+ = {
+avg_rolling_HKD
+}  
+<- if {
+agent_type_AP
+} = “A” then 
+(
+每月
+)
+ else 
+(
+活躍月份
+)
+ 
+批額及轉碼倍數
+ =
+ 
+{
+credit_rolling_ratio
+}
+活躍週期
+ = {
+active_period_in_days
+}
+殺數
+率
+ = {
+winloss_ratio_last_month
+}
+ | {
+winloss_ratio_all
+}
+大額批額
+ = {
+is_high_deposit_credit
+}
+資深戶口
+ = {
+is_senior_account
+}
+特批戶口
+ = {
+is_special_approved_credit
+}
+3. Agent Credit
+API-#
+1.5
+批額金額
+ = {
+credi
+t
+_amount_HKD
+}
+ 
+大額
+ = 
+display 
+if {
+is_large_deposit
+} = “Y”
+過期
+ / 
+未過期
+ = {
+expired_credit_amount_HKD
+} | {
+nonexpired_credit_amount_HKD
+}
+佣金條件
+ =
+ 
+{
+c
+ommission_
+c
+ondition
+}
+信貸狀態評級
+ = {
+credit_tags
+}
+4.
+ 
+Agent 
+Checkin
+API-#
+1.
+6
+活躍週期
+ = {
+active_period_in_days
+} 
+狀態
+ 
+= 
+{
+checkin_status_tags
+}
+平均逗留天數
+ = {
+avg_checkin_stay_in_days
+}
+平均入場金額
+ = {
+avg_checkin_amount_HKD
+}
+累積入場次數
+ = 
+{
+total_checkin_times
+}
+5.
+ Gaming Product
+s
+API-#
+1.
+7
+地區
+ = 
+[
+澳
+]
+ {
+has_macau
+} 
+| [
+馬
+]
+ 
+{
+has_manila
+}
+ 
+|
+ 
+[
+越
+]
+ {
+ha
+s_v
+ietnam
+}
+ | [
+韓
+] {
+has_
+korea
+} 
+ | [
+墨
+] {
+has_
+melbourne
+} | [
+團
+] {
+has_trip
+}
+殺數
+ 
+= 
+[CNY] {
+has_CNY
+} | [A] {
+has_Aplay
+} | [B] {
+has_Bplay
+} | [
+營
+]
+ 
+{
+has_operation
+} | [
+電
+] {
+has_telebet
+}
+上月殺數率
+ = {
+winloss_ratio_last_month
+}
+累積殺數率
+ = {
+winloss_ratio_all
+}
+*
+SELECTION
+* [
+地區
+]
+ 
+&
+ 
+[
+殺數
+] 
+condition usage:
+{
+macau_winloss_detail
+} / {
+manila_winloss_detail
+} / 
+{
+ 
+v
+ietnam
+_winloss_detail
+}
+ / { 
+korea
+_winloss_detail
+} / { 
+melbourne
+_winloss_detail
+}
+ / {
+t
+rip_winloss_detail
+}
+group by 
+[
+殺數
+]
+ 
+using
+ “currency” & “groups” 
+and sum up 
+{
+wl_ratio_last_month
+} & {
+wl_ratio_all
+}
+上月殺數率
+ =
+ 
+sum({
+wl_ratio_last_month
+})
+累積殺數率
+ =
+ 
+sum({
+wl_ratio_all
+})
+6. 
+Agent Expenses
+API-#
+1.
+8
+平均消費額
+ = {
+avg_expense_HKD
+}
+食
+ = 
+{
+eat_amount_HKD
+}
+住
+ = 
+{
+stay_amount_HKD
+}
+行
+ = 
+{
+transport_amount_HKD
+}
+購
+ = 
+{
+shop_amount_HKD
+}
+樂
+ = 
+{
+entertain_amount_HKD
+}
+*BAR 
+display ratio*
+食
+%
+ {
+eat_amount_HKD
+} / ({
+eat_amount_HKD
+} + {
+stay_amount_HKD
+} + {
+transport_amount_HKD
+} + {
+shop_amount_HKD
+} + {
+entertain_amount_HKD
+})
+住
+%
+ {
+stay_amount_HKD
+} / ({
+eat_amount_HKD
+} + {
+stay_amount_HKD
+} + {
+transport_amount_HKD
+} + {
+shop_amount_HKD
+} + {
+entertain_amount_HKD
+})
+行
+%
+ {
+transport_amount_HKD
+} / ({
+eat_amount_HKD
+} + {
+stay_amount_HKD
+} + {
+transport_amount_HKD
+} + {
+shop_amount_HKD
+} + {
+entertain_amount_HKD
+})
+購
+%
+ {
+shop_amount_HKD
+} / ({
+eat_amount_HKD
+} + {
+stay_amount_HKD
+} + {
+transport_amount_HKD
+} + {
+shop_amount_HKD
+} + {
+entertain_amount_HKD
+})
+樂
+%
+ {
+entertain_amount_HKD
+} / ({
+eat_amount_HKD
+} + {
+stay_amount_HKD
+} + {
+transport_amount_HKD
+} + {
+shop_amount_HKD
+} + {
+entertain_amount_HKD
+})
+建議禮物額
+ = {
+suggest_comp_
+amount_
+HKD
+}
+7.
+ Agent Last Activity
+API-#
+1.
+9
+最近交易
+ = 
+{
+ 
+last_transaction_datetime
+} 
+ {
+last_transaction_action_tag
+}
+最近入場
+ > 
+日期時間
+ = {
+last
+_checkin_datetime
+}
+最近入場
+ > 
+離上次入場
+ 
+= {
+last_checkin_days
+}
+最近入場
+ > 
+本金
+ 
+= {
+last_checkin_amount_HKD
+}
+最近入場
+ > 
+上下數
+ 
+= {
+last_checkin_winloss_HKD
+}
+最近入場
+ >
+ 
+轉碼
+ = {
+last_checkin_rolling_HKD
+}
+戶口禮遇
+ = {
+comp_times
+} 
+次
+ | {
+comp_amount_HKD
+} 
+萬
+全年提存轉帳次數
+ = {
+deposit_withdraw_times_last_year
+}
+入場次數
+ =
+ 
+{
+checkin_times_last_year
+} | {
+checkin_times_all
+}
+轉碼
+ = {
+rolling_amount_HKD_last_year
+} | {
+rolling_amount_HKD_all
+}
+上下數
+ = {
+winloss_amount_HKD_last_year
+} | {
+winloss_amount_HKD_all
+}
+8.
+ Agent 
+Checkin
+ Activities
+API-#
+1.
+10
+[
+在場
+] 
+/ [
+離場
+] 
+= if {
+checkout_datetime
+} is 
+empty
+ then fall into [
+在場
+] else [
+離場
+]
+場
+館
+ = {
+company_name
+}
+天數
+ = [today] – {
+checkin_datetime
+} in day(s)
+[
+玩家
+]
+ 
+/
+ [
+代理
+] = if {
+type_AP
+} = “A” then [
+代
+理
+]
+ else [
+玩家
+]
+客人名稱
+ = {
+customer_name
+}
+入
+ = {
+checkin_datetime
+}
+離
+ = {
+checkout_datetime
+}
+ = {
+currency_code
+}
+ / 
+ / 
+ = if {
+winloss
+} > 0 then 
+ else if 
+{
+winloss
+} = 0 then 
+ else 
+ = {
+rolling_amount
+}
+ = {
+capital_amount
+}
+TIMELINE > 
+日期
+ = {
+capital_remark.date
+}
+TIMELINE > 
+時間
+ = {
+capital_remark.time
+}
+TIMELINE > 
+ / 
+ = if {capital_remark.io} = “IN” then 
+ else 
+TIMELINE 
+備註
+ = {remark}
+9.
+ Agent Schedule
+API-#
+1.
+12
+[
+之前最近十個
+行程
+] 
+:
+   
+(
+re
+name  [
+之
+前
+參與的行程
+]
+ to
+[
+之前最近十個
+行程
+])
+{
+status
+}
+ = “completed” 
+and 
+{
+date
+time
+} <  
+dateadd
+(h, -
+24, 
+curren
+t
+Datetime
+) 
+ 
+*
+get 
+t
+op 10 records
+ 
+ (
+只計算
+ 
+約會
+ &
+ 
+節目
+,
+ 
+all booking
+不作計
+算
+)
+[
+今日參與的行程
+]
+ 
+:
+{
+status
+}
+ = “completed” 
+and
+ 
+{
+date
+time
+} between 
+dateadd
+(h, -24, 
+curren
+t
+Datetime
+) and 
+dateadd
+(h, +24, 
+curren
+t
+Datetime
+)
+上公式
+f
+or 
+約會
+ &
+ 
+節目
+ &
+ 
+房間以外的
+Booking
+房間
+booking 
+: 
+要以入住日期
+ &
+ 
+退房日期
+,
+ 
+只要跟
+curren
+t
+Datetime
+ +
+/-
+ 
+24
+ 
+小時
+ 
+有
+overlap
+的
+,
+ 
+就要包
+含
+[
+將會參與的行程
+] :
+ 
+{
+status
+}
+ in (“
+completed”,”open
+”) 
+and 
+{
+date
+time
+} 
+>  
+dateadd
+(h, +24, 
+curren
+t
+Datetime
+)
+上公式
+f
+or 
+約會
+ &
+ 
+節目
+ &
+ 
+房間以外的
+Booking
+F
+or 
+房間
+booking 
+: 
+{
+status
+}
+ in (“
+completed”
+,”open
+”)
+and
+入住日期
+ > 
+dateadd
+(h, +24, 
+curren
+t
+Datetime
+)
+日期
+ = {
+datetime
+}
+類別
+ 
+| 
+內容
+ | 
+地點
+ |
+ 
+狀態
+ 
+= 
+{
+category_name
+} | {remark} | {
+location_name
+}
+ 
+{
+status}
+狀態
+ = {
+status}
+ = {
+datetime
+} between 
++/- 
+[now] 2
+hr
+10.
+ 
+Agent Complementary & Meet
+API-#
+1.
+12
+日期
+ = {
+datetime
+}
+類別
+ 
+|
+狀態
+ 
+= 
+{
+type} 
+| 
+{
+status}
+主題
+ | 
+內容
+ = {subject} | list of {
+follow_list.comment
+} 
+負責人
+ =
+ 
+{
+last_modify_by
+}
+11.
+ Agent Comment & Request
+API-#
+1.
+14
+*
+POST
+*
+ 
+{type} = “R”
+[
+最近的意見
+/
+需求
+] = {status} = “
+PENDING
+” 
+[
+過去的意見
+/
+需求
+] = {
+status
+} 
+= “SETTLED” or
+ {status} =
+ “CANCELED”
+主題
+ 
+| 
+內容
+ = {
+subject
+}
+ | {comment}
+最後更新
+ = {
+last_modify_datetime
+}
+狀態
+ = {
+status}
+經手人
+ = {
+last_modify_by
+}
+12.
+ Agent Complain
+API-#
+1.
+14
+*
+POST* 
+{type} = “
+C
+”
+[
+最近的意見
+/
+需求
+] = {status} = “PENDING” 
+[
+過去的意見
+/
+需求
+] = {status} = “SETTLED” or {status} = “CANCELED”
+主題
+ 
+| 
+內容
+ = {
+subject
+} | {comment}
+最後更新
+ = {
+last_modify_datetime
+}
+狀態
+ = {
+status}
+經手人
+ = {
+last_modify_by
+}
+13.
+ Agent Shopping Records
+API-#
+1.
+17
+[
+還未領取的消費
+] = {status} = “PENDING” 
+[
+已領取的消費
+] = {status} = “SETTLED” or {status} = “CANCELED”
+項目
+ 
+| 
+數量
+ = {
+item
+_list.
+name
+} | {
+item_list.qty
+}
+場館
+ =
+ {
+warehouse_name
+}
+最後更新
+ = {
+last_modify_datetime
+}
+狀態
+ = {
+status}
+經手人
+ = {
+last_modify_by
+}
+14.
+ Agent Preferences & Interests
+API-#
+1.
+16
+L
+v1 
+=
+ 
+{ type }
+    
+Lv2 = {
+ 
+category
+ 
+}
+ 
+Lv3 = 
+{ 
+subcategory 
+} 
+15. 
+Agent Favorite VIP & Hotel
+API-#
+1.
+17
+常用場館
+ > 1 = 
+{VIP_rank1_name} {VIP_rank1_times}
+常用場館
+ > 2
+ = 
+{VIP_rank2_name} {VIP_rank2_times}
+常用場館
+ > 3
+ = 
+{VIP_rank3_name} {VIP_rank3_times}
+常用場館
+ > 4
+ = 
+{VIP_rank4_name} {VIP_rank4_times}
+常用場館
+ > 5
+ = 
+{VIP_rank5_name} {VIP_rank5_times}
+喜好酒店
+ > 1 =
+ {hotel_rank1_name} {hotel_rank1_times}
+喜好酒店
+ > 2 =
+ {hotel_rank2_name} {hotel_rank2_times}
+喜好酒店
+ > 3 =
+ {hotel_rank3_name} {hotel_rank3_times}
+喜好酒店
+ > 4 =
+ {hotel_rank4_name} {hotel_rank4_times}
+喜好酒店
+ > 5 =
+ {hotel_rank5_name} {hotel_rank5_times}
+16.
+ Sub Agent Accounts
+API-#
+1.
+1
+8
+[
+層級數字
+] = number of
+ each
+ {
+sub_agent_level
+} 
+戶口編號
+ = {
+sub_agent_code
+}
+戶口名稱
+ =
+ 
+{
+sub_agent_name
+}
+[
+玩家
+]
+ 
+/
+ 
+[
+代理
+]
+ =
+ {
+sub_agent_type_AP
+} = “A” then [
+代理
+]
+ else [
+玩家
+]
+ 
+下線玩家數
+ 
+= number of 
+{
+sub_agent_type_AP
+} = “P” where {
+up_agent_codein
+} = this {
+sub_agent_codein
+}
+下線代理數
+ = number of {
+sub_agent_type_AP
+} = 
+“A” where {
+up_agent_codein
+} = this {
+sub_agent_codein
+}
+APPENDIX
+REF#A Card Image
+太陽客戶
+ 
+(Card_1.png)
+金太陽
+ 
+(Card_2.png)
+卓越
+ 
+(Card_3.png)
+非凡
+ 
+(Card_4.png)
+奇蹟
+ 
+(Card_5.png)
+傳奇
+ 
+(Card_6.png)
+至尊
+ 
+(Card_7.png)

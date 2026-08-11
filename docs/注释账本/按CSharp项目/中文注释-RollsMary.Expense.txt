@@ -1,0 +1,77 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/BTMVisaCardCreditView.xaml.cs:5:    /// 消費->設定信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/ExpTranOtherLstView.xaml.cs:5:    /// 消費->欠前消費管理(List & Dtl在同一個頁面)
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/SetCreditView.xaml.cs:5:    /// 消費->設定信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/AgentCardCreditTranView.xaml.cs:5:    /// 消費->會員卡臨時信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/BTMVisaCardLstView.xaml.cs:5:    /// 會員卡管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/AgentCardLstView.xaml.cs:5:    /// 會員卡管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/AgentCardDtlView.xaml.cs:5:    /// 消費->會員卡記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/ExpTranCardDtlView.xaml.cs:5:    /// 消費->卡消費管理Dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/ExpTranLstView.xaml.cs:5:    /// 消費->消費管理(List & Dtl在同一個頁面)
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/ExpTranCardLstView.xaml.cs:5:    /// 卡消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/BTMVisaCardDtlView.xaml.cs:5:    /// 消費->會員卡記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/BTMVisaCardApplyLstView.xaml.cs:5:    /// 會員卡管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/View/AgentCardCashTranView.xaml.cs:5:    /// 消費->會員卡記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/AgentCardCreditTranViewModel.cs:17:    /// 消費->會員卡臨時信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/AgentCardCreditTranViewModel.cs:228:                    //不能更改搜尋KeyWords, So不用加上SearchStr_Org, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/AgentCardLstViewModel.cs:20:    /// 卡消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:23:    /// 消費->欠前消費管理  
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:682:        //還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:698:                ////當登錄公司和記錄公司不一樣的時候不能還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:738:              IsNew = false;//舊代碼用： InvokeOperation ioUpdateBfTranSingle = __wcf.ioUpdateBfTranSingle(_data, AcsShared.LoginInfo.wCompNo, AcsShared.LoginInfo.wCageCodeIn);
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:854:                InquiryModel.pShowType = SearchPanelVM.UcList1VM.SelectedItem.Key;//A,S,O(所有，已歸還，尚欠費)
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:908:                //IsFormVisable = Visibility.Collapsed;//现在保存之后不需要隐藏
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:983:            // 地區, 公司, 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:992:            // 期
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherLstViewModel.cs:998:            // 類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/BTMVisaCardCreditViewModel.cs:13:    /// 消費->設定信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/BTMVisaCardCreditViewModel.cs:133:            applicationData.wStatus = 'I'; //I = 申請中, R =被拒絕, A =可使用, S =被冷結, C=被取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranSunPosLstViewModel.cs:22:    /// SUNPOS消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/BTMVisaCardLstViewModel.cs:20:    /// 卡消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranCardDtlViewModel.cs:22:    /// 消費->卡消費管理Dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranCardDtlViewModel.cs:205:                    //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/SetCreditViewModel.cs:11:    /// 消費->設定信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/BTMVisaCardDtlViewModel.cs:14:    /// 消費->會員卡記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/BTMVisaCardDtlViewModel.cs:178:            applicationData.wStatus = 'I'; //I = 申請中, R =被拒絕, A =可使用, S =被冷結, C=被取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:108:                    //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:230:            if (DataType == "OER" && !string.IsNullOrEmpty(BFTranDtlResult.wPeriodCodeIn_Process) && BFTranDtlResult.wPeriodCodeIn_Process.Length >= 12 &&//這裡是用來判斷歸還時 輸入期不能小於執行期
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:288:            //2020-06-28_09:46:42  欠前消費 &  欠前卡消費， 一次只能填一個， 另一個Disable
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:551:            BFTranDtlResult.wUpdBy = base.UpdateUserRid ?? 0;//經手人是在提示Before_SaveCommand之後的
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:586:        //由此判斷是否為欠前歸還頁面
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:588:        //判斷是否為新增
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:590:        //判斷是僅為修改還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:763:            //上述寫法當wAgentCodeIn改變時AgentData并沒有記錄，所以下面方法永遠不可能執行
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:802:            //上述寫法當wAgentCodeIn改變時AgentData并沒有記錄，所以下面方法永遠不可能執行
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:846:                    //當是欠前消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:854:                    //當是欠前歸還
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:1024:            BFTranDtlResult.wUpdBy = base.UpdateUserRid ?? 0;//这个是save的时候调用
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranOtherDtlViewModel.cs:1039:            BFTranDtlResult.wUpdBy = base.UpdateUserRid ?? 0;//經手人是在提示Before_SaveCommand之後的
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/AgentCardDtlViewModel.cs:12:    /// 消費->會員卡記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranSunPosDtlViewModel.cs:18:    /// SUNPOS消費管理->SUNPOS消費記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranCardLstViewModel.cs:29:    /// 卡消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/BTMVisaCardApplyLstViewModel.cs:16:    /// 卡消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/AgentCardCashTranViewModel.cs:15:    /// 消費->會員卡記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:25:    /// 消費->消費管理(List & Dtl在同一個頁面)
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:74:                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false, pDate_YearMthText = Lang.global_txtYearMth }); // 2018-07-30 OP#18661,加yearmth
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:80:                    //單號，房號，線組
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:458:            //檢查是否有刪除的權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:473:            //檢查是否有修改的權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:624:                LabelText_Level2 = Lang.ResourceManager.GetString("global_txtRoomType", Thread.CurrentThread.CurrentCulture);//房間類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:625:                LabelText_Level3 = Lang.ResourceManager.GetString("global_txtExpType", Thread.CurrentThread.CurrentCulture);//消費類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:643:                LabelText_Level2 = Lang.ResourceManager.GetString("global_txtDest", Thread.CurrentThread.CurrentCulture);//目的地
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:644:                LabelText_Level3 = Lang.ResourceManager.GetString("global_txtSitType", Thread.CurrentThread.CurrentCulture);//座位類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:646:                LabelText_Level2 = Lang.ResourceManager.GetString("global_txtVehicleType", Thread.CurrentThread.CurrentCulture);//工具類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:647:                LabelText_Level3 = Lang.ResourceManager.GetString("global_txtExpType", Thread.CurrentThread.CurrentCulture);//消費類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:649:                LabelText_Level2 = Lang.ResourceManager.GetString("global_txtResturant", Thread.CurrentThread.CurrentCulture);//餐廳
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:650:                LabelText_Level3 = Lang.ResourceManager.GetString("global_txtExpSubCode", Thread.CurrentThread.CurrentCulture);//消費分類
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:655:                LabelText_Level2 = Lang.ResourceManager.GetString("global_txtMiscType", Thread.CurrentThread.CurrentCulture);//雜項類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:656:                LabelText_Level3 = Lang.ResourceManager.GetString("global_txtMiscSubType", Thread.CurrentThread.CurrentCulture);//雜項分類
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:658:                LabelText_Level2 = Lang.ResourceManager.GetString("wExpParentCode", Thread.CurrentThread.CurrentCulture);//消費類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:659:                LabelText_Level3 = Lang.ResourceManager.GetString("wExpSubCode", Thread.CurrentThread.CurrentCulture);//消費分類
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:799:            //check 如果不是該記錄的公司不等於登入的公司就不讓修改和刪除
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:834:                //線組
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:838:                //pExpCode 消費項目
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:840:                //pPrtGrp 酒店項目
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:842:                //pVoucherNo 單編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:844:                //pRoomNo 房號
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:850:                // 2018-07-30 OP#18661,加yearmth,如果選擇了yearmth就不需要扣數日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Expense/ViewModel/ExpTranLstViewModel.cs:860:                InquiryModel.pExpSite = SearchPanelVM.UcList1VM.SelectedItem == null ? "ALL" : SearchPanelVM.UcList1VM.SelectedItem.Key;//pExpSite 消費場地

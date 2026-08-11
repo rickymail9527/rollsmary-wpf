@@ -1,0 +1,13 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+F1	資料包括:
+A2	類型
+B2	戶口
+E2	名稱
+F2	本金(萬)
+G2	應交轉碼量(萬)
+H2	已交公司轉碼(萬)
+I2	客人剎數(萬)
+J2	已交公司轉碼(萬)
+K2	客人剎數(萬)

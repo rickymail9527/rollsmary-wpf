@@ -1,0 +1,42 @@
+OP#34517 FEATURE [
+新
+會
+籍
+] Limo API 
+更新
+http://10.201.80.11:891
+1/ApiLIMO/v1/GetCustomerProfile
+http://10.201.80.11:8911/ApiLIMO/v1/
+GetCustomerProfileByAgentCodeIn
+以上
+兩
+個
+API 
+都需要更新以下的
+API.    API 
+和
+ #34339 
+的
+內
+容
+一樣
+, 
+只是名稱有些許不同
+.
+B
+ranch: 
+[
+尊華
+會
+]
+效果如下：
+1.  
+GetCustomerProfile
+http://localhost/RollsMary.WebAPI.LIMO//ApiLIMO/v1/GetCustomerProfile
+2
+  
+GetCustomerProfileByAgentCodeIn
+http://localhost/RollsMary.WebAPI.LIMO//ApiLIMO/v1/
+GetCustomerProfileByAgentCodeIn
+  
+ 

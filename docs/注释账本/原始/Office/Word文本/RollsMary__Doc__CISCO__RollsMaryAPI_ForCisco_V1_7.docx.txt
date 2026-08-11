@@ -1,0 +1,1236 @@
+Cisco to RollsMary API request calls (ver 1.
+7
+)
+1.0. Introduction
+API for RollsMary and Cisco Phone implementation for 
+- Click-to-Dial
+- Caller Display
+- IVR authentication
+- Get Caller Info
+1.1. Request and response format
+Each request / response is HTTP POST with post content in json format
+2.0. API functions
+2.1. Device notice
+Cisco notice 
+RollsMary
+ for incoming call.
+2.1.1. URL format
+{API_Service_URL}/V1/device_notice
+2.1.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+tel_ext
+string
+“112”
+Cisco phone extension
+country_code
+string
+“852”
+Agent’s phone number country code
+tel_no
+string
+“34567890”
+Agent’s phone number
+display_t
+ype
+string
+“
+1
+”
+Type of Display
+1-Ring In, 2-Pick Up
+l
+icense_
+key
+S
+tring
+“78b42377-3dde-4634-9e49-e2a2e02ab311”
+License Key
+2.1.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+agent_list
+[
+   "
+陳大文
+(001
+組
+ 11)
+",
+   “
+小明
+(002
+組
+ 22)
+”
+]
+Phone number corresponding agent list
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+2.2. Update status
+Update status between Cisco system and RollsMary during the phone system process.
+2.2.1. URL format
+{API_Service_URL}/V1/update_status
+2.2.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+status
+string
+“0000”
+IVR Status Code
+:
+0000
+正在核對戶主認証密碼
+0001
+正在修改戶主認証密碼
+0002
+等待核對戶主認証密碼輸入
+0003
+等待修改戶主認証密碼輸入
+0004
+戶主認証密碼修改失敗
+0005
+戶主認証密碼修改成功
+0006
+戶主認証密碼核對失敗
+0007
+戶主認証密碼核對成功
+0010
+更改認証密碼
+ -- 
+等待戶主輸入舊密碼
+0011
+更改認証密碼
+ -- 
+等待戶主輸入新密碼
+0012
+更改認証密碼
+ -- 
+舊密碼不正確
+0014
+更改認証密碼
+ -- 
+新密碼不正確
+0015
+更改認証密碼
+ -- 
+更改成功
+CTC 
+Status Code
+:
+1000 
+–
+ Hangup 
+掛線
+1180 
+–
+ Ringing 
+正在撥打
+ 
+1
+20
+0 
+–
+ 
+已接通客戶
+ 
+1403 
+–
+ Rejected 
+致電被拒
+1404 
+–
+ Invalid Number 
+號碼不正確
+1480 
+–
+ Unavailable 
+暫時不可使用
+ 
+1486 
+–
+ Busy 
+忙線
+1500 - Server Unavailable 
+對方伺服器錯誤
+2000 - 
+戶主認証密碼輸入錯誤
+3
+次
+2001
+ - 
+戶主沒有按入
+ # 
+號
+2002
+ - 
+戶主沒有輸入認証密碼
+2003
+ - 
+戶主按入了
+ * 
+號
+2004
+ - 
+戶主按入認証密碼長度少於
+4
+個數字
+2005
+ - 
+戶主按入認証密碼長度大於
+6
+個數字
+3001
+ - 
+密碼輸入不相同
+pwd
+string
+“1234”
+Password checking when status is “0”
+guid
+string
+“30dee7d0-b89e-48e4-b058-e3cde782921a”
+guid of the current action, defined in RollsMary
+ext
+string
+“112”
+Cisco phone extension
+type
+string
+“IVR”
+ - 
+IVR update status 
+“CTC”
+ - 
+click to call update status
+Type of the status
+datetime
+string
+“2016-11-31 12:59:59”
+Time when status updated 
+l
+icense_
+key
+S
+tring
+78b42377-3dde-4634-9e49-e2a2e02ab311
+License Key
+duration
+String
+“50”
+Call duration in second
+2.2.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+result
+“6”
+0
+待
+Cisco client
+輸入
+密碼
+6 
+客人輸入密碼核實不正確
+7 
+客人輸入密碼核實正確
+  
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+2.3. Get Action History
+Get cisco action history
+.
+2.3.1. URL format
+{API_Service_URL}/V1/cisco_action_history
+2.3.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+agent_code
+string
+“
+001
+組
+ 9999
+”, “AA9999”
+Agent code in any format
+tel_ext_in
+string
+“1234”
+Call in telephone extension
+is_success
+string
+“Y”, “N”
+Display success or not, empty string means all
+date_from
+string
+“
+2017-02-01
+“
+Start of date range 
+date_to
+S
+tring
+“2017-02-02”
+End of date range
+l
+icense_
+key
+S
+tring
+“78b42377-3dde-4634-9e49-e2a2e02ab311”
+License Key
+page_size
+S
+tring
+“99999”
+Page size for paging
+page_num
+S
+tring
+“1”
+Page number of paging
+2.
+3
+.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+data_list
+[
+   {
+      "agent_code": "001
+組
+ 9999",
+      "agent_name": "
+測試
+7788",
+      "call_in_ext": "2199",
+      "call_out_ext": "2199",
+      "status_code": "0015",
+      "status_datetime": "2017-02-02T12:58:30.0776062",
+      "is_success": "Y",
+      "lang": "MD",
+      "action_name": "
+更改認証密碼
+ -- 
+更改成功
+",
+      "request_guid": "76d5504b-3fb3-4908-8e04-d2b0697c1163",
+      "telno": "63350303",
+      "has_requested_ivr": "N",
+      "request_data": "STATUS|76d5504b-3fb3-4908-8e04-d2b0697c1163|2199|0015|aaaaaaa=|
+更改認証密碼
+ -- 
+更改成功
+",
+      "record_count": 1
+    }”
+]
+Action data list
+a
+gent_code
+ 
+– 
+戶口編號
+agent_name  
+–
+ 
+戶口名稱
+call_in_ext 
+–
+ 
+來電內線
+status_code 
+–
+ 
+行動編號
+status_date
+time – 
+行動時間
+is_success 
+–
+ 
+是
+(
+“
+Y
+”
+)
+否
+(
+“
+N
+”
+)
+成功
+lang 
+–
+ 
+語言
+action_name –
+ 
+行動名稱
+request_guid 
+–
+ 
+行動
+GUID
+telno 
+–
+ 
+電話編號
+has_requested_ivr 
+–
+ 
+有否進行電話認証
+request_data 
+–
+ 
+內容
+record_count 
+–
+ 
+資料項數
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+2.4. Get Caller Info
+Get Call in Caller Info
+2.4.1. URL format
+{API_Service_URL}/V1/get_caller_info
+2.4.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+d
+i
+a
+l_
+code
+S
+tring
+86
+Dial Code
+t
+el
+S
+tring
+87654321
+Telephone No
+l
+icense_
+key
+S
+tring
+“007h934ad8-0df32-0g47-ab093trfd7564”
+License Key
+2.4.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+data_list
+[
+   {
+      
+"
+type
+": "
+agent
+"
+,
+      "
+tel_no
+": "
+85312345678
+"
+,
+      
+"agent_code": "(AA) 001
+組
+ 9999"
+,
+"agent_cname": 
+"
+測試
+7788"
+,
+"agent_identity": 
+" [
+股東
+] | [
+戶主
+] "
+,
+"agent_identityRemark": "test123",
+"staff_name": 
+""
+,
+      
+"
+staff_extno
+"
+:
+""
+,
+"
+staff_position
+ "
+:
+""
+"
+staff_Dept
+"
+:
+""
+"sex": "M",
+"spoken_lang": "
+廣東話
+",
+      "record_count": 1
+    }”
+]
+[
+   {
+      
+"
+type
+": "
+staff
+"
+,
+      "
+tel_no
+": "
+85312345678
+"
+,
+      
+"agent_code": ""
+,
+"agent_cname": 
+""
+,
+"agent_Identity": 
+""
+,
+"agent_IdentityRemark": "",
+"staff_name":
+"
+泰臣
+"
+,
+      
+"
+staff_extno
+"
+:
+"
+1333
+"
+,
+"
+staff_position
+ "
+:
+"
+ IT 
+Manager
+ "
+"
+staff_Dept
+"
+:
+"
+IT Department
+"
+"sex": "M",
+"spoken_lang": "
+廣東話
+",
+      "record_count": 1
+    }”
+]
+Action data list
+t
+ype
+ –
+ 
+類型
+ (agent/staff)
+tel_no – 
+電話號碼
+a
+gent_code
+ 
+–
+代理編號
+agent_
+c
+name 
+–
+ 
+代理名稱
+agent_identity
+ - 
+身份
+agent_identity
+R
+emark
+ - 
+身份備註
+ 
+staff_name
+ 
+–
+員工名稱
+staff_extno-
+ 
+電話內線
+staff_position- 
+職稱
+staff_dept- 
+部門
+sex- 
+性別
+spoken_lang- 
+語言
+record_count 
+–
+ 
+資料項數
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+2.
+5
+. 
+Translate Pwd
+Translate Agent Password Or Cisco Password
+2.
+5
+.1. URL format
+{API_Service_URL}/V1/
+cisco_get_translate_pwd
+2.
+5
+.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+agent_encrypt_pwd
+S
+tring
+YBIwp/zyldojbUm7twyE6A==
+Agent Encrypt Password
+Cisco_encrypt_pwd
+S
+tring
+FzywyKSJ9/vNeHgp7FUEfFd4tbeGjvWBHTwh1e0AvmQHl3j/7O6GuWSqeWi7i30NbtEoNqocGiUEC8LSn5H6DfuLlS2fpr4GIUegOaK+269fqN259K+
+lIEoCd03N+lUZw0WZihUdN99nMMcbdRlug/j+BRtzw4+5dZe+b3LDQYs=
+Cisco Encrypt Password
+2.
+5
+.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+agent_decrypt_pwd
+“
+1234
+”
+Agent
+解密密碼
+Cisco_decrypt_pwd
+“
+050713
+”
+cisco
+解密密碼
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+2.
+6
+. 
+Get Agent By Tel No
+Retrieve agent information by providing 
+agent
+’
+s 
+dial code and telephone number.
+2.6.1. URL format
+{API_Service_URL}/V1/
+get_agent_by_tel
+2.
+6
+.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+l
+icense_
+key
+S
+tring
+“78b42377-3dde-4634-9e49-e2a2e02ab311”
+License Key
+country_code
+string
+“852”
+Agent’s phone number country code
+tel_no
+string
+“34567890”
+Agent’s phone number
+2.
+6
+.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+d
+ata_list
+[
+{
+"c_name": "
+陳大文
+",
+"e_name": "Chan Tai Man",
+"agent_code_in": "1000050155",
+"agent_code_src": "0019155",
+"agent_type": "AUTH",
+"account_type": "N01"
+},
+{
+"c_name": "
+蔡中文
+",
+"e_name": "Choi Chun M
+an",
+"agent_code_in": "1000031235",
+"agent_code_src": "0019999",
+"agent_type": "AGENT",
+"account_type": "N01"
+}
+]
+Agent information list
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+2.
+7
+. 
+Get Agent 
+One Time Password
+Retrieve 
+one time password(OTP) of agent and some related
+.
+2.
+7
+.1. URL format
+{API_Service_URL}/V1
+/get_agent_otp
+2.
+7
+.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+l
+icense_
+key
+S
+tring
+“78b42377-3dde-4634-9e49-e2a2e02ab311”
+License Key
+country_code
+string
+“852”
+Agent’s phone number country code
+tel_no
+string
+“
+12345678
+”
+Agent’s phone number
+agent_code_in
+string
+“
+1000031235
+”
+Agent’s unique id
+2.
+7
+.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+otp
+“826916”
+One Time Password(OTP)
+ref_id
+99000000011342
+Reference row id
+uuid
+“
+6a901110-57fd-42e9-a0d3-f6a9262295b1
+”
+UUID for the
+ 
+request
+code
+“
+0
+”
+, 
+“
+50001
+”
+Result corresponding code
+case(s): 
+“0” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+msg
+e
+.g. 
+“”
+,
+ “Invalid Parameter(s)”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+3
+.
+1
+. 
+Action Verify
+Update play actions request status.
+3.1
+.1. URL format
+{api_domain}/apiSUN/v1/ActionVerify
+3.1
+.2.Paramters
+Name (
+c
+ase 
+s
+ensitive)
+Data Type
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+guid
+S
+tring
+“
+78b42377-3dde-4634-9e49-e2a2e02ab311
+”
+Voice gateway guid
+request_rid
+long
+30000000010000
+Rollsmary action rowid 
+result 
+S
+tring
+Yes = “1”
+No = “0”
+Exception case = 
+“
+8
+”
+, 
+“
+9
+”
+Result c
+ode
+3.1
+.3.
+Return Data
+Name (
+c
+ase 
+s
+ensitive)
+Example 
+Value(
+c
+ase 
+s
+ensitive)
+Remark
+s
+code
+“
+1
+”
+Result corresponding code
+case(s): 
+“
+1
+” 
+--
+ Success
+> 
+“
+0
+” – 
+F
+ail
+message 
+e
+.g. 
+“
+Success
+”
+Result corresponding message
+Case(s): 
+“” -- Success ”
+Error Code
+Error Type
+Code
+Basic Description
+Level
+Database
+70001
+Unexpected error
+Error
+Database
+70002
+Invalid operation
+Error
+Data
+50001
+Invalid parameter(s)
+Error
+Data
+50002
+Data error
+Error
+Data
+51002
+No record found
+Warning

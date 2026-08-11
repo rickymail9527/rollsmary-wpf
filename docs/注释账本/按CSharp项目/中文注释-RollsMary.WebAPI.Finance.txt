@@ -1,0 +1,1095 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:17:        //1.6 [BO] Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:28:        //1.8 [BO] Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:40:        //1.10 [BO] Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:52:        //1.18 [BO] Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:64:        //1.28 [BO] Validate JWT Tokwn 核對戶口JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:75:        //15.1 [BO] Get Agent Tel List 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:86:        //15.2 [BO] Set Agent Tel 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:97:        //15.3 [BO] Get Agent Search 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:108:        //15.4 [BO] Get DialCode List 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:119:        //15.5 [BO] Set Agent Tel SysStatus 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:130:        //15.6 [BO] Logout Agent Tel 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:141:        //15.7 [BO] Get Tel Login Device List 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:152:        //15.8 [BO] Get Agent Tel Detail 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:163:        //15.9 [BO] Set Login Need Special OTP 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:174:        //15.10 [BO] Get Account Info Setting  獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:185:        //15.11 [BO] Set Account Info Setting 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:196:        //15.12 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:207:        //15.13 [BO] Get Cage Details 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:218:        //15.14 [BO] Cage Login 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:229:        //15.15 [BO] Unlock Agent Tel 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:240:        //15.16 [BO] Temp One Time Password 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:251:        //15.17 [BO] Get Agent Type List 獲取戶口的電話列表 - 授權身份列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:262:        //15.18 [BO] Cage Login with encrypted password 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceInternalController.cs:273:        //21.2 [BO] Set System Maintenance 系統維護-維護設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:33:        //1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:45:        //1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:60:        //1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:78:        // Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:91:        //1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:103:        //1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:115:        //1.10 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:127:        //1.11 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:141:        //1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:153:        //1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:172:        //1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:186:        //1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:200:        //1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:214:        //1.19 Set Accept The App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:228:        //1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:242:        //1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:254:        //1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:266:        //1.24 Account Password Verify 戶口密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:280:        //1.25 Extend TimeSpan of Verified Account Password  延長戶口密碼已認證有效時間
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:294:        //1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:308:        //1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:322:        //1.28 Validate JWT Tokwn 核對戶口JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:334:        //1.29 Get Account Password Verify Status 查詢戶口密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:348:        //1.30 Get IVR Status 查詢交易密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:362:        //1.31 Check IVR Password 檢查交易密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:375:        //1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:388:        //1.33 Get Agent Permission 查詢戶口權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:401:        //2.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:415:        //2.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:429:        //2.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:443:        //2.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:457:        //2.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:471:        //2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:482:        //2.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:496:        //2.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:510:        //2.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:524:        //2.10 Get Ten Messages By MessageId 訊息功能-全部訊息詳情 (上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:538:        //2.11 Get Agent SMS By Tel With Filter Detail 訊息功能-訊息列表詳情 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:552:        //3.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:567:        //3.2 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:581:        //3.3 Get Transfer Centre Detail 轉賬-轉帳詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:595:        //3.4 Get Transfer Preview 轉賬-轉帳預覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:609:        //3.5 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:623:        //3.6 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:637:        //3.7 Remove Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:651:        //3.8 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:665:        //3.9 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:679:        //3.10 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:693:        //4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:708:        //6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:720:        //6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:732:        //6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:744:        //6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:756:        //6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:768:        //6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:780:        //6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:792:        //6.8 Send Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:830:        //6.9 Send Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:867:        //6.10 Send Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:904:        //6.11 Send Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:941:        //6.12 Send Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:978:        //6.13 Send Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1015:        //6.14 Send Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1052:        //7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1066:        //7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1080:        //7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1094:        //7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1108:        //7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1122:        //7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1136:        //7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1150:        //7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1164:        //7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1178:        //7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1192:        //7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1206:        //8.1 Get Agent Capital 戶口股本
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1220:        //9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1234:        //9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1248:        //10.1 Get Agent Marker Summary  戶口貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1262:        //10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1276:        //10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1290:        //10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1304:        //11.1 Get Agent Bal 戶口存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1318:        //11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1332:        //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1346:        //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1360:        //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1374:        //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1388:        //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1402:        //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1416:        //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1430:        //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1444:        //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1458:        //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1472:        //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1502:        ///15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1559:        //17.1 Get Sub Agent Marker 下線管理-下線貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1573:        //17.2 Get Sub Agent Rolling 下線管理-下線轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1587:        //17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1601:        //17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1615:        //17.5 Get Sub Agent Info 下線管理-下線戶口資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1629:        //17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1643:        //17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1657:        //17.8 Get Sub Agent Level Info 下線管理-下線列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1671:        //17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1685:        //17.10 Get Sub Agent Credit Total 下線管理-總批額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1699:        //17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1713:        //17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1727:        //17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1741:        //17.14 Get Sub Agent Summary 下線管理-概覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1755:        //18.1 Add App Opinion 意見箱-提交意見
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1769:        //19.1 Get Agent Post 廣告-獲取首頁廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1785:        //19.2 Get Agent Popup Post 廣告-獲取啟動廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1801:        //19.3 Get Agent Post Detail 廣告-獲取廣告詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1817:        //19.4 Share Agent Post 廣告-分享廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1833:        //19.5 Like Agent Post 廣告-讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1851:        //19.6 Unlike Agent Post 廣告-取消讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1869:        //20.1 Agent Get Chat User List 客服-獲取用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1885:        //20.2 [Sunpeople] Agent Follow Get Chat User List 客服-獲取跟進用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1896:        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1907:        //20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1923:        //20.5 [Sunpeople] Agent Follow Get Chat User Info 客服-獲取用戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1934:        //20.6 [Sunpeople] Agent Follow Get Self Info 客服-獲取跟進人個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1945:        //20.7 [Sunpeople] Agent Follow Get User Agent List 客服-獲取代理戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1956:        //20.8 Agent Follow Get Chat User List 客服-獲取隊伍跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1967:        //21.1 Get System Maintenance 系統維護-獲取維護詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V2/FinanceV2Controller.cs:1982:        //22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:32:        //1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:44:        //1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:59:        //1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:78:        // Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:91:        //1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:103:        //1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:115:        //1.10 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:127:        //1.11 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:143:        //1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:155:        //1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:174:        //1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:189:        //1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:205:        //1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:221:        //1.19 Set Accept The App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:237:        //1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:253:        //1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:265:        //1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:277:        //1.24 Account Password Verify 戶口密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:292:        //1.25 Extend TimeSpan of Verified Account Password  延長戶口密碼已認證有效時間
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:308:        //1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:324:        //1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:339:        //1.28 Validate JWT Tokwn 核對戶口JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:353:        //1.29 Get Account Password Verify Status 查詢戶口密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:368:        //1.30 Get IVR Status 查詢交易密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:384:        //1.31 Check IVR Password 檢查交易密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:397:        //1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:410:        //1.33 Get Agent Permission 查詢戶口權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:423:        //2.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:439:        //2.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:455:        //2.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:471:        //2.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:487:        //2.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:502:        //2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:513:        //2.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:529:        //2.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:545:        //2.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:561:        //2.10 Get Ten Messages By MessageId 訊息功能-全部訊息詳情 (上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:577:        //2.11 Get Agent SMS By Tel With Filter Detail 訊息功能-訊息列表詳情 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:593:        //3.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:610:        //3.2 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:626:        //3.3 Get Transfer Centre Detail 轉賬-轉帳詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:642:        //3.4 Get Transfer Preview 轉賬-轉帳預覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:658:        //3.5 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:674:        //3.6 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:690:        //3.7 Remove Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:706:        //3.8 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:722:        //3.9 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:738:        //3.10 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:754:        //4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:771:        //6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:783:        //6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:795:        //6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:807:        //6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:819:        //6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:831:        //6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:843:        //6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:855:        //6.8 Send Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:892:        //6.9 Send Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:928:        //6.10 Send Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:964:        //6.11 Send Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1000:        //6.12 Send Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1036:        //6.13 Send Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1072:        //6.14 Send Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1108:        //7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1124:        //7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1140:        //7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1156:        //7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1172:        //7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1188:        //7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1204:        //7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1220:        //7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1236:        //7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1252:        //7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1268:        //7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1284:        //7.12  Get Agent total commission 戶口概況-戶口總回贈 (上月/本月)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1300:        //7.13  Get Agent total commission detail 戶口概況-戶口總回贈明細 (上月/本月)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1316:        //8.1 Get Agent Capital 戶口股本
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1332:        //9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1348:        //9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1364:        //10.1 Get Agent Marker Summary  戶口貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1380:        //10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1396:        //10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1412:        //10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1428:        //11.1 Get Agent Bal 戶口存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1444:        //11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1460:        //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1476:        //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1492:        //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1508:        //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1524:        //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1540:        //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1556:        //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1572:        //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1588:        //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1604:        //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1620:        //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1652:        ///15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1709:        //17.1 Get Sub Agent Marker 下線管理-下線貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1725:        //17.2 Get Sub Agent Rolling 下線管理-下線轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1741:        //17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1757:        //17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1773:        //17.5 Get Sub Agent Info 下線管理-下線戶口資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1789:        //17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1805:        //17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1821:        //17.8 Get Sub Agent Level Info 下線管理-下線列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1837:        //17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1853:        //17.10 Get Sub Agent Credit Total 下線管理-總批額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1869:        //17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1885:        //17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1901:        //17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1917:        //17.14 Get Sub Agent Summary 下線管理-概覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1933:        //18.1 Add App Opinion 意見箱-提交意見
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1949:        //19.1 Get Agent Post 廣告-獲取首頁廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1965:        //19.2 Get Agent Popup Post 廣告-獲取啟動廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1981:        //19.3 Get Agent Post Detail 廣告-獲取廣告詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:1997:        //19.4 Share Agent Post 廣告-分享廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2013:        //19.5 Like Agent Post 廣告-讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2033:        //19.6 Unlike Agent Post 廣告-取消讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2053:        //20.1 Agent Get Chat User List 客服-獲取用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2071:        //20.2 [Sunpeople] Agent Follow Get Chat User List 客服-獲取跟進用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2082:        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2093:        //20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2111:        //20.5 [Sunpeople] Agent Follow Get Chat User Info 客服-獲取用戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2122:        //20.6 [Sunpeople] Agent Follow Get Self Info 客服-獲取跟進人個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2133:        //20.7 [Sunpeople] Agent Follow Get User Agent List 客服-獲取代理戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2144:        //20.8 Agent Follow Get Chat User List 客服-獲取隊伍跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2155:        //21.1 Get System Maintenance 系統維護-獲取維護詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2170:        //22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2186:        //23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeController.cs:2199:        //23.4 新增條款Log
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:32:        //1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:44:        //1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:59:        //1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:77:        // Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:90:        //1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:102:        //1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:114:        //1.10 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:126:        //1.11 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:140:        //1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:152:        //1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:171:        //1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:185:        //1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:199:        //1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:213:        //1.19 Set Accept The App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:227:        //1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:241:        //1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:253:        //1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:265:        //1.24 Account Password Verify 戶口密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:279:        //1.25 Extend TimeSpan of Verified Account Password  延長戶口密碼已認證有效時間
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:293:        //1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:307:        //1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:321:        //1.28 Validate JWT Tokwn 核對戶口JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:333:        //1.29 Get Account Password Verify Status 查詢戶口密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:347:        //1.30 Get IVR Status 查詢交易密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:361:        //1.31 Check IVR Password 檢查交易密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:374:        //1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:387:        //1.33 Get Agent Permission 查詢戶口權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:400:        //2.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:414:        //2.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:428:        //2.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:442:        //2.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:456:        //2.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:470:        //2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:481:        //2.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:495:        //2.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:509:        //2.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:523:        //2.10 Get Ten Messages By MessageId 訊息功能-全部訊息詳情 (上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:537:        //2.11 Get Agent SMS By Tel With Filter Detail 訊息功能-訊息列表詳情 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:551:        //3.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:566:        //3.2 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:580:        //3.3 Get Transfer Centre Detail 轉賬-轉帳詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:594:        //3.4 Get Transfer Preview 轉賬-轉帳預覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:608:        //3.5 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:622:        //3.6 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:636:        //3.7 Remove Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:650:        //3.8 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:664:        //3.9 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:678:        //3.10 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:692:        //4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:707:        //6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:719:        //6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:731:        //6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:743:        //6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:755:        //6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:767:        //6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:779:        //6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:791:        //6.8 Send Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:828:        //6.9 Send Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:864:        //6.10 Send Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:900:        //6.11 Send Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:936:        //6.12 Send Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:972:        //6.13 Send Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1008:        //6.14 Send Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1044:        //7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1058:        //7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1072:        //7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1086:        //7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1100:        //7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1114:        //7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1128:        //7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1142:        //7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1156:        //7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1170:        //7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1184:        //7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1198:        //8.1 Get Agent Capital 戶口股本
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1212:        //9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1226:        //9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1240:        //10.1 Get Agent Marker Summary  戶口貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1254:        //10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1268:        //10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1282:        //10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1296:        //11.1 Get Agent Bal 戶口存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1310:        //11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1324:        //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1338:        //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1352:        //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1366:        //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1380:        //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1394:        //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1408:        //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1422:        //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1436:        //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1450:        //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1464:        //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1494:        ///15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1551:        //17.1 Get Sub Agent Marker 下線管理-下線貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1565:        //17.2 Get Sub Agent Rolling 下線管理-下線轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1579:        //17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1593:        //17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1607:        //17.5 Get Sub Agent Info 下線管理-下線戶口資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1621:        //17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1635:        //17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1649:        //17.8 Get Sub Agent Level Info 下線管理-下線列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1663:        //17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1677:        //17.10 Get Sub Agent Credit Total 下線管理-總批額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1691:        //17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1705:        //17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1719:        //17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1733:        //17.14 Get Sub Agent Summary 下線管理-概覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1747:        //18.1 Add App Opinion 意見箱-提交意見
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1761:        //19.1 Get Agent Post 廣告-獲取首頁廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1777:        //19.2 Get Agent Popup Post 廣告-獲取啟動廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1793:        //19.3 Get Agent Post Detail 廣告-獲取廣告詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1809:        //19.4 Share Agent Post 廣告-分享廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1825:        //19.5 Like Agent Post 廣告-讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1843:        //19.6 Unlike Agent Post 廣告-取消讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1861:        //20.1 Agent Get Chat User List 客服-獲取用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1877:        //20.2 [Sunpeople] Agent Follow Get Chat User List 客服-獲取跟進用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1888:        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1899:        //20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1915:        //20.5 [Sunpeople] Agent Follow Get Chat User Info 客服-獲取用戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1926:        //20.6 [Sunpeople] Agent Follow Get Self Info 客服-獲取跟進人個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1937:        //20.7 [Sunpeople] Agent Follow Get User Agent List 客服-獲取代理戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1948:        //20.8 Agent Follow Get Chat User List 客服-獲取隊伍跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1959:        //21.1 Get System Maintenance 系統維護-獲取維護詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1974:        //22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:1988:        //23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeController.cs:2001:        //23.4 新增條款Log
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:17:        //1.6 [BO] Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:28:        //1.8 [BO] Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:40:        //1.10 [BO] Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:52:        //1.18 [BO] Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:64:        //1.28 [BO] Validate JWT Tokwn 核對戶口JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:75:        //15.1 [BO] Get Agent Tel List 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:86:        //15.2 [BO] Set Agent Tel 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:97:        //15.3 [BO] Get Agent Search 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:108:        //15.4 [BO] Get DialCode List 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:119:        //15.5 [BO] Set Agent Tel SysStatus 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:130:        //15.6 [BO] Logout Agent Tel 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:141:        //15.7 [BO] Get Tel Login Device List 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:152:        //15.8 [BO] Get Agent Tel Detail 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:163:        //15.9 [BO] Set Login Need Special OTP 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:174:        //15.10 [BO] Get Account Info Setting  獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:185:        //15.11 [BO] Set Account Info Setting 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:196:        //15.12 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:207:        //15.13 [BO] Get Cage Details 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:218:        //15.14 [BO] Cage Login 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:229:        //15.15 [BO] Unlock Agent Tel 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:240:        //15.16 [BO] Temp One Time Password 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:251:        //15.17 [BO] Get Agent Type List 獲取戶口的電話列表 - 授權身份列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:262:        //15.18 [BO] Cage Login with encrypted password 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:273:        //21.2 [BO] Set System Maintenance 系統維護-維護設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:284:        //23.1 [BO] 確定條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:295:        //23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:306:        //23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V4/SunSupremeInternalController.cs:317:        //24.2 獲取未讀訊息Badge總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:17:        //1.6 [BO] Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:28:        //1.8 [BO] Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:40:        //1.10 [BO] Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:52:        //1.18 [BO] Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:64:        //1.28 [BO] Validate JWT Tokwn 核對戶口JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:75:        //15.1 [BO] Get Agent Tel List 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:86:        //15.2 [BO] Set Agent Tel 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:97:        //15.3 [BO] Get Agent Search 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:108:        //15.4 [BO] Get DialCode List 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:119:        //15.5 [BO] Set Agent Tel SysStatus 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:130:        //15.6 [BO] Logout Agent Tel 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:141:        //15.7 [BO] Get Tel Login Device List 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:152:        //15.8 [BO] Get Agent Tel Detail 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:163:        //15.9 [BO] Set Login Need Special OTP 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:174:        //15.10 [BO] Get Account Info Setting  獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:185:        //15.11 [BO] Set Account Info Setting 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:196:        //15.12 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:207:        //15.13 [BO] Get Cage Details 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:218:        //15.14 [BO] Cage Login 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:229:        //15.15 [BO] Unlock Agent Tel 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:240:        //15.16 [BO] Temp One Time Password 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:251:        //15.17 [BO] Get Agent Type List 獲取戶口的電話列表 - 授權身份列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:262:        //15.18 [BO] Cage Login with encrypted password 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:273:        //21.2 [BO] Set System Maintenance 系統維護-維護設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:284:        //23.1 [BO] 確定條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:295:        //23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:306:        //23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V3/SunSupremeInternalController.cs:317:        //24.1 獲取未讀訊息Badge總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:125:            int _expireTime = !string.IsNullOrEmpty(pIsInactiveLogout) && pIsInactiveLogout == "Y" ? 14 : 999; //x日Expire
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:273:            //加密方式參考一熊那邊,因為第一次上Apps的時候需要同步一熊的戶口和電話的登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:424:            //認證方式參考一熊那邊,因為第一次上Apps的時候需要同步一熊的戶口和電話的登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:886:                Logging("callSp_SetApiAuthDone", _now, pQueryStr, pErrMsg, pErrCode == 0 ? 200 : 400, 0, "", pErrCode, pErrMsg);//這裡特別log住，萬一call sp失敗方便找到原因
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:894:        /// 1.1 Get Login Tel Status 獲取登錄電話的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:964:        /// 1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:993:                                //判斷密碼是否正確, 如果已經正確不需再對
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1021:                                //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1030:                                //Log住每次登錄的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1051:                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1088:        /// 1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1204:        /// 1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1295:        /// 1.6 [BO] Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1337:        /// 1.7 Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1452:        /// 1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1766:                //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1801:                        //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1857:        /// 1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1934:            if (pRt.pRequestId > 0) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1953:                            //IVR密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1968:                                    //獲取db Verify_digits
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2000:                                    //表示不是部分位的IVR認證，是全的IVR認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2114:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2122:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2133:                                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2151:                                                    //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2174:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2182:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2196:                                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2226:                                                    //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2253:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2261:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:2914:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3005:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3034:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3102:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3119:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3128:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3145:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3153:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3242:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3251:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3299:        /// 1.10 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3335:        /// 1.11 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3377:        /// 1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3405:            if (pRt.pRequestId > 0 && _errCode == (int)FinanceErrorCode.NoError) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3814:                            //這裡暫時不需要處理，因為如果失敗了，Finance_SetVerifyAllPass的sp已經有改變ApiAuthTran的狀態，不會rollback
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3867:        /// 1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4044:                            //Log住每次登錄的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4065:                            //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4094:        /// 1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4126:        /// 1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4191:        /// 1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4233:        /// 1.19 Set Accept App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4268:        /// 1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4307:        /// 1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4413:        /// 1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4491:        /// 1.24 Account Password Verify 戶口密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4596:        /// 1.25 Extend TimeSpan of Verified Account Password  延長戶口密碼已認證有效時間
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4670:        /// 1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4731:        /// 1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4774:        /// 1.29 Get Account Password Verify Status 查詢戶口密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4855:        /// 1.30 Check IVR Status 查詢交易密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4894:        /// 1.31 Check IVR Password 檢查交易密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4930:        /// 1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4965:        /// 1.33 Get Agent Permission 查詢戶口權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5045:        /// 2.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5098:        /// 2.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5203:        /// 10.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5303:        /// 10.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5352:        /// 2.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5426:        /// 2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5506:        /// 2.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5596:        /// 2.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5677:        /// 2.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5721:        /// 2.10 Get Ten Messages By MessageId 訊息功能-全部訊息詳情 (上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5797:        /// 2.11 Get Agent SMS By Tel With Filter Detail 訊息功能-訊息列表詳情 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5897:        /// 3.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5937:        /// 3.2 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:5976:        /// 3.3 Get Transfer Centre Detail 轉賬-轉帳詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6020:        /// 3.4 Get Transfer Preview 轉賬-轉帳預覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6131:        /// 3.5 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6171:        /// 3.6 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6204:        /// 3.7 Delete Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6237:        /// 3.8 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6287:        /// 3.9 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6340:        /// 3.10 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6373:        /// 4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6437:        /// 6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6501:        /// 6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6566:        /// 6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6631:        /// 6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6714:        /// 6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6773:        /// 6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6827:        /// 6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6895:                                "97",           //SC那邊是用中央賬房,但UE是沒有的,所以用環球客服先 //  __workingRecord.wPaidCompNo,
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:6953:        /// 6.8-6.14 Send Report 發送報表(Rocketchat)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7114:        /// 7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7168:        /// 7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7215:        /// 7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7268:        /// 7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7307:        /// 7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7346:        /// 7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7406:        /// 7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7448:        /// 7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7501:        /// 7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7559:        /// 7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7598:        /// 7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7641:        /// 8.1 Get Agent Capital 戶口股本
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7694:        /// 9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7771:                                    wWinLoss = (_m.wOutDateTime != null) ? (_m.wWinLoss ?? 0) : 0, //未離場的不顯示輸贏數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7807:        /// 9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7847:        /// 10.1 Get Agent Marker Summary  戶口貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7918:        /// 10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:7967:        /// 10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8017:        /// 10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8059:        /// 11.1 Get Agent Bal 戶口存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8117:        /// 11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8178:        /// 13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8346:        /// 13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8380:        /// 13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8450:        /// 13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8498:        /// 13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8571:        /// 13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8612:        /// 13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8649:        /// 13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8703:        /// 14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8755:        /// 14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8850:        /// 14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8893:        /// 15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:8939:        /// 15.2 Set Agent Tel [BO] 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9060:        /// 15.3 Get Agent Search Result [BO] 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9102:        /// 15.4 [BO] 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9132:        /// 15.5 [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9190:        /// 15.6 [BO] 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9232:        /// 15.7 Get Tel Login Device List [BO] 獲取電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9275:        /// 15.8 Get Agent Tel Detail [BO] 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9313:        /// 15.9 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9383:        /// 15.10 Get Account Info Setting [BO] 獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9419:        /// 15.11 Set Account Info Setting [BO] 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9464:        /// 15.12 Get Agent Tel Lock Status [BO] 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9503:        /// 15.13 Get Cage Details [BO] 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9543:        /// 15.14 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9585:        /// 15.15 Unlock Agent Tel [BO] 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9628:        /// 15.16 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9671:        /// 15.17 Get Agent Type List [BO] 獲取戶口的電話列表 - 授權身份列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9706:        /// 15.18 Cage Login with encrypted password [BO] 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9744:        /// 17.1 Get Sub Agent Marker 下線管理-下線貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9793:        /// 17.2 Get Sub Agent Rolling 下線管理-下線轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9846:        /// 17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9904:        /// 17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9959:        /// 17.5 Get Sub Agent Info 下線管理-下線戶口資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10011:        /// 17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10066:        /// 17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10110:        /// 17.8 Get Sub Agent Level Info 下線管理-下線列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10181:        /// 17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10231:        /// 17.10 Get Sub Agent Credit Total 下線管理-總批額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10269:        /// 17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10305:        /// 17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10355:        /// 17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10403:        /// 17.14 Get Sub Agent Summary 下線管理-概覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10439:        /// 18.1 Add App Opinion 意見箱-提交意見
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10505:        /// 19.1 Get Agent Post 廣告-獲取首頁廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10578:        /// 19.2 Get Agent Popup Post 廣告-獲取啟動廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10647:        /// 19.3 Get Agent Post Detail 廣告-獲取廣告詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10719:        /// 19.4 Share Agent Post 廣告-分享廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10780:        /// 19.5 Like Agent Post 廣告-讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10838:        /// 19.6 Unlike Agent Post 廣告-取消讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:10894:        /// 20.1 Agent Get Chat User List 客服-獲取用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11005:                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11019:                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11062:        /// 20.2 [Sunpeople] Agent Follow Get Chat User List 客服-獲取跟進用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11156:                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11170:                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11209:        /// 20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11271:        /// 20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11337:        /// 20.5 [Sunpeople] Agent Follow Get Chat User Info 客服-獲取用戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11402:        /// 20.6 [Sunpeople] Agent Follow Get Self Info 客服-獲取跟進人個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11458:        /// 20.7 [Sunpeople] Agent Follow Get User Agent List 客服-獲取代理戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11521:        /// 20.8 [Sunpeople] Agent Follow Get Team Chat User List 客服-獲取隊伍跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11604:                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11617:                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11657:        /// 21.1 Get System Maintenance 系統維護-獲取維護詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11691:        /// 21.2 [BO] Set System Maintenance 系統維護-維護設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11720:        /// 22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11769:        /// 23.1 [BO] 確定條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11826:        /// 23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11875:        /// 23.3 [BO] 新增/修改條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11952:        /// 23.4 新增條款Log
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:28:        //1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:39:        //1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:50:        //1.4 Set Tel Forgot Password 電話忘記密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:61:        //1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:72:        //1.6 GetAgentAccountList 獲取戶口帳戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:83:        //1.7 Check Tel Binding Status  查詢戶口電話連結狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:94:        //1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:105:        //1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:116:        //1.10 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:127:        //1.11 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:138:        //1.12 Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:149:        //1.13 Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:160:        //1.14 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:171:        //1.15 登入Token 及 權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:188:        //1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:199:        //1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:210:        //1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:221:        //1.19 Set Accept The App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:233:        //1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:244:        //1.21 One Time Login By QRCode 二維碼一次性登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:255:        //1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:266:        //1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:277:        //6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:289:        //6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:301:        //6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:313:        //6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:325:        //6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:337:        //6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:349:        //6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:361:        ////6.8 Get Marker Report (Foreign)  報表-借貸現況表(海外)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:373:        ////6.9 Get Marker Report (Operate)  報表-借貸現況表(營運)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:385:        //8.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:397:        //8.2 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:409:        //8.3 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:421:        //8.4 Remove Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:433:        //8.5 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:445:        //8.6 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:457:        //8.7 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:469:        //8.8 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:481:        //9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:493:        //9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:505:        //10.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:517:        //10.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:536:        //10.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:555:        //10.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:567:        //10.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:579:        //10.6 Get Agent SMS By MessageId  訊息功能-訊息內容 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:597:        //10.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:617:        //10.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:636:        //10.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:648:        //11.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:660:        //12.1 Get Agent Auth List  授權人-獲取授權人列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:672:        //12.2 Get Agent Auth Tel Status List  授權人-獲取授權人電話狀態列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:684:        //12.3 Get Agent Auth Config Permission 授權人-獲取授權人配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:696:        //12.4 Set Accept App Auth Perm Agreement 授權人-設置接受Apps授權人權限協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:708:        //12.5 Get Accept App Auth Perm Agreement 授權人-獲取Apps授權人權限協議設置
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:720:        //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:731:        //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:742:        //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:753:        //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:764:        //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:775:        //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:786:        //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:797:        //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:808:        //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:819:        //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:830:        //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:841:        //15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:852:        //15.2 Set Agent Tel [BO] 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:863:        //15.3 Set Login Need Special OTP 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:875:        //15.4 Get Login Need Special OTP Setting  獲取戶口登錄兩步驗證設置
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:887:        /// 15.5 Get Agent Search [BO] 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:898:        /// 15.6 Get DialCode List [BO] 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:909:        ///15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:920:        /// 15.8 Logout Agent Tel [BO] 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:931:        /// 15.9 Get Agent Tel Login Device List [BO] 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:942:        /// 15.10 Get Agent Tel Detail [BO] 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:953:        //15.11 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:964:        //15.12 Get Account Info Setting [BO] 獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:975:        //15.13 Set Account Info Setting [BO] 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:986:        //15.14 Get Agent Tel Lock Status [BO]  獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:997:        //15.15 Get Cage Details [BO] 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1008:        //15.16 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1019:        //15.17 Unlock Agent Tel [BO] 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1030:        //15.18 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1041:        //16.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1159:        //20.1 Get Rocket Chat User List 客服-獲取用戶助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1176:        //20.2 [Sunpeople] Get Rocket Chat Agent List 客服-獲取跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1187:        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1198:        //20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1214:        //30.1 Get Referrer Summary Total in HKD 推薦人戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1226:        //30.2 Get Referrer Interest Detail 推薦人戶口概況-戶口回贈 (本月/上月)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1238:        //30.3 Get Referrer Bal 推薦人戶口概況-存款/回贈結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1250:        //30.4 Get Referrer Chip Tran Detail 推薦人戶口概況-存款回贈結餘明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:1262:        //30.5 Get Referrer Point 推薦人戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Models/V1/SetVerifyAllPass.cs:65:        public string Data { get; set; } //json格式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Models/V1/SetVerifyAllPass.cs:73:        public List<TelLoginModel> DataList { get; set; } //json格式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:101:            int _expireTime = !string.IsNullOrEmpty(pIsInactiveLogout) && pIsInactiveLogout == "Y" ? 14 : 999; //x日Expire
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:235:            //加密方式參考一熊那邊,因為第一次上Apps的時候需要同步一熊的戶口和電話的登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:350:            //認證方式參考一熊那邊,因為第一次上Apps的時候需要同步一熊的戶口和電話的登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:757:        /// 1.1 Get Login Tel Status 獲取登錄電話的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:824:        /// 1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:855:                                    //判斷密碼是否正確, 如果已經正確不需再對
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:890:                                        IsSamePassword = "Y",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:898:                                //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:907:                                //Log住每次登錄的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:929:                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:966:        /// 1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1047:                                                    IsSamePassword = _checkPassword ? "Y" : "N", // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1094:        /// 1.4 Set Tel Forgot Password 電話忘記密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1219:        /// 1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1288:        /// 1.6 GetAgentAccountList 獲取戶口帳戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1342:        /// 1.7 Check Tel Binding Status  查詢戶口電話連結狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1386:        /// 1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1934:                        //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2015:        /// 1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2100:            if (pRt.pRequestId > 0) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2125:                            //IVR密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2140:                                    //獲取db Verify_digits
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2172:                                    //表示不是部分位的IVR認證，是全的IVR認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2274:                                                                IsSamePassword = "N", //一次性密碼登入因為沒有戶口對比，所以全部為N
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2304:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2312:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2323:                                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2348:                                                            IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2355:                                                    //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2380:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2388:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2429:                                                                IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2439:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2467:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2475:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2481:                                                //獲取到戶口後界面需要只顯示有密碼的戶口（即是appsStatus=A）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2505:                                                                IsSamePassword = "N", //一次性密碼登入因為沒有戶口對比，所以全部為N
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2521:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2561:                                                            IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2571:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:2725:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3432:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3492:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3565:                                                                            IsSamePassword = _checkPassword ? "Y" : "N", // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3591:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3605:                                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3640:                                                            IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3648:                                                    //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3676:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3684:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3834:                                                            IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3855:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3864:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3899:                                                            IsSamePassword = _checkPassword ? "Y" : "N",  // "Y":設置的新密碼跟其他戶口密碼相同
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3920:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:3929:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4037:                                //這裡暫時不需要處理，因為如果失敗了，Finance_SetVerifyAllPass的sp已經有改變ApiAuthTran的狀態，不會rollback
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4123:                Logging("callSp_SetApiAuthDone", _now, pQueryStr, pErrMsg, pErrCode == 0 ? 200 : 400, 0, "", pErrCode, pErrMsg);//這裡特別log住，萬一call sp失敗方便找到原因
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4142:        /// 1.10 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4170:            if (pRt.pRequestId > 0 && _errCode == (int)FinanceErrorCode.NoError) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4579:                            //這裡暫時不需要處理，因為如果失敗了，Finance_SetVerifyAllPass的sp已經有改變ApiAuthTran的狀態，不會rollback
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4632:        /// 1.11 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4668:        /// 1.12 Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4710:        /// 1.13 Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4823:        /// 1.14 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5025:        /// 1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5057:        /// 1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5120:        /// 1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5162:        /// 1.19 Set Accept App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5197:        /// 1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5236:        /// 1.21 One Time Login By QRCode 二維碼一次性登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5310:                        //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5351:                                            IsSamePassword = "N", //一次性密碼登入因為沒有戶口對比，所以全部為N
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5382:        /// 1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5482:                            //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5505:        /// 1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5538:        /// 6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5600:        /// 6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5663:        /// 6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5726:        /// 6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5807:        /// 6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5864:        /// 6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5917:        /// 6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5986:                                "97",           //SC那邊是用中央賬房,但UE是沒有的,所以用環球客服先 //  __workingRecord.wPaidCompNo,
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6033:        /// 6.8 Get Marker Report (Foreign)  報表-借貸現況表(海外)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6087:        /// 6.9 Get Marker Report (Operate)  報表-借貸現況表(營運)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6142:        /// 8.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6181:        /// 8.2 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6223:        /// 8.3 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6256:        /// 8.4 Delete Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6289:        /// 8.5 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6340:        /// 8.6 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6393:        /// 8.7 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6428:        /// 8.8 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6467:        /// 9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6544:                                    wWinLoss = (_m.wOutDateTime != null) ? (_m.wWinLoss ?? 0) : 0, //未離場的不顯示輸贏數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6580:        /// 9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6620:        /// 10.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6673:        /// 10.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6767:        /// 10.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6850:        /// 10.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6899:        /// 10.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:6937:        /// 10.6 Get Agent SMS By MessageId  訊息功能-訊息內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7009:        /// 10.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7091:        /// 10.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7156:        /// 10.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7200:        /// 11.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7249:        /// 12.1 Get Agent Auth List  授權人-獲取授權人列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7289:        /// 12.2 Get Agent Auth Tel Status List  授權人-獲取授權人電話狀態列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7335:        /// 12.3 Get Agent Auth Config Permission 授權人-獲取授權人配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7396:        /// 12.4 Set Accept App Auth Perm Agreement 授權人-設置接受Apps授權人權限協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7430:        /// 12.5 Get Accept App Auth Perm Agreement 授權人-獲取Apps授權人權限協議設置
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7468:        /// 13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7636:        /// 13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7670:        /// 13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7740:        /// 13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7788:        /// 13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7861:        /// 13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7902:        /// 13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7939:        /// 13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:7993:        /// 14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8045:        /// 14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8140:        /// 14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8183:        /// 15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8229:        /// 15.2 Set Agent Tel [BO] 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8283:        /// 15.3 Set Login Need Special OTP 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8344:        /// 15.4 Get Login Need Special OTP Setting  獲取戶口登錄兩步驗證設置
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8388:        /// 15.5 Get Agent Search Result [BO] 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8430:        /// 15.6 [BO] 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8460:        /// 15.7 [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8503:        /// 15.8 [BO] 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8545:        /// 15.9 Get Agent Tel Login Device List [BO] 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8588:        /// 15.10 Get Agent Tel Detail [BO] 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8626:        /// 15.11 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8696:        /// 15.12 Get Account Info Setting [BO] 獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8732:        /// 15.13 Set Account Info Setting [BO] 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8777:        /// 15.14 Get Agent Tel Lock Status [BO] 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8816:        /// 15.15 Get Cage Details [BO] 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8856:        /// 15.16 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8898:        /// 15.17 Unlock Agent Tel [BO] 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8941:        /// 15.18 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8984:        /// 16.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9557:        //20.1 Get Rocket Chat User List 客服-獲取用戶助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9652:        //20.2 [Sunpeople] Get Rocket Chat Agent List 客服-獲取跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9700:        //20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9754:        //20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9883:        /// 30.1 Get Referrer Summary Total in HKD 推薦人戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9922:        /// 30.2 Get Referrer Interest Detail 推薦人戶口概況-戶口回贈 (本月/上月)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:9976:        /// 30.3 Get Referrer Bal 推薦人戶口概況-存款/回贈結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:10030:        /// 30.4 Get Referrer Chip Tran Detail 推薦人戶口概況-存款回贈結餘明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:10091:        /// 30.5 Get Referrer Point 推薦人戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:125:            int _expireTime = !string.IsNullOrEmpty(pIsInactiveLogout) && pIsInactiveLogout == "Y" ? 14 : 999; //x日Expire
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:273:            //加密方式參考一熊那邊,因為第一次上Apps的時候需要同步一熊的戶口和電話的登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:424:            //認證方式參考一熊那邊,因為第一次上Apps的時候需要同步一熊的戶口和電話的登錄密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:890:                Logging("callSp_SetApiAuthDone", _now, pQueryStr, pErrMsg, pErrCode == 0 ? 200 : 400, 0, "", pErrCode, pErrMsg);//這裡特別log住，萬一call sp失敗方便找到原因
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:898:        /// 1.1 Get Login Tel Status 獲取登錄電話的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:968:        /// 1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:997:                                //判斷密碼是否正確, 如果已經正確不需再對
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1025:                                //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1034:                                //Log住每次登錄的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1055:                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1092:        /// 1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1208:        /// 1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1300:        /// 1.6 [BO] Get User Info By Action Code 核對槍手行動碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1342:        /// 1.7 Get Captcha 獲取驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1457:        /// 1.8 Set RequestId 一次性密碼認證請求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1771:                //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1806:                        //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1862:        /// 1.9 Set Verify All Pass 一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1941:            if (pRt.pRequestId > 0 && (pRt.pAppType == "MACAU" || pRt.pAppType == "INTERNATIONAL")) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1960:                            //IVR密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1975:                                    //獲取db Verify_digits
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2007:                                    //表示不是部分位的IVR認證，是全的IVR認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2121:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2129:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2140:                                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2158:                                                    //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2181:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2189:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2203:                                                    bool _isCorrectPassword = false;//判斷密碼是否正確，條件是密碼一樣，並且AppsStatus="A"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2233:                                                    //密碼正確才需要返回Lst
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2260:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2268:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:2921:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3012:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3041:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3109:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3126:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3135:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3152:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3160:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3249:                                                //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3258:                                                //一次性密碼認證之後就不可以再用了
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3306:        /// 1.10 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3342:        /// 1.11 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3384:        /// 1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3412:            if (pRt.pRequestId > 0 && _errCode == (int)FinanceErrorCode.NoError) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3821:                            //這裡暫時不需要處理，因為如果失敗了，Finance_SetVerifyAllPass的sp已經有改變ApiAuthTran的狀態，不會rollback
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3874:        /// 1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4051:                            //Log住每次登錄的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4072:                            //將登錄的信息Log到AppsLoginInfoDtl，因為如果是密碼錯誤可能會影響到賬號被鎖，所以Log必須保持正確
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4101:        /// 1.16 Get Company List 獲取場館列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4133:        /// 1.17 Set Agent Config Permission 設置戶口配置權限 [APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4198:        /// 1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4240:        /// 1.19 Set Accept App Agreement 設置戶口接受Apps協議
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4275:        /// 1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4314:        /// 1.22 Agent Active Account By QRCode 二維碼激活戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4420:        /// 1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4498:        /// 1.24 Account Password Verify 戶口密碼認證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4603:        /// 1.25 Extend TimeSpan of Verified Account Password  延長戶口密碼已認證有效時間
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4671:        /// 1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4732:        /// 1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4775:        /// 1.29 Get Account Password Verify Status 查詢戶口密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4856:        /// 1.30 Check IVR Status 查詢交易密碼認證狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4895:        /// 1.31 Check IVR Password 檢查交易密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4931:        /// 1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4969:        /// 1.33 Get Agent Permission 查詢戶口權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5035:        /// 2.1 Get SMS Group Options List 訊息功能-訊息組別及項目
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5088:        /// 2.2 Get Agent SMS By Tel With Filter 訊息功能-訊息列表 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5193:        /// 10.3 Get Agent SMS By CompNo With Filter 訊息功能-訊息詳情  (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5293:        /// 10.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5342:        /// 2.5 Get SMS Total Unread By Tel 訊息功能-獲取未讀訊息總數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5416:        /// 2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5496:        /// 2.7 Get All SMS By CompNo 訊息功能-全部訊息詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5586:        /// 2.8 Get Latest And Unread SMS 訊息功能-全部訊息詳情 (最新十條和未讀加上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5667:        /// 2.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5711:        /// 2.10 Get Ten Messages By MessageId 訊息功能-全部訊息詳情 (上下五條)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5787:        /// 2.11 Get Agent SMS By Tel With Filter Detail 訊息功能-訊息列表詳情 (可過濾內容)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5887:        /// 3.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5927:        /// 3.2 Get Agent Store Cash Chip By Location 轉賬-戶口地區存卡結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:5966:        /// 3.3 Get Transfer Centre Detail 轉賬-轉帳詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6010:        /// 3.4 Get Transfer Preview 轉賬-轉帳預覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6121:        /// 3.5 Get Agent Friend Lst 轉帳-我的好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6161:        /// 3.6 Set Agent Friend Lst 轉帳-新增好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6194:        /// 3.7 Delete Agent Friend Lst 轉帳-刪除好友
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6227:        /// 3.8 Get Transfer Centre Account History 轉帳-戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6277:        /// 3.9 Get Agent Account with friends relationship List 轉帳-獲取戶口帳戶列表 (連好友關係)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6330:        /// 3.10 Set Cancel Transfer Centre Account History 轉帳-刪除戶口歷史
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6363:        /// 4.1 Get Private Account Config Permission 私密帳戶-獲取私密帳戶配置權限[APPS管理選單]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6427:        /// 6.1 Get Marker Report  報表-借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6491:        /// 6.2 Get Marker Tran Report  報表-借貸提存表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6556:        /// 6.3 Get Store Report  報表-存碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6621:        /// 6.4 Get Rolling Summary Report  報表-轉碼總數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6704:        /// 6.5 Get Rolling Detail Report  報表-轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6763:        /// 6.6 Get Expenses Report  報表-消費報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6817:        /// 6.7 Get Commission Report   報表-出糧報表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6885:                                "97",           //SC那邊是用中央賬房,但UE是沒有的,所以用環球客服先 //  __workingRecord.wPaidCompNo,
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:6943:        /// 6.8-6.14 Send Report 發送報表(Rocketchat)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7104:        /// 7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7158:        /// 7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7205:        /// 7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7258:        /// 7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7297:        /// 7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7336:        /// 7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7396:        /// 7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7438:        /// 7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7491:        /// 7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7546:        /// 7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7585:        /// 7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7628:        /// 7.12  Get Agent total commission 戶口概況-戶口總回贈 (上月/本月)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7686:        /// 7.13  Get Agent total commission detail 戶口概況-戶口總回贈明細 (上月/本月)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7729:        /// 8.1 Get Agent Capital 戶口股本
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7782:        /// 9.1 Get Agent In House Summary  戶口動態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7859:                                    wWinLoss = (_m.wOutDateTime != null) ? (_m.wWinLoss ?? 0) : 0, //未離場的不顯示輸贏數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7895:        /// 9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:7935:        /// 10.1 Get Agent Marker Summary  戶口貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8006:        /// 10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8055:        /// 10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8105:        /// 10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8147:        /// 11.1 Get Agent Bal 戶口存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8205:        /// 11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8266:        /// 13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8434:        /// 13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8468:        /// 13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8538:        /// 13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8586:        /// 13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8659:        /// 13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8700:        /// 13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8737:        /// 13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8791:        /// 14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8843:        /// 14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8938:        /// 14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:8981:        /// 15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9027:        /// 15.2 Set Agent Tel [BO] 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9148:        /// 15.3 Get Agent Search Result [BO] 獲取戶口搜索結果
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9190:        /// 15.4 [BO] 獲取電話區號列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9220:        /// 15.5 [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9278:        /// 15.6 [BO] 登出戶口電話號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9320:        /// 15.7 Get Tel Login Device List [BO] 獲取電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9363:        /// 15.8 Get Agent Tel Detail [BO] 獲取戶口的電話詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9401:        /// 15.9 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9471:        /// 15.10 Get Account Info Setting [BO] 獲取戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9507:        /// 15.11 Set Account Info Setting [BO] 設置戶口查數易賬戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9552:        /// 15.12 Get Agent Tel Lock Status [BO] 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9591:        /// 15.13 Get Cage Details [BO] 帳房員工資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9631:        /// 15.14 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9673:        /// 15.15 Unlock Agent Tel [BO] 電話操作 - 解鎖
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9716:        /// 15.16 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9759:        /// 15.17 Get Agent Type List [BO] 獲取戶口的電話列表 - 授權身份列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9794:        /// 15.18 Cage Login with encrypted password [BO] 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9832:        /// 17.1 Get Sub Agent Marker 下線管理-下線貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9881:        /// 17.2 Get Sub Agent Rolling 下線管理-下線轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9934:        /// 17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9992:        /// 17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10047:        /// 17.5 Get Sub Agent Info 下線管理-下線戶口資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10099:        /// 17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10154:        /// 17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10198:        /// 17.8 Get Sub Agent Level Info 下線管理-下線列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10269:        /// 17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10319:        /// 17.10 Get Sub Agent Credit Total 下線管理-總批額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10357:        /// 17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10393:        /// 17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10443:        /// 17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10491:        /// 17.14 Get Sub Agent Summary 下線管理-概覽
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10527:        /// 18.1 Add App Opinion 意見箱-提交意見
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10593:        /// 19.1 Get Agent Post 廣告-獲取首頁廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10666:        /// 19.2 Get Agent Popup Post 廣告-獲取啟動廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10735:        /// 19.3 Get Agent Post Detail 廣告-獲取廣告詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10807:        /// 19.4 Share Agent Post 廣告-分享廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10868:        /// 19.5 Like Agent Post 廣告-讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10926:        /// 19.6 Unlike Agent Post 廣告-取消讚好廣告
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:10982:        /// 20.1 Agent Get Chat User List 客服-獲取用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11093:                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11107:                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11150:        /// 20.2 [Sunpeople] Agent Follow Get Chat User List 客服-獲取跟進用戶及助理列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11244:                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11258:                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11297:        /// 20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11359:        /// 20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11426:        /// 20.5 [Sunpeople] Agent Follow Get Chat User Info 客服-獲取用戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11491:        /// 20.6 [Sunpeople] Agent Follow Get Self Info 客服-獲取跟進人個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11547:        /// 20.7 [Sunpeople] Agent Follow Get User Agent List 客服-獲取代理戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11610:        /// 20.8 [Sunpeople] Agent Follow Get Team Chat User List 客服-獲取隊伍跟進用戶列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11693:                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11706:                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11746:        /// 21.1 Get System Maintenance 系統維護-獲取維護詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11780:        /// 21.2 [BO] Set System Maintenance 系統維護-維護設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11809:        /// 22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11858:        /// 23.1 [BO] 確定條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11915:        /// 23.2 最新條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11964:        /// 23.3 [BO] 新增/修改條款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:12041:        /// 23.4 新增條款Log
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Models/V2/SetVerifyAllPass.cs:69:        public string Data { get; set; } //json格式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Models/V2/SetVerifyAllPass.cs:77:        public List<TelLoginModel> DataList { get; set; } //json格式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Models/V2/FinAppOTPLogin.cs:11:        public List<FinAppTelLoginModel> DataList { get; set; } //json格式

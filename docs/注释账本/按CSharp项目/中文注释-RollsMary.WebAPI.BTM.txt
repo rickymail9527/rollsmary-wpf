@@ -1,0 +1,25 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:93:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:102:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:183:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:198:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:218:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:235:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:297:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:322:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:362:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:364:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:365:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:380:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:387:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:399:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:432:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:434:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:435:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:437:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:438:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Service/AcsUtils.cs:786:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Controllers/V1/ApiBTMController.cs:194:                        //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Controllers/V1/ApiBTMController.cs:199:                        //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Controllers/V1/ApiBTMController.cs:201:                        //    _rtn.wOutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Controllers/V1/ApiBTMController.cs:204:                            _rtn.wOutstandingShoping = _rtn.wOutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.BTM/Controllers/V1/ApiBTMController.cs:209:                        //OP#37124, [新會籍] 手機Apps查數易上QR code 消費

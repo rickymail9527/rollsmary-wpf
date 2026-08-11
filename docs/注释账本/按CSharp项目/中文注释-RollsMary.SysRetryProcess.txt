@@ -1,0 +1,58 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Process/API_RollsMary_to_OP_Process.cs:67:                    //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Process/API_RollsMary_to_OP_Process.cs:111:                    //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Process/API_RollsMary_to_OP_Process.cs:153:                    //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Process/API_RollsMary_to_OP_Process.cs:166:                if (string.IsNullOrEmpty(_msg) || _msg == "OK") //因為不知道為什麼debug不了AcsUtils.IsOutputMessageOK
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/ApiProcess.cs:8:            //先Check一下SysRetryProcessInfo裏面是否已經Done,如果是，則不執行
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/ApiProcess.cs:11:                //考慮修改為從New Table裏面Check.
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/ApiProcess.cs:29:            //首先會到各自的keyType function找ApiName，如果找到，則run
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/ApiProcess.cs:30:            //去掉這個Log，因為在之前已經加了一次,  LogUtil.Log(LogType.Debug, pData);
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:11:    //Trace: SysRetryProcess Load Data信息，e.g.Load了eApiLog多少条Record.
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:12:    //Debug: 每次执行一条Record 前Log一次(為了方便Check問題，Debug是包含了Info, Warn, Fatal)
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:13:    //Info: Record 更新成功的Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:14:    //Warn: Record更新失败的Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:15:    //Error:有异常的Error Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:16:    //Fatal:成功后再重复Call的Log一次
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/LogUtil.cs:23:                //為了方便Check問題，Debug是包含了Info, Warn, Fatal
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/SysRetryProcessInfo.cs:11:        /// 已經Done的加入這個位置，避免重覆處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/Helper/SysRetryProcessUtil.cs:108:        /// svc有Error時，Send Email信息給admin
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess_Utils.cs:13:                //修改爲NLog
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:11:        //讀取Db Timer,所以keyType都通過一個Timer一次過讀取數據，然後按keyType再劃分Sub Task.
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:13:        //隔多少秒從db讀取一次Data
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:15:        //最大啓動線程數量
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:18:        //當每一個Task數據超過這值，而且有未完成的sub Task時，將會保留數據到下一個Timer
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:22:        //上一次還沒分配完全的數據，會在下一次時再分配
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:24:        //Inclusive，Exclusive用于設置僅啓動RollsMary_to_OP，或OP_to_RollsMary的，或除了类似这些之外的KeyType
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:25:        //僅啓動某些Task,e.g.RollsMary_to_OP/OP_to_RollsMary， 從App.config讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:27:        //開啓除了某些Task之外的Task,從App.config讀取
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:29:        //當前svc的時間，每次Get Data時取得DateTime.Now
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:31:        //上一次Get Data的時間
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:36:        //執行次數
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:42:            //初始Variable
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:44:            //開啓Timer Get Data
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:56:        /// 初始Variable
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:68:            //取得maxSubThreads
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:77:        /// 每隔10s Get一次Data，然後按wType分類，安排Sub Task處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:89:                //第一次啓動svc時，__currDateTime爲NULL，會Get所有Data，後續會過濾掉前一次的.
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:92:                //從db取得數據
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:100:                            //按wKeyType分類
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:103:                                //每個wKeyType安排Sub Task處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:128:        /// 每個wType安排Sub Task處理
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:139:                //取得需要開啓Task數量，開10個(默認)
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:142:                //每個sub task分配的Data
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:146:                //未完成的Task數量
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:149:                //根據目前Task的狀態，判斷需要開多少Task, 以及每個Task需要多少Data, 以及需要保留多少Data，用于下次使用
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:160:                //合併上一次保留的Data
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:168:                //合併
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:171:                //排序
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:176:                //需要增加Task的數量
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:178:                //數據總數
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:180:                //每個SubTask的數量
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:191:                //分配Data給Sub task,
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:192:                //按優先級，for each分配給每個sub task，以使每個sub task首先處理的都是按優先順序的
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:197:                    //每個sub task
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:206:                        //分配后，Remove
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:226:                //分配后剩下的，保留到下一次的數據
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:239:                //用剛才分配好的Data, 執行SubTask
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:269:        /// 處理Task Data
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:274:                //Loop 處理 Data
+/root/rollsmary-wpf/RollsMary/RollsMary.SysRetryProcess/SysRetryProcess.cs:312:        /// 取得最大Sub Task

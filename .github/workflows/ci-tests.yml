@@ -1,0 +1,75 @@
+name: ci-tests
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs-verify:
+    name: Offline documentation verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run offline verification
+        run: bash docs/系统演练/工具/gha_offline_deploy.sh verify
+
+  windows-build-and-test:
+    name: Windows build and tests
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        shell: powershell
+        run: nuget restore RollsMary/RollsMary.sln -NonInteractive
+
+      - name: Build solution
+        shell: powershell
+        run: msbuild RollsMary/RollsMary.sln /m /p:Configuration=Release /p:RestorePackagesConfig=true /v:minimal
+
+      - name: Run generated test assemblies
+        shell: powershell
+        run: |
+          $testAssemblies = Get-ChildItem -Path . -Recurse -Filter '*Tests.dll' |
+            Where-Object { $_.FullName -match '\\bin\\Release\\' }
+          if (-not $testAssemblies) {
+            throw 'No *Tests.dll assemblies were generated under bin\\Release.'
+          }
+          $vstest = Get-ChildItem 'C:\Program Files\Microsoft Visual Studio' -Recurse -Filter 'vstest.console.exe' |
+            Select-Object -First 1
+          if (-not $vstest) {
+            throw 'vstest.console.exe was not found on the Windows runner.'
+          }
+          foreach ($assembly in $testAssemblies) {
+            & $vstest.FullName $assembly.FullName --Logger:trx
+            if ($LASTEXITCODE -ne 0) {
+              throw "Tests failed: $($assembly.FullName)"
+            }
+          }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-results
+          path: '**/*.trx'
+          if-no-files-found: ignore
+          retention-days: 14
+
+# This workflow verifies and tests only. It does not deploy, restart IIS,
+# or modify databases.

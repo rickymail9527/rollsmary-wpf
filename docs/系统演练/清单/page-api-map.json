@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "updated": "2026-08-09c",
+  "defaults": {
+    "user": "admin",
+    "password": "Demo@123",
+    "compNo": 10,
+    "cageCodeIn": "1000000001",
+    "coreUrl": "http://localhost/RollsMary.Wcf/Services/CoreService.svc",
+    "pageSize": 50
+  },
+  "services": {
+    "Core": {
+      "urlKey": "core",
+      "iface": "ICoreService",
+      "svc": "CoreService.svc"
+    },
+    "Agent": {
+      "urlKey": "agent",
+      "iface": "IAgentService",
+      "svc": "AgentService.svc"
+    },
+    "Rolling": {
+      "urlKey": "rolling",
+      "iface": "IRollingService",
+      "svc": "RollingService.svc"
+    },
+    "Marker": {
+      "urlKey": "marker",
+      "iface": "IMarkerService",
+      "svc": "MarkerService.svc"
+    },
+    "Store": {
+      "urlKey": "store",
+      "iface": "IStoreService",
+      "svc": "StoreService.svc"
+    },
+    "Settlement": {
+      "urlKey": "settlement",
+      "iface": "ISettlementService",
+      "svc": "SettlementService.svc"
+    },
+    "Master": {
+      "urlKey": "master",
+      "iface": "IMasterService",
+      "svc": "MasterService.svc"
+    },
+    "Enquiry": {
+      "urlKey": "enquiry",
+      "iface": "IEnquiryService",
+      "svc": "EnquiryService.svc"
+    },
+    "Expense": {
+      "urlKey": "expense",
+      "iface": "IExpenseService",
+      "svc": "ExpenseService.svc"
+    }
+  },
+  "pages": [
+    {
+      "functionCd": "_LOGIN",
+      "module": "Core",
+      "tier": "B0",
+      "service": "Core",
+      "method": "UserLogin",
+      "kind": "login",
+      "note": "基础设施登录"
+    },
+    {
+      "functionCd": "_COMPANY_UC",
+      "module": "Core",
+      "tier": "B0",
+      "service": "Core",
+      "method": "GetCompany_UserControl",
+      "kind": "list",
+      "args": "none",
+      "sqlProbe": "SELECT COUNT(*) FROM mCompany"
+    },
+    {
+      "functionCd": "AGENTLST",
+      "module": "Agent",
+      "tier": "P0",
+      "service": "Agent",
+      "method": "GetAgentList",
+      "kind": "list",
+      "rtTypeHint": "GetAgentListRt",
+      "fields": {
+        "pShowLevel": "0",
+        "pStype": "0",
+        "pType": "0",
+        "pStatus": "A",
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM mAgent WHERE wCompNo=10 AND wStatus='A'",
+      "viewNamespace": "RollsMary.Agent.View.AgentLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CUSTOMERLST",
+      "module": "Agent",
+      "tier": "P0",
+      "service": "Agent",
+      "method": "GetCustomerLst",
+      "kind": "list",
+      "rtTypeHint": "GetCustomerLstRt",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Agent.View.CustomerLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "AGENTREMARKHISLST",
+      "module": "Agent",
+      "tier": "P0",
+      "service": "Agent",
+      "method": "GetAgentRemarkHisLst",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Agent.View.AgentRemarkHisLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "AGENTROVELST",
+      "module": "Agent",
+      "tier": "P0",
+      "service": "Agent",
+      "method": "GetAgentRoveList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Agent.View.AgentRoveLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "AGENTROVETRANLST",
+      "module": "Agent",
+      "tier": "P0",
+      "service": "Agent",
+      "method": "GetRoveTranList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Agent.View.AgentRoveTranLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "NEWAGENTCODELST",
+      "module": "Agent",
+      "tier": "P0",
+      "service": "Agent",
+      "method": "GetNewAgentCodeList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Agent.View.NewAgentCodeLstView",
+      "dllHint": "RollsMary.Agent.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "ROLLCENTERLST",
+      "module": "Rolling",
+      "tier": "P0",
+      "service": "Rolling",
+      "method": "GetRollingCenterPitLst",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM eRollingCentre"
+    },
+    {
+      "functionCd": "COUNTERROLLING",
+      "module": "Rolling",
+      "tier": "P0",
+      "service": "Rolling",
+      "method": "GetCounterRollingRollTran",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM eRollTran",
+      "viewNamespace": "RollsMary.Rolling.View.CounterRollingView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "COUNTERBAL",
+      "module": "Rolling",
+      "tier": "P0",
+      "service": "Rolling",
+      "method": "GetCounterBal",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10
+      },
+      "viewNamespace": "RollsMary.Rolling.View.CounterBalView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "COUNTERBAL_B",
+      "module": "Rolling",
+      "tier": "P0",
+      "service": "Rolling",
+      "method": "GetCounterBal",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10
+      },
+      "note": "BPlay 变体，契约同 GetCounterBal",
+      "viewNamespace": "RollsMary.Rolling.View.CounterBalView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "OPERATIONCOUNTERBAL",
+      "module": "Rolling",
+      "tier": "P0",
+      "service": "Rolling",
+      "method": "GetOperationCounterBalAudit",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10
+      },
+      "viewNamespace": "RollsMary.Rolling.View.OperationCounterBalView",
+      "dllHint": "RollsMary.Rolling.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "MARKERLST",
+      "module": "Marker",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetIOUTran_ByCage",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "pCageCodeIn": "1000000001",
+        "pTranType": "IO",
+        "pStatus": "",
+        "pIOUType": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "pLineGrp": "",
+        "pAllLevelAgentCodeIn": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM eIOUTran WHERE wCageCodeIn='1000000001'",
+      "viewNamespace": "RollsMary.Marker.View.MarkerLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "MARKERLST_C",
+      "module": "Marker",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetIOUTran_ByCage",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "pCageCodeIn": "1000000001",
+        "pTranType": "IO",
+        "pStatus": "",
+        "pIOUType": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "pLineGrp": "",
+        "pAllLevelAgentCodeIn": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM eIOUTran WHERE wCageCodeIn='1000000001'",
+      "viewNamespace": "RollsMary.Marker.View.MarkerLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CREDITLST",
+      "module": "Marker",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetAgentCredit",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Marker.View.CreditLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOUBONUSLST",
+      "module": "Marker",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetIOUBonusWorkList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Marker.View.IOUBonusLstView",
+      "dllHint": "RollsMary.Marker.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOUPENALTYSTATUS",
+      "module": "Marker",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetIOUPenaltyList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Marker.View.IOUPenaltyStatusView",
+      "dllHint": "RollsMary.Marker.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CHIPTRAN_I_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Store",
+      "method": "GetChipTran",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "pCageCodeIn": "1000000001",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM eChipTran",
+      "viewNamespace": "RollsMary.Store.View.ChipTranILstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CHIPTRAN_B_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Store",
+      "method": "GetChipTran",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "pCageCodeIn": "1000000001",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Store.View.ChipTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CUSTOMERCHIPTRANBLST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Rolling",
+      "method": "GetCustomerChipTranForCounter",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Store.View.CustomerChipTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_C_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "C",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_F_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "F",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_H_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "H",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranHLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_M_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "M",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranMLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_S_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "S",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_Y_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "Y",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_O_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "O",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_FF_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "F",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CAPITALTRAN_FY_LST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Marker",
+      "method": "GetCapitalTran",
+      "kind": "list",
+      "fields": {
+        "pType": "F",
+        "pTranType": "",
+        "pAgentCodeIn": "",
+        "pRefNo": "",
+        "pCurrCode": "",
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "RollsMary.Data.RequestModels.Marker.GetCapitalTranRt",
+      "note": "改用 Marker.GetCapitalTran（Store SP 参数漂移 E2）",
+      "viewNamespace": "RollsMary.Store.View.CapitalTranBLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "MTHINTERWORKLST",
+      "module": "Store",
+      "tier": "P0",
+      "service": "Store",
+      "method": "GetMonthlyInterestWorkList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Store.View.MthInterWorkLstView",
+      "dllHint": "RollsMary.Store.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "BONUSPOINTSLST",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetBFTran",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.BonusPointsLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "BONUSPOINTSWORKLST",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetBFTranOutStanding",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.BonusPointsWorkLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "DRINKBFLST",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetBFTran",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.DrinkBFLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOUPENALTYSETLST",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetIOUPenaltySetList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltySetLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOUPENALTYADJLST_IOU",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetIOUPenaltyList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltyAdjLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOUPENALTYADJLST_F",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetIOUPenaltyList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltyAdjLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOUPENALTYADJLST_Y",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetIOUPenaltyList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.IOUPenaltyAdjLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "MONTHENDADJUST",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetSettleTran",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "rtTypeHint": "GetSettleTranRt",
+      "note": "原 GetMthEndInfo 写路径过重，改出粮列表探针",
+      "viewNamespace": "RollsMary.Settlement.View.MonthEndAdjustView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "ROLLINGMONTHLYADJUSTLST",
+      "module": "Settlement",
+      "tier": "P0",
+      "service": "Settlement",
+      "method": "GetRollingAgentForMonthlyAdjust",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Settlement.View.RollingMonthlyAdjustLstView",
+      "dllHint": "RollsMary.Settlement.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "COMPANYLST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetCompany",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM mCompany",
+      "viewNamespace": "RollsMary.Master.View.CompanyLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "DEVICELST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetDeviceList",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Master.View.DeviceLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "CURRENCY_RATE_LST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetCurrencyRate",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Master.View.CurrencyRateLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "INTERESTRATELST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetInterestRateLst",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Master.View.InterestRateLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "EXPTRANLST",
+      "module": "Expense",
+      "tier": "P1",
+      "service": "Expense",
+      "method": "GetExpenseManagement",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Expense.View.ExpTranLstView",
+      "dllHint": "RollsMary.Expense.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "EXPTRANCARDLST",
+      "module": "Expense",
+      "tier": "P1",
+      "service": "Expense",
+      "method": "GetExpTranCard",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Expense.View.ExpTranCardLstView",
+      "dllHint": "RollsMary.Expense.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "ROLLINGENQUIRY",
+      "module": "Enquiry",
+      "tier": "P1",
+      "service": "Enquiry",
+      "method": "GetRollEnq",
+      "kind": "list",
+      "fields": {
+        "pCompNo": 10,
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "sqlProbe": "SELECT COUNT(*) FROM eRollTran",
+      "viewNamespace": "RollsMary.Enquiry.View.RollingEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "IOU_IOENQUIRY",
+      "module": "Enquiry",
+      "tier": "P1",
+      "service": "Enquiry",
+      "method": "GetIOEnquiry",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Enquiry.View.IOU_IOEnquiryView",
+      "dllHint": "RollsMary.Enquiry.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "USRLST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetUserLst",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Master.View.UsrLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "ROLELST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetRoleLst",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      },
+      "viewNamespace": "RollsMary.Master.View.RoleLstView",
+      "dllHint": "RollsMary.Master.dll",
+      "uiTier": "P-3"
+    },
+    {
+      "functionCd": "SYSTABLELST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetSysTableLst",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      }
+    },
+    {
+      "functionCd": "DEPARTMENTLST",
+      "module": "Master",
+      "tier": "P1",
+      "service": "Master",
+      "method": "GetDepartmentLst",
+      "kind": "list",
+      "fields": {
+        "bPageNum": 1,
+        "bPageSize": 50
+      }
+    }
+  ],
+  "menuInventory": "docs/系统演练/清单/menu-inventory-101.json"
+}

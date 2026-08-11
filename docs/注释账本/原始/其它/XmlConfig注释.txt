@@ -1,0 +1,891 @@
+./RollsMary/RollsMary.WebAPI.YEALINK/RollsMary.WebAPI.YEALINK.csproj:195:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/CRM.Inventory/CRM.Inventory.csproj:618:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.SUN/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SUN/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SUN/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.SUN/RollsMary.WebAPI.SUN.csproj:1041:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.YEALINK/NLog.config:6:  <!--
+./RollsMary/QueryBuilder/Web.Release.config:3:<!-- For more information on using web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/QueryBuilder/Web.Release.config:6:  <!--
+./RollsMary/QueryBuilder/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.SUN/NLog.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SUN/NLog.config:15:      <!--
+./DB-Source Control/SunERPDB/ComparisonOptions.xml:2:<!---->
+./RollsMary/RollsMary.TeleBet/RollsMary.TeleBet.csproj:790:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.YEALINK/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.SUN/RollsMary.WebAPI.SUN - Copy.csproj:495:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/CRM.Other/CRM.Other.csproj:356:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.TeleBet/Properties/Resources.resx:3:  <!-- 
+./RollsMary/QueryBuilder/QueryBuilder.csproj:308:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Poker/Properties/Resources.resx:3:  <!-- 
+./RollsMary/QueryBuilder/Web.config:2:<!--
+./RollsMary/QueryBuilder/Web.config:19:  <!--
+./RollsMary/QueryBuilder/Web.config:125:    <!-- ... -->
+./RollsMary/ToolsBox.SMS/SMSEngine/Lang/Lang.resx:3:  <!-- 
+./RollsMary/CRM.IM/CRM.IM.csproj:198:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebApi.OpAPIPage/Properties/Resources.resx:3:  <!-- 
+./RollsMary/QueryBuilder/ApplicationInsights.config:10:			<!-- Extended list of bots:
+./RollsMary/QueryBuilder/ApplicationInsights.config:25:				<!-- 
+./RollsMary/QueryBuilder/ApplicationInsights.config:43:			<!--
+./RollsMary/QueryBuilder/ApplicationInsights.config:64:			<!--
+./RollsMary/QueryBuilder/ApplicationInsights.config:95:			<!--</Add>
+./RollsMary/QueryBuilder/ApplicationInsights.config:100:				<!-- 
+./RollsMary/QueryBuilder/ApplicationInsights.config:136:<!-- 
+./RollsMary/RollsMary.WebAPI.CER/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.CER/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CER/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Data/RollsMary.Data.csproj:5738:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/DBConfigForAll.config:1:<!--<connectionStrings>
+./RollsMary/QueryBuilder/Web.Debug.config:3:<!-- For more information on using web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/QueryBuilder/Web.Debug.config:6:  <!--
+./RollsMary/QueryBuilder/Web.Debug.config:18:    <!--
+./RollsMary/Tools.XDMessaging/XDMessaging.csproj:110:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./DB-Source Control/RollsmaryDB/ComparisonOptions.xml:2:<!---->
+./RollsMary/RollsMary.Queue/DBConfigForAllQueue.config:1:<!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.SMS/Web.Release.config:3:<!-- For more information on using web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SMS/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SMS/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.CER/NLog.config:6:  <!--
+./RollsMary/ToolsBox.SMS/SMSEngine/Lang/Lang.en-US.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config:49:<!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.CRM/RollsMary.WebAPI.CRM.csproj:174:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Queue/RollsMary.Queue.csproj:767:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.CRM/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.CRM/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CRM/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.SUN/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SUN/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SUN/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:8:  <!--<add name="RollsMary.Data.Properties.Settings.RollsMaryConnectionString"
+./RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config:14:  <!--<add name="RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString"
+./RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:1:<!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config:59:<!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.SMS/NLog.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CER/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.CER/Web.config:9:  <!--
+./RollsMary/RollsMary.WebAPI.CER/ApplicationInsights.config:6:			<!--
+./RollsMary/RollsMary.WebAPI.CER/ApplicationInsights.config:34:<!-- 
+./RollsMary/RollsMary.WebAPI.CER/ApplicationInsights.config:53:<!-- 
+./RollsMary/RollsMary.WebAPI.CRM/NLog.config:6:  <!--
+./RollsMary/ToolsBox.SMS/SMSEngine/Lang/Lang.zh-CN.resx:3:  <!-- 
+./RollsMary/RollsMary.Queue/NLog.config:6:  <!--
+./RollsMary/RollsMary.Queue/NLog.config:141:    <!--<logger name="*" level="Trace" writeTo="f" />-->
+./RollsMary/RollsMary.WebAPI.SMS/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.SMS/Web.config:8:		<!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.SMS/Web.config:15:	<!--
+./RollsMary/RollsMary.WebAPI.CRM/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.CRM/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.CRM/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.CRM/Web.config:17:  <!--
+./RollsMary/ToolsBox.SMS/SMSEngine/SMSEngine.csproj:159:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.CER/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.CER/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CER/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.SMS/RollsMary.WebAPI.SMS.csproj:171:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:14:    <!-- Api required to capture response result -->
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:16:    <!-- Redis connection string -->
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:21:  <!--
+./RollsMary/RollsMary.WebAPI.SUN/Web.config:32:    <!--API SUN Web Config 加上executionTimeout & maxRequestLength， Fix API相片太大時Post不了 -->
+./RollsMary/RollsMary.WebAPI.CRM/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.CRM/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CRM/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.CER/RollsMary.WebAPI.CER.csproj:215:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/ToolsBox.SMS/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.SMS/Web.Debug.config:3:<!-- For more information on using web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SMS/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SMS/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.BNU/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.BNU/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.BNU/Web.Release.config:19:    <!--
+./RollsMary/ToolsBox.SMS/ToolsBox.SMS.csproj:107:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.BNU/Web.config:2:<!--
+./DB-Source Control/CrmDB/ComparisonOptions.xml:2:<!---->
+./RollsMary/RollsMary.WebAPI.BNU/RollsMary.WebAPI.BNU.csproj:189:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.BNU/NLog.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CISCO/RollsMary.WebAPI.CISCO.csproj:220:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.Finance/Web.Release.config:3:<!-- For more information on using web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.Finance/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.BNU/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.BNU/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.BNU/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Queue/App.config:3:  <!--<configSections>
+./RollsMary/RollsMary.Queue/App.config:8:    <!--注：Inclusive，Exclusive設置用于設置僅啓動Cali(QueueType=CALI_API)，或Smart api(QueueType=SMART_API)的，或除了CALI_API,SMART_API之外的QueueType
+./RollsMary/RollsMary.Queue/App.config:13:    <!--僅啓動某些Task,e.g.CALI_API/SMART_API/CRM_TRIP-->
+./RollsMary/RollsMary.Queue/App.config:15:    <!--開啓除了某一兩個Task之外的所有Task， e.g.除了CALI_API,SMART_API之外的所有Task-->
+./RollsMary/RollsMary.Queue/App.config:17:    <!--有這個Key才運行QueProcs-->
+./RollsMary/RollsMary.Queue/App.config:20:    <!--開啟task去獲取一定時候后需要發市場部行程的SMS-->
+./RollsMary/RollsMary.Queue/App.config:23:    <!--Max Sub Task-->
+./RollsMary/RollsMary.Queue/App.config:27:    <!--有這個Key才會進行https connection時加Certificate-->
+./RollsMary/RollsMary.Queue/App.config:34:  <!--<connectionStrings>
+./RollsMary/RollsMary.Queue/App.config:42:  <!-- CRM -->
+./RollsMary/RollsMary.Queue/App.config:44:  <!--<connectionStrings>
+./RollsMary/RollsMary.Queue/App.config:62:  <!-- V2-db01 -->
+./RollsMary/RollsMary.Queue/App.config:90:  <!--<connectionStrings>
+./RollsMary/CRM.Share/CRM.Share.csproj:589:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Queue/ProjectInstaller.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.CISCO/NLog.config:6:  <!--
+./RollsMary/RollsMary.EMI/RollsMary.EMI.csproj:318:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.Finance/RollsMary.WebAPI.Finance.csproj:554:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/FaceProcess/FaceProcess.Utils/FaceProcess.Utils.csproj:74:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.EMI/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.CISCO/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.CISCO/Web.config:10:  <!--<connectionStrings configSource="DBConfigForAPICISCO_UAT.config"/>-->
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Settlement/Properties/Resources.resx:3:  <!-- 
+./RollsMary/FaceProcess/FaceProcess.Share/FaceProcess.Share.csproj:103:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.TG/RollsMary.WebAPI.TG.csproj:217:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.WebAPI.TG/DBConfigForAPITG.config:14:   <!--<add name="RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString"
+./RollsMary/RollsMary.WebAPI.CRMDB/RollsMary.WebAPI.CRMDB.csproj:196:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Store/RollsMary.Store.csproj:643:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Models/NLog.config:5:  <!--
+./RollsMary/RollsMary.Models/NLog.config:10:    <!--target xsi:type="File" name="f" fileName="${basedir}/logs/${shortdate}.log" layout="${longdate} ${uppercase:${level}} ${message}" /-->
+./RollsMary/RollsMary.WebAPI.TG/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.TG/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.TG/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.CRMDB/NLog.config:6:  <!--
+./RollsMary/RollsMary.Settlement/RollsMary.Settlement.csproj:1028:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.SysRetryProcess/NLog.config:6:  <!--
+./RollsMary/RollsMary.SysRetryProcess/NLog.config:14:    <!--<wrapper-target xsi:type="AsyncWrapper" name="AsyncWrapper" overflowAction="Discard" queueLimit="30" batchSize="30">
+./RollsMary/RollsMary.SysRetryProcess/NLog.config:156:    <!--<logger name="*" level="Trace" writeTo="f" />-->
+./RollsMary/RollsMary.WebAPI.RoliPad/RollsMary.WebAPI.RoliPad.csproj:197:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/FaceProcess/FaceProcess.Sample.WPF/FaceProcess.Sample.WPF.csproj:115:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Store/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.TG/NLog.config:6:  <!--
+./RollsMary/RollsMary.Models/RollsMary.Models.csproj:315:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.CRMDB/Web.config:17:  <!--
+./RollsMary/RollsMary.WebAPI.OPDB/RollsMary.WebAPI.OPDB.csproj:143:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.SysRetryProcess/App.config:3:  <!--<configSections>
+./RollsMary/RollsMary.SysRetryProcess/App.config:8:    <!--注：Inclusive，Exclusive設置用于設置僅啓動Type
+./RollsMary/RollsMary.SysRetryProcess/App.config:10:    <!--僅啓動某些Task,-->
+./RollsMary/RollsMary.SysRetryProcess/App.config:12:    <!--開啓除了某一兩個Task之外的所有Task-->
+./RollsMary/RollsMary.SysRetryProcess/App.config:14:    <!--Max Sub Task-->
+./RollsMary/RollsMary.SysRetryProcess/App.config:19:  <!--<configuration>
+./RollsMary/FaceProcess/FaceProcess.Sample.WPF/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:8:	<!--	RollsMary.WebAPI.Finance Database Config   -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:10:	<!-- <connectionStrings configSource="DBConfigForApiFinance_Local.config" /> -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:11:	<!-- <connectionStrings configSource="DBConfigForApiFinance_QAT.config" /> -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:12:	<!-- <connectionStrings configSource="DBConfigForApiFinance_UAT.config" /> -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:15:    <!-- Redis connection string -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.config:21:  <!--
+./RollsMary/RollsMary.Agent/RollsMary.Agent.csproj:1754:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.SysRetryProcess/ProjectInstaller.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OPDB/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OPDB/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OPDB/Web.Release.config:19:    <!--
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Release.config:6:  <!--
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:6:  <!--
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:14:    <!--All Log-->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:34:    <!--DataChanged-->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:60:    <!--QNData-->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:81:    <!--connect-->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:102:    <!--error-->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:123:    <!--Info-->
+./RollsMary/RollsMary.SignalR_PitPad/NLog.config:147:    <!--<logger name="*" level="Trace" writeTo="f" />-->
+./RollsMary/RollsMary.SysRetryProcess/RollsMary.SysRetryProcess.csproj:170:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.TG/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.TG/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.TG/Web.config:13:  <!--
+./RollsMary/RollsMary.WebAPI.OPDB/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.OPDB/Web.config:7:  <!--
+./RollsMary/RollsMary.WebAPI.OPDB/Web.config:16:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.OPDB/Web.config:24:  <!--<connectionStrings configSource="DbConfigForAll.config" />-->
+./RollsMary/RollsMary.BPlay/RollsMary.BPlay.csproj:342:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.config:2:<!--
+./RollsMary/CRM.Marketing/CRM.Marketing.csproj:479:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.TG/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.TG/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.TG/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.RoliPad/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Agent/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OPDB/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OPDB/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OPDB/Web.Debug.config:18:    <!--
+./RollsMary/FaceProcess/FaceProcess.WebAPI/ApplicationInsights.config:6:			<!--
+./RollsMary/FaceProcess/FaceProcess.WebAPI/ApplicationInsights.config:34:				<!-- 
+./RollsMary/FaceProcess/FaceProcess.WebAPI/ApplicationInsights.config:59:<!-- 
+./RollsMary/RollsMary.WebAPI.Finance/Web.Debug.config:3:<!-- For more information on using web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.Finance/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.Finance/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.SignalR_PitPad/RollsMary.SignalR_PitPad.csproj:230:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.BPlay/Properties/Resources.resx:3:  <!-- 
+./RollsMary/FaceProcess/FaceProcess.WebAPI/FaceProcess.WebAPI.csproj:192:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.SUNKitchen/RollsMary.WebAPI.SUNKitchen.csproj:209:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/SwaggerWcf/SwaggerWcf.csproj:129:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Debug.config:6:  <!--
+./RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.OpWS/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OpWS/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OpWS/Web.Release.config:19:    <!--
+./RollsMary/WpfControls.CS/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Core/NLog_Trace.config:6:  <!--
+./RollsMary/WpfControls.CS/WpfControls.csproj:98:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/IM.WebAPI/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/IM.WebAPI/Web.Release.config:6:  <!--
+./RollsMary/IM.WebAPI/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/NLog.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/NLog.config:15:      <!--
+./RollsMary/RollsMary.WebAPI.OpWS/RollsMary.WebAPI.OpWS.csproj:158:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/CRM.UnitTest/CRM.UnitTest.csproj:1395:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/ExportImage/NLog.config:9:  <!--[變數] 文字樣板 -->
+./RollsMary/ExportImage/NLog.config:13:  <!--[變數] 檔案位置 -->
+./RollsMary/RollsMary.WebAPI.UE/RollsMary.WebAPI.UE.csproj:212:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.WebAPI.OpWS/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.OpWS/Web.config:7:  <!--
+./RollsMary/RollsMary.WebAPI.OpWS/Web.config:16:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.Core/NLog.config:6:  <!--
+./RollsMary/IM.WebAPI/IM.WebAPI.csproj:225:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.UE/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.UE/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.UE/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.SUNKitchen/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.OpWS/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OpWS/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OpWS/Web.Debug.config:18:    <!--
+./RollsMary/IM.WebAPI/NLog.config:6:  <!--
+./RollsMary/IM.WebAPI/NLog.config:15:      <!--
+./RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config:22:<!-- UAT -->
+./RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config:23:<!--<connectionStrings>
+./RollsMary/RollsMary.Core/RollsMary.Core.csproj:724:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.OP/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OP/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OP/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.UE/NLog.config:6:  <!--
+./RollsMary/CRM.Booking/CRM.Booking.csproj:1554:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/RptRollingPrintCard.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBalSettleV2_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OP/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.OP/Web.config:7:  <!--
+./RollsMary/RollsMary.WebAPI.OP/Web.config:16:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.Core/App.config:12:  <!--for Fiddler on same machine-->
+./RollsMary/RollsMary.Core/App.config:13:  <!--<system.net>
+./RollsMary/RollsMary.Core/App.config:28:    <!--true，false-->
+./RollsMary/RollsMary.Core/App.config:263:              <!-- Set certificateValidationMode to None to don't check if the server certificate is trusted, so you can use self signed certificate.
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Sub_ContactPersonData.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.UE/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.UE/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.UE/Web.config:15:  <!--
+./RollsMary/RollsMary.Base/RollsMary.Base.csproj:2790:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/IM.WebAPI/Web.config:2:<!--
+./RollsMary/IM.WebAPI/Web.config:13:  <!--
+./RollsMary/RollsMary.Core/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummary.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OP/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OP/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OP/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_MarkerSum.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OP/RollsMary.WebAPI.OP.csproj:144:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/IM.WebAPI/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/IM.WebAPI/Web.Debug.config:6:  <!--
+./RollsMary/IM.WebAPI/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.UE/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.UE/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.UE/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptRolling2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommForeign_ExtraComm.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptIOU2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCustWinLoss.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_ComplexLite.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran3.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptOperateCompWinLoss.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_UE_MarkerSum_Sub.resx:3:  <!-- 
+./RollsMary/CRM.Report/CRM.Report.csproj:750:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerOp_Summary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommDtlEasyBet.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.Release.config:3:<!-- For more information on using Web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Sub_DocumentData.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptKioskExpenseTran.resx:3:  <!-- 
+./RollsMary/RollsMary.Others/RollsMary.Others.csproj:557:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBal_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_ExpDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptRolling.resx:3:  <!-- 
+./RollsMary/CRM.Report/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_RewardsSummary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_Complex_Sub_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptHotelRoomPrintout.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryDown_Dtl.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpAPI/RollsMary.WebAPI.OpAPI.csproj:184:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBalSettle_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_Summary_RollSub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran2_WithoutLineGrp.resx:3:  <!-- 
+./RollsMary/Acs.Gz.ServiceModel/Acs.Gz.ServiceModel.csproj:62:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBal.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpAPI/NLog.config:6:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBalV2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstantV3_DrinkSub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommDtlBPlay.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTran_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.BTM/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.BTM/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.BTM/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_Complex_ExpSub_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.config:19:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMDAgentFollowMovementDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpAPI/DBConfigForAPIOpAPI.config:11:  <!--<add name="RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString"
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptExpenseTran.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran2Invoice.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.BTM/RollsMary.WebAPI.BTM.csproj:261:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptAccTypeUpDn.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_PointExpDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTranForeign_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OpAPI/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_PointExpDtl_PointSub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_Complex_CommSub_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTranForeign_Sub2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommLocal.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummary_V2_Foeign.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_UE_Summary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTran.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.BTM/NLog.config:6:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptBPlayCommissionDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptIOU1_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/RptNewCodeLst.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_MarkerDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_BPointExpDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBalSettle.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_PointExpDtl_CommSub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_Complex_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.BTM/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.BTM/Web.config:10:  <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 --></configSections>
+./RollsMary/RollsMary.WebAPI.BTM/Web.config:13:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstantV3.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Sub_IOUOutstandingData.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryLocalComplex.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_UE_MarkerDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryFoodDrinkBF.resx:3:  <!-- 
+./RollsMary/CRM.Master/CRM.Master.csproj:1007:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommLocal_ExtraComm.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.BTM/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.BTM/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.BTM/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommAll_ExtraComm.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptOperateAgentCapitalTran.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummary_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryForeignComplex.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryExpense.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_MPokerComm.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerOs_Summary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptQuestionnaireFormV2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstantV2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_UE_DnLine.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptTopVIPRollTree.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerTran.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_ComplexLite_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerOs_Return.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCounterBalSettleV2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptHotelRoomReserved.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryDownDtl_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptRolling2_dicj.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerOp.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptEntranceCounter.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstantV3_PointSub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_MarkerDtl_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleItemSet.resx:3:  <!-- 
+./RollsMary/RollsMary.Place/RollsMary.Place.csproj:1015:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryFoodDrinkBF_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerOs.resx:3:  <!-- 
+./RollsMary/RollsMary.CreditControl/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptRolling3.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryDownDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstantV3_CommSub.resx:3:  <!-- 
+./RollsMary/SupportTools/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/SupportTools/Web.Release.config:6:  <!--
+./RollsMary/SupportTools/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_UE_MarkerSumDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSpecialMarker_Return.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptOperateCustWinLoss.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_DnLine.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_ExpSum_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran2Invoice_WithoutLineGrp.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Sub_AgentData.resx:3:  <!-- 
+./RollsMary/RollsMary.Place/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptDepositCond.resx:3:  <!-- 
+./RollsMary/RollsMary.CreditControl/RollsMary.CreditControl.csproj:948:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/SupportTools/Web.config:2:<!--
+./RollsMary/SupportTools/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/SupportTools/Web.config:12:    <!--<add name="DefaultConnection" connectionString="Data Source=(LocalDb)\v11.0;AttachDbFilename=|DataDirectory|\aspnet-RollexSupportTools-20141210120645.mdf;Initial Catalog=aspnet-RollexSupportTools-20141210120645;Integrated Security=True" providerName="System.Data.SqlClient" />-->
+./RollsMary/SupportTools/Web.config:13:    <!--<add name="Rollex_CaliConnectionString" connectionString="Data Source=V2-DB01;Initial Catalog=Rollex_Cali;Persist Security Info=True;User ID=sa;Password=781401314" providerName="System.Data.SqlClient" />
+./RollsMary/SupportTools/Web.config:21:    <!--<add name="RollexConnectionString" connectionString="Data Source=192.201.200.10;initial catalog=RollsMary;persist security info=True;user id=acssupport;password=samsungS4;" providerName="System.Data.SqlClient" />
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_BFExpDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarker_Summary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSpecialMarker.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptIOU1.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_Summary.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.LIMO/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.LIMO/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.LIMO/Web.Release.config:19:    <!--
+./RollsMary/SupportTools/Resources/Lang.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Sub_AgentIOUReturnData.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_Complex_V2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptResponse.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstant.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptAccAppForm.resx:3:  <!-- 
+./RollsMary/TestEntrustCardPrinterWPF/TestEntrustCardPrinterWPF/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.LIMO/RollsMary.WebAPI.LIMO.csproj:203:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Agent_Trace.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTran_SubDtl2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_MarkerSum_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarker_Return.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_Summary_PointSub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSettleTranInstant_Foreign.resx:3:  <!-- 
+./RollsMary/SupportTools/RollexSupportTools.csproj:405:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.WebAPI.UO/DBConfigForApiUO.config:11:  <!--<add name="RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString"
+./RollsMary/RollsMary.WebAPI.POKER/RollsMary.WebAPI.POKER.csproj:275:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptCreditControl_Sub_ContactHistoryData.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarkerOp_Return.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptQuestionnaireForm.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.UO/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.UO/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.UO/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.POKER/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.POKER/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.POKER/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.LIMO/NLog.config:6:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTran_Sub2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_TripPointDtl.resx:3:  <!-- 
+./RollsMary/RollsMary.Rolling/RollsMary.Rolling.csproj:952:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMarker.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_MSpecDiffComm.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.POKER/NLog.config:6:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptChipTran2_Sub.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommInstant.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.UO/RollsMary.WebAPI.UO.csproj:179:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptMthEndExpenseTran2.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptRollingSum.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_BPlaySummary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptRolling1.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.UO/NLog.config:6:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalary_Complex.resx:3:  <!-- 
+./RollsMary/RollsMary.Rolling/Properties/Resources.resx:3:  <!-- 
+./RollsMary/SupportTools/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/SupportTools/Web.Debug.config:6:  <!--
+./RollsMary/SupportTools/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSpecialMarker_Summary.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptExpenseBF_Sum.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.LIMO/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.LIMO/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.LIMO/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.LIMO/Web.config:17:  <!--
+./RollsMary/RollsMary.WebAPI.UO/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.UO/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.UO/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.UO/Web.config:17:  <!--
+./RollsMary/RollsMary.WebAPI.LIMO/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.LIMO/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.LIMO/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.POKER/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.POKER/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.POKER/Web.config:15:  <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_ExpSum.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.SC/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.SC/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SC/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.SC/RollsMary.WebAPI.SC.csproj:326:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.WebAPI.UO/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.UO/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.UO/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommAll.resx:3:  <!-- 
+./RollsMary/Tools.UpdateRollsClient/NLog.config:6:  <!--
+./RollsMary/RollsMary.Foreign/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.SC/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.SC/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SC/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config:1:<!--<connectionStrings>
+./RollsMary/Tools.UpdateRollsClient/UpdateRollsClient.csproj:217:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalarySummaryDown_Dtl.zh-HK.resx:3:  <!-- 
+./RollsMary/RollsMary.Foreign/RollsMary.Foreign.csproj:387:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Operate/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.POKER/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.POKER/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.POKER/Web.Debug.config:18:    <!--
+./RollsMary/Tools.UpdateRollsClient/app.config:14:    <add key="AutoUpdateOn" value="True"/> <!--True / False-->
+./RollsMary/RollsMary.Enquiry/RollsMary.Enquiry.csproj:282:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.SC/NLog.config:6:  <!--
+./RollsMary/RollsMary.Operate/RollsMary.Operate.csproj:704:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/Tools.UpdateRollsClient/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_Summary_ExtraComm.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.EMI/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.EMI/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.EMI/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Data/ReportTemplate/ActiveReport/AtRptSalaryStatement_CommForeign.resx:3:  <!-- 
+./RollsMary/RollsMary.Accounting/RollsMary.Accounting.csproj:661:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.EMI/RollsMary.WebAPI.EMI.csproj:188:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.WebAPI.SC/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.SC/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.SC/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.SC/Web.config:17:  <!--
+./RollsMary/RollsMary.SignalR/NLog.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SC/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.EMI/NLog.config:6:  <!--
+./RollsMary/RollsMary.SignalR/RollsMary.SignalR.csproj:255:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/Rollsmary.WebAPI.Route/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/Rollsmary.WebAPI.Route/Web.Release.config:6:  <!--
+./RollsMary/Rollsmary.WebAPI.Route/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Accounting/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Share.WebAPI/Resources/Lang.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.EMI/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.WebAPI.EMI/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.EMI/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.WebAPI.IPAD/RollsMary.WebAPI.IPAD.csproj:153:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/Rollsmary.WebAPI.Route/DBConfigForApiRoute.config:2:  <!-- <add name="SUNERPApiConnectionString" connectionString="Data Source=gz-sql2017;Initial Catalog=SUNERP;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX" providerName="System.Data.SqlClient" /> -->
+./RollsMary/Rollsmary.WebAPI.Route/Rollsmary.WebAPI.Route.csproj:178:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.EMI/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.EMI/Web.config:8:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/RollsMary.WebAPI.EMI/Web.config:11:  <!--<connectionStrings>
+./RollsMary/RollsMary.WebAPI.EMI/Web.config:17:  <!--
+./RollsMary/Rollsmary.WebAPI.Route/NLog.config:6:  <!--
+./RollsMary/Rollsmary.WebAPI.Route/NLog.config:15:      <!--
+./RollsMary/CRM.Version/CRM.Version.csproj:143:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.IPAD/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.IPAD/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.IPAD/Web.Release.config:19:    <!--
+./RollsMary/Rollsmary.WebAPI.Route/Web.config:2:<!--
+./RollsMary/Rollsmary.WebAPI.Route/Web.config:11:  <!--
+./RollsMary/Rollsmary.WebAPI.Route/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/Rollsmary.WebAPI.Route/Web.Debug.config:6:  <!--
+./RollsMary/Rollsmary.WebAPI.Route/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.config:7:  <!--
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.config:16:    <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
+./RollsMary/AcsFabric.Data/AcsFabric.Data.csproj:98:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.IPAD/DBConfigForAPIIPAD.config:8:  <!--<add name="RollsMary.Data.Properties.Settings.RollsMaryDocConnectionString"
+./RollsMary/RollsMary.SMS/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1209:  <!-- <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" /> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1210:  <!-- <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild"> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1211:  <!-- <PropertyGroup> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1212:  <!-- <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1213:  <!-- </PropertyGroup> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1214:  <!-- <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" /> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1215:  <!-- </Target> -->
+./RollsMary/RollsMary.Marketing/RollsMary.Marketing.csproj:1216:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.SMS/RollsMary.SMS.csproj:254:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/CRM.Version/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.OpCentralBid/RollsMary.WebAPI.OpCentralBid.csproj:160:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.IPAD/Web.config:2:<!--
+./RollsMary/CRM.Agent/CRM.Agent.csproj:222:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.WebAPI.IPAD/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.IPAD/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.IPAD/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.VIP/RollsMary.VIP.csproj:457:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Marketing/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Report/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.VIP/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Report/RollsMary.Report.csproj:538:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/CRM.Data/CRM.Data.csproj:951:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/CRM.Wcf/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/TrimFile/Properties/Resources.resx:3:  <!-- 
+./RollsMary/TrimFile/App.config:6:    <!-- Developement -->
+./RollsMary/CRM.Wcf/NLog.config:6:  <!--
+./RollsMary/CRM.Wcf/Web.config:7:  <!--<system.net>
+./RollsMary/CRM.Wcf/Web.config:13:    <!-- BTM Card Sync -->
+./RollsMary/CRM.Wcf/Web.config:16:    <!-- Suncity App Sync -->
+./RollsMary/CRM.Wcf/Web.config:19:    <!-- Redis connection string -->
+./RollsMary/CRM.Wcf/Web.config:43:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IMarketingService"/>-->
+./RollsMary/CRM.Wcf/Web.config:47:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IBookingService"/>-->
+./RollsMary/CRM.Wcf/Web.config:51:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IOtherService"/>-->
+./RollsMary/CRM.Wcf/Web.config:55:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IMasterService"/>-->
+./RollsMary/CRM.Wcf/Web.config:59:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IReportService"/>-->
+./RollsMary/CRM.Wcf/Web.config:63:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IManagementService"/>-->
+./RollsMary/CRM.Wcf/Web.config:67:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IShareService"/>-->
+./RollsMary/CRM.Wcf/Web.config:71:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IAgentService"/>-->
+./RollsMary/CRM.Wcf/Web.config:75:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IInventoryService"/>-->
+./RollsMary/CRM.Wcf/Web.config:79:        <!--<endpoint address="" behaviorConfiguration="" binding="customBinding" bindingConfiguration="compressionBinding" contract="CRM.Wcf.Interfaces.IInventoryService"/>-->
+./RollsMary/CRM.Wcf/Web.config:134:    <!-- List of service type each with the relative server certificate and client certificate list -->
+./RollsMary/CRM.Wcf/Web.config:137:      <!--<add name="CRM.Wcf.Services.InventoryService" serverCertificate="App_Data\RollsMaryServer.pfx" clientCertificates="App_Data\RollsMaryCore.cer"/>
+./RollsMary/CRM.Wcf/Web.config:152:  <!--<connectionStrings configSource="DbConfigForAllUAT.config"/>-->
+./RollsMary/CRM.Wcf/Web.config:153:  <!--<connectionStrings configSource="DbConfigForAllLive.config"/>-->
+./RollsMary/CRM.Wcf/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.Expense/RollsMary.Expense.csproj:363:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.Release.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.Release.config:19:    <!--
+./RollsMary/SPTest/Properties/Resources.resx:3:  <!-- 
+./RollsMary/CRM.Wcf/CRM.Wcf.csproj:745:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Web/RollsMary.Web/RollsMary.Web.csproj:679:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.Debug.config:18:    <!--
+./RollsMary/SPTest/SPTest.csproj:116:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.Release.config:3:<!-- For more information on using Web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.Release.config:6:  <!--
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Web/RollsMary.Web/NLog.config:6:  <!--
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.config:2:<!--
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.config:29:    <!-- Redis connection string -->
+./RollsMary/RollsMary.Web/RollsMary.Web/Web.config:32:  <!--
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.Debug.config:3:<!-- For more information on using Web.config transformation visit https://go.microsoft.com/fwlink/?LinkId=301874 -->
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.Debug.config:6:  <!--
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Share/RollsMary.Share.csproj:2005:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Master/RollsMary.Master.csproj:970:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Marker/Properties/Resources.resx:3:  <!-- 
+./RollsMary/Rollsmary.WebAPI.Lyncson/RollsMary.WebAPI.Lyncson.csproj:258:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.config:2:<!--
+./RollsMary/Rollsmary.WebAPI.Lyncson/Web.config:17:  <!--
+./RollsMary/RollsMary.Tests/Old_RollsMary.WebAPI.Test/RollsMary.WebAPI.Test.csproj:169:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Monitor/Resources/Lang.resx:3:  <!-- 
+./RollsMary/RollsMary.Monitor/RollsMary.Monitor.csproj:145:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/Libs/Microsoft.Data.Services.xml:9411:        <!-- Badly formed XML comment ignored for member "T:System.Data.Services.Internal.ProjectedWrapper" -->
+./RollsMary/RollsMary.Marker/RollsMary.Marker.csproj:606:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/Old_RollsMary.WebAPI.Test/App.config:8:  <!--<runtime>
+./RollsMary/RollsMary.Share/RollsMary.Share - Copy.csproj:1756:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Share/Resources/DbLang.resx:3:  <!-- 
+./RollsMary/RollsMary.Wcf/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Wcf/DBConfigForAll.config:47:<!-- UAT -->
+./RollsMary/RollsMary.Wcf/DBConfigForAll.config:48:<!--<connectionStrings>
+./RollsMary/RollsMary.Share.IM/RollsMary.Share.IM.csproj:233:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Share.IM/app.config:14:        <!--<binding name="BasicHttpBinding_IIMService" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Share.IM/Resources/Lang.resx:3:  <!-- 
+./RollsMary/RollsMary.Share/Resources/Lang.zh-SG.resx:3:  <!-- 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Share.IM/Resources/Lang.en-GB.resx:3:  <!-- 
+./RollsMary/RollsMary.Share/Resources/MsgLang.resx:3:  <!-- 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Wcf/NLog.config:6:  <!--
+./RollsMary/RollsMary.Share/Resources/Lang.resx:3:	<!-- 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/Libs/Microsoft.Data.Services/Microsoft.Data.Services.xml:9424:        <!-- Badly formed XML comment ignored for member "T:System.Data.Services.Internal.ProjectedWrapper" -->
+./RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config:1:<!-- Local -->
+./RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config:43:<!-- UAT -->
+./RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config:44:<!--<connectionStrings>
+./RollsMary/RollsMary.Wcf/RollsMary.Wcf.csproj:2420:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Wcf/Web.config:6:		<!--SwaggerWCF-->
+./RollsMary/RollsMary.Wcf/Web.config:10:	<!--SwaggerWCF-->
+./RollsMary/RollsMary.Wcf/Web.config:21:		<!-- BTM Card Sync -->
+./RollsMary/RollsMary.Wcf/Web.config:24:		<!-- Suncity App Sync -->
+./RollsMary/RollsMary.Wcf/Web.config:27:		<!-- 一熊戶口 Sync-->
+./RollsMary/RollsMary.Wcf/Web.config:42:		<!-- Redis connection string -->
+./RollsMary/RollsMary.Wcf/Web.config:220:	<!--<connectionStrings configSource="DBConfigForAllLocalReadOnly.config"/>-->
+./RollsMary/RollsMary.Wcf/Web.config:221:	<!--<connectionStrings configSource="DbConfigForAllLAB.config"/>-->
+./RollsMary/RollsMary.Wcf/Web.config:222:	<!--<connectionStrings configSource="DbConfigForAllUAT.config"/>-->
+./RollsMary/RollsMary.Wcf/Web.config:223:	<!--<connectionStrings configSource="DbConfigForAllUAT0630.config"/>-->
+./RollsMary/RollsMary.Wcf/Web.config:224:	<!--<connectionStrings configSource="DbConfigForAllLive.config"/>-->
+./RollsMary/RollsMary.Wcf/Web.config:225:	<!--<connectionStrings configSource="DBConfigForAll_QAT.config"/>-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Share/Resources/Lang.en-GB.resx:3:  <!-- 
+./RollsMary/RollsMary.WebAPI.SCM/RollsMary.WebAPI.SCM.csproj:375:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.WebAPI.SCM/Web.Release.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SCM/Web.Release.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SCM/Web.Release.config:19:    <!--
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/Libs/EntityFramework.xml:702:        <!-- Badly formed XML comment ignored for member "T:System.Data.Entity.IDatabaseInitializer`1" -->
+./RollsMary/Libs/EntityFramework.xml:2670:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Migrations.Infrastructure.MigratorScriptingDecorator.ScriptUpdate(System.String,System.String)" -->
+./RollsMary/Libs/EntityFramework.xml:4330:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.UnableToDispatchAddOrUpdate(System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4431:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.DuplicateStructuralTypeConfiguration(System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4687:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.DbPropertyEntry_NotSupportedForDetached(System.Object,System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4698:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.DbEntityEntry_NotSupportedForDetached(System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4709:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.DbEntity_BadTypeForCast(System.Object,System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4710:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.DbMember_BadTypeForCast(System.Object,System.Object,System.Object,System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4836:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.Database_BadLegacyInitializerEntry(System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:4837:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Strings.Database_InitializeFromLegacyConfigFailed(System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:5573:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.UnableToDispatchAddOrUpdate(System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:5659:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.DuplicateStructuralTypeConfiguration(System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:5905:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.DbPropertyEntry_NotSupportedForDetached(System.Object,System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:5916:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.DbEntityEntry_NotSupportedForDetached(System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:5927:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.DbEntity_BadTypeForCast(System.Object,System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:5928:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.DbMember_BadTypeForCast(System.Object,System.Object,System.Object,System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:6084:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.Database_BadLegacyInitializerEntry(System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:6085:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Resources.Error.Database_InitializeFromLegacyConfigFailed(System.Object,System.Object)" -->
+./RollsMary/Libs/EntityFramework.xml:6930:        <!-- Badly formed XML comment ignored for member "T:System.Data.Entity.Edm.EdmAssociationType" -->
+./RollsMary/Libs/EntityFramework.xml:8914:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.DbExtensions.Include``1(System.Linq.IQueryable{``0},System.String)" -->
+./RollsMary/Libs/EntityFramework.xml:8915:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.DbExtensions.Include(System.Linq.IQueryable,System.String)" -->
+./RollsMary/Libs/EntityFramework.xml:8921:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.DbExtensions.Include``2(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}})" -->
+./RollsMary/Libs/EntityFramework.xml:9194:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Infrastructure.DbQuery.Include(System.String)" -->
+./RollsMary/Libs/EntityFramework.xml:9413:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Infrastructure.DbQuery`1.Include(System.String)" -->
+./RollsMary/Libs/EntityFramework.xml:10434:        <!-- Badly formed XML comment ignored for member "P:System.Data.Entity.Infrastructure.DbContextConfiguration.AutoDetectChangesEnabled" -->
+./RollsMary/Libs/EntityFramework.xml:11326:        <!-- Badly formed XML comment ignored for member "T:System.Data.Entity.Infrastructure.DbUpdateException" -->
+./RollsMary/Libs/EntityFramework.xml:12121:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Internal.DbSetDiscoveryService.GetSetElementType(System.Type)" -->
+./RollsMary/Libs/EntityFramework.xml:14412:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.Internal.LazyInternalConnection.Initialize" -->
+./RollsMary/Libs/EntityFramework.xml:16345:        <!-- Badly formed XML comment ignored for member "M:System.Data.Entity.ModelConfiguration.Configuration.StringColumnConfiguration.HasMaxLength(System.Nullable{System.Int32})" -->
+./RollsMary/RollsMary.Tests/Utils/RollsMary.AssertGroup/Nunit-GroupAssert.csproj:56:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/Utils/RollsMary.UnitTest/RollsMary.UnitTest.csproj:118:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.WebAPI.SCM/Web.config:2:<!--
+./RollsMary/RollsMary.WebAPI.SCM/Web.config:10:    <!-- Local -->
+./RollsMary/RollsMary.WebAPI.SCM/Web.config:16:    <!-- Lab -->
+./RollsMary/RollsMary.WebAPI.SCM/Web.config:17:    <!-- <add name="SUNERPConnectionString" connectionString="Data Source=10.1.201.101;Initial Catalog=SUNERP;User ID=sa;Password=1qaz@WSX++" providerName="System.Data.SqlClient" /> -->
+./RollsMary/RollsMary.WebAPI.SCM/Web.config:27:  <!--
+./RollsMary/RollsMary.WebAPI.SCM/Web.Debug.config:3:<!-- For more information on using web.config transformation visit http://go.microsoft.com/fwlink/?LinkId=125889 -->
+./RollsMary/RollsMary.WebAPI.SCM/Web.Debug.config:6:  <!--
+./RollsMary/RollsMary.WebAPI.SCM/Web.Debug.config:18:    <!--
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/app.config:10:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/app.config:14:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config:10:  <!--<add name="RollsMary.Data.Properties.Settings.RollexAcctConnectionString"
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config:10:  <!--<add name="CRM.Data.Properties.Settings.RollexAcctConnectionString"
+./RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config:28:  <!-- Unit Test must use UAT DB, becaue Data compare sp use dynamic sql to retrieve data for compare   -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/CRM.FlowTests/CRM.FlowTests.csproj:229:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/CRM.FlowTests/app.config:6:      <!--<add key="SUNERP_CONNECTION_STR" value="SUNERPConnectionString" />-->
+./RollsMary/RollsMary.Tests/CRM.FlowTests/app.config:14:      <!--<add key="TEST_ENVIRONMENT" value="UAT" />-->    
+./RollsMary/RollsMary.Tests/CRM.FlowTests/app.config:18:  <!--<connectionStrings configSource="DBConfigForAllUAT.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/app.config:10:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/app.config:14:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/app - Copy.config:11:    <!--<add key="TEST_ENVIRONMENT" value="UAT" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config:1:<!--(connection For WebApiInfo & ApiSUNController)-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config:2:<!--Local-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config:1:<!--(connection For WebApiInfo & ApiSUNController)-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config:2:<!--UAT-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/RollsMary.WebAPI.SCM.Tests.csproj:129:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/app.config:9:	  <!-- <add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/app.config:10:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/app.config:14:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/app.config:10:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/app.config:14:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/app.config:10:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/app.config:14:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/app - Copy.config:15:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/app - Copy.config:20:  	<!--<connectionStrings configSource="DBConfigForAllUAT.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/app - Copy.config:43:			<!--<dependentAssembly>
+./RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/RollsMary.Data.Tests.csproj:188:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/CRM.DataTests/CRM.Data.Tests.csproj:172:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/CRM.DataTests/app.config:16:      <!--<add key="TEST_ENVIRONMENT" value="Local" />-->
+./RollsMary/RollsMary.Tests/CRM.DataTests/app.config:20:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/CRM.DataTests/app.config:41:		<!--<dependentAssembly>
+./RollsMary/RollsMary.Tests/CRM.DataTests/app.config:52:    <!-- For additional details on SpecFlow configuration options see http://go.specflow.org/doc-config -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SMS.Tests/app.config:10:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SMS.Tests/app.config:18:	<!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.SMS.Tests/RollsMary.WebAPI.SMS.Tests.csproj:126:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config:30:  <!-- Not in use IVR  -->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config:31:  <!-- 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/ToolsBox/ToolsBox.csproj:234:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/ToolsBox/Properties/Resources.resx:3:  <!-- 
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config:29:  <!-- Unit Test must use UAT DB, becaue Data compare sp use dynamic sql to retrieve data for compare   -->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/RollsMary.FlowTests.csproj:217:  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config:29:  <!-- Unit Test must use UAT DB, becaue Data compare sp use dynamic sql to retrieve data for compare   -->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:8:    <!--<add key="ROLLSMARY_UNIT_TEST_TABLE_NAME" value="UnitTest.Rollsmary.UnitTest_Rm"/>-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:9:	  <!--<add key="ROLLSMARY_TEST_FLOW_TABLE_NAME" value="UnitTest.Rollsmary.TestFlow_Rm"/>-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:10:	  <!--<add key="CRM_TEST_FLOW_TABLE_NAME" value="UnitTest.Crm.TestFlow_Crm"/>-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:14:    <!--<add key="TEST_ENVIRONMENT" value="UAT" />-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:15:    <!-- SCM FLOW TEST USE 'UE UAT'-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:16:    <!--<add key="TEST_ENVIRONMENT" value="UE_UAT" />-->  
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:19:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:20:  <!--<connectionStrings configSource="DBConfigForAllUAT.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:21:  <!-- SCM FLOW TEST USE 'UE UAT'-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:36:	<!--\\\\ Queue - Soap \\\\\\\\\\\\\-->
+./RollsMary/RollsMary.Tests/RollsMary.FlowTests/app.config:51:	<!--\\\\ Queue - Soap \\\\\\\\\\\\\-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAllUAT.config:1:<!-- UAT -->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/app.config:18:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/app.config:22:	<!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.DataTests/app.config:47:			<!--<dependentAssembly>
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/app.config:9:    <!--<add key="TEST_ENVIRONMENT" value="LOCAL" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/app.config:13:  <!--<connectionStrings configSource="DBConfigForAll.config" />-->
+./RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAll.config:1:<!-- Local -->
+./RollsMary/Libs/DevExpress/DevExpress.Data.v18.1.xml:23980:<!--

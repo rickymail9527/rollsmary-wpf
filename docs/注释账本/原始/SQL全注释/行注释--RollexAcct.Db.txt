@@ -1,0 +1,309 @@
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/fns/Functions/ToString.sql:1:-- =============================================
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/fns/Functions/ToString.sql:2:-- Author:          ACS
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/fns/Functions/ToString.sql:3:-- Create date: 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/fns/Functions/ToString.sql:4:-- Description:     
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/fns/Functions/ToString.sql:5:-- =============================================
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCompExpShare.sql:1:--GetVwCompExpShare
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptProfitAndLoss.sql:32:		--select @vToDate, @vFromDate
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptProfitAndLoss.sql:65:					-- if wCompNo = -1, the company in CompExpShare don't have records or wCompGrp not set
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptProfitAndLoss.sql:66:					-- the amount will not show in 什支表
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetProfitAndLossReport.sql:38:		--select @vToDate, @vFromDate
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetProfitAndLossReport.sql:69:					-- if wCompNo = -1, the company in CompExpShare don't have records or wCompGrp not set
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetProfitAndLossReport.sql:70:					-- the amount will not show in 什支表
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetFxRate_ByRowID.sql:3:--會計 -> 貨幣匯率 -> Dtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVwCompExpShare.sql:1:--GetVwCompExpShare
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetVoucherReviewStatus.sql:44:			-- transaction created within this sp
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetVoucherReviewStatus.sql:48:		-- Write Log
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:8:    --BEGIN TRANSACTION;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:16:		--PRINT '----###sp2 exception rollback----'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:17:  --      ROLLBACK TRANSACTION;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:36:  --  IF @trip = 1
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:37:  --  BEGIN
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:38:  --      IF @@TRANCOUNT > 0
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:39:		--BEGIN
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:40:		--	PRINT '----###sp2 rollback----'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:41:  --          ROLLBACK TRANSACTION;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:42:		--END
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:43:  --  END
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:44:  --  ELSE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:45:  --  BEGIN   
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:46:  --      IF @@TRANCOUNT > 0
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:47:		--BEGIN
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:48:		--	PRINT '----###sp2 COMMIT----'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:49:  --          COMMIT TRANSACTION;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:50:		--END
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:51:  --  END
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp2.sql:53:    --PRINT @@TRANCOUNT;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:1:-- Generate on: November-07-12, 5:20:32 PM
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:3:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:4:-- Prepared By:    kelvin
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:5:-- Procedure Name: [spa].[GlVouDM]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:6:-- Date November-07-12
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:7:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:8:--REGION Data Manipulation
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:21:--declare @vVou as xml
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:22:--set @vVou = '<DataSet><Record RowId="10" VouId="20"></Record><Record RowId="11" VoudId="20"></Record></DataSet>'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:95:        -- INSERT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:98:        -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:101:        --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:113:	-- process Voucher Header
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:123:	-- Insert 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:135:    -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:150:    --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:155:	-- process Voucher Detail (GlCoa amount)
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:162:        -- INSERT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:171:			-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:179:        -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:183:			-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:188:			-- 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:199:			-- update Voucher Detail
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:210:        --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:212:			-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:217:			-- 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:223:			-- delete Voucher Detail
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:265:    -- exec sps.WriteLog 'SE', @vProc, 'SYSTEM', @vLogInfo, 'SYSTEM', @pRtnCode OUTPUT, @pErrMessage OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GlVouCUD.sql:270:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:52:	-- better don't put everything within try, for example
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:53:	-- getting mSysTable value
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:54:	-- getting currency, period, mCompany ...
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:57:		-- Try to make the transaction scope as small as possible to reduce locking
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:78:	        -- Comment field(s) not allow to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:79:	        -- For exmaple Here, wCashChip & wNNChip is not allowed to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:95:	        --DELETE [dbo].[mJunket] WHERE RowID IN (SELECT RowID FROM #sDataSet);
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:96:	        -- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf* 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:100:		-- Return RowID affected
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:132:			-- transaction created within this sp
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetCompExpShare.sql:136:	    -- Write Log
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlDept.sql:1:--spqGetGlDept
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp1.sql:15:		--BEGIN TRY
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp1.sql:17:		--END TRY
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp1.sql:18:		--BEGIN CATCH
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp1.sql:19:		--	PRINT ERROR_MESSAGE();
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/dbo/Stored Procedures/sp1.sql:20:		--END CATCH
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/test/Stored Procedures/GetProfitAndLossReport.sql:36:		--select @vToDate, @vFromDate
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetLatestCurrent.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetLatestCurrent.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetLatestCurrent.sql:3:-- Procedure Name: [spq].[GetLatestCurrent]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetLatestCurrent.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtlList.sql:3:--會計 ->票單查詢
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:1:-- Generate on: November-07-12, 5:20:32 PM
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:3:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:4:-- Prepared By:    kelvin
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:5:-- Procedure Name: [spa].[GlVouDM]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:6:-- Date November-07-12
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:7:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:8:--REGION Data Manipulation
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:12:--	@pVouImage varbinary(max),
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:21:--declare @vVou as xml
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:22:--set @vVou = '<DataSet><Record RowId="10" VouId="20"></Record><Record RowId="11" VoudId="20"></Record></DataSet>'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:25:    --declare @vDocHandle int, @vDocHandle2 int
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:178:        -- INSERT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:181:        -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:184:        --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:195:		-- for testing
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:196:		--set @vLogInfo = convert(nvarchar(max), @pVou )
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:197:		--exec spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:199:		--set @vLogInfo = convert(nvarchar(max), @pVouDtl )
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:200:		--exec spa.WriteErrorLog @vProc, @vLogInfo, @pRtnCode output, @pErrMessage output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:209:	-- process Voucher Header
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:218:        --SELECT  @RowID ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:219:        --        @wVouIdHdr ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:220:        --        @wVouPrefix ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:221:        --        @wVouYearMth ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:222:        --        @wVouNo ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:223:        --        @wVouDate ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:224:        --        @wRemark ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:225:        --        @wUpdBy ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:226:        --        @wUpdDt ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:227:        --        @wRecordState
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:229:	-- Insert 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:260:    -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:279:			--[wVouImage] = @pVouImage,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:285:    --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:293:	-- process Voucher Detail (GlCoa amount)
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:302:        -- INSERT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:344:			-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:355:        -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:361:			-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:378:			-- 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:394:			-- for testing 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:395:			--select 'delete dtl', @wOldVouYearMth, @wOldCompNo, @wOldDeptCode, @wOldAcctCode,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:396:   --                         @wVouIdHdr, @wOldBalType, @wOldVouAmt, @wOldCurrCode, @wOldCurrRate, @wOldVouAmtMain
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:397:			--select 'add dtl',  @wVouYearMth, @wCompNo, @wDeptCode, @wAcctCode, @wVouIdHdr, @wBalType,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:398:   --                         @wVouAmt, @wCurrCode, @wCurrRate, @wVouAmtMain
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:400:			-- update Voucher Detail
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:403:								--wVouDtlId = @wVouDtlId,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:422:        --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:426:			-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:443:			-- 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:452:			-- delete Voucher Detail
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:468:		-- process Voucher Image 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:474:        -- INSERT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:501:					--SET @pErrMessage = cast(isnull(@wVouIdHdr, -1) as varchar(20)) + cast(isnull(@wVouDtlIdImg, -2) as varchar(20))  
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:502:					--					+ cast(isnull(@wImageId, -3) as varchar(20)) + cast(isnull(@wData, -4) as varchar(20))                              	
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:504:        -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:508:			-- update Voucher Detail
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:520:        --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:525:			-- delete Voucher Detail
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:557:        --DECLARE @vLogInfo NVARCHAR(MAX)
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlVouCUD.sql:576:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:3:-- Procedure Name: [spq].[GetVouList]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:65:        --ORDER BY wVouDate DESC ,
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouList.sql:66:        --        v.wVouId DESC
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouDtl.sql:1:--spqGetVwVouDtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShare_ByRowID.sql:3:-- 會計->公司比例設定 - > Dtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GetUniqueID.sql:6:     -- @rtn AS BIGINT OUTPUT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GetUniqueID.sql:15:	-- Create Record if not found
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GetUniqueID.sql:36:		--
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtlEventCode.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtlEventCode.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtlEventCode.sql:3:-- Procedure Name: [spq].[GetVouList]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtlEventCode.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShareList.sql:2:-- 會計 -> 公司比例設定(Only RollsMary)
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShareList.sql:3:--  [spq].[GetCompExpShare] 1, 20
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShareList.sql:14:	--default sorting
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetReportAccountingOptLst_REPORT.sql:5:-- 用於Report Project Accounting的Data: ReportAccountingOptLst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetReportAccountingOptLst_REPORT.sql:13:	--CurrCodeOptLst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetReportAccountingOptLst_REPORT.sql:20:	--SettleCurrCodeOptLst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetReportAccountingOptLst_REPORT.sql:28:	--GlDeptOptLst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetReportAccountingOptLst_REPORT.sql:33:	--SysPeriod
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:1:-- =============================================
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:2:-- Author:          ACS
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:3:-- Create date: 2011-12-29
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:4:-- Description:     Insert ErrorMsg to EventLog Table
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:5:-- =============================================
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:14:     -- SET NOCOUNT ON added to prevent extra result sets from
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:17:	-- Insert statements for procedure here
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/WriteErrorLog.sql:22:	--exec dbo.spaGetRowID 10, 'eErrorLog', 1, @vRowNo output
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouDtlEventCode.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouDtlEventCode.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouDtlEventCode.sql:3:-- Procedure Name: [spq].[GetVouList]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouDtlEventCode.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetFxRateList.sql:3:-- 會計->匯率管理List
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetFxRateList.sql:4:--EXEC [spq].[GetFxRateList] '', '', '', 1, 30
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetFxRateList.sql:38:		--ORDER BY cd.wYearMth,cd.wCurrCode, cd.wToCurrCode
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptGlDept.sql:1:--spqGetGlDept
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtl.sql:1:--spqGetVwVouDtl
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetVouDtl.sql:4:  --會計 ->票單管理
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCompExpShareGrpList.sql:2:	-- exec  [spq].[GetRptCompExpShareGrpList] '201505', 0, ''
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCompExpShareGrpList.sql:3:	--copy from [spq].[GetCompExpShareGrp]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpShareGrp.sql:3:	-- exec  [spq].[GetCompExpShareGrp] '201505', 0, ''
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:25:		-- SELECT *  FROM @sReturnRowID
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:26:		-- RETURN;
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:33:	    --  GlDept
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:45:	    -- better don't put everything within try, for example
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:46:	    -- getting mSysTable value
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:47:	    -- getting currency, period, mCompany ...
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:50:		    -- Try to make the transaction scope as small as possible to reduce locking
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:57:				-- Set RowID by Sequence
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:62:					-- MAIN Logic here, example here is inserting dataset to GlDept
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:83:	        	-- Comment field(s) not allow to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:84:	        	-- For exmaple Here, wCashChip & wNNChip is not allowed to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:98:			-- Return RowID affected
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:130:				-- transaction created within this sp
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlDept.sql:134:	        -- Write Log
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalCreateProcess.sql:2:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalCreateProcess.sql:3:-- Prepared By:    Clifford
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalCreateProcess.sql:4:-- Procedure Name: [spa].BalCreateProcess
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalCreateProcess.sql:5:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalCreateProcess.sql:96:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouList.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouList.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouList.sql:3:-- Procedure Name: [spq].[GetRptVouList]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptVouList.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:2:-- Prepared By:    Clifford
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:3:-- Procedure Name: [spa].BalUpdate
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:61:	-- update those account belong to balance sheet item 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:68:	-- update those account belong to profit & loss items
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:70:		-- check if the current year profit a/c existed
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:74:		-- check if the retained profit a/c existed
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:84:		-- update voucher p/l account 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:95:		-- update current year profit
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:99:		-- update Retained Profit if the voucher is not current year
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:117:    --If @@trancount <> 0 rollback tran
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdate.sql:153:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:2:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:3:-- Prepared By:    Clifford
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:4:-- Procedure Name: [spa].BalUpdateProcess
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:5:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:34:	 --update those account belong to balance sheet item or voucher date is current year 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:36:		-- update current month amount
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:54:	 --update ytd amount
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/BalUpdateProcess.sql:121:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCOAOptions.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCOAOptions.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCOAOptions.sql:3:-- Procedure Name: [spq].[GetVouList]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCOAOptions.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlCoaLst.sql:1:--帳項資料圖 Lst
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:53:	-- better don't put everything within try, for example
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:54:	-- getting mSysTable value
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:55:	-- getting currency, period, mCompany ...
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:58:		-- Try to make the transaction scope as small as possible to reduce locking
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:74:			-- Set RowID by Sequence 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:75:			-- MAIN Logic here, example here is inserting dataset to mJunket
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:88:					-- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','N','') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:96:			-- Default Setting - if wCurrCode != wToCurrCode
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:103:						-- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','N','') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:111:		    -- Insert FxRate
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:116:					-- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','N','') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:123:	        -- Comment field(s) not allow to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:124:	        -- For exmaple Here, wCashChip & wNNChip is not allowed to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:128:	            -- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','Y','tmp') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:143:					-- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','N','') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:152:	        --DELETE [dbo].[mJunket] WHERE RowID IN (SELECT RowID FROM #sDataSet);
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:153:	        -- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf* 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:157:		-- Return RowID affected
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:189:			-- transaction created within this sp
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetFxRate.sql:193:	    -- Write Log
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/ReCalCoa.sql:1:--REGION Data Manipulation
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/ReCalCoa.sql:62:	-- process Voucher Detail (GlCoa amount)
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/ReCalCoa.sql:70:		-- update coa balance
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/ReCalCoa.sql:109:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:1:-- Generate on: November-07-12, 5:20:32 PM
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:3:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:4:-- Status:         Alpha
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:5:-- Prepared By:    kelvin
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:6:-- Procedure Name: [spa].[GlVouDM]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:7:-- Date November-07-12
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:8:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:9:--REGION Data Manipulation
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:19:--declare @vVou as xml
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:20:--set @vVou = '<DataSet><Record RowId="10" VouId="20"></Record><Record RowId="11" VoudId="20"></Record></DataSet>'
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:78:    -- INSERT
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:90:    -- UPDATE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:102:    --  DELETE
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:105:        -- <Add Accessibility Filter>
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/GlCoaCUD.sql:150:--ENDREGION
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:47:	-- better don't put everything within try, for example
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:48:	-- getting mSysTable value
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:49:	-- getting currency, period, mCompany ...
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:52:		-- Try to make the transaction scope as small as possible to reduce locking
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:59:			-- Set RowID by Sequence 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:60:			-- MAIN Logic here, example here is inserting dataset to mJunket
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:65:	            -- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','N','') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:72:	        -- Comment field(s) not allow to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:73:	        -- For exmaple Here, wCashChip & wNNChip is not allowed to update
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:77:	            -- Can use dbo.fnGetAllFieldNameInTable('mJunket','','N','N','Y','tmp') to get below string
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:86:	        --DELETE [dbo].[mJunket] WHERE RowID IN (SELECT RowID FROM #sDataSet);
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:87:	        -- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf* 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:91:		-- Return RowID affected
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:123:			-- transaction created within this sp
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spa/Stored Procedures/SetGlVouImage.sql:127:	    -- Write Log
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpGrp.sql:2:--會計->公司比例設定-->公司組Combox
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetCompExpGrp.sql:3:-- EXEC [spq].[GetCompExpGrp]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptLatestCurrent.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptLatestCurrent.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptLatestCurrent.sql:3:-- Procedure Name: [spq].[GetLatestCurrent]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptLatestCurrent.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCOAOptions.sql:1:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCOAOptions.sql:2:-- Prepared By:    Sum
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCOAOptions.sql:3:-- Procedure Name: [spq].[GetVouList]
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetRptCOAOptions.sql:4:------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlDeptList.sql:2:-- Exec [spq].[GetGlDeptList] 
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlDeptList.sql:3:-- 會計 - >部門設定List
+/root/rollsmary-wpf/RollsMary/RollexAcct.Db/spq/Stored Procedures/GetGlDeptList.sql:16:		--ORDER BY g.wOrdering

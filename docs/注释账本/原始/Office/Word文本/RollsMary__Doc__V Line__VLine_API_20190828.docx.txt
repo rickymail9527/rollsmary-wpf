@@ -1,0 +1,1274 @@
+V Line API 
+documentation
+Two basic parameters for identification,
+system_id=ACSRollexOtherLine
+OtherLine
+license_key=
+9
+7
+ae
+11
+a
+f-e0a
+1
+-4
+a
+4c-a315-
+fef
+faa
+52
+c
+d8
+4
+All API will return format in XML as following basic template
+<result>
+  <
+c
+ode>0</Code>
+  <
+m
+sg>Success</Msg>
+  <
+d
+atetime>2012-08-17 19:33:13</
+d
+atetime>
+  <
+count
+>
+12
+</
+count
+>
+  <
+d
+ata>
+…
+ 
+…
+  </
+d
+ata>
+  <
+d
+ata>
+…
+ 
+…
+  </
+d
+ata>
+  <
+d
+ata>
+…
+ 
+…
+  </
+d
+ata>
+</result>
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ode
+0, 1001, etc 
+…
+0 
+–
+ Success, other number for error code
+m
+sg
+Error Code 
+explanation
+d
+atetime
+Return Datetime in yyyy-MM-dd HH:mm:ss
+count
+Number of record returns
+d
+ata
+Return Data if Code is 0
+Agent List
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName=
+agentLst&agentCode=V5
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentLst
+API Name
+agentCode
+V5
+Agent code
+showDtl
+Y/N
+S
+how agent detail
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+E.g.1234567890
+Internal 
+Agent
+ Code
+agentCode
+Agent code
+agentName
+Agent name
+create
+Dt
+C
+reate datetime (yyyy-MM-dd HH:mm:ss)
+nationality
+Nationality
+passport
+P
+assport ID
+sex
+M/F
+Sex
+tel
+Telephone
+ number
+type
+AGENT/AUTH
+AGENT 
+–
+ 
+代理
+ / AUTH 
+–
+ 
+授權人
+Agent Summary
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName=
+agent
+Summary
+&
+agentCode
+=
+V5
+&
+yearMth
+=201405
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agent
+Summary
+API Name
+agentCode
+V5
+A
+gent 
+code
+subAgent
+VF5,VF7,VB20
+下線戶口
+ code
+, if sub Agent is empty, will show all sub Agent
+yearMth
+201406
+P
+eriod with year and month yyyyMM
+Return
+ Array
+ Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agent
+CodeIn
+E.g.1234567890
+Internal 
+agent
+ Code
+currencyData
+currency
+HKD
+貨幣
+totalIou
+All IOU including personal and subordinate
+(
+貸款總額
+)
+p
+ersonalI
+ou
+Personal Loan (
+個人貸款
+)
+s
+ub
+Iou
+Subsidiary Loan (
+下線貸款
+)
+r
+ollingAmount
+Rolling Amount (
+轉碼數
+)
+dnRollingAmount
+Subsidiary rolling Amount (
+下線轉碼
+)
+IOU Summary by agent and cage
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=
+iouSummary
+&
+agentCode
+=
+VE66
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+iouSummary
+API Name
+agentCode
+V5
+A
+gent code
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+V5
+Auth
+ code
+compno
+10, 20, 30
+Cage no
+curren
+c
+yData
+currency
+HKD
+貨幣
+iou
+Amount
+Marker Amount (
+借貸
+)
+IOU Detail by cage
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=CageIOUDetail&compNo=10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+CageIOUSummary
+ 
+API Name
+compNo
+10, 20, 30 
+…
+Cage number
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+E.g.1234567890
+I
+nternal record id
+agentCode
+V5
+Agent Code
+customer
+B
+orrower
+c
+urrency
+HKD
+貨幣
+amount
+Borrow
+ amount
+dt
+B
+orrow datetime (yyyy-MM-dd HH:mm:ss)
+creditDay
+C
+redit day 
+dayPassed
+D
+ay passed
+iouType
+I
+, S, CI
+I 
+–
+ IOU, S 
+–
+ 
+股本
+, CI 
+–
+ 
+公司
+U
+S
+tatus
+A/T
+Active or Terminated
+refNo
+IOU RefNo
+IOU Detail by agent and date
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=AgentIOUDetail&agentCode=
+V5
+&fromDate=2014-11-01&toDate=2014-11-30
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+AgentIOUDetail
+ 
+API Name
+agentCode
+V5
+Agent code
+fromDate
+2014-10-21
+O
+ptional
+toDate
+2014-10-28
+O
+ptional
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+E.g.1234567890
+I
+nternal record id
+agentCode
+V5
+Agent Code
+customer
+B
+orrower
+currency
+HKD
+貨幣
+amount
+Borrow
+ amount
+outstanding
+O
+utstanding amount
+dt
+B
+orrow datetime (yyyy-MM-dd HH:mm:ss)
+creditDay
+C
+redit day 
+dayPassed
+D
+ay passed
+iouType
+I, S, CI
+I 
+–
+ IOU, S 
+–
+ 
+股本
+, CI 
+–
+ 
+公司
+U
+S
+tatus
+A/T
+Active or Terminated
+refNo
+IOU Ref number
+Rolling summary by auth by cage
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName=
+rolling
+Summary
+&agentCode=V5&yearMth=201406
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rollingSummary
+ 
+API Name
+agentCode
+V6
+Agent code
+yearMth
+201406
+P
+eriod with year and month yyyyMM
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+c
+ompNo
+10, 15, 18, 20, etc 
+…
+Company Number
+currencyData
+currency
+HKD
+貨幣
+rolling
+180000
+R
+olling amount
+Rolling Detail by cage
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName=
+cageRollingDtl&compNo=10&yearMth=201406
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+cageRollingDtl
+API Name
+compNo
+10
+compNo
+yearMth
+201406
+P
+eriod with year and month yyyyMM
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+V5
+Agent Code
+inDatetime
+2016-10-01 11
+:22:55
+In datetime yyyy-MM-dd HH:mm:ss
+outDatetime
+2016-10-01 11
+:22:55
+Out datetime yyyy-MM-dd HH:mm:ss
+compNo
+10
+Company no
+tranNo
+7788990011
+G
+ame number 
+場次編號
+currency
+HKD
+貨幣
+rolling
+50000.00
+R
+olling amount
+winloss
+-125.00
+Win/Loss amount
+capital
+500000.00
+C
+apital amount
+marker
+Refno
+A13986,A3074,A03974
+marker number (CSV
+)
+remark
+R
+emark
+Rolling detail by Tran No and Date
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName=
+rollingTranDtl&tranNo=
+1600203538
+&fromDate=2014-11-04&toDate=2014-11-06
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+rollingTranDtl
+API Name
+tranNo
+7788990011
+G
+ame number
+fromDate
+2014-10-21
+Optional; tranNo 
+或日期其中一方為必填
+toDate
+2014-10-28
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+V5
+Agent Code
+c
+urrencyData
+currency
+HKD
+貨幣
+rolling
+R
+olling amount
+compNo
+C
+age number
+rollingDatetime
+R
+olling datetime yyyy-MM-dd HH:mm:ss
+tranNo
+G
+ame number
+shift
+1, 2, 3
+Cage Shift
+remark
+R
+emark
+iouRefNo
+A002376
+Marker reference number
+ 
+Winloss List
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=winlossLst
+&a
+gent
+Code=
+V5&compNo=10&tranNo=100239682
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+winlossLst
+API Name
+agentCode
+V5
+Agent code
+compNo
+10, 16, 20 
+…
+C
+ompany number
+tranNo
+100028739
+Rolling game number
+yearMth
+201606
+P
+eriod of time
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+Acs record id
+compNo
+10, 20, 30
+C
+ompany number
+agentCode
+V5
+Agent code
+customer
+陳大文
+Customer name
+winloss
+-10000.00
+W
+in/loss amount
+exitRemark
+Exit remark
+capitalRemark
+Capital remark
+inDatetime
+2014-03-12 11:00:21
+Start datetime
+outDateTime
+2014-03-13 11:00:21
+End datetime
+rollTranNo
+10397308
+Rolling game number
+currency
+HKD
+currency
+Expense List
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=expenseLst&yearMth=201406
+&fromDate=2014-01-04&toDate=2014-01-10
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+expenseLst
+API Name
+yearMth
+201606
+P
+eriod of time
+fromDate
+2014-10-21
+Optional; 
+如
+yearMth 
+和日期範圍不重疊
+,
+toDate
+2014-10-28
+以
+yearMth 
+為準
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+Acs record id
+compNo
+10, 20, 30
+C
+ompany number
+expenseType
+expenseType
+amount
+A
+mount
+customer
+Customer name
+expDatetime
+E
+xpense datetime in yyyy-MM-dd HH:mm:ss
+currency
+HKD
+currency
+Chip 
+deposit summary 
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=chipDepositSummary
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+chipDepositSummary
+API Name
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+V5
+Agent Code
+compNo
+10, 20, 30
+C
+ompany number
+currencyData
+currency
+HKD
+貨幣
+chipBBalance
+10000.00
+存卡
+ balance
+chipIBalance
+0.00
+存單
+ balance
+Chip 
+deposit 
+detail
+ 
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=chipDepositDetail
+&
+compNo=10&yearMth=201406&agentCode=V5
+&fromDate=2013-09-16&toDate=2013-09-18
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+chipDepositDetail
+API Name
+agentCode
+V5
+agent code
+compNo
+10, 20, 30
+c
+ompany
+ number
+yearMth
+201406
+Period
+fromDate
+2014-10-21
+Optional; 
+如
+yearMth 
+和日期範圍不重疊
+,
+toDate
+2014-10-28
+以
+yearMth 
+為準
+pageSize
+default 0
+0 means no paging
+pageNo
+default 1
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+100002837
+ACS transaction ID
+agentCode
+V5
+Agent code
+compNo
+10, 20, 30
+C
+ompany number
+amount
+10000.00
+amount, negative means withdraw
+remark
+transaction remark
+dt
+2014-06-11 11:15:00
+D
+ate time 
+cageBalance
+1000.00
+Cage balance
+status
+A / T
+A - active, T 
+–
+ Terminated
+type
+B/I
+B 
+–
+ 
+存卡
+, I 
+–
+ 
+存單
+refNo
+000276
+Ref. No. (
+存單
+ only)
+currency
+HKD
+currency
+Sync Log
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=syncLog
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+syncLog
+API Name
+failOnly
+Y/N, default N
+S
+how failure sync log only
+pageSize
+default 100
+Maximum
+ Page Size is 500 
+Minimum
+ Page Size is 1
+pageNo
+default 1
+status
+default empty string, O/C
+Default select both O & C, O
+ 
+–
+ Open, C 
+–
+ Close, close means done, or fail more than 50 times
+fromDt
+2016-01-27 15:00:00
+From time
+toDt
+2016-01-27 1
+8
+:00:00
+To time
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+100002837
+ACS transaction ID
+apiName
+apiName
+API Name
+url
+http://example.com
+url to call
+postData
+?a=1&b=2
+POST data in REST
+failCnt
+10
+Failure 
+call counter
+dt
+2014-06-11 11:15:00
+D
+ate time 
+status
+O / C
+O
+ 
+–
+ Open, C 
+–
+ Close, close means done, or fail more than 50 times, wont sync automatically but manual
+lastTryDt
+2014-06-27 11:11:00
+L
+ast try time
+Sync Log
+ Update
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=syncLog
+Update&
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+syncLog
+Update
+API Name
+acsid
+100002837
+,
+ 100002837
+ACS transaction ID
+result
+0/1
+0 means 
+failed
+,1 means success 
+智博處理結果
+Only when result is open, system will update Status to done
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+100002837
+,
+ 100002837
+ACS transaction ID
+status
+O / C
+O–
+ Open, C 
+–
+ Close, close means done
+Master code Lookup
+ 
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=masterCodeLookup
+&
+type
+=
+compNo
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+masterCodeLookup
+API Name
+type
+expType, compNo, langCode
+T
+ype of master
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+code
+10
+C
+ode
+name
+星際
+N
+ame
+status
+A / T
+A
+ - active, T 
+–
+ terminated
+Import Agent
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=importAgent&
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+importAgent
+API Name
+acsid
+10398643
+P
+lease provide when update agent
+agentCode
+A309
+Agent code, in suncity system, it is VA309
+upAgentCode
+A1
+Up Level A
+gent
+Code
+cName
+陳大文
+Chinese name
+eName
+Chan Tai Man
+English name
+sex
+M/F
+Sex, M 
+–
+ Male, F 
+–
+ Female
+tel
+29864602
+先電戶主
+T
+el with remark
+smsChip
++85312345678,+852145678
+S
+ms number for chip
+smsIOU
++85312345678,+852145678
+S
+ms numer for iou
+smsRoll
++85312345678,+852145678
+S
+ms numer for rolling
+passport
+D928368
+P
+assport number
+nationality
+Nationality, ref master code loop up
+smsLang
+S
+ms language, ref master code look up
+createDate
+1993-01-01
+Create account date
+status
+A/T
+A 
+–
+ Active, T 
+–
+ Terminate
+photoPassport
+B
+ase64
+P
+assport photo
+photoAuth
+B
+ase64
+Auth
+ photo
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+19309264
+acs auth unique id
+acsAuthCode
+VA1
+Auth
+ code in ACS Rollex system
+Import Auth (
+授權人
+)
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=importAuth&
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+importAuth
+API Name
+acsid
+10398643
+P
+lease provide when update auth
+agentCode
+A309
+agent code belongs to
+cName
+陳大文
+Chinese name
+eName
+Chan Tai Man
+English name
+sex
+M/F
+Sex, M 
+–
+ Male, F 
+–
+ Female
+tel
+29864602
+先電戶主
+T
+el with remark
+passport
+D928368
+P
+assport number
+nationality
+Nationality, ref master code loop up
+createDate
+1993-01-01
+Create account date
+status
+A/T
+A 
+–
+ Active, T 
+–
+ Terminate
+photoPassport
+B
+ase64
+P
+assport photo
+photoAuth
+B
+ase64
+Auth
+ photo
+allowChip
+Y/N
+Allow chip operation 
+提卡
+, 
+提單
+allowExp
+Y/N
+Allow expense operation 
+可飲食
+allowIOU
+Y/N
+Allow take iou operation 
+簽借貸單
+allowComm
+Y/N
+Allow take month end commission operation 
+取佣
+allowRoom
+Y/N
+A
+llow take room operation 
+取房
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+acsid
+19309264
+acs auth unique id
+AgentCodeIn LookUp
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=agentCodeIn&agentCode
+=VV5
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+agentCodeIn
+API Name
+agentCode
+VV5
+AgentCode 
+(if empty than return all)
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+agentCode
+VV5
+AgentCode 
+agentCodeIn
+1600112345
+AgentCodeIn
+*Only active agents will be returned
+Resync
+Example
+http://10.1.0.2:5051/forward.aspx?system_id=ACSRollexOtherLine&license_key=97ae11af-e0a1-4a4c-a315-feffaa52cd84&apiName
+=
+resync
+&
+fromDt
+=2016-01-27 15:00:00
+&toDt=
+2016-01-27 1
+8
+:00:00
+Parameters
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+apiName
+resync
+API Name
+fromDt
+2016-01-27 15:00:00
+From time
+, Required
+toDt
+2016-01-27 1
+8
+:00:00
+To time
+, Required
+acsid
+100002837
+,
+ 100002837
+ACS transaction ID
+transType
+IOU,CHIP
+,ROLL,EXP,ALL
+Transaction type, Default ALL
+Return Data
+Name (Case Sensitive)
+Value(Case Sensitive)
+Remark
+(NULL)

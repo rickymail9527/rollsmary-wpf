@@ -1,0 +1,301 @@
+## xl/worksheets/sheet2.xml
+A1	佣金以整月計算 及 每月出糧一次
+A3	澳門
+A4	正常玩法:
+B4	本月轉碼(Rollex 輸入)
+D4	->
+E4	轉碼(轉為HKD)
+F4	->
+G4	佣金(HKD)
+H4	積分(HKD)
+I4	舊累計積分為(HKD)
+K4	->
+L4	消費(HKD)
+M4	->
+N4	實出佣金 (HKD)
+O4	積分餘額 (HKD)
+P4	->
+R4	出糧貨幣
+B5	HKD
+C5	1000
+D5	(1:1)
+E5	1000
+N5	佣金- (積分-消費)
+Q5	HKD
+R5	HKD (1:1)
+B6	RMB
+C6	1000
+D6	(0.8:1)
+E6	1250
+A9	澳洲
+A10	正常玩法:
+B10	澳幣枱
+B11	本月轉碼(Rollex 輸入)
+D11	->
+E11	轉碼(轉為AUD)
+F11	->
+G11	佣金(AUD)
+H11	積分(AUD)
+I11	舊累計積分為(AUD)
+J11	澳門轉入積分(AUD)
+K11	->
+L11	消費(AUD)
+M11	->
+N11	實出佣金 (AUD)
+O11	澳洲積分餘額 (AUD)
+P11	->
+R11	出糧貨幣
+B12	AUD
+C12	1000
+D12	(1:1)
+E12	1000
+N12	佣金- (積分-消費)
+Q12	AUD
+R12	AUD (1:1)
+B13	HKD
+C13	1000
+D13	(8:1)
+E13	125
+Q13	AUD
+R13	HKD (1:8)
+B14	RMB
+C14	1000
+D14	(7:1)
+E14	142.85714285714286
+Q14	AUD
+R14	RMB (1:7)
+S14	->
+T14	HKD(0.8:1)
+A16	其他玩法:
+B16	港幣枱
+B17	本月轉碼(Rollex 輸入)
+D17	->
+E17	轉碼(轉為AUD)
+F17	->
+G17	佣金(HKD)
+H17	積分(HKD)
+I17	舊累計積分為(AUD)
+J17	澳門轉入積分(HKD)
+K17	->
+L17	消費(HKD)
+M17	->
+N17	實出佣金 (HKD)
+O17	澳洲積分餘額 (HKD)
+P17	->
+R17	出糧貨幣
+B18	HKD
+C18	1000
+D18	(7.2.:1)
+E18	138.88888888888889
+N18	佣金- (積分-消費)
+O18	要轉回去 AUD
+Q18	AUD
+R18	HKD (1:7.2)
+B19	RMB
+C19	1000
+D19	(6.8:1)
+E19	147.05882352941177
+Q19	AUD
+R19	RMB (1:6.8)
+S19	->
+T19	HKD(0.8:1)
+A25	正常玩法:
+B25	澳幣枱
+J25	7.213@10000 * 0.8
+B26	本月轉碼(Rollex 輸入)
+D26	->
+E26	轉碼(轉為AUD)
+F26	->
+G26	佣金(AUD)
+H26	積分(AUD)
+I26	舊累計積分為(AUD)
+J26	澳門轉入積分(AUD)
+K26	->
+L26	消費(AUD)
+M26	->
+N26	超額消費(AUD)
+O26	實出佣金 (AUD)
+P26	澳洲積分餘額 (AUD)
+Q26	->
+S26	出糧貨幣
+B27	AUD
+C27	1000
+D27	(1:1)
+E27	1000
+G27	16
+H27	0.5
+J27	0.11091085539997228
+L27	1.5
+N27	0.54980343031431345
+O27	16
+R27	AUD
+S27	AUD (1:8)
+V27	128
+B28	HKD
+C28	2000
+D28	(8:1)
+E28	250
+G28	4
+H28	0.125
+O28	4
+R28	AUD
+S28	HKD (1:1)
+V28	32
+B29	RMB
+C29	3000
+D29	(7:1)
+E29	428.57142857142856
+G29	6.8571428571428568
+H29	0.21428571428571427
+O29	6.307339426828543
+R29	AUD
+S29	RMB (1:7)
+T29	->
+U29	HKD(0.8:1)
+V29	55.189219984749748
+V30	215.18921998474974
+B33	AUD
+C33	1000
+D33	(1:1)
+E33	1000
+G33	16
+H33	0.5
+J33	0.11091085539997228
+L33	1.5
+N33	0.54980343031431345
+R33	AUD
+S33	AUD (1:8)
+V33	128
+B34	HKD
+C34	2000
+D34	(8:1)
+E34	250
+G34	4
+H34	0.125
+R34	AUD
+S34	HKD (1:1)
+V34	32
+B35	RMB
+C35	3000
+D35	(7:1)
+E35	428.57142857142856
+G35	6.8571428571428568
+H35	0.21428571428571427
+R35	AUD
+S35	RMB (1:7)
+T35	->
+U35	HKD(0.8:1)
+V35	60
+V36	220
+W36	216.03426785714285
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+C1	月結/即出
+H1	海外團結算 (以團離開結算)
+C2	帳房-Rolling
+D2	帳房-消費
+E2	帳房-Commission
+F2	帳房-Points
+H2	海外管理
+I2	海管-現金支出
+J2	海管-Rolling
+K2	海管-Win/Loss
+L2	海管-消費
+M2	Commission
+N2	Points
+O2	Commission Type
+P2	Drink Type
+A4	Macau
+C4	當地帳房
+Input
+D4	CRM
+Input
+E4	Calculate From
+帳房Rolling
+F4	Calculate From
+帳房Rolling
+O4	HKD 結算
+P4	可累計
+A6	海外點
+B6	帶團
+H6	澳門Cage
+Input
+I6	澳門Cage
+Input
+J6	澳門Cage
+Input
+K6	澳門Cage
+Input
+L6	澳門Cage
+Input
+M6	Calculate From
+海管 Rolling & 
+海管WinLoss
+N6	Calculate From
+海管 Rolling & 
+海管WinLoss
+O6	HKD 結算
+P6	不能累計
+(可用澳門共用積分 ? Y)
+A8	海外廳
+B8	帶團
+C8	當地帳房
+Input 
+(團No+場數)
+D8	當地帳房
+Input
+(團No+場數)
+H8	當地Cage
+Input
+I8	當地Cage
+Input
+J8	Get From 
+帳房Rolling 
+(團No+場數)
+K8	Get From 
+帳房Rolling
+(團No+場數)
+L8	Get From 
+帳房Expense
+(團No+場數)
+M8	Calculate From
+海管 Rolling & 
+海管WinLoss
+N8	Calculate From
+海管 Rolling & 
+海管WinLoss
+O8	HKD 結算
+P8	不能累計
+(可用澳門共用積分 ?Y)
+R8	X Cancel
+S8	use WalkIn A
+B10	非本地/團
+Walk-in A
+C10	當地帳房
+Input
+D10	當地帳房
+Input
+E10	Calculate From
+帳房Rolling
+F10	Calculate From
+帳房Rolling
+O10	RMB 結算
+HKD 結算
+P10	可累計
+(可用澳門共用積分)
+R10	澳門出糧
+B12	本地客
+Walk-in B
+C12	當地帳房
+Input
+D12	當地帳房
+Input
+E12	Calculate From
+帳房Rolling
+F12	Calculate From
+帳房Rolling
+O12	本地貨幣結算
+P12	可累計
+(可用澳門共用積分)
+P14	可用澳門共用積分
+Q14	1.25

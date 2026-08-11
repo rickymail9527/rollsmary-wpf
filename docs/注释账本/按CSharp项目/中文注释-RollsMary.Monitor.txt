@@ -1,0 +1,25 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/MainWindow.xaml.cs:42:            ////顯示在第二屏幕
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:47:        //只接受第一次啓動的Rollsmary的Image URL信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:402:                        //MessageBox.Show("没有图片！");
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:408:                            //这里直接获取图片文件名，包括扩展名，方便在图片控件中直接绑定
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:423:                            //首次加载第一张图片
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:428:                    //此时是从数据流中获取图片
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:433:                        //修改爲僅一個Resources Photo
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/ViewModel/MainViewModel.cs:497:                    //只第一次啓動的才更新
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:64:        ///   Looks up a localized string similar to 文案沒有預覽功能.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:73:        ///   Looks up a localized string similar to 戶　口.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:82:        ///   Looks up a localized string similar to 提取.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:91:        ///   Looks up a localized string similar to 存入金額.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:100:        ///   Looks up a localized string similar to 集團結存.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:109:        ///   Looks up a localized string similar to 時間:.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:118:        ///   Looks up a localized string similar to 客戶意見及投訴熱線
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:119:        ///澳門+853 63889190
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:120:        ///內地+86 180 6388 9190.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:129:        ///   Looks up a localized string similar to 海外部熱線
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:139:        ///   Looks up a localized string similar to 借出金額.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:148:        ///   Looks up a localized string similar to 贖回金額.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:157:        ///   Looks up a localized string similar to 總借貸.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:166:        ///   Looks up a localized string similar to 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:175:        ///   Looks up a localized string similar to 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB 歡迎光臨太陽城集團貴賓會，WELCOME TO SUNCITY GROUP VIP CLUB.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:184:        ///   Looks up a localized string similar to 轉　碼.
+/root/rollsmary-wpf/RollsMary/RollsMary.Monitor/Resources/Lang.Designer.cs:193:        ///   Looks up a localized string similar to 本場轉碼.

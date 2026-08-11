@@ -1,0 +1,20 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:113:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:123:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:233:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:248:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:268:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:287:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:359:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:390:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:437:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:439:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:440:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:457:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:464:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:477:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:513:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:515:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:516:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:518:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:519:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.EMI/Service/AcsUtils.cs:958:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false

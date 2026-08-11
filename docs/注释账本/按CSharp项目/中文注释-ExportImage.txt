@@ -1,0 +1,1 @@
+/root/rollsmary-wpf/RollsMary/ExportImage/Helper/ApiUtil.cs:28:        /// 因為會multi thread call，避免不同的thread Call的時間同時，加了5個不同的Deplay Time(平均1 sec)

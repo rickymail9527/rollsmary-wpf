@@ -1,0 +1,529 @@
+SUN Trip
+Rollex Web Service API Specification
+L
+ast update: 
+27Au
+g
+201
+9
+V
+ersion: 
+10
+GetPointBalance
+積分餘額
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetPointBalance
+Parameter(s)
+wAgentCodeIn
+Agent 
+Code In
+Currency
+HKD,AUD
+…
+Return
+Point
+s
+Total 
+Point
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/GetPointBalance 
+Param:
+{
+   "wAgentCodeIn":"1000010180",
+   "Currency":"HKD"
+}
+Return:
+{
+    "Points": -43726,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+GetAgent Balance 
+存卡結餘
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetAgentBal
+Parameter(s)
+Agent ID
+Agent 
+Code In
+Return
+Amount
+戶口結餘
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+GetAgentBal
+Param:
+{
+   "AgentId":"1000010180"
+}
+Return:
+{
+"Amount": 1585202206.7012,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": "",
+    "wDatetime": "2018-03-14T07:35:00.0372178Z"}
+GetAuth Permission
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetAuthPermission
+Parameter(s)
+AgentCodeIn
+戶口編號
+AgentCodeInAuth
+授權人編號
+Tel_
+code
+區號
+Tel
+電
+話
+號碼
+Return
+wType
+授權
+AU_COMM
+(
+取佣
+)
+AU_EXP 
+(
+簽單
+)
+AU_IOU  
+(
+簽貸款
+)
+AU_ROOM 
+(
+取房
+)
+AU_STORE
+(
+取存碼
+)
+AU_TICKET 
+(
+取飛
+)
+AU_
+SHOPPING
+(
+購物
+)
+AU_
+OTHER
+(
+其他
+)
+wValue
+授權狀況
+ (Y/N)
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+GetAuthPermission
+Param:
+{
+   "AgentCodeIn":"1000010180",
+   "AgentCodeInAuth":"1000040778",
+"
+T
+el_code
+":"853",
+"Tel":"61234567"
+}
+Return:
+{
+    "wLst": [
+        {
+            "wType": "AU_COMM",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_EXP",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_IOU",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_ROOM",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_STORE",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_TICKET",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_SHOPPING",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_OTHER",
+            "wValue": "N"
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": "",
+    "wDatetime": "2018-03-14T06:28:14.6644492Z"
+}
+GetAuthAccess (New)
+ 
+授權權限(New)
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetAuthAccess
+Parameter(s)
+AgentCodeIn
+戶口編號
+AgentCodeInAuth
+授權人編號
+Tel_
+code
+區號
+Tel
+電
+話
+號碼
+Return
+wExpireDate
+有效日期 Date 
+(
+停用
+curdatetime-1, 
+永不過期
+N
+ull
+)
+wType
+授權
+AU_COMM 
+(
+取佣
+)
+AU_STORE 
+(取存碼)
+AU_IOU  
+(簽貸款)
+AU_ROOM 
+(房)
+AU_TICKET
+ (機票)
+AU_BOAT
+ (船)
+AU_FLIGHT
+ (直升機)
+AU_SHOW_TICKET
+ (門票)
+AU_FREE_CAR
+ (免費車)
+A
+U_CHARGED_CAR
+ (收費車)
+AU_SUN_TRIP
+ (是否連接S
+unTrip
+)
+AU_WALLET
+ 
+(
+錢包消
+費)
+AU_SHOPPING
+ (購物)
+AU_PRIVATE_PLANE_BOOKING
+ (私人飛機)
+AU_YACHT
+ (遊艇)
+AU_PLACE_EXPENSE_CATE_F
+ (場面食單)
+AU_SIGNTHE_BILL
+ (餐廳簽單)
+AU_CHECKIN_BOOKING
+ (流動登機)
+AU_VISA
+ (簽證)
+wValue
+授權狀況
+ (Y/N)
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+GetAuthAccess
+Param:
+{
+   "AgentCodeIn":"1000010180",
+   "AgentCodeInAuth":"1000040778",
+"
+T
+el_code
+":"853",
+"Tel":"61234567"
+}
+Return:
+{
+"
+wExpireDate
+"
+:
+ "
+2018-07-12
+"
+,
+    "wLst": [
+        {
+            "wType": "AU_COMM",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_ STORE",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_IOU",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_ROOM",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_TICKET",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_BOAT",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_FLIGHT",
+            "wValue": "N"
+        },
+{
+            "wType": "AU_SHOW_TICKET",
+            "wValue": "N"
+        },
+{
+            "wType": "AU_FREE_CAR",
+            "wValue": "N"
+        },
+{
+            "wType": "AU_CHARGED_CAR",
+            "wValue": "N"
+        },
+        {
+            "wType": "AU_SUN_TRIP",
+            "wValue": "N"
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": "",
+    "wDatetime": "2018-03-14T06:28:14.6644492Z"
+}
+GetAgent
+C
+ommission 
+可動
+用
+佣金餘額
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetAgent
+C
+ommission
+Parameter(s)
+AgentCodeIn
+Agent 
+Code In
+Return
+Amount
+戶口結餘
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+GetAgent
+C
+ommission
+Param:
+{
+   "AgentCodeIn":"1000010180"
+}
+Return:
+{
+"Amount": 1585202206.7012,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": "",
+    "wDatetime": "2018-03-14T07:35:00.0372178Z"}
+GetAgent
+Labe
+l 
+獲取戶口標籤
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetAgent
+Label
+Parameter(s)
+AgentCodeIn
+Agent 
+Code In
+Return
+MD
+是
+否
+MD客戶標
+籤 (
+Y/N
+)
+P
+layer
+是否玩家 
+(Y/N)
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+GetAgent
+Labe
+l
+Param:
+{
+   "AgentCodeIn":"1000010180"
+}
+Return:
+{
+"MD": Y,
+"Player": N,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": "",
+    "wDatetime": "2018-03-14T07:35:00.0372178Z"}
+Get
+AgentCardCreditAmt
+ 
+戶口卡信貸額
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip/
+{version_id}
+/
+GetAgentCardCreditAmt
+Parameter(s)
+Card
+CodeIn
+會員卡編號
+Return
+CreditAmt
+戶口卡信貸額
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+GetAgentCardCreditAmt
+Param:
+{
+   "
+Card
+CodeIn":"
+1000004244
+"
+}
+Return:
+{
+    "CreditAmt": 50001.0000,
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": "",
+    "wDatetime": "2019-09-25T07:37:27.6383458Z"
+}

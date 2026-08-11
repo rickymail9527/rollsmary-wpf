@@ -1,0 +1,46 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:75:        //1.4 GetPokerTranLst -- admin site 場面list
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:86:        //1.5 GetPokerTranAgentLst --PitPad 場面List
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:96:        //1.6 GetPokerTranDtl --admin site 場面 數Detail
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:117:        //1.8 SetProcessPokerTran  Admin Site 開局
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:127:        //2.0 GenInsuranceRatio 保險on hold
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:169:        //2.4 GetPokerInsTranDtl 保險on hold
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:179:        //2.5 GetPokerInsTranEdit 保險on hold
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:190:        ////2.7 SetPokerInsTranDtl 保險on hold
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:200:        //2.8 SetPokerAgentAddCapitalRequest  -- PitPad 要求加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:210:        //2.9 SetPokerInsuranceSettlement 保險on hold
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:221:        //3.0 SetProcessPokerTranAgent --PitTran 新增, 修改, 本金離台備註, 離場 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:241:        //3.2 GetPokerReserveLst --admin site get 排隊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:251:        //3.3 set_poker_reserve --apps 排隊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:260:        //3.9 GetPokerPlayerSummary --apps 戰鬥力
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:270:        //3.5 get_poker_table_seat_list -- Poker Game 坐位list
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:281:        //3.6 get_poker_agent_add_capital_dtl -- 加彩明細
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Controllers/V1/ApiPOKERController.cs:291:        //3.7 set_poker_rolling_card -- Pit 場面 加客人時Gen 轉碼卡
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:113:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:123:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:233:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:248:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:268:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:287:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:359:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:390:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:437:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:439:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:440:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:457:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:464:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:477:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:513:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:515:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:516:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:518:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:519:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/AcsUtils.cs:958:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/WebApiInfo.cs:210:                            item.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = item.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/WebApiInfo.cs:211:                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = item.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/WebApiInfo.cs:212:                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = item.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/WebApiInfo.cs:243:                    pRt.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/WebApiInfo.cs:244:                    pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Service/WebApiInfo.cs:245:                    pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Info/DataAccessObject.cs:1981:                //將字串編碼成 UTF8 位元組陣列
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Info/DataAccessObject.cs:1984:                //取得雜湊值位元組陣列
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.POKER/Info/DataAccessObject.cs:1987:                //取得 MD5

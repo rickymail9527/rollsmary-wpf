@@ -1,0 +1,23 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RemittanceTranLstViewModel.cs:105:                    //戶口，日期，類型 
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/GiftTranRedemViewModel.cs:474:                //Void時加回EventGift存量
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/GiftTranRedemViewModel.cs:479:                //Void時加回Points
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RemittanceTranExchangeViewModel.cs:58:                    //戶口，日期，類型 
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/OtherJunketDtlViewModel.cs:98:            UcCompanyVM.wIsEnabled = false;//公司编号是一直不可用的
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/CustExternalRollApprovalViewModel.cs:177:                _rtTran.pLineGrp = LoginInfo.wLineGrp;//2017-05-17 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/CustExternalRollApprovalViewModel.cs:211:                _rtTran.pLineGrp = LoginInfo.wLineGrp;//2017-05-17 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/TargetRollingLstViewModel.cs:19:    /// 會計 > 目標轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RollingDailyViewModel.cs:158:                    //股東
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/MDDashboardViewModel.cs:124:        //不需要分頁 20170905  Task #37040 市場部代理管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/MDDashboardViewModel.cs:138:        //不需要分頁 20170905  Task #37040 市場部代理管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/MDDashboardViewModel.cs:245:                    pLineGrp = LoginInfo.wLineGrp,//2017-05-17 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/MDDashboardViewModel.cs:293:                    pLineGrp = LoginInfo.wLineGrp,//2017-05-17 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/MDDashboardViewModel.cs:336:                    pLineGrp = LoginInfo.wLineGrp//2017-05-17 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/IOUWarnLstViewModel.cs:447:        //生成SMS短訊
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/IOUWarnLstViewModel.cs:514:                //2017-03-23 分多貨幣，和報表用同一個sp：GetIOUWarnList,而GetIOUWarnListRollex已經沒用了
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/IOUWarnLstViewModel.cs:603:                        ////測試號碼 
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RemittanceTranDtlViewModel.cs:545:                Set_CommandEnable(CommandLst.DelCommand, false);//新增的时候删除按钮不可用
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RemittanceTranDtlViewModel.cs:622:                //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RemittanceTranDtlViewModel.cs:640:                //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/RemittanceTranDtlViewModel.cs:709:                //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/GiftTranLstViewModel.cs:19:    /// 卡消費管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Others/ViewModel/GiftTranLstViewModel.cs:172:                    pLineGrp = LoginInfo.wLineGrp,//2017-05-17 R#30577 加上wLineGrp處理

@@ -1,0 +1,13 @@
+## xl/worksheets/sheet1.xml
+A1	MD業績歸屬報表
+A2	週期:
+D2	列印地點:
+G2	列印日期:
+A4	跟進人組別
+B4	跟進人
+C4	跟進人員工號碼
+D4	Acct ID
+E4	戶口號碼
+F4	名稱
+G4	狀態
+H4	業績

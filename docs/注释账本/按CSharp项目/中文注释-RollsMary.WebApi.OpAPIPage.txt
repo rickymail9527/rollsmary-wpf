@@ -1,0 +1,6 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebApi.OpAPIPage/Model/OpApiCustBetTranModel.cs:11:        /// 本金
+/root/rollsmary-wpf/RollsMary/RollsMary.WebApi.OpAPIPage/Model/OpApiCustBetTranModel.cs:15:        /// 日期
+/root/rollsmary-wpf/RollsMary/RollsMary.WebApi.OpAPIPage/Model/OpApiCustBetTranModel.cs:19:        /// 上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebApi.OpAPIPage/Model/OpApiCustBetTranModel.cs:23:        /// 轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebApi.OpAPIPage/Model/OpApiCustBetTranModel.cs:28:        /// 成數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebApi.OpAPIPage/Model/OpApiCustBetTranModel.cs:33:        /// 佔成

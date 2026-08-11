@@ -1,0 +1,200 @@
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemSerialDtlViewModel.cs:16:    /// CRM > 庫存 > 貨品 > 貨品記錄 > 貨品編號 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementItemDtlViewModel.cs:25:    /// CRM > 庫存 > 貨品轉倉記錄 > 貨品轉倉產品記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementItemDtlViewModel.cs:899:            //類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementItemDtlViewModel.cs:915:            //產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseConfirmQtyDtlViewModel.cs:19:    /// CRM > 庫存 > 採購記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemDtlViewModel.cs:24:    /// CRM > 庫存 > 貨品記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemDtlViewModel.cs:416:            //類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/AdviceDtlViewModel.cs:20:    /// CRM > 其他 > 集團建議記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:79:        // 所有產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:86:        // 倉庫名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:105:                    // 更換調整倉庫，調整記錄全部清空
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:189:            // 考慮到倉庫中止，把Update WarehouseLst放到LoadData后，Lst需要包含記錄的倉庫，否則如果倉庫中止，倉庫欄位會空白
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:197:            // 仓库是非登录者部门仓库，只读
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:208:            // 部门默认仓库
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:227:            //倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:313:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:423:            // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:563:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:644:            // 刪除的調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentDtlViewModel.cs:682:            // 刪除的調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:34:        // 調整狀態
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:36:        // 調整倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:38:        // 調整組別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:40:        // 修改庫存調整
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:42:        // 調整的所有產品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:47:        // 是否可以修改
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:54:        // 調整產品列表
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:61:        // 倉庫有什麽產品（倉庫沒有那種產品不可以調整）
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:74:        // 條碼搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:82:        // 產品搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:89:        // 產品類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:99:        // 產品類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:106:        // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:113:        // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:120:        // 批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:127:        // 批次所有產品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:134:        // 選擇產品類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:144:        // 選擇產品類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:158:        // 選擇產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:168:        // 選擇產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:179:        // 選擇同一批次所有產品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:186:        // 編碼搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:193:        // 產品搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:200:        // 批次搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:219:        // 批次搜尋
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:243:        // 條碼搜尋
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:249:        // 產品搜尋
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:315:                        // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:331:                                wOrgQty = item.wItemQty > 0 ? 0 : -1 * item.wItemQty, //調整數量，只此值為了update wConfirmQty
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:339:                            // 庫存剩餘數量
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:546:                        // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:588:                        // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentItemDtlViewModel.cs:635:                    // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/VendorDtlViewModel.cs:16:    /// CRM > 庫存 > 供應商記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:89:        // 扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:107:        //提貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:214:        // 所有產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:221:        // 產品信息
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:228:        // 選擇所有產品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:288:                            if (!this.__isLoaded) { // 如果是第一次加載，顯示部門下所有員工，因為可能員工刪除了會顯示不出來
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:353:                            if (!this.__isLoaded) { // 如果是第一次加載，顯示部門下所有員工，因為可能員工刪除了會顯示不出來
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:369:        // 出貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:380:                        this.IsPickupLotNo = this.IsPickupLotNo; // reset一次原來的值
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:556:        // 登錄的部門是否可以操作訂單
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:563:        // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:585:        // 一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:819:                // true or false都應該要清空按批次提取的產品列表，下次再重新get一次，否則換了戶口，產品還在，導致產品錯誤提取
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1006:                        if (SelectedSalesType != "PICKUP") { // 一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1008:                        } else { // 提貨，// 刪除同一批次的所有貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1058:                    // 工作日誌
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1122:            //批次號碼和刪除btn的顯示邏輯
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1138:            // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1147:            // 完成
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1154:                if (isDeassign ?? false) {//需要重新分配
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1178:                StockSalesResult.wPickupDt = DateTime.Now.Date;// 要加入「取貨日期」 -> 確認銷售的日期
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1200:                        // 工作日誌
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1207:                    if (__isClickComplete) {//点击了完成 但没保存成功的
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1326:                    this.IsPickupLotNo = this.IsPickupLotNo; // reset一次原來的值
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1377:                                        //获取单价
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1409:                                        //获取单价
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1522:                // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1861:                        if (!__isLoaded)//第一次加载 都要重设原始数据，用于check click Esc button 詢問是否跳出,
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1896:                    // 添加到臨時緩存，下次不需要再Get一下
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:1966:        // 產品採購信息
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2014:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2066:                        //添加 不是新增 ,但被删除的item
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2077:                        //判斷如果是特殊操作：客户新增dtl数据后，没有按save 直接按完成，这样的操作要先存儲 dtl數據，否則付款方式为 公司送客 就会没有在送礼/特批那里产生一条数据 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2086:                                    // 關聯到訂單
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2107:                                                item.RowID = _setRp.wLst.FirstOrDefault(x => x.TempRowID == item.TempRowID).RowID; //_dtlrp.wLst.FirstOrDefault(x => x.wItemRid == item.wItemRid).RowID; // 此句有bug
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2135:                            // 工作日誌
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2241:                        // 提取整個批次的貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2479:            // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2481:            // 選中的產品（同一批次採購的產品，只能添加一條記錄）
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2762:            //提貨數量不能為0 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2772:            //扣數服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2789:            //出貨倉庫 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2805:            //銷售部門
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2821:            //類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2837:            //產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2853:            //提貨-貨品類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2869:            //提貨-產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesDtlViewModel.cs:2885:            //提貨-貨品批次
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemSerialLstViewModel.cs:19:    /// CRM > 庫存 > 採購記錄 > 採購產品記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesLstViewModel.cs:277:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesLstViewModel.cs:474:                    // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockInventoryDetailLstViewModel.cs:151:        // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockInventoryDetailLstViewModel.cs:195:            // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockInventoryDetailLstViewModel.cs:310:                        rp.wLst = rp?.wLst?.Where(item => item.wStatusDtl != 'T').ToArray();//fixed BUG 庫存查詢管理 - 采购如果沒有到收貨，在列表中就不應顯示
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentLotNoDtlViewModel.cs:16:    /// CRM > 庫存 > 貨存調整管理 > 貨存調整記錄 > 貨存調整產品記錄 > 調整產品批次記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:28:    /// CRM > 庫存 > 貨品轉倉記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:357:        // 編碼搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:364:        // 產品搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:371:        // 選擇同一批次所有產品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:378:        // 批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:385:        // 批次搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:394:        // 產品搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:401:        // 條碼搜尋批次號
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:409:        // 倉庫有什麽產品（倉庫沒有那種產品不可以調整）
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:423:        // 批次所有產品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:430:        // 條碼搜尋
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:436:        // 產品搜尋
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:447:        // 批次搜尋
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:642:                    //查库存设置未提货数
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:658:                            //如果状态是出货或者入货 则库存已经减掉提货数量了
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:764:                            if (SelectedSalesType?.Key != "PICKUP") { // 一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:766:                            } else { // 提貨，// 刪除同一批次的所有貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1011:            //出貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1027:            //入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1073:            //提貨數量必須大於0
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1085:                if (isDeassign ?? false) {//重新分配
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1172:                    //查库存设置未提货数
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1188:                            //如果状态是出货或者入货 则库存已经减掉提货数量了
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1276:                    //save 成功要重置原始数据
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1291:                //如果删除的不是新增的
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1464:                // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1515:            //check 庫存是否有記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:1982:                //check 庫存是否有記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2003:                //只针对自动分配功能,数量仓库确实不足够
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2134:                        // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2227:                        //改变了提货数量
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2241:                            //如果修改的提货数量小于原来的提货数量+未提货数
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2256:                                                //多余的item 要delete
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2264:                                //更新Dtl
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2440:                        // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2523:            // 提取整個批次的貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2533:            // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2558:                    // 同一批次採購的產品，只能添加一條調整記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementDtlViewModel.cs:2616:                // OP#25483：銷售，轉倉 要跟制只可以整個批次去處理, 不能單獨只做銷售或轉倉其中一件貨品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesItemDtlViewModel.cs:25:    /// CRM > 庫存 > 貨品銷售記錄 > 貨品銷售貨品記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseLstViewModel.cs:327:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseLstViewModel.cs:369:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseLstViewModel.cs:562:                        // 落單服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseLstViewModel.cs:603:                    // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockSalesLotNoDtlViewModel.cs:16:    /// CRM > 庫存 > 貨品銷售記錄 > 貨品銷售貨品記錄 > 貨品銷售批次記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/ItemCategoryDtlViewModel.cs:16:    /// CRM > 庫存 > 貨品類別記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemDtlViewModel.cs:22:    /// CRM > 庫存 > 採購記錄 > 採購產品記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemDtlViewModel.cs:384:                    //已到期是當有設定有效期而又過期時, 由系統要自動改其狀態做 "已到期"
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemDtlViewModel.cs:539:            //類別
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemDtlViewModel.cs:555:            //產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemDtlViewModel.cs:623:                //datime 转string 转到WCF 解决时区
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentLstViewModel.cs:255:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockAdjustmentLstViewModel.cs:435:                    // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementLotNoDtlViewModel.cs:18:    /// CRM > 庫存 > 貨品轉倉記錄 > 貨品轉倉產品記錄 > 轉倉產品批次記錄
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseItemSerialDtlViewModel.cs:16:    /// CRM > 庫存 > 採購記錄 > 採購產品記錄 > 採購產品編號記錄   
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/WarehouseDtlViewModel.cs:16:    /// CRM > 庫存 > 供應商記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/WarehouseDtlViewModel.cs:246:            //部門
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:28:    /// CRM > 庫存 > 採購記錄 
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:207:        // 落單服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:229:        // 供應商
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:257:        // 入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:291:        // 種類
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:311:        // 採購狀態
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:330:        // 客人訂貨
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:345:                    // OP#25483，如tick客人自訂可以 種類要鎖為BTM訂單
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:352:        // 訂單狀態（有效、中止）
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:365:        // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:435:                // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:438:                // 工作日誌
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:475:                // 落單服務櫃檯默認入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:496:            //设置初始数据 check click Esc button 要改成詢問是否跳出
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:500:            // preload完data，設置窗口居中
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:522:            //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:534:            //入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:546:            //落單服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:855:            // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:971:                    // 客人訂貨
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1031:                    // 是否可刪除
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1033:                    // 非條碼產品，可以輸入進貨數量
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1035:                    // 入庫產品數量
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1038:                    // 只讀，禁止刪除、輸入數量
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1051:                    //已到期是當有設定有效期而又過期時, 由系統要自動改其狀態做 "已到期"
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1180:                // 是否要生成一個新的批量號（部份到貨，部份沒到）
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1181:                // 同一個批次，新的批量
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1197:                // 採購物品
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1217:                //datime 转string 转到WCF 解决时区
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1226:                // 登錄服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1254:                        // 工作日誌
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1258:                        //设置初始数据 check click Esc button 要改成詢問是否跳出
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/PurchaseDtlViewModel.cs:1262:                        // 工作日誌
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/StockMovementLstViewModel.cs:337:                //出貨和入貨狀態 都不能刪除record

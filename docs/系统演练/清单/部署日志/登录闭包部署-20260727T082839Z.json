@@ -1,0 +1,67 @@
+{
+  "deploy": {
+    "missing_files": [],
+    "ok_events": 44,
+    "remaining": 0,
+    "remaining_items": [],
+    "log": "docs/系统演练/清单/部署日志/登录闭包部署-20260727T082839Z.log"
+  },
+  "verify": {
+    "object_checks": [
+      {
+        "db": "RollsMary",
+        "object": "spa.ProcessLogin",
+        "present": true
+      },
+      {
+        "db": "RollsMary",
+        "object": "spq.GetLoginInfo",
+        "present": true
+      },
+      {
+        "db": "RollsMary",
+        "object": "spq.GetRoleFunctionList",
+        "present": true
+      },
+      {
+        "db": "RollsMary",
+        "object": "spa.WriteTableLog",
+        "present": true
+      },
+      {
+        "db": "RollsMary",
+        "object": "dbo.mUsr",
+        "present": true
+      },
+      {
+        "db": "RollsMary",
+        "object": "dbo.mCompany",
+        "present": true
+      },
+      {
+        "db": "RollsMary",
+        "object": "dbo.mRoleFunction",
+        "present": true
+      },
+      {
+        "db": "SUNERP",
+        "object": "dbo.PitShift",
+        "present": true
+      },
+      {
+        "db": "SUNERP",
+        "object": "dbo.fnShiftCurrEndDT",
+        "present": true
+      },
+      {
+        "db": "RollsMary_Sync",
+        "object": "dbo.eTableLog",
+        "present": true
+      }
+    ],
+    "objects_ok": 10,
+    "objects_total": 10,
+    "process_login_ok": true,
+    "process_login_detail": "wUsrRid              wRoleCd         wDisplayName                   wTitle                                             wCompNo     wLineGrp   wCageCodeIn    wCurrCode wDept           wSysLang             wStaffSMS       wSuccess wIsReadOnly | -------------------- --------------- --------------------"
+  }
+}

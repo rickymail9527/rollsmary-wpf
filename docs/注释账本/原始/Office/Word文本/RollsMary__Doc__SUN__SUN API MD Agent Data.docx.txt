@@ -1,0 +1,324 @@
+Refer From Terry
+DataSet
+: 
+agentDetail
+   <-- 
+紅色
+DataSet
+:
+ 
+creditHistory
+  <-- 
+橙色
+DataSet
+: 
+A_Detail
+DataSet
+: 
+B
+_Detail
+DataSet
+: 
+Y
+_Detail
+DataSet
+:  
+F
+_Detail
+API #
+10
+.
+2 
+ 
+GetAgentMDWinLoss
+Service
+ACS
+API
+http://
+{api_domain}/apiSUN
+/
+{version_id}
+/
+GetSubAgentInfo/
+ 
+?
+pData
+=
+{data}
+Method
+POST 
+Format
+json
+Parameter(s)
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+s
+howsublevel
+Show sublevel Agent (Y/N)
+Return
+wSuccess
+true / false
+message
+Error message when 
+wSuccess
+ 
+= 
+false
+wMachineName
+Called function PC
+DataSet_CreditV2
+DataSet_InfoV2
+: [
+    {
+      "
+wAgentCode
+": "001
+組
+ 1",
+      "
+wAgentCode_Old
+": "AA1",
+      "
+wCName
+": "
+戶口姓名
+AA1",
+      "
+wProvince
+": "
+中國
+",
+      "
+wAgentType
+": "AGENT",
+      "
+wTeamFollow
+": "P-JESSIE | 
+楊冬焯
+",
+      "
+wCreateDate
+": "2010-07-31T00:00:00",
+      "
+wBAmount
+": 1791085441.379,
+      "
+wCredit_SUM
+": 269964225.74,
+      "
+wCapitalAmt
+": 68486598.82,
+      "
+wMthInterestAmt
+": 197647626.92,
+      "
+wFreezeAmt
+": 705737908,
+      "
+wIOUPenalty
+": 55226952.104,
+      "
+wOutstanding_SUM
+": 7054044711.9513,
+      "
+wOutstanding_M
+": 6973386496.0182,
+      "
+wOutstanding_F
+": 38765643.9087,
+      "
+wOutstanding_Y
+": 41892572.0244,
+      "
+wBackDate
+": "2017-07-13T00:00:00",
+      "
+wSolution
+": "Testing popup\n1`26378905--9855",
+      "
+wOutstanding_SUM_OD
+": 6989261330.7506,
+      "
+wOutstanding_M_OD
+": 6972699129.0182,
+      "
+wOutstanding_F_OD
+": 12487567.4,
+      "
+wOutstanding_Y_OD
+": 4074634.3324,
+      "
+wBirthDate
+": "1900-10-25T00:00:00",
+      "
+wPlaceOfIssue
+": "
+中國
+",
+      "
+wULOutstanding_SUM
+": 3566819371.93,
+      "
+wULOutstanding_M
+": 2332185849.41,
+      "
+wULOutstanding_F
+": 225914062.76,
+      "
+wULOutstanding_Y
+": 1008719459.76,
+      "
+wULOutstanding_SUM_OD
+": 3511718245.41,
+      "
+wULOutstanding_M_OD
+": 2330031115.41,
+      "
+wULOutstanding_F_OD
+": 162632400,
+      "
+wULOutstanding_Y_OD
+": 1019054730,
+      "
+wHiddenBoss
+": "",
+      "
+wHiddenBossPhoto
+": null,
+      "
+wMDBossBirthDate
+": "1900-01-01T00:00:00",
+      "
+wMDBossAge
+": null
+    }
+  ]
+DataSet_CreditV2
+DataSet_CreditV2: [
+    {
+      "
+wCurrCode
+": "HKD",
+      "
+wCreditAmt
+": 3110000,
+      "
+wURemark
+": "
+停Ｍ
+",
+      "
+wCreditCapitalAmt
+": 1720000,
+      "
+wCapitalAmt
+": 58900000,
+      "
+wForeignCapitalAmt
+": 0,
+      "
+wMthInterestAmt
+": 0,
+      "
+wMasterCasinoCreditAmt
+": -1000000,
+      "
+wCashLoanAmt
+": -1000000,
+      "
+wUpdDt
+": "2017-09-25T11:44:18.472378"
+    }
+]
+DataSet_WinLossDtl
+DataSe
+t_WinLossDtl
+: [
+    {
+      "
+wType
+": "A",
+      "
+wPeriod
+": "201704",
+      "
+wRolling
+": 253216.8459,
+      "
+wWinloss
+": 0,
+      "
+wExpireDue
+": 0,
+      "
+wReturnM
+": 0,
+      "
+wPlaceCnt
+": 0,
+      "
+wMaxCustCapital
+": 0
+    }
+DataSet_CreditPreset
+DataSet_CreditPreset
+: [
+    {
+      "
+wRowNum
+" 
+: 1
+,
+"
+wCurrCode
+"
+ = 
+"
+HKD
+",
+"
+wCreditStartDate
+" = "2017-09-25T11:44:18.472378",
+"
+wCreditEndDate
+" = "2017-09-25T11:44:18.472378",
+"
+wCreditCaptialAmt
+" = 
+10000.0000
+,
+"
+wRemark
+ "= "
+U
+可簽額
+"
+    }
+DataSet_MDLabel
+DataSet_MDLabel
+: [
+    {
+      "
+wLabel
+": "HIGHLY_VALUED",
+      "
+wSeq
+": 1,
+      "
+wColorA
+": "#000000",
+      "
+wColorB
+": "#000000",
+      "
+wTitle
+": "
+高度重視
+",
+      "
+wTextColor
+": "#f9ef16"
+    }
+Example

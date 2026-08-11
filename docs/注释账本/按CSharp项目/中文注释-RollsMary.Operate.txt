@@ -1,0 +1,446 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerListResult.cs:11:                // 開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerListResult.cs:13:                     wStatusOperate == "3" || wStatusOperate == "5" || wStatusOperate == "7" || //要求修改佔成也顯示開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerListResult.cs:16:                } //取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerListResult.cs:19:                } // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerListResult.cs:22:                } // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerListResult.cs:25:                } else { // 停止
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranLstResult.cs:11:                // 開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranLstResult.cs:13:                     wStatusOperate == "3" || wStatusOperate == "5" || wStatusOperate == "7" || //要求修改佔成也顯示開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranLstResult.cs:16:                } //取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranLstResult.cs:19:                } // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranLstResult.cs:22:                } // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranLstResult.cs:25:                } else { // 停止
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtlResult.cs:19:                // 開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtlResult.cs:24:                } //取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtlResult.cs:27:                } // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtlResult.cs:30:                } // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtlResult.cs:33:                } else { // 停止
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtlResult.cs:60:        /// 判斷場館是否為太陽城館
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/PopupOperateSectionRatioModel.cs:14:        /// 判斷是否場內,true:場內;false:場外;
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/PopupOperateSectionRatioModel.cs:15:        /// 場內:  wHavePlaceStaff = 1  &&  eOperateTrandtl.wIsMainIntroduce = 'Y'
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/PopupOperateSectionRatioModel.cs:19:        //用於判斷是否是黑色的場地(0)，黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_PLACEResult.cs:11:                // 開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_PLACEResult.cs:16:                } //取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_PLACEResult.cs:19:                } // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_PLACEResult.cs:22:                } // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_PLACEResult.cs:25:                } else { // 停止
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/View/OperateCustomerDtlView.xaml.cs:5:    /// 營運管理 > 客人管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerRIDResult.cs:8:                // 開始
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerRIDResult.cs:13:                } //取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerRIDResult.cs:16:                } // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerRIDResult.cs:19:                } // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/Extend/GetOperateTranDtl_ByCustomerRIDResult.cs:22:                } else { // 停止
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/PopuOpIdentifyFaceCustModel.cs:17:        /// 客人RID
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/PopuOpIdentifyFaceCustModel.cs:21:        /// 對應eOperateTran.RowID，可以根據此RowID，
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/Model/PopuOpIdentifyFaceCustModel.cs:22:        /// 從eDocument找出圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompDtlViewModel.cs:20:    /// 營運公司記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompDtlViewModel.cs:62:            //20170307 保證金不用再輸入了
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompDtlViewModel.cs:165:        /// 保证金存额
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompShareDtlViewModel.cs:15:    /// 營運公司股東記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompShareDtlViewModel.cs:50:                //加上以下幾行，避免Load Data時一閃的問題（因為LoadOpCompDtlByAgent時需要時間）
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompShareDtlViewModel.cs:103:        /// 所有股东
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompShareDtlViewModel.cs:184:                LoadAllShareByCompRID();// 加载所有股东
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompLstViewModel.cs:18:    /// 營運公司管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompLstViewModel.cs:81:                    // 状态
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCustomerDtlViewModel.cs:15:    ///  營運客人管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCustomerDtlViewModel.cs:66:        //由于单纯赋值wAgentCodeIn给UcAgentVM会导致wAgentCodeIn最后变为空,所以暂时用临时变量
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCustomerDtlViewModel.cs:223:        //舊版本是分成兩個的，當時New的時候要Check是否重複，當時Edit的時候要Check是否Double
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCustomerDtlViewModel.cs:275:            //if (_IsAgentRove == false) {//不是巨額用戶不能添加巨額客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:19:    /// SMS重發  
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:53:                    //單號
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:61:                    //場次
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:72:                    //局號
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:85:                    //SMS類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:206:            //重置搜索類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:306:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:307:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:308:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:317:            //1.佔成改變TEMPLATE 是跟原來的...跟開場SMS 一樣的但在最頂加一條叫[更正]
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:318:            //2.只有佔成有改變的營運公司才需要收...不變的公司...不用收...來貨人 & SMS的管理層也需要收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:319:            //3.開場之後修改佔成才發SMS(admin mode修改是不發的)，其實這裡只有續場的修改佔成的時候才會發
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:359:            //暫時不需要發佔成公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:524:            //開場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:535:            //加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:541:            //離場(場內離場).1.當TxtSectionNo < LastSectionStatusPlace 時 , 2. 當TxtSectionNo = wLastSectionNo 時,wLastSectionStatusOperate = 10 && wLastSectionStatusPlace = 2
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSResendViewModel.cs:551:            //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/View/OperateCustomerLstView.xaml.cs:5:    /// 運營管理 > 客人管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateLocationGrpLstViewModel.cs:90:                    // 状态
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateLocationGrpDtlViewModel.cs:19:    /// 營運場地組別記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:23:    /// SMS查詢(營運)  
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:98:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:109:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:117:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:125:                    //搜索類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:137:                    //短訊內容
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:146:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:165:                    //交易編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:341:            //SMS查詢(營運)     
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:348:            //重置搜索類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:365:        //    //SMS查詢(電投)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:380:        //    //SMS查詢(營運)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:388:        //    //SMS查詢(海外)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateSMSEnquiryViewModel.cs:390:        //    //重置搜索類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/PopupOperateCompCreditDtlViewModel.cs:123:                List<OpCodeKeyModel> _list = new List<OpCodeKeyModel>();//只有新增的時候才需要獲取匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateGameSiteDtlViewModel.cs:17:    /// 營運場地記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateGameSiteDtlViewModel.cs:166:                    RaisePropertyChanged("LocationGrpEntry");//有可能先load完LocationGrpEntry
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:19:    /// 營運管理Dtl->跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:194:                            // OP_GetShiftUser_OperateFollow(false); OP#2323click時不用自動加新的跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:233:            //2017-3-21 OP#2323 加入新跟單員工時，不會expire之前的員工(可以多人同時跟單)，所以comment下面幾句
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:244:                    //營運跟單員工(OP#2323)   如果是營運，使用"OPERATE"的跟單人  如果是場面，使用"PLACE"的跟單人，只限有連緊場面的可以使用(太陽城場館)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:245:                    //因為有場面的人會幫手跟單
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:407:                                    // OP_GetShiftUser_OperateFollow(false); OP#2323click時不用自動加新的跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:447:                //OP#2323 FOLLOWEND:結束,僅結束此跟單員工; SHIFTCUT: 換更,結束跟單員工,並加入新的跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:461:                    //不用跟單人本人確認  2017-3-24 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/FollowStaffViewModel.cs:504:                        // OP#2323 營運管理Dtl界面的TextBox改為手動輸入跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpPhotoViewModel.cs:131:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpPhotoViewModel.cs:142:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:22:    /// 營運客人
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:112:                    //交易編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:124:                    //瀏覽
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:239:        /// 用於改變UcPagerVM.PageNum時,判斷_UcPagerVM_PropertyChanged是否需要LoadData.
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:360:        /// 讀取相似客人
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:366:            //有圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:396:                            //默認讀取第一條客人的營運信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:425:                //只填寫單號
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranCustEnquiryViewModel.cs:447:        /// 讀取相似客人的營運信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:19:    /// 營運管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:92:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:99:                    //來貨人
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:107:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:115:                    //交易編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:124:                    //別名 搜尋   Task #37422 別名 搜尋
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:127:                    //結算日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:137:                    //運營狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:148:                    //場面狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:259:                // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:260:                // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:261:                // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:454:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:455:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranLstViewModel.cs:456:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/ShiftUserLstViewModel.cs:14:    /// 營運管理Dtl->跟單員工->搜索
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/ShiftUserLstViewModel.cs:24:        //R#26556 Update 2017-2-4 抽人的時候不再用wDeptCode，轉用wType，營運不再用wDutyCompNo，用wOperateLocationGrp	
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/ShiftUserLstViewModel.cs:95:                _rt.pTypeField = __wType; //"OPERATE";OP#2323 營運跟單員工區分 場面和營運 20170322 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OpTranLogEnquiryViewModel.cs:53:                    //戶口，公司，檔案類型，行動，日期，資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OpTranLogEnquiryViewModel.cs:66:                    _spvm.UcAgentCodeVM.IncludeTerminate = "Y";//Task #21423 資料日誌查詢不能檢查不活躍戶口 (OP#3301)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OpTranLogEnquiryViewModel.cs:178:            pRt.pLineGrp = LoginInfo.wLineGrp; //20170511 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpCustomerViewModel.cs:191:                    } else if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Count() > 1) {   //fix相同名字的客人不能正確獲取wCustomerRID的問題 20171229
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpPhotoEnlargeViewModel.cs:99:        //        new Typeface("微軟正黑體"),
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpPhotoEnlargeViewModel.cs:115:        //        new Typeface("微軟正黑體"),
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpPhotoEnlargeViewModel.cs:163:        /// 用於設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/UserControls/UcOpPhotoEnlargeViewModel.cs:179:        /// 用於設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompCreditViewModel.cs:19:    /// 營運公司保證金記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompCreditViewModel.cs:20:    /// .....保證金頁面已移除 Update on 2016-10-27.......
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompCreditViewModel.cs:125:                    // 输入期
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompCreditViewModel.cs:189:                    //return;如果這裡Return了，不會進入IsBusy = false
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateCompShareLstViewModel.cs:13:    /// 詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:16:    /// 營運確認
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:119:            Check_ActionCodeProcess("APPROVEDATA", new ModelBase() {//APPROVE衝突了，換一個wActionType
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:179:                string _reqSendSMS = "Y";// RollsMary直接用"Y",不用看那一支FLAG 了...可能ROLLEX 還有用...改了有錯 // SysInfo.GetLoginInfoCtrlParam("IS_OPERATESMS_SEND_BY_PLACE", LoginInfo.wLineGrp);//
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:181:                                         // Send SMS for 確認開場, 確認加彩, 確認離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:188:                        if (pData.wSeqNo == 1) //第一場用SMS_OPERATE_RM_OPEN，因為場內開局是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:190:                        else if (pData.wSeqNo > 1) //第二場開始的開場用SMS_OPERATE_RM_OPENCONT，因為場內開局是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:195:                        if (pData.wSeqNo == 1) //第一場用SMS_OPERATE_RM_CLOSE，因為場內離場是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:197:                        else if (pData.wSeqNo > 1) //第二場開始的離場用SMS_OPERATE_RM_OPENCONT，因為場內離場是不會在這裡確認的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:203:                        //wSeqNo還沒設置    pData.wSeqNo
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:247:                    // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:248:                    // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:249:                    // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:253:                    ////修改佔成局數會有變化, 所以需要發離場SMS.
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:254:                    ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:261:                    //如果是修改佔成的l離場，直接用開場的template
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:277:                    //加彩SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:292:                    //2017.6.26 修成的sms暫時不發送
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperatingPlaceApprovalViewModel.cs:307:                    //如果是修改佔成的開場，直接用開場的template
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCompCreditDtlViewModel.cs:13:    /// 營運公司保證金記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCustomerLstViewModel.cs:22:    /// 營運客人管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateCustomerLstViewModel.cs:55:            //這ViewModel有兩個FunctionCd,在Set_InitObject里已經做相應處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupByOperateItemViewModel.cs:11:    /// 詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:18:    /// SMS重發
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:228:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:229:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:230:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:240:            //1.佔成改變TEMPLATE 是跟原來的...跟開場SMS 一樣的但在最頂加一條叫[更正]
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:241:            //2.只有佔成有改變的營運公司才需要收...不變的公司...不用收...來貨人 & SMS的管理層也需要收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:242:            //3.開場之後修改佔成才發SMS(admin mode修改是不發的)，其實這裡只有續場的修改佔成的時候才會發
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:283:            //暫時不需要發佔成公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:354:            //開場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:358:            //加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:364:            //離場(場內離場).1.當TxtSectionNo < LastSectionStatusPlace 時 , 2. 當TxtSectionNo = wLastSectionNo 時,wLastSectionStatusOperate = 10 && wLastSectionStatusPlace = 2
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateDtlSMSResendViewModel.cs:369:            //結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateCompCreditDtlViewModel.cs:134:                List<OpCodeKeyModel> _list = new List<OpCodeKeyModel>();//只有新增的時候才需要獲取匯率
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:18:    /// 運營管理Dtl->修改佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:29:        private string __orgOpenAmountStr = "";//開工金額 R#31279 2017-05-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:31:        private int __haveStaff = 1;//用於判斷是否是黑色的場地(0)，黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收,默認是1
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:62:                    TxtCapital = OperateTranDtl.wCurSectionRealCapital;//2017-07-15暫時改成出碼本金,直接用表eOperateTranDtlCapital里面的wCurCapital
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:66:                    TxtOpenAmountStr = OperateTranDtl.wOpenAmountStr; //開工金額 R#31279 2017-05-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:136:                //拖數與佔成總數不一
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:137:                //無Tick APP派貨
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:139:                //Tick APP派貨, 但 狀態設為 要求開場, 加彩, 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:155:            //判斷佔成是否有修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:255:                    if (OperateTranDtl.wSeqNo > 1) {//第二場開始才有開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:256:                        if (__isModifyOpenAmountStr == false) {//如果沒有修改開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:364:        //上一局本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:374:        //上一局轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:384:        //上一局上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:394:        //來貨人備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:404:        //原備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:414:        //新佔成備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:424:        //開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:609:                        //2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:652:            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:677:                pCurrentSectionRemark = TxtOrgRemark,//原備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:678:                pNextRemark = TxtNewRatioRemark,//新佔成備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:679:                pIntroduceRemark = TxtIntroduceRemark,//來貨人備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:680:                pOpenAmountStr = TxtOpenAmountStr//開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:723:        //                //本局
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:729:        //                //上一局
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:734:        //                //下一局
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:761:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:762:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:763:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:767:            ////修改佔成局數會有變化, 所以需要發離場SMS.
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:768:            ////注意：從第一場的第二局開始離場SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:775:            //如果是修改佔成的l離場，直接用開場的template
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:791:            //加彩SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:806:            //1.佔成改變TEMPLATE 是跟原來的...跟開場SMS 一樣的但在最頂加一條叫[更正]
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:807:            //2.只有佔成有改變的營運公司才需要收...不變的公司...不用收...來貨人 & SMS的管理層也需要收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:808:            //3.除了第一局的設定中修改佔成不需要發SMS ,其他任何情況只要有修改佔成就發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:814:                //修改了佔成，需要發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:822:            //2017.2.7新開局的時候不需要考慮去掉佔成的營運公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:823:            //添加去掉佔成的營運公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:844:            //2017.6.26 修成的sms暫時不發送
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:858:            ////修改佔成局數會有變化, 所以需要發離場SMS.
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:859:            ////注意：從第一場的第二局開始開場的SMS的template是SMS_OPERATE_CLOSECONT
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:866:            //如果是修改佔成的開場，直接用開場的template
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSectionRatioViewModel.cs:893:                //修改了佔成，需要發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupRouteLstViewModel.cs:14:    ///   路址
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranSMSLstViewModel.cs:20:    /// 營運每日訊息表
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranSMSLstViewModel.cs:54:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranSMSLstViewModel.cs:56:                    //截數日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSettleViewModel.cs:14:    /// 營運結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateSettleViewModel.cs:166:                    //2018-06-19  結算營運 admin mode 不發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:181:        /// 已上傳客人圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:194:        //相似客人的圖片記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:208:        /// 已上傳客人圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:427:                            //識別第一條記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:463:            //DetectFace Result取得
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:520:                    //取得相似客人的圖
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:522:                    //相似客人的交易記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOperateFaceProcessViewModel.cs:537:        //取得相似客人的 圖
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:18:    /// 發送短信預覽
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:109:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:110:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:111:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:153:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:154:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/Popup/PopupOpSmsDemoViewModel.cs:155:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:33:    /// 營運記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:71:        //從OperateTranLstViewModel傳過來的,
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:83:        private bool __isHavePlaceStaff = false;//用於判斷是否需要到場面確認，修改佔成的時候需要， true需要，false不需要
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:84:        private string __orgOpenAmountStr = "";//最開始進入界面的開工金額，為了方便自動生成開工金額 R#31279 2017-05-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:85:        private bool __isModifyOpenAmountStr = false;//是否修改了開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:86:        private string __orgStatusPlace = "";//最開始的場面狀態，為了開工金額的判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:87:        private bool __isFirstLoad = false;//第一次加載場地的時候不用重新Set佣金率  2017-08-23 R#36623
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:109:            // LoadGameSiteLst(); //Task #35270  OP#4531營運相片FILTER  3.	營運單上"場地" 需要像"客人名稱" 一樣可以SEARCH 的功能 (用UcOpGameSiteView代替)20170725
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:122:            OperateTranDtl.wCurSectionRolling = OperateTranDtl.wCurSectionRolling ?? 0;//2017-04-17 用回當前局的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:125:                ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.wIntroducer + "," + Lang.txtSettleAmount + "," + Lang.wCapital + "," + Lang.txtCapitalCurrCode + "," + Lang.global_txtCurrRateProduct + "," + Lang.global_txtBettingMethod);//戶口不須必填
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:130:            } else if (OperateTranDtl.wMutiplyPercentage <= 0 && OperateTranDtl.wStatusOperate != "1") {//設定中可不用先入佔成公司，即設定中可以不填拖數
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:140:                //拖數與佔成總數不一
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:141:                //無Tick APP派貨
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:143:                //Tick APP派貨, 但 狀態設為 要求開場, 加彩, 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:163:            //OperateTranDtl.wLastSectionRolling == 0 &&  @2017-3-9 Fix 19.	如改成數後沒有轉碼, 直接離場, 入0儲存不了
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:169:            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:179:            //Task #37422 黑名單客人不能開新營運數(營運單)
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:185:            //Task #41337 (Story #41334) OP#15163 Feature 營運客人黑名單 （Phase 2） 關聯的Mapping客人,如果有黑名單,則提醒
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:217:                //檢查待跟單員工所在場地組別是否與場地一致
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:242:                    // Task #25465 營運跟單員工View, ViewModel等 改為自動確認跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:251:            //Task #25465 營運跟單員工View, ViewModel等 改為自動確認跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:426:        //Task #35270  OP#4531營運相片FILTER  3.	營運單上"場地" 需要像"客人名稱" 一樣可以SEARCH 的功能 (用UcOpGameSiteView代替)20170725
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:836:        //Task #35270  OP#4531營運相片FILTER  3.	營運單上"場地" 需要像"客人名稱" 一樣可以SEARCH 的功能 (用UcOpGameSiteView代替)20170725
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:871:        /// 已上傳客人圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:991:        //這個是為了記錄下最開始的佔成，因為佔成修改(開場之後，離場之前有修改)的時候要發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1229:                OperateTranDtl.wOnTableCapitalAmt = (OperateTranDtl.wCurSectionCapital ?? 0) + (_TxtAddSpecialCapital ?? 0);//20174-07-14 加本金的時候要順便改本場出碼本金和本局出碼本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1230:                OperateTranDtl.wOpenAmountStr = Func.GetValueByBase((OperateTranDtl.wCurSectionCapital ?? 0) + (_TxtAddSpecialCapital ?? 0)).ToString(ConstantString.STR_AMT_FORMAT);//上一場要算上輸贏數為續場時候的開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1232:                CalcwAmount();//#35269 2017-07-20 结算金额是可以手动填的，默认是本金 * 汇率
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1246:                if (__origPageActionType == ActionType.INSERT || IsEnableNumAmountCapital == true) {//新增单的时候,或者第一場第一局設定中 要聯動改變以下金額,
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1251:                    CalcwAmount();//#35269 2017-07-20 结算金额是可以手动填的，默认是本金 * 汇率
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1752:        /// <param name="pIsPreload">Preload,時才NewDate</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1763:                if (!__isHavePlaceStaff) {//不需要確認
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1764:                    ParamInOperateTranDtl.wSectionNo = ParamInOperateTranDtl.wSectionNo + 1;//修改佔成局號需要加1
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1771:            //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1807:                OperateTranDtl.wOpenAmountStr = Func.GetValueByBase(OperateTranDtl.wCurSectionCapital).ToString(ConstantString.STR_AMT_FORMAT);//上一場要算上輸贏數為續場時候的開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1811:                //2016-10-21 Task #23198 Rollsmary營運管理 Phase2 (OP#4531) 每場有可以轉變佔成比例 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1815:                VisAddSpecialCapital = Visibility.Visible;//續場的時候可以加本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1867:                IsEnableNumAmountCapital = true;//新增單的是本金可以修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1872:                IsEnableAddOperateTableHis = false;//新增單的時候，不給報數
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1873:                //第一次加載的時候需要默認值
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1884:            //Set ActionType to Continue if wSeqNo > 1, 為了判斷發送SMS的時候是否為CONTINUE
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1914:                //IsEnableNumOnTableCapitalAmt = IsEnableTbOpenBalanceRemark = true;//2017-07-17本場出碼本金可以改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1916:                //Rollsmary營運管理 Phase2 (OP#4531)   2. 每場有可以轉變佔成比例 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1923:                //修改為, 只有在未開場時或續場設定中才可以修改點成及拖數 2017-1-11 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1938:            //用App派貨的單唔可以改佔成, 如果要食到無人食，要包底開場，需要uncheck, saved, 再入來先可以改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1947:            ////第一局的時候本局出碼本金不可以修改 2017-07-17 本局出碼本金改為可以改的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:1954:            //2017-04-17 當前場以前結束的局，跟單員工不可修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2129:                        //這裡需要先清空本局的轉碼數和上下數，因為修改佔成后需要重新load
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2148:                    __orgOpenAmountStr = OperateTranDtl.wOpenAmountStr;//開工金額 R#31279 2017-05-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2149:                    __orgStatusPlace = OperateTranDtl.wStatusPlace;//最開始的場面狀態 R#31279 2017-05-09
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2152:                        __isFirstLoad = true;//R#36623 第一次加載的時候用原始的佣金率，手動變場地的時候再變
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2154:                        __isFirstLoad = false;//R#36623 第一次加載的時候用原始的佣金率，手動變場地的時候再變
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2162:                    //因為TranComp要跟局數，而局數要從OperateTranDtl取得，所以修改到此
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2166:                    //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2213:        //private async void LoadGameSiteLst() {//這個地方缺少對OperateTranDtl.wNewGameSite的綁定問題,舊版是綁定到一個有數據源的TextBox,新版暫時直接用TextBox
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2232:        //            RaisePropertyChanged("OperateTranDtl");//有可能先load完OperateTranDtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2238:            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D|COMM" });//2017-08-23將這個function改成同步的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2254:                    //if (OperateTranDtl != null) {//2017-08-23 改成同步后就不需要這一句
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2255:                    //    RaisePropertyChanged("OperateTranDtl");//有可能先Load完OperateTranDtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2587:                OperateTranDtl.wStatusOperate = "11";// 已結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2590:            if (VisAddSpecialCapital == Visibility.Visible) {//2017-07-14續場的時候可以加本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2638:            if (OperateTranCustHisLst != null) {//發現sp：eOperateTranInsertUpdate是先刪除所有再重新插入數據，所以這裡先的RowID要都傳0
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2672:                //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2673:                //admin mode做的任何修改都不發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2676:                    //    //因為發現如果是加彩確認之後，再入界面修改任何地方都會發SMS，所以改為有加彩金額並且確認才發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2680:                    SendSMS(_rp.wOpeateTranDtlResult);//OP#35622(Related OP#34824)，營運管理加彩SMS條件修改，營運管理 非場面確認場館 要求加彩金額為0時仍然發送 營運加彩SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2685:                //if (__origPageActionType == ActionType.CONTINUE) {//2017-07-14續場的時候可以加本金，如果操作失敗的話要減回
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2774:        //20170914 Task #37423 營運客人相片處理 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2812:        //新增時保存Face圖
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2845:            // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2846:            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2847:            // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2850:            //佔成修改的營運公司列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2889:            //1.佔成改變TEMPLATE 是跟原來的...跟開場SMS 一樣的但在最頂加一條叫[更正]
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2890:            //2.只有佔成有改變的營運公司才需要收...不變的公司...不用收...來貨人 & SMS的管理層也需要收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2891:            //3.開場之後修改佔成才發SMS(admin mode修改是不發的)，其實這裡只有續場的修改佔成的時候才會發
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2894:            //2017.6.26 修成的sms暫時不發送
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2899:            //        //修改了佔成，需要發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2907:            //    //2017.2.20,admin mode是不發SMS了,所以去掉佔成的營運公司發SMS的情況不存在，所以不需要發
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2908:            //    ////添加去掉佔成的營運公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2918:            //    //                //續場發SMS的時候不需要考慮刪除佔成的營運公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:2925:            //    //            //續場發SMS的時候不需要考慮刪除佔成的營運公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3019:                        //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3022:                        //OP#36187, B數時 佔成佣金率都預設是2.75
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3027:                        //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3037:                        //2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3170:            //如果是已經結束的場次，是不可以進入admin mode的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3187:            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3303:                //Rollsmary營運管理 Phase2 (OP#4531)  2. 每場有可以轉變佔成比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3327:                    //Rollsmary營運管理 Phase2 (OP#4531) 2. 每場有可以轉變佔成比例
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3332:            //如果有加彩過，本金就不可以修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3337:            //第一場第一局之後本金就不可以修改，如果第一場第一局有加彩過，即使是要求修改后變為設定中也不可以修改本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3342:            //第一場第一局的設定中可以修改拖數，之後都不可以修改了，包括Admin mode  2017-03-08
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3347:            if (__origPageActionType == ActionType.CONTINUE || (OperateTranDtl.wSeqNo > 1 && OperateTranDtl.wLastSectionNo == 1 && OperateTranDtl.wStatusOperate == "1")) {//續場的時候場地要可以修改, 2019-09-03,R#61966,OP#27926,營運新增及修改問題,續場的時候設定中要可以修改場地
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3353:            // Operate Status 1 設定中, 2 要求開場, 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場,7 要求修改佔成, 9 已取消, 10 已離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3355:            if (pStatusOpearte == "1") {//設定中
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3357:                //修改為, 只有在未開場時或續場設定中才可以修改點成及拖數 2017-1-11 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3360:                //那如果有加彩過，本金就不可以修改,因為設定中有可能是要求修改確認之後跳過來的
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3363:                } else if (OperateTranDtl.wSeqNo == 1 && OperateTranDtl.wSectionNo == 1) {//第一場第一局沒有修改過佔成，本金可以修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3365:                } else if (OperateTranDtl.wSeqNo > 1 && OperateTranDtl.wSectionNo == 1) {//續場的時候狀態只要是設定中並且沒加過彩就可以加本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3368:            } else if (pStatusOpearte == "2") {//要求開場 //
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3382:            // else if (pStatusOpearte == "7" && pStatusPlace == "2") { //要求修改佔成，並且已經確認
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3383:            else if (pStatusOpearte == "7") { //要求修改佔成，並且已經確認
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3386:                //if (pStatusPlace == "2") { 要求修改佔成的按鈕不需要確認
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3389:            } else if (pStatusOpearte == "9") {//9 Add 已取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3393:            } else if (pStatusOpearte == "10") {//已離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3404:            // if (Convert.ToInt32(pStatusOpearte) > 5 && Convert.ToInt32(pStatusOpearte) != 7) {//7:要求修改佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3405:            //  加上要求修改佔成, 第二局（開始就有臨時結算了. 2017-1-9 ), 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3409:                if ((OperateTranDtl.wCurSectionRolling != 0 || OperateTranDtl.wCurSectionWinLoss != 0) && pStatusOpearte != "7") {//要求修改佔成的時候不能看到本局的轉碼數和上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3412:                    VisSectionSettleBorder = Visibility.Collapsed;//修成佔成之後會重新load
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3423:            //當前場已經結束的局某些不可修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3426:                IsEnableOpenAmountStr = false;//已經結束的局不可修改開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3429:            if (OperateTranDtl.wSeqNo == 1) {//第二場開始才可以修改開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3436:            //修改為, 只有在未開場時或續場設定中才可以修改點成及拖數 2017-1-11 
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3437:            //開場后wOpenBalance 不為NULL
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3453:                                //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3461:                                    //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3478:                    //轉移至SetOperateDtlCommRate()
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3501:                    VisCapitalTemp = Visibility.Collapsed;//只有狀態為加彩的時候顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3502:                    VisSectionSettleBorder = Visibility.Collapsed;//只有要求離場時才可以修改.
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3505:                        if (__oldOperateStatus != OperateTranDtl.wStatusOperate && OperateTranDtl.wStatusOperate == "2") {// 要求開場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3509:                        else if (OperateTranDtl.wStatusOperate == "5") { //改為只要是要求加彩都顯示示加彩金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3513:                        else if (OperateTranDtl.wStatusOperate == "6") {//只有要求離場才可以修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3521:                        if (OperateTranDtl.wStatusOperate != "5" && __isModifyOpenAmountStr == false) {//如果切換狀態，並且不為要求加彩的話，要變回開始的開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3536:                    //第一局改本場出碼本金的時候，本局的出碼本金也要跟著改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3542:                    if (OperateTranDtl.wSeqNo > 1) {//第二場之後才有開工金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3543:                        if (__isModifyOpenAmountStr == false && !(__preStatusOperate == "5" && __orgStatusPlace == "1")) {//如果沒有修改開工金額, 並且最開始的狀態不為未確認的要求加彩
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3574:                //上傳新圖片之後更改wRefRID,用此來標識照片是否修改過
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3584:            OperateTranDtl.wAmount = ((TxtCurSectionOrgCapital ?? 0) + (TxtAddSpecialCapital ?? 0)) *//R#35269 續場加本金的時候同時需要改變結算金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3624:            // OP#2323營運管理Dtl界面的TextBox改為手動輸入跟單員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3676:                        //重新load
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3708:            if (__isFirstLoad == false) {//R#36623 手動變化場地的時候才需要邊佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3724:            SetComm();//2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改,這裡的代理佣金只是顯示用，不參與計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3752:        //新增公司佣金率 即結:  佣金率 2.4 月結  自己館:  1.9 其他館:1.8
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3754:            //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3769:            //R#32670  [營運]還款天期和佣金率設定 佔成的佣金率不用跟著代理佣金率變
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3775:            //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3779:                //OP#36187, B數時 佔成佣金率都預設是2.75
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3827:            //Task #37423 營運客人相片處理 營運單客人照片位置想顯示埋所選擇客人名稱對應照片
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3921:            //DetectFace Result取得
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3936:                case "wCustomerRID": //fix相同名字的客人不能觸發PropertyChanged的問題 20171229
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3951:                        //轉移到UcOpCustomerViewModel.GetCustomerMappingLst裡面
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3977:    //    NEW_SINGLE,         // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3978:    //    NEW_All,            // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3979:    //    EDIT,               // 修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3980:    //    CANCEL,             // 取消        
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3981:    //    EXIT,               // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3982:    //    SETTLE,             // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3984:    //    CONTINUE_NEW,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3985:    //    CONTINUE_EDIT,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:3994:    //        #region New List - Single 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4013:    //            //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4016:    //            //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4023:    //            //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4030:    //            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4035:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4047:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4061:    //            //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4080:    //            //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4089:    //        #region New List - All customer 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4108:    //            //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4111:    //            //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4118:    //            //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4125:    //            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4130:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4142:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4156:    //            //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4175:    //            //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4184:    //        #region EDIT List 修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4202:    //            //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4205:    //            //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4212:    //            //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4219:    //            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4223:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4235:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4250:    //            //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4269:    //            //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4278:    //        #region Cancel List 取消
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4284:    //        #region Exit List 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4287:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4299:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4332:    //        #region Settle List 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4335:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4350:    //        #region Continue New List 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4375:    //            //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4378:    //            //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4383:    //            //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4388:    //            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4391:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4403:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4415:    //            //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4434:    //            //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4443:    //        #region Continue Edit List 續場 - 修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4468:    //            //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4471:    //            //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4476:    //            //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4481:    //            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4484:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4495:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4507:    //            //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4526:    //            //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4555:    //            //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4558:    //            //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4565:    //            ////客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4572:    //            //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4577:    //            //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4589:    //            //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4603:    //            //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.Operate/ViewModel/OperateTranDtlViewModel.cs:4622:    //            //離枱

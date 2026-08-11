@@ -1,0 +1,107 @@
+{
+  "full": {
+    "mode": "full",
+    "generated_at": "2026-07-27T09:28:47.797699+00:00",
+    "winner_total": 9125,
+    "comparable_n": 9050,
+    "present_n": 8886,
+    "missing_n": 164,
+    "skipped_security_n": 75,
+    "coverage_pct": 98.19,
+    "db_status": {
+      "RollsMary": "exists",
+      "SUNERP": "exists",
+      "CRM": "exists",
+      "RollsMary_Operate": "exists",
+      "RollsMary_Archive": "exists",
+      "RollexAcct": "exists",
+      "RollsMary_Sync": "exists"
+    },
+    "live_object_counts": {
+      "RollsMary": 5476,
+      "SUNERP": 2113,
+      "CRM": 1049,
+      "RollsMary_Operate": 255,
+      "RollsMary_Archive": 6,
+      "RollexAcct": 100,
+      "RollsMary_Sync": 2
+    },
+    "by_catalog_winner": {
+      "CRM": 1066,
+      "RollexAcct": 107,
+      "RollsMary": 5623,
+      "RollsMary_Archive": 6,
+      "RollsMary_Operate": 239,
+      "SUNERP": 2084
+    },
+    "by_kind_winner": {
+      "function": 210,
+      "procedure": 7114,
+      "security": 75,
+      "table": 1171,
+      "view": 546,
+      "db_trigger": 2,
+      "sequence": 4,
+      "type": 3
+    },
+    "missing_by_catalog": {
+      "CRM": 1,
+      "RollexAcct": 2,
+      "RollsMary": 141,
+      "SUNERP": 20
+    },
+    "missing_by_kind": {
+      "procedure": 112,
+      "table": 43,
+      "function": 2,
+      "view": 7
+    },
+    "missing_sample": [
+      "CRM.spa.SetHotelChangeCheckIn[procedure]",
+      "RollexAcct.rollex.mCompany[procedure]",
+      "RollexAcct.dbo.Sheet1_[table]",
+      "RollsMary.test.fnGetLevelListWithFilter01[function]",
+      "RollsMary.CRMspq.GetAgentFollowUp[procedure]",
+      "RollsMary.apiGet.Finance_GetAgentInHouseSummary[procedure]",
+      "RollsMary.apiGet.Finance_GetAgentSMSByTelWithFilter[procedure]",
+      "RollsMary.apiGet.Finance_GetSubAgentInfoByType[procedure]",
+      "RollsMary.apiGet.Finance_GetSubAgentMarker[procedure]",
+      "RollsMary.apiGet.Finance_GetSubAgentRolling[procedure]",
+      "RollsMary.apiGet.OPDB_GetValue_SetPlaceQuitRollTran[procedure]",
+      "RollsMary.apiGet.POKER_GetTeam[procedure]",
+      "RollsMary.apiGet.POKER_GetTeamAgentList[procedure]",
+      "RollsMary.apiGet.SUNCRM_GetAgentListForSMS[procedure]",
+      "RollsMary.cel.GetGroupExpenseSummaryByDateAndRegion[procedure]",
+      "RollsMary.dbo.spqGetRollPotentialAgentCheck[procedure]",
+      "RollsMary.dbo.spqGetRptRove[procedure]",
+      "RollsMary.spa.MergeRoveTran[procedure]",
+      "RollsMary.spa.SetAgentInsert[procedure]",
+      "RollsMary.spa.SetOperateTranSection[procedure]",
+      "RollsMary.spa.SetProcessRollingCentre[procedure]",
+      "RollsMary.spa.SetSettleInstant_OP[procedure]",
+      "RollsMary.spq.GetAgentCard[procedure]",
+      "RollsMary.spq.GetAgentCard_ByRowID[procedure]",
+      "RollsMary.spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode[procedure]",
+      "RollsMary.spq.GetAgentSummaryCredit_UpLvl_Dtl_V2[procedure]",
+      "RollsMary.spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm[procedure]",
+      "RollsMary.spq.GetIOUTran_ByRowID[procedure]",
+      "RollsMary.spq.GetOpSettlePeriod_ByYearMth[procedure]",
+      "RollsMary.spq.GetOpValue_SMSOperateShareTel_ByKeyList[procedure]",
+      "RollsMary.spq.GetRollingCenterLst[procedure]",
+      "RollsMary.spq.GetRollingCentreInfo[procedure]",
+      "RollsMary.spq.GetRoveTranList[procedure]",
+      "RollsMary.spq.GetRoveTran_ByRowID[procedure]",
+      "RollsMary.spq.GetRptMarkerList[procedure]",
+      "RollsMary.spq.GetRptRove[procedure]",
+      "RollsMary.spq.GetSMSOperateCustStatus[procedure]",
+      "RollsMary.spq.GetSMSOperateShareTelLst[procedure]",
+      "RollsMary.spq.GetStoreChipByCodeIn[procedure]",
+      "RollsMary.spq.GetUsrCheck_ADAccount[procedure]"
+    ],
+    "outputs": {
+      "full": "docs/系统演练/清单/结构漂移-Docker-全量.tsv",
+      "missing_only": "docs/系统演练/清单/结构漂移-Docker-全量-缺失.tsv",
+      "summary": "docs/系统演练/清单/结构漂移-Docker-全量.json"
+    }
+  }
+}

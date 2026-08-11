@@ -1,0 +1,116 @@
+# Stage-1: offline drill deploy via GitHub Actions (D1).
+# Requires self-hosted runner labels: self-hosted, linux, rollsmary-drill
+# Contract: docs/系统演练/模拟/GitHub部署契约一页纸.md
+# Does NOT claim L4 / production / IIS / WPF.
+
+name: ci-offline-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "verify | e2e | seed-e2e | full | fail-sql"
+        required: true
+        default: seed-e2e
+        type: choice
+        options:
+          - verify
+          - e2e
+          - seed-e2e
+          - full
+          - fail-sql
+  push:
+    paths:
+      - "docs/系统演练/**"
+      - ".github/workflows/ci-offline-deploy.yml"
+  pull_request:
+    paths:
+      - "docs/系统演练/**"
+      - ".github/workflows/ci-offline-deploy.yml"
+
+concurrency:
+  group: ci-offline-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: docs-verify
+    runs-on: [self-hosted, linux, rollsmary-drill]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify offline package
+        env:
+          ROLLSMARY_ROOT: ${{ github.workspace }}
+          PYTHONPATH: ${{ github.workspace }}/docs/系统演练/工具
+        run: bash docs/系统演练/工具/gha_offline_deploy.sh verify
+
+  deploy:
+    name: sql-drill-deploy
+    needs: verify
+    # Skip deploy on fail-sql dispatch (handled by fail-proof job)
+    if: >
+      github.event_name != 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'fail-sql')
+    runs-on: [self-hosted, linux, rollsmary-drill]
+    # full structure can be long
+    timeout-minutes: 360
+    env:
+      ROLLSMARY_ROOT: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/docs/系统演练/工具
+      # empty secret → tools fall back to local drill default (see sqlcmd_env.py)
+      ROLLSMARY_SQL_PASSWORD: ${{ secrets.ROLLSMARY_SQL_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
+          else
+            # PR/push: fast probe path only
+            echo "value=e2e" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run drill pipeline
+        run: bash docs/系统演练/工具/gha_offline_deploy.sh "${{ steps.mode.outputs.value }}"
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-deploy-${{ github.run_id }}
+          path: docs/系统演练/清单/gha-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
+
+  fail-proof:
+    name: fail-sql-proof
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'fail-sql'
+    runs-on: [self-hosted, linux, rollsmary-drill]
+    timeout-minutes: 15
+    env:
+      ROLLSMARY_ROOT: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/docs/系统演练/工具
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Expect failure (A4)
+        id: boom
+        continue-on-error: true
+        run: bash docs/系统演练/工具/gha_offline_deploy.sh fail-sql
+
+      - name: Assert job red path
+        run: |
+          if [ "${{ steps.boom.outcome }}" = "failure" ]; then
+            echo "A4 PASS: fail-sql failed as expected"
+            exit 0
+          fi
+          echo "A4 FAIL: fail-sql did not fail" >&2
+          exit 1

@@ -1,0 +1,66 @@
+{
+  "closure_nodes": 56,
+  "closure_in_inventory": 46,
+  "deploy_objects": 44,
+  "seeds": 52,
+  "by_catalog": {
+    "CRM": 1,
+    "RollexAcct": 2,
+    "RollsMary_Operate": 2,
+    "RollsMary": 34,
+    "SUNERP": 7
+  },
+  "by_kind": {
+    "procedure": 15,
+    "table": 25,
+    "function": 4,
+    "security": 2
+  },
+  "modules": {
+    "Login": {
+      "nodes": 40,
+      "edges_internal": 32,
+      "edges_out": 37,
+      "edges_in_from_other": 1980
+    },
+    "Agent": {
+      "nodes": 2043,
+      "edges_internal": 3030,
+      "edges_out": 11203,
+      "edges_in_from_other": 3099
+    },
+    "Rolling": {
+      "nodes": 656,
+      "edges_internal": 1281,
+      "edges_out": 3922,
+      "edges_in_from_other": 2035
+    },
+    "Marker_IOU": {
+      "nodes": 500,
+      "edges_internal": 820,
+      "edges_out": 2296,
+      "edges_in_from_other": 1108
+    },
+    "SMS": {
+      "nodes": 622,
+      "edges_internal": 513,
+      "edges_out": 4312,
+      "edges_in_from_other": 211
+    },
+    "Shift_Period": {
+      "nodes": 57,
+      "edges_internal": 37,
+      "edges_out": 507,
+      "edges_in_from_other": 782
+    }
+  },
+  "conflict_sample_same_md5": 0,
+  "outputs": [
+    "docs/系统演练/清单/最小登录闭包-对象.tsv",
+    "docs/系统演练/清单/最小登录闭包-部署序建议.tsv",
+    "docs/系统演练/清单/模块依赖子图-摘要.tsv",
+    "docs/系统演练/清单/模块依赖子图-外部目标TOP.tsv",
+    "docs/系统演练/清单/权威冲突-抽样MD5.tsv",
+    "docs/系统演练/模拟/登录闭包与模块依赖子图.md"
+  ]
+}

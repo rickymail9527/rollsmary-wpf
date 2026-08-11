@@ -1,0 +1,11 @@
+OP#21893, API : /apisuncrm/V1/GetAgentScheduleByDate 
+上下數部份顯示修正
+B
+ranch: 
+[GZ-LittleTask]
+效果如下：
+1.
+19
+GetAgentScheduleByDate
+http://localhost/RollsMary.WebAPI.SUN/ApiSUNCRM/V1/GetAgentScheduleByDate?token=&user_id=&agent_codein=1000010180&from_date=2016-12-13&to_date=2018-12-16 
+ 

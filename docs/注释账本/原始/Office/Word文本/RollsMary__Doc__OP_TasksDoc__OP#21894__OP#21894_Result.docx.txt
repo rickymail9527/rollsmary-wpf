@@ -1,0 +1,14 @@
+OP#21894, API : /ApiSUNMD/v1/GetAgentActivityByDate & /ApiSUNMD/v1/GetAgentActivityByDateV2
+上下數部份顯示修正
+B
+ranch: 
+[GZ-LittleTask]
+效果如下：
+1.
+GetAgentActivityByDate
+http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/V1/GetAgentActivityByDate
+2
+.
+GetAgentActivityByDateV2
+http://localhost/RollsMary.WebAPI.SUN/ApiSUNMD/V1/GetAgentActivityByDateV2
+ 

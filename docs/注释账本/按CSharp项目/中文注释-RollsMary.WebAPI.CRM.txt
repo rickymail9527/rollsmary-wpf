@@ -1,0 +1,4 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/Models/BaseListRt.cs:12:        /// 排序方式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/Models/BaseListRt.cs:18:        /// 分頁的頁碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/Models/BaseListRt.cs:26:        /// 分頁中一頁的行數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.CRM/Controllers/V1/ApiCRMController.cs:123:                    // _rtn.Type = "玩" + (_info.wRatioGambler ?? 0).ToString() + "% | " + ((_info.wRatioGambler ?? 0) == 0 ? 0 : 100 - (_info.wRatioGambler ?? 0)).ToString() + "%代";

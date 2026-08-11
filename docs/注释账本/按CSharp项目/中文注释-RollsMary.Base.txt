@@ -1,0 +1,571 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/TextBoxMaskBehavior.cs:204:                    //2015-10-10: fix新增海外/營運貸款 当类型为“暂存”和“客人未取”时，必須限制爲負數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/TextBoxMaskBehavior.cs:205:                    //沒有sc:TextBoxMaskBehavior.Mask="Decimal" Max Min驗證就沒有
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/TextBoxMaskBehavior.cs:206:                    //有sc:TextBoxMaskBehavior.Mask="Decimal"的情況下，必須註釋以下這段代碼才能輸入負號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/TextBoxMaskBehavior.cs:357:        /// 判斷整個Text，不僅僅一個字符
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/TextBoxMaskBehavior.cs:369:                        //第一位，可以為 -
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/TextBoxMaskBehavior.cs:418:                        //第一位，可以為 -
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/DragThumb.cs:173:            //目前通過 AllowRote 來控制座位是否會根據 drag 調整位置
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/DragThumb.cs:219:                        //通過控制wIsTextLocChanged來change wTextLeft和wTextTop
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/SystemClass/DragThumb.cs:253:                    //這裡用wOutSeatTestLeft和wOutSeatTextTop,因為在可顯示範圍外的要賦值給可現實邊緣的值
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseTransferService.cs:107:                    }//存卡, 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseCommandService.cs:586:                    //用到 GroupStyle, CollectionViewSource時的處理.
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BasePopupService.cs:314:                //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:95:        /// 如果不更改DataSourece，只是Export ListView的，ViewModel不用加Run_ListViewExportCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:264:                // handle dual monitor 問題,open popup 同 excel 要係 Rollsmary App 同一個 monitor
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:337:            //舊版 Rollex\Helpers\AcsShared.cs-->NotAllowToUseThisFunction
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:369:                    if (_printObjData.wType == 'I') {//存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:385:                    } else {//存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:391:                            _printObjData.wCashChip = _rp.wSumCashChip;//存卡如果同時存在STORE_C 和 WIN的時候打印時金額要為總額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:474:                    //澳洲還單
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:477:                    //只回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:480:                    //2018-10-22 OP#21891 星際場館Marker單更改
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:481:                    string[] __MarkerCagePrintList = { "1000000001", "2100000001", "2900000001" };//暫時只有星際、銀河1、銀河2需要
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:538:                    //同時回息回M
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:625:                    //合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:679:        /// For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:680:        /// 在綜合理財中, 提/存 存卡時, 有可能有兩條record, 但係係同一筆交易, 列印時, internal唔印外, 要做grouping 1, agentcodein, 2, wTranType, 3, currcode, 做合併列印, Sum(wCashChip), Max(wRemark)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:698:                    //合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:723:        /// For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:724:        /// 在綜合理財中, 提/存 存卡時, 有可能有兩條record, 但係係同一筆交易, 列印時, internal唔印外, 要做grouping 1, agentcodein, 2, wTranType, 3, currcode, 做合併列印, Sum(wCashChip), Max(wRemark)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:725:        /// 需要計算TRAN
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:746:                    //合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:789:        /// 最後會Close 當前Window
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:798:                //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:801:                    //要做grouping 1, agentcodein, 2, wTranType, 3, currcode
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:814:                    //大于=2才合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:825:                //For Task #19999 多M單 group Print Out (OP#1337)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:865:                //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:868:                    //要做grouping 1, agentcodein, 2, wTranType, 3, currcode
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:880:                    //大于=2才合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseFunctionService.cs:891:                //For Task #19999 多M單 group Print Out (OP#1337)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:43:            _accountData.TargetRollingMarker = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingMarker); // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:114:                  //STR_AMT_FORMAT100M  億
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:124:                  //萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:140:                  //STR_AMT_FORMAT100M  億
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:150:                  //萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:175:                  //STR_AMT_FORMAT100M  億
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:185:                  //萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:201:                  //STR_AMT_FORMAT100M  億
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Helpers/ChartDbUtil.cs:211:                  //萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseSMSCentreService.cs:266:                        }//存卡, 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseSMSCentreService.cs:279:                                        //BPlay 結算同agent 存取會以一條訊息出 所以Type B不用同TranType
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/BaseService/BaseSMSCentreService.cs:283:                                        //if (_tmpResult.wIsInternal == "N") {  //ref EXEC [spq].[GetTransferAllTran] '20171108185723780_3400_TBE' < 內部數唔平,引致SMS 出現問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/UserControls/Schedule/UcMonthScheduleView.xaml.cs:68:            //对日程的右键菜单进行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/UserControls/Schedule/UcFullWeekScheduleView.xaml.cs:82:            //对日程的右键菜单进行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/UserControls/Schedule/UcDayScheduleView.xaml.cs:51:            //对日程的右键菜单进行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/UserControls/Schedule/UcDayScheduleView.xaml.cs:65:        //    //暫時沒用到
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/UserControls/Schedule/UcMDMonthScheduleView.xaml.cs:14:            //对日程的右键菜单进行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/View/Popup/PopupBaseWindow_Manual.xaml.cs:33:            //所有popup 跟 main，並且不影響到FullScreen
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/PopupListModel.cs:17:        public string pStrExtend { get; set; }//匯出報表用的
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/IVRActionVerifyRequestModel.cs:14:        /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/PopupDevGridModel.cs:21:        public string pStrExtend { get; set; }//匯出報表用的
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/PopupAddressModel.cs:11:        /// 輸入時國家碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/PopupAddressModel.cs:20:        /// 返回時國家碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/PopupAddressModel.cs:26:        /// 返回時中文地址
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/PopupAddressModel.cs:32:        /// 返回時英文地址
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/FlowModel.cs:112:        /// 2019-03-10 修改 ：B數單加彩的話，讓Save Button可以按(按Save的作用是爲了跳過去，這個版面不做任何實質的Save)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Flow/FlowMarkerModel.cs:14:        public decimal wRatio { get; set; } //只是好E投錢包會用到
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModel.cs:370:                    if (IsCompanyAll) {//全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModel.cs:372:                    } else if (IsCompanyAllGrp) {//全部和集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModel.cs:374:                    } else {//集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModel.cs:401:                //20150803： change location， set default company（罰息調整），以前在CompanyResult裏面會導致 設不到星際以外的初始公司（出糧管理）
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModel.cs:534:                if (CanSetCurrCodeResult == false) {//借貸批額 公司貨幣選擇
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModel.cs:893:                //如果Show Comp 要GROUP 埋COMP黎SHOW
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Messages/CountDownMessage.cs:15:        /// 基本120秒 120
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcSUNERPPhotoEnlargeViewModel.cs:129:        /// 用於設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcSUNERPPhotoEnlargeViewModel.cs:145:        /// 用於設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcListViewModel.cs:143:            //多選
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcListViewModel.cs:157:                //正常選一個
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcListViewModel.cs:160:            ////忽略 日期/週期的選擇（@CurrencyRateLstViewModel）
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentCommentViewModel.cs:192:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcNationViewModel.cs:333:            // 國籍            
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcNationViewModel.cs:341:            // 省
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcNationViewModel.cs:356:            // 市
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcNationViewModel.cs:375:            // 縣
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentFollowViewModel.cs:150:                //跟Design 2018-02-27 23:19  
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModelV2.cs:356:                    if (IsCompanyAll) {//全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModelV2.cs:358:                    } else if (IsCompanyAllGrp) {//全部和集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModelV2.cs:360:                    } else {//集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModelV2.cs:387:                //20150803： change location， set default company（罰息調整），以前在CompanyResult裏面會導致 設不到星際以外的初始公司（出糧管理）
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModelV2.cs:520:                if (CanSetCurrCodeResult == false) {//借貸批額 公司貨幣選擇
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCompanyViewModelV2.cs:868:                //如果Show Comp 要GROUP 埋COMP黎SHOW
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentFavoriteVIPHotelViewModel.cs:278:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentFavoriteVIPHotelViewModel.cs:305:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:39:            //默认每次输入agent都检查Ramark
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:45:            //默认每次输入agent都检查Ramark
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:390:                    wAgentHighDepositLvl = AgentFurtherData.wHighDepositLvl;   //2019-11-05,OP#35030, 大額，高額，巨額 Label
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:889:        //B		    B數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:890:        //COMM	    佣金..........
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:891:        //CREDIT    批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:892:        //EXP	    訂務 / 消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:893:        //IOU	    貸款
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:894:        //MI	    月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:895:        //OP	    營運
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:896:        //ROLL	    轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:897:        //STORE	    取存/轉帳
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:898:        //TELB	    電投..........
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:899:        //WINLOSS	上下數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:909:                    return "B,STORE,IOU"; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentViewModel.cs:1041:                    return "STORE,IOU";//2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentMeetUpViewModel - Copy.cs:110:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Messages/DialogMessage.cs:16:        /// 最長15秒15000 基本6秒 6000
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcSUNERPPhotoViewModel.cs:139:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcSUNERPPhotoViewModel.cs:150:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentScheduleV2ViewModel.cs:640:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentScheduleV2ViewModel.cs:678:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:14:        /// 是否檢查自訂密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:19:        /// 返回時第一個密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:25:        /// 返回時第二個密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:31:        /// 員工卡密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:37:        /// 返回時檢查用FunctionCd
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:42:        /// 返回時檢查用ActionType
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:47:        /// 返回時檢查用 是否特殊按鈕
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:53:        /// 返回時檢查用 CommandLst
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:58:        /// Action By Page 時是否檢查受權人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:59:        /// IVR Page 時是否之後需要檢查受權人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:65:        /// 檢查項目
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:72:        /// 傳入時為代理 || 還回時為檢查IVR 的戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:81:        /// 是否已跳過IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/ActionByModel.cs:104:        /// 行動語音認證的時候需要傳Lang給IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMRightBarAgentPerformanceViewModel.cs:180:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMRightBarAgentPerformanceViewModel.cs:207:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYRankBarViewModel.cs:50:        /// Value Bar顯示的值的倍數，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYRankBarViewModel.cs:51:        /// 根據這個來算，頁面Value Bar要顯示的值 .e.g.RangeMultipleValue=5，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYRankBarViewModel.cs:52:        /// 則bar只會顯示5/10/15/20/..., e.g.如果此時Data的最大值為49，則RangeMaxValue= 50(5*10)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYRankBarViewModel.cs:61:        ///  Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYRankBarViewModel.cs:81:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYRankBarViewModel.cs:90:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Messages/FlowMessage.cs:7:        //特殊指定下個動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMRightBarViewModel.cs:182:        //2019-10-23 OP#34366 查數易介面新增禮遇清單
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMRightBarViewModel.cs:192:        //2019-10-23 OP#34366 查數易介面新增禮遇清單 END
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcMDChartTopInfoViewModel.cs:58:        // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcMDChartTopInfoViewModel.cs:356:                       + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm; // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentCreditCommisionViewModel.cs:118:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentCreditCommisionViewModel.cs:145:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelPrintoutBase.cs:137:                    // 创建默认的元素坐标和style
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelPrintoutBase.cs:173:                //OP#34044 修改系統細項 澳門PRINTOUT 不出CNY
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelPrintoutBase.cs:228:            //列印
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelPrintoutBase.cs:247:            //保存坐標
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:41:        ///  Y軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:52:        ///  X軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:63:        ///  Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:88:        /// Value Bar顯示的值的倍數，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:89:        /// 根據這個來算，頁面Value Bar要顯示的值 .e.g.RangeMultipleValue=5，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:90:        /// 則bar只會顯示5/10/15/20/..., e.g.如果此時Data的最大值為49，則RangeMaxValue= 50(5*10)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:99:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarViewModel.cs:108:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Messages/FunctionMessage.cs:64:        /// 用于Fix  Popup 可以跟番果 main page location (dual mon), e.g.查數易. 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Messages/FunctionMessage.cs:65:        /// false即 SizeToContent="WidthAndHeight",  true即SizeToContent="Width",Height="700"
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/Messages/FunctionMessage.cs:66:        /// 如果用PopupBaseWindowView_Manual，則不會跟location,所以改用PopupBaseWindowView，但又太高，所以加上此Field
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:51:        ///  Y軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:63:        ///  X軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:74:        ///  Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:99:        /// Value Bar顯示的值的倍數，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:100:        /// 根據這個來算，頁面Value Bar要顯示的值 .e.g.RangeMultipleValue=5，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:101:        /// 則bar只會顯示5/10/15/20/..., e.g.如果此時Data的最大值為49，則RangeMaxValue= 50(5*10)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:110:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedBarV2ViewModel.cs:119:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarCefAgentPreferenceAndInterestViewModel.cs:400:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarCefAgentPreferenceAndInterestViewModel.cs:447:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:23:        /// Pie Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:34:        ///  Y軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:45:        ///  X軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:56:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:65:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:116:        /// Value Bar顯示的值的倍數，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:117:        /// 根據這個來算，頁面Value Bar要顯示的值 .e.g.RangeMultipleValue=5，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartStepLine2DViewModel.cs:118:        /// 則bar只會顯示5/10/15/20/..., e.g.如果此時Data的最大值為49，則RangeMaxValue= 50(5*10)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:41:        public string __PageIVRLang = ""; //OP#19745 IVR 行動語音認證 提交之後 的IVR Lang要跟回行動語音認證, Please pass it before save
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:87:        public string UpdateUserActionCd { get; private set; } //經手人明文
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:261:         * 共用COMMAND 會自動CALL PopUp_Check
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:262:         * 其餘需要自己用 Check_ActionCodeProcess
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:264:         * 次序為
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:265:         * 1. Action Code   經手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:267:         * 3. Auth          授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:269:         * 開關設在 mFunction
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:270:         * wChkStaffCard       經手人拍卡   
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:271:         * wChkActionCode      經手人密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:272:         * wChkAuthStaffCard   授權人拍卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:273:         * wChkAuthActionCode  授權人密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:274:         * wChkIVR             AGENT 密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:275:         * ** 如果wChkStaffCard 及 wChkAuthStaffCard 是N 之後所有檢查會跳過
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:280:         * IVR 可以 BYPASS 但會獨立要求授權人 (強制)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:284:         * 經手人 需要與 授權人 為不同人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:288:         * Set_FunctionEvent 對應DB mFunctionEvent
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:289:         * 用作檢查某VALUE 是否符合DB, 如是則顯示 IVR 或 AUTH (前題是mFunction 先開)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:290:         * 系統需要在檢查前加入 Set_FunctionEvent("wAmount","1000000",typeof(int)); 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:294:         * 經手人及授權人每次檢查後會自動入Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:295:         * POPUP 時會帶入_Authorized 用作一次性檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:296:         * (不是跳過而是自動再檢查)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:302:        /// *************非公用按鈕檢查ACTION CODE 方法**********************
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:303:        /// <para>檢查完後會返回px_ProcessAction 中</para>
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:305:        /// <para>唔該~~唔好再放我入去BASE COMMAND 到~~~~</para>
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:306:        /// <para>BASE COMMAND 會自己CHECK ACTION CODE</para>
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:307:        /// <para>我唔想再幫佢CHECK 多次~~~~~~</para>
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:322:        /// 對應DB 資料而決定是不檢查IVR 或授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:350:        /// <para>非共用ACTION TYPE 返回事件</para>
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:364:                //OP#43403 [Report] 賬房員工列印 & 匯出報表加入2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:454:                    //Default 需要二次密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:457:                    //用黎加快速度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:474:                        //帳房轉碼check 場面經手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:509:                                //需要CALL FUNCTION EVENT CHECK CASE
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:597:                    // 如果有 _Authorized 直接CHECK, 跳過POPUP
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:736:                                    pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:751:                                    pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:770:                                pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:785:                                pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:1005:                UpdateUserRid = 1000000000; // 系統操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:1088:                        // 如果DB 有設定同時CODE 有處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:1249:                    //call Store Out auth popup -- 每日提款上限
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:1266:            // 可以加CHECKING 係到做AGENTLOCK EG 不同EXT 但相同AGENT 等彈MSG!!!!
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/ViewModelBase.cs:1490:        /// *************非公用按鈕檢查IVR方法,因為有些界面只需要直接Call IVR，而不需要入經手人**********************
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentScheduleViewModel.cs:189:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentScheduleViewModel.cs:216:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcTeamLocationAnalysisViewModel.cs:30:        /// Pie Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcTeamLocationAnalysisViewModel.cs:42:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcTeamLocationAnalysisViewModel.cs:51:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcTeamLocationAnalysisViewModel.cs:82:        /// 方向
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentLastActivityViewModel.cs:270:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentLastActivityViewModel.cs:282:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentLastActivityViewModel.cs:298:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartPieViewModel.cs:30:        /// Pie Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartPieViewModel.cs:42:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartPieViewModel.cs:51:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartPieViewModel.cs:82:        /// 方向
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:40:        ///  Y軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:51:        ///  X軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:62:        ///  Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:86:        /// Value Bar顯示的值的倍數，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:87:        /// 根據這個來算，頁面Value Bar要顯示的值 .e.g.RangeMultipleValue=5，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:88:        /// 則bar只會顯示5/10/15/20/..., e.g.如果此時Data的最大值為49，則RangeMaxValue= 50(5*10)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:97:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYStackedVerticalViewModel.cs:106:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentMeetUpViewModel.cs:111:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/Model/DragDropModelBase.cs:57:        //控制wSeatTextLeft,wSeatTextTop完成改變之後再change wTextLeft和wTextTop,不然會發生跳變
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCustomerViewModel.cs:340:            //默认每次输入agent都检查Ramark
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:41:        ///  Chart最上面的標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:51:        /// True 橫
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:52:        /// FALSE 直
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:63:        ///  Y軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:74:        ///  X軸標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:96:        /// Value Bar顯示的值的倍數，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:97:        /// 根據這個來算，頁面Value Bar要顯示的值 .e.g.RangeMultipleValue=5，
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:98:        /// 則bar只會顯示5/10/15/20/..., e.g.如果此時Data的最大值為49，則RangeMaxValue= 50(5*10)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:107:        /// 寬度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Chart/UcChartXYBarViewModel.cs:116:        /// 高度
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentBenefitToListViewModel.cs:165:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentBenefitToListViewModel.cs:204:                //禮遇兌換改爲 ImportRid， 因爲改爲從Local取Data了:[SUNERP_Warehouse].[dbo].[AgentBenefits] 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentBenefitToListViewModel.cs:205:                //兌換時的RowID要改爲原本一熊的， 即ImportRid 2020-08-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferAllTranViewModel.cs:124:        // 可以VOID 或者 VOID 左 先出
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcLevelSetViewModel.cs:59:                /// N = 單一 / Y = 包括下線 (顯示下線名) / G = 包括下線 (不顯示下線名)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PrintLayoutViewModel.cs:56:                    //OP#35446 匯出存卡樣本變更
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PrintLayoutViewModel.cs:65:                // OP#42598 列印收據不顯示"顯示結存"
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PrintLayoutViewModel.cs:80:            } else if (Msg.wTableName == "Marker_Cage") {//2018-10-22 OP#21891 星際場館Marker單更改
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PrintLayoutViewModel.cs:112:            //2019-07-17 SCM獨立版本時去掉Logo
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDataSummaryByPeriodViewModel.cs:236:        /// 過期次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDataSummaryByPeriodViewModel.cs:278:        /// 轉碼月份
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDataSummaryByPeriodViewModel.cs:287:                    pCompNo = 0,//CompNo, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDataSummaryByPeriodViewModel.cs:288:                    pCageCodeIn = __UcCompanyVM.wCageCodeIn,//wCageCodeIn, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDataSummaryByPeriodViewModel.cs:289:                    pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDataSummaryByPeriodViewModel.cs:291:                    pWithHiddenPlay = wIsHiddenPlay_Rb //OP#44927,保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoSUNERPViewModel.cs:142:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoSUNERPViewModel.cs:153:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentLabelViewModel.cs:86:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupSMSPreviewViewModel.cs:49:            //營運手動SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupSMSPreviewViewModel.cs:128:            // 營運 no need to add
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupSMSPreviewViewModel.cs:284:                //營運手動SMS               
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupExpenseSMSPreviewViewModel.cs:40:        // Send SunPeople需要用到戶口，SMS不需要
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupExpenseSMSPreviewViewModel.cs:41:        // 保存一份緩存 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupExpenseSMSPreviewViewModel.cs:222:                    // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupExpenseSMSPreviewViewModel.cs:256:            // 如果顯示電話號碼的時候才Check電話是否為空
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupExpenseSMSPreviewViewModel.cs:488:                        //庫存採購 短訊預覽界面 添加貨到通知人
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:225:                //公司匯率貨幣只有HKD和CNY兩種，所以寫死
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:237:                SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == LoginInfo.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));//2018-08-10改用場館貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:312:                    if (IVRActionVerifyRequestDtlResult.wActionType == "TRANSFER") { //選擇轉賬的時候要控制不顯示Agent
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:322:                            string[] _VisLoacation = { "korea", "australia", "australia_hkd" };//只有韓國和澳洲需要顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:329:                            //一個Process只有一種佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:341:                        UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:363:            //2018-07-20 轉帳是可以一次REQUEST 多過一個戶口的, 所以取消這段代碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:395:                //如果重新填了佔成,那整個Process都用最後一次的佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:420:            //OP#21211 IVR語音行動認證優化--->21847 [IVR] 語音行動認證流程修改,播出相關語音再做IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:427:            Set_FunctionEvent("wActionType", "MARKER_ROLL", typeof(string));//21847 [IVR] 語音行動認證流程修改,播出相關語音再做IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:450:                    wTelExt_In = LoginInfo.TelExt == null ? string.Empty : LoginInfo.TelExt,//內線電話，在登錄的時候填
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:454:                    wStatus = "I",//狀態有I 確認中,S 成功,F 失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:480:                ////2018-10-08 21393 APPS也需要語音行動認證
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:501:                if (_rp.msg == "OK") { //|| _rp.msg == "Unable to connect to the remote server" 2018-08-03 14:49 Only For Demo  不要Push 重要*****
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:518:                            //2018-08-03 14:35 這一段Demo,  不要Push
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:562:            UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:571:            IVRActionVerifyRequestDtlResult.wCurrCode = LoginInfo.wCurrCode;//默認登錄貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:576:            UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:579:            if (pActionType != "MARKER_ROLL" && pActionType != "CHIPB_ROLL") {//一個Process只有一種佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:584:            IVRActionVerifyRequestDtlResult.wActionType = pActionType;//暫時不改動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:586:            IVRActionVerifyRequestDtlResult.wCurrCode = LoginInfo.wCurrCode;//默認登錄貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:609:                                //綜合借貸不需要做IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:651:                        //B數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:654:                        //A數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:655:                        if (temp.wActionType == "WITHDRAW") { // 1.提取：WITHDRAW
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:665:                        } else if (temp.wActionType == "TRANSFER") { //2.轉賬：TRANSFER
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:677:                        } else if (temp.wActionType == "MARKER_ROLL") { //3.出M:MARKER_ROLL
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRActionVerifyRequestViewModel.cs:679:                        } else if (temp.wActionType == "CHIPB_ROLL") { //4.提卡 CHIPB_ROLL
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoEnlargeViewModel.cs:115:        //        new Typeface("微軟正黑體"),
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoEnlargeViewModel.cs:131:        //        new Typeface("微軟正黑體"),
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoEnlargeViewModel.cs:180:        /// 用於設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoEnlargeViewModel.cs:196:        /// 用於設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:160:        // 201511 或以前用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:173:        // 201511 或以前用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:175:        // 201512 或以後用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:358:        // 201512 或以後用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:680:        //2018-08-06 OP#18807, 優化消費計算機功能(增加積分和購物餘額)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:898:                        OutstandingPoints *= 0.8m;    //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:901:                        OutstandingShoping = OutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMCreditDescViewModel.cs:1227:            //2018-08-29 OP#18807,改為使用消費匯率計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:174:        // 201511 或以前用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:187:        // 201511 或以前用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:189:        // 201512 或以後用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:405:        // 201512 或以後用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:752:        //2018-08-06 OP#18807, 優化消費計算機功能(增加積分和購物餘額)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:765:        //OP#42165行程積分-可訂務額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:772:        //OP#42165行程積分-可購物額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:779:        //OP#42456,月結加入額外支出
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:876:            //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1367:                //行程
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1377:                ////前累欠費
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1386:                ////消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1395:                ////支付積分(B)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1404:                //通用積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1415:                ////卡消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1425:                ////前累卡欠費
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1436:                //可訂務額 
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1437:                //(行程積分 - ( [負的]前累欠費 + 消費 + 支付積分(B)) + (通用積分 - (卡消費 +  前累卡欠費 )* 1.25)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1438:                //如果,   (通用積分 - 卡消費 * 1.25) <= 0 , 就 = 0
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1449:                //可購物額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1450:                //((行程積分 - ( [負的]前累欠費 +  消費 + 支付積分(B)) + (通用積分 - (卡消費 +  前累卡欠費 ) * 1.25))) * 0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1451:                // 如果, (行程積分 - ( [負的]前累欠費 + 前累卡欠費 + 消費 + 支付積分(B))  >= 0 , = 0
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1511:                    //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1516:                    //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1518:                        OutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1521:                        OutstandingShoping = OutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1532:                //OP#42165, [新會籍] 行程積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCreditDescViewModel.cs:1545:            //2018-08-29 OP#18807,改為使用消費匯率計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:60:        private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:403:                    __guid = SysInfo.CiscoOut.Guid;//綜合理財動作需要用到wGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:407:                    __guid = SysInfo.CiscoIn.Guid;//綜合理財動作需要用到wGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:419:                    __guid = SysInfo.CiscoIOU.Guid;//綜合理財動作需要用到wGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1339:                    //修改戶口認証pw時, 戶口密碼Checking
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1365:                    //舊密碼要一致
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1543:                    //發生係相同EXT 同時認證
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1680:                    //發生係相同EXT 同時認證
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1740:            //demo 不要Push下面一行
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1840:                            //OP#21393 APPS撥號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:1887:                            //OP#21393 APPS撥號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2001:                            //OP#21393 APPS撥號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2113:            //            "" : //  CiscoOut, CiscoIn 都無 GUID
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2218:                        "" : //  CiscoOut, CiscoIn 都無 GUID
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2332:            //            "" : //  CiscoOut, CiscoIn 都無 GUID
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2419:                        generatedGUID : //  CiscoOut, CiscoIn 都無 GUID
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2758:                    //OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2761:                            IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn && ((q.wDialCode == SysInfo.CiscoOut.CountryCode && q.wTel == "+" + SysInfo.CiscoOut.CountryCode + "-" + SysInfo.CiscoOut.TelNo) || q.wSIPNumber == SysInfo.CiscoOut.TelNo)).FirstOrDefault();//OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2766:                            IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn && ((q.wDialCode == SysInfo.CiscoIn.CountryCode && q.wTel == "+" + SysInfo.CiscoIn.CountryCode + "-" + SysInfo.CiscoIn.TelNo) || q.wSIPNumber == SysInfo.CiscoIn.TelNo)).FirstOrDefault();//OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2771:                            IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn && ((q.wDialCode == SysInfo.CiscoIOU.CountryCode && q.wTel == "+" + SysInfo.CiscoIOU.CountryCode + "-" + SysInfo.CiscoIOU.TelNo) || q.wSIPNumber == SysInfo.CiscoIOU.TelNo)).FirstOrDefault();//OP#21393,加入網絡撥號功能及APPS狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:2802:                            OnPinVerifyCommand();//行動語音要自動call一下IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3142:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3143:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3144:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3146:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3147:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3148:                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3149:                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3150:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3151:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3152:                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3153:                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3155:                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3156:                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3157:                        || pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3158:                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3159:                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3161:                        || pMessage.Status == "3001")       //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3164:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3165:                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶           
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3169:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3173:                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3175:                            SysInfo.CiscoIn.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3178:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3181:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3182:                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3203:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3204:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3205:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3207:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3208:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3209:                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3210:                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3212:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3213:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3214:                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3215:                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3217:                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3218:                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3219:                        || pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3220:                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3221:                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3223:                        || pMessage.Status == "3001")       //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3226:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3227:                        SysInfo.CiscoOut.Status = "1200";   //已接通客戶           
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3231:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3235:                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3237:                            SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3240:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3243:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3244:                        SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3270:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3271:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3272:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3274:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3275:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3276:                                                            //|| pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3277:                                                            //|| pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3279:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3280:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3281:                                                            //|| pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3282:                                                            //|| pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3284:                        //|| pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3285:                        //|| pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3286:                        //|| pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3287:                        //|| pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3288:                        //|| pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3290:                        //|| pMessage.Status == "3001"        //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3293:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3299:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3307:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3312:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3313:                        SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3351:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3352:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3353:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3355:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3356:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3357:                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3358:                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3360:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3361:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3362:                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3363:                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3365:                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3366:                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3367:                        || pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3368:                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3369:                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3371:                        || pMessage.Status == "3001")       //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3374:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3378:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3382:                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3384:                            SysInfo.CiscoIOU.Status = "1200";    //已接通客戶    
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3388:                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3391:                    } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3392:                        SysInfo.CiscoIOU.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupIVRViewModel.cs:3421:                //細過30 為APPS 入IVR
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentPreferenceAndInterestViewModel.cs:308:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentPreferenceAndInterestViewModel.cs:340:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:231:                //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:235:                    //要做grouping 1, agentcodein, 2, wTranType, 3, currcode
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:248:                    //大于=2才合併
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:256:                //For Task #19999 多M單 group Print Out (OP#1337)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:281:        /// For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:282:        /// 在綜合理財中, 提/存 存卡時, 有可能有兩條record, 但係係同一筆交易, 列印時, internal唔印外, 要做grouping 1, agentcodein, 2, wTranType, 3, currcode, 做合併列印, Sum(wCashChip), Max(wRemark)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:455:                    } else {//存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:457:                            _printObjData.wCashChip = pItem.wAmount ?? 0;//存卡如果同時存在STORE_C 和 WIN的時候打印時金額要為總額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:617:                    //澳洲還單
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:620:                    //只回息
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:635:                    //同時回息回M
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:713:            //OP#24155, [UI] 新增客戶關閉下線暫存提示 及 提取贏錢提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:714:            //2019-07-07 舊版個人化設定停用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:744:            //提款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:751:            //必需要有一行記錄作檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupTransferCentreViewModel.cs:752:            //存款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/NotifyMessageViewModel.cs:37:                //OP#24422,2019-01-23 ,"所有UI" 加入保存失敗提示確認
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentConsumptionViewModel.cs:92:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentConsumptionViewModel.cs:119:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupBaseWindowViewModel.cs:524:                //因為pScrollBarVisibility Default Value沒有起作用，所以暫時改為GetType的方式
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:656:            //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:658:            //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:745:                    //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:748:                    //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:756:                    //2019-03-19 電投去掉佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:758:                    ////2019-03-19  Mary問題PART8.docx->3.左上角出碼確認想有埋實際金額(包括電投&好E投確認)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:828:                        //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:832:                            //2019-05-16 OP#28265, [SCM] 電投出碼可以1次出碼, 兩種本金類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:834:                                //卡錢的綜合理財
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:837:                                //出M的綜合理財
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:867:                            //好E投錢包管理V3，如果已經被聯盟E城好E投出碼確認綁定了，不可以新增
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:868:                            if (item.Item2.wFlowCd == "EasyBetWallet_V3" && __FlowParam.pTelebetTranDtlRowID > 0 && item.Item2.wCanNew == 'Y') {//好E投錢包管理V3，如果已經
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupFlowWindowViewModel.cs:998:            //wDisplayModel 一定放係BASE
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Schedule/UcMDMonthScheduleViewModel.cs:37:        /// 控件顯示的月份
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Schedule/UcMDMonthScheduleViewModel.cs:122:        /// XAML測試用
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Schedule/UcMDMonthScheduleViewModel.cs:147:                //已經點擊過一次,需要查詢當月的數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Schedule/UcMDMonthScheduleViewModel.cs:158:                //查詢當天的數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAmount_DepositTypeViewModel.cs:78:        //前後數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMPhotoViewModel.cs:233:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupAgentBlackLstViewModel.cs:106:        public string RemarkTitle { get; set; }        //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupAgentBlackLstViewModel.cs:107:        public bool IsDisplayRemarkTitle { get; set; } //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentExpensesRecordViewModel.cs:287:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentExpensesRecordViewModel.cs:314:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/Schedule/UcMonthScheduleViewModel.cs:54:        /// 控件顯示的月份
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMTopBarViewModel.cs:347:                //批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMTopBarViewModel.cs:367:                //借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoViewModel.cs:145:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的AddCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcPhotoViewModel.cs:156:        /// 用於傳值至UcPhotoEnlargeViewModel,並設置是否顯示UcPhotoEnlargeViewModel的DelCommand
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMDashboard/UCMDAgentTripListViewModel.cs:269:        //客戶跟進及追蹤的頂端的年月
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMDashboard/UCMDAgentTripListViewModel.cs:393:                //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDateTimePeriodViewModel.cs:485:                if (Regex.IsMatch(wTimeText, @"^[\d]{2}:[\d]{2}:[\d]{2}$")) {//為了減少執行下面代碼的次數,滿足情況的直接返回
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDateTimePeriodViewModel.cs:493:                        wFormatTime = wFirstPart.Insert(0, "0");//奇數補0
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDateTimePeriodViewModel.cs:499:                        wFormatTime += wSecondPart.Insert(0, "0");//奇數補0
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcDateTimePeriodViewModel.cs:518:                    wFormatTime = wTimeText;//都不是的直接返回原來的
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMDashboard/UCMDAgentListV3ViewModel.cs:558:            // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMDashboard/UCMDAgentListV3ViewModel.cs:750:        // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMDataSummaryByPeriodViewModel.cs:263:        /// 過期次數
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMDataSummaryByPeriodViewModel.cs:305:        /// 轉碼月份
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMDataSummaryByPeriodViewModel.cs:314:                    pCompNo = 0,// CompNo,  R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMDataSummaryByPeriodViewModel.cs:315:                    pCageCodeIn = UcCompanyVM.wCageCodeIn,//wCageCodeIn, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcCRMDataSummaryByPeriodViewModel.cs:316:                    pLocationGrp = UcCompanyVM.SelectedLocation.wLocationGrp//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopUpMDCustomerTargetViewModel.cs:412:                       + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm; // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentCheckinActivitiesViewModel.cs:307:        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentCheckinActivitiesViewModel.cs:362:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMBar/UcCRMBarAgentCheckinActivitiesViewModel.cs:377:                // 個人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/Popup/PopupRemarkViewModel.cs:112:                    if (string.IsNullOrEmpty(_model.wTranslateRemark) && !string.IsNullOrEmpty(_model.wRemark)) {//翻譯過就不需要重新翻譯了
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAmountViewModel.cs:49:        /// 月RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAmountViewModel.cs:256:        private bool _IsChgCompNoToChgCurrCode = false;//这个属性是用于改变wCompNo再改变wCurrCode,不需要显示公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAmountViewModel.cs:289:                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAmountViewModel.cs:340:                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcAgentCreditLabelViewModel.cs:70:        //    //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:53:        private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:319:                    if (pMessage.Status == "1180"           //撥號已準備
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:320:                        || pMessage.Status == "1190"        //正在撥號至客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:321:                        || pMessage.Status == "1200"        //已接通客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:323:                        || pMessage.Status == "0002"        //等待核對戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:324:                        || pMessage.Status == "0003"        //等待修改戶主認証密碼輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:325:                        || pMessage.Status == "0004"        //戶主認証密碼修改失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:326:                        || pMessage.Status == "0006"        //戶主認証密碼核對失敗
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:328:                        || pMessage.Status == "0010"        //更改認証密碼-- 等待戶主輸入舊密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:329:                        || pMessage.Status == "0011"        //更改認証密碼-- 等待戶主輸入新密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:330:                        || pMessage.Status == "0012"        //更改認証密碼-- 舊密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:331:                        || pMessage.Status == "0014"        //更改認証密碼-- 新密碼不正確
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:333:                        || pMessage.Status == "2001"        //戶主沒有按入 # 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:334:                        || pMessage.Status == "2002"        //戶主沒有輸入認証密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:335:                        || pMessage.Status == "2003"        //戶主按入了 * 號
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:336:                        || pMessage.Status == "2004"        //戶主按入認証密碼長度少於4個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:337:                        || pMessage.Status == "2005"        //戶主按入認証密碼長度大於6個數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:339:                        || pMessage.Status == "3001")       //密碼輸入不相同
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:342:                    } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:345:                    } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:347:                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:349:                            SysInfo.CiscoIOU.Status = "1200";    //已接通客戶    
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:354:                    //else if (pMessage.Status == "0007") {   //戶主認証密碼成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:358:                    else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/PopupIVRDirectCallViewModel.cs:359:                        SysInfo.CiscoIOU.Status = "1200";    //已接通客戶                        
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/SearchPanelV2ViewModel.cs:146:            //外面傳過來要初始化的Filter，還沒有Load到值 ，則要等到Load完Data再處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcListV2ViewModel.cs:221:            //多選
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcListV2ViewModel.cs:235:                //正常選一個
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/UcListV2ViewModel.cs:238:            ////忽略 日期/週期的選擇（@CurrencyRateLstViewModel）
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMDashboard/UCMDAgentListV2ViewModel.cs:599:            // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
+/root/rollsmary-wpf/RollsMary/RollsMary.Base/ViewModel/UserControls/CRMDashboard/UCMDAgentListV2ViewModel.cs:833:        // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326

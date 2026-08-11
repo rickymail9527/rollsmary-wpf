@@ -1,0 +1,6205 @@
+SUNCITY APPS INNOVATION
+RollsMary
+ Web Service API
+ Specification
+L
+ast update: 
+18
+ 
+May
+ 
+201
+7
+V
+ersion: 6
+1.1   Get Agent Summary
+ (
+戶口概
+況
+)
+ 
+GetAgentSummary
+Method
+P
+ost
+[Taro-acc-summary 1.png]
+[Taro-acc-summary 2.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentSummary/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW } 
+currency_code_TT
+TT_CURRENCY
+agent_codein
+Agent CodeIn
+marker
+UI label [
+戶口貸款
+]
+marker
+_
+overdue
+UI label [
+過期貸款
+]
+penalty_interest
+UI label [
+罰息
+] 
+saving_balance
+UI label [
+存款結餘
+]
+savingbill_balance
+UI label [
+存
+M
+單
+]
+monthly_deposit
+UI label [
+月息存款
+]
+capital_deposit
+UI label [
+股本存款
+] (unit in 
+萬
+)
+rolling_self
+UI label [
+個人轉碼
+]
+rolling_sub
+UI label [
+下線轉碼
+]
+win_loss_self
+UI label [
+個人
+羸
+輸
+]
+win_loss_sub
+UI label 
+[
+下線
+羸
+輸
+]
+ 
+freeze_deposit
+凍結
+存款
+freeze_marker_self
+凍結貸款
+(
+自己
+)
+rolling_instant_self
+個人即出轉碼
+rolling_instant_sub
+下線即出轉碼
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentSummary/
+?pData=
+{
+"agent_codein":
+"1000010180","yearmth":
+"201609"}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+      "agent_codein": "1000010180",
+      "currency_code": "HKD",
+      "currency_code_TT": "TT_CURRENCY",
+      "marker": 8716643500,
+      "marker_overdue": 8708883500,
+      "penalty_interest": 57441836,
+      "saving_balance": 18452003,
+      "savingbill_balance": 6150000,
+      "monthly_deposit": 116180000,
+      "capital_deposit": 50900000,
+      "rolling_self": 28541000,
+      "rolling_sub": 164814000,
+      "win_loss_self": 0,
+      "win_loss_sub": -140000,
+      "freeze_deposit": 187570000,
+      "freeze_marker_self": 16570000,
+      "rolling_instant_self": 1030000,
+      "rolling_instant_sub": 2870000
+    },
+1.
+2
+.1
+  
+Get Agent 
+Rolling
+ Detail
+ 
+(
+戶口概
+況
+- 
+轉碼明細
+)
+ 
+          - ROLL
+1.
+2.2
+  Get Agent Win Loss Detail
+  
+(
+戶口概
+況
+-
+上下數明細
+)
+   - WIN
+1.2.3
+  Get Agent Rolling Detail 
+(
+戶口概
+況
+- 
+即出轉碼明細
+)  - ROLL_INS
+GetAgentSummaryDetail
+Method
+P
+ost
+[Taro-acc-summary 3.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentSummaryDetail/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+show_type
+顯示
+ options: {WIN, ROLL
+, ROLL_INS
+}
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+不輸入顯示全部
+ 
+show_sub
+Y: 
+顯示下線明細
+   N:
+顯示自己明細
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+date
+日期
+agent_code
+下線戶口名稱
+agent_codein
+下線
+agentcodein
+agent_name
+下線
+ 
+中文姓名
+currency_code
+貨幣碼
+currency_name
+貨幣名稱
+currency_code_TT
+TT_CURRENCY
+amount
+金額
+ (
+轉碼數
+/
+上下數
+)
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentSummaryDetail/
+?pData=
+{"agent_codein":"1000010180","show_type":"WIN","curren
+cy_code":"HKD","show_sub":"Y","
+yearmth":"201609"}
+-------------------------------------------------
+Return:
+"data" : [
+{
+ "date" : "2015-07-31",
+  "agent_code": "001
+組
+ 456",
+  "agent_codein": 1000010456,
+  "agent_name": 50000000,
+  "
+currency_code
+": 
+"HKD"
+,
+  "
+currency_name
+":
+"
+港幣
+"
+,
+  
+ "currency_code_TT": "TT_CURRENCY"
+  "
+amount
+": 
+4000000
+}
+,
+{ 
+"
+date
+"
+:
+"
+2015-08-01
+"
+,
+…
+..
+}],
+"
+wMsg
+": ""
+1.4
+   Get Agent 
+Card Balance
+ (
+戶口
+結餘
+)
+GetAgentSummary
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/apiSUN
+/
+{version_id}
+/
+GetAgentCardBal/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+Agent CodeIn
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+amount
+金額
+currency_code
+貨幣碼
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgen
+tCardBal/?Data={"agent_codein":
+"1000010180","yearmth":"201609"}
+-------------------------------------------------
+Return:
+{ 
+    "data": [
+        {
+            "amount": 830000,
+            "currency_code": "AUD"
+        },
+        {
+            "amount": 454450,
+            "currency_code": "CNY"
+        },
+        {
+            "amount": 18552003,
+            "currency_code": "HKD"
+        },
+        {
+            "amount": -20000,
+            "currency_code": "PHP"
+        }
+    ],  
+"wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxx
+"
+}
+1.5
+   Get Agent 
+Saving Detail (
+(
+戶口存
+款結餘
+明細
+)
+GetAgentSummary
+Method
+P
+ost
+ 
+[Taro-acc-summary 1.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentSavingDetail/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+Agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+不輸入顯示全部
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+saving_balance
+UI label [
+存款結餘
+] 
+company_no
+公司編號
+deposit_type
+_code
+STORE_C
+=
+存
+C
+WIN=
+嬴
+錢
+OTHER=
+其他
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentSavingDetail
+/
+?pData=
+{"agent_codein":"1000010180",
+"currency_code":"
+AUD
+"
+," yearmth":
+"201609"
+}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+      "depositor_name": "
+tester
+",
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+“
+company_no
+:
+31,
+"company_name": "
+墨爾本皇冠
+",
+      "process_time": "2015-08-05T18:12:14.9632623",
+“
+process_type_TT
+”
+:
+” TT_TRAN_TYPE”
+,
+      "process_type": "
+存入
+",
+"deposit_type_code_TT": "TT_STORE_TYPE",
+ "deposit_type
+_code
+": "
+STORE_C
+",
+"deposit_type": "
+存
+C",
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "AUD",
+      "amount": 800000,
+      "balance": 800000,
+      "update_by_name": "ACSAdmin",
+      "remark": "
+testing
+"
+    }, }
+1.6   Get Agent Expense Detail (
+戶口消費明細
+)
+GetAgentSummary
+Method
+P
+ost
+!No image!
+參考存款明細
+popup
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentExpenseDetail/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+不輸入顯示全部
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+process_time                            customer_
+n
+ame                           
+company_no
+company_name                            voucher_no                            currency_code                            amount 
+expense_type_code
+                            expense_type                            shop_name                             bonus_point_type
+
+ 
+日期時間
+
+ 
+消費者
+ 
+公司編號
+ 
+公司
+
+ 
+單號
+ (Voucher No)
+貨幣碼
+
+ 
+金額
+CAR=
+車
+,DRINK=
+飲食類
+,HOTEL=
+酒店
+,
+HP=
+直昇機
+,OTHER=
+什支
+,SHIP=
+船票
+,
+TICKET 1=
+門票
+ 1,TICKET 2=
+門票
+ 2
+
+ 
+類別
+: 
+酒店
+ / 
+船票
+…
+…
+
+商店名稱
+
+0 for 
+扣減共通積分
+ ,1 for
+扣減
+ 
+永利積分
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentExpenseDetail/
+?pData=
+{"agent_codein":
+"1000010180", 
+"currency_code":"HKD
+ HKDGJDd
+"
+," yearmth ":
+"201609"
+}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+      "process_time": "2015-11-20T14:50:36.9278229",
+      "customer_
+n
+ame": 
+李生
+",
+            "company_no_TT": "TT_COMPANY",
+“
+company_no
+”
+: 10,
+ "company_name": "
+星際
+",
+      "voucher_no": "TT022",
+            "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "HKD",
+      "amount": 1
+500
+, 
+            "expense_type_code_TT": "TT_EXPENSE_TYPE",
+      "expense_type": "
+什支
+",
+      "shop_name": "",
+            "bonus_point_type_TT": "TT_BONUS_PT_TYPE",
+      "bonus_point_type": 0
+}
+  ],
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+XXX-PC
+"    }, }
+1.7   Get Agent 
+Current Month
+ Detail Summary (
+本月積分明細
+)
+GetAgentPointDtlByMth
+Method
+P
+ost
+[Taro-acc-summary-details-points.png]
+!missing Rolling on screen!
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentPointDtlByMth
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+必須入
+points_type
+0: 
+共用
+, 1:
+不
+共用
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+company_no
+      company_name
+      agent_codein 
+      agent_code
+agent_Name      currency_code 
+point_amount
+rolling_amount
+公司編號
+公司
+Agent Code In
+Agent Code
+Agent Name
+Currency Code
+積分
+轉碼數
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/GetAgentPointDtlByMth
+/
+?pData=
+{"agent_codein":
+"1000010180", 
+"currency_code":"HKD
+ HKDGJDd
+"
+,
+”
+points_type
+”
+:0," yearmth ":
+"201609"
+}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+      "company_no": 10,
+      "company_name": "
+星際
+",
+      "agent_codein": "1000010180",
+      "agent_code": "001
+組
+ 1",
+      "agent_Name": "
+周焯华
+",
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "CNY",
+      "point_amount": 45,
+      "rolling_amount": 90000
+    }
+  ],
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxXe
+"
+}
+1.8   Get Agent B/F 
+Point 
+Detail Summary  
+累計積分狀況明細
+ 
+GetAgentBFSummary
+Point
+Method
+P
+ost
+[Taro-acc-summary-details-points.png]
+!missing Rolling on screen!
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetAgentBF
+Point
+Summary
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+必須入
+expiry_type
+C=Current Month, N=Not in Current Month Expiry
+points_type
+0: 
+共用
+, 1:
+不
+共用
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+P
+eriod
+company_no_TT
+company_no
+      company_name
+ 
+currency_code_TT      currency_code 
+point_amount
+expiryt_yearmth
+週期
+”
+TT_COMPANY
+”
+公司編號
+公司
+"TT_CURRENCY"
+Currency Code
+積分
+月份
+ (YYYYMM)
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/GetAgentBF
+Point
+Summary
+/
+?pData=
+{"agent_codein":
+"1000010180", 
+"currency_code":"HKD
+ HKDGJDd
+"
+,
+"
+points_type
+"
+:0,
+ "
+expiry_type
+"
+:
+"
+C
+"
+ ," yearmth":
+"201609"
+}
+-------------------------------------------------
+Return:
+{
+"data": [
+    {
+"
+period
+": “
+201401
+”
+,
+ 
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+      "company_no": 10,
+      "company_name": "
+星際
+",
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "HKD",
+      "point_amount": 1,
+      "expiry_yearmth": "201405"
+    }
+  ],  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxXe
+"
+}
+1.9  Get Agent B/F Expense Detail Summary 
+欠前消費
+明細
+ 
+GetAgentBFSummary
+Expense
+Method
+P
+ost
+!No
+ image!
+ 
+參考
+轉碼明細
+popup
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetAgentBF
+Expense
+Summary
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+必須入
+points_type
+0: 
+共用
+, 1:
+不
+共用
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+period
+company_no
+      company_name
+       currency_code 
+point_amount
+日期
+公司編號
+公司
+Currency Code
+積分
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/GetAgentBF
+Expense
+Summary
+/
+?pData=
+{"agent_codein":
+"1000010180", 
+"currency_code":"HKD
+ HKDGJDd
+"
+,
+"
+points_type
+"
+:0," yearmth ":
+"201609"
+}
+-------------------------------------------------
+Return:
+{
+ "data": [
+    {
+"period": "201503",
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+      "company_no": 10,
+      "company_name": "
+星際
+",
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "HKD",
+      "amount": 1
+   }
+  ],  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxXe
+"
+}
+1.
+10
+   Get Agent 
+Point
+ Summary (
+積分
+概況
+)
+GetAgentPoint
+Method
+P
+ost
+[Taro-acc-summary 4.png]
+!missing 
+本月消費明細
+icon!
+!missing 
+欠前消費明細
+icon!
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetAgentPoint
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+currency_code share_netpoint 
+share_point 
+share_current_exp 
+share_bfexp nonshare_netpoint 
+nonshare_point 
+nonshare_current_exp 
+nonshare_bfexp 
+貨幣
+可用共用積分
+共用積分
+(
+共用
+)
+本月消費
+(
+共用
+)
+欠前消費
+(
+共用
+)
+可用永利
+積分
+永利積分
+(
+共用
+)
+本月消費
+(
+永利
+)
+欠前消費
+(
+永利
+)
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/GetAgentPoint
+/
+?pData=
+{"agent_codein":"1000010180"," yearmth":
+"201609"
+}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "HKD",
+      "share_netpoint": -4819,
+      "share_point": 3,
+      "share_current_exp": 0,
+      "share_bfexp": 4822,
+      "nonshare_netpoint": 2,
+      "nonshare_point": 2,
+      "nonshare_current_exp": 0,
+      "nonshare_bfexp": 0
+    }
+  ],
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxXe
+"
+}
+1.
+11
+  Get Freeze 
+Deposit Detail (
+凍結
+存
+款明細
+)
+GetFreezeDepositDtl
+Method
+P
+ost
+[Taro-acc-credit allowance- all open.png]
+!missing detail icon!
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetFreezeDepositDtl
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+不輸入顯示全部
+ 
+Return
+process_type
+process_time      company_no
+      company_name
+      depositor
+reference_no
+currency_code     freeze_deposit
+remark
+存入/
+提取
+時間
+公司編號
+公司
+存款人
+單號
+Currency Code
+金額
+備註
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/GetFreezeDepositDtl
+/
+?pData=
+{"agent_codein":
+"1000010180"
+}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+“
+process_type_TT
+”
+:
+” TT_TRAN_TYPE”
+,
+"process_type": "
+存入
+",
+      "process_time": "2014-11-12T16:36:07.2897032",
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+      "company_no": 10,
+      "company_name": "
+星際
+",
+      "depositor": "alan",
+      "reference_no": "HI002437",
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "HKD",
+      "freeze_deposit": 188630000,
+      "remark": ""    }
+  ],
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxXe
+"
+}
+1.1
+2
+   Get Agent 
+Commission
+(
+戶口
+個人佣金
+)
+ 
+GetAgentSummary
+Method
+P
+ost
+[Taro-acc-summary 1.png]
+[Taro-acc-summary 2.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/apiSUN
+/
+{version_id}
+/
+GetAgent
+Commission
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+Return
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW } 
+currency_code_TT
+TT_CURRENCY
+agent_codein
+Agent CodeIn
+commission
+個人佣金
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgent
+Commission
+/
+?pData=
+{"agent_codein":
+"1000010180","yearmth":"201609"}
+-------------------------------------------------
+Return:
+{"data": [
+        {
+            "agent_codein": "1000010180",
+            "currency_code": "HKD",
+            "currency_code_TT": "TT_CURRENCY",
+            "commission": 20300
+        },
+        {
+            "agent_codein": "1000010180",
+            "currency_code": "CNY",
+            "currency_code_TT": "TT_CURRENCY",
+            "commission": 2714.294
+        },
+        {
+            "agent_codein": "1000010180",
+            "currency_code": "PHP",
+            "currency_code_TT": "TT_CURRENCY",
+            "commission": 0
+        },
+        {
+            "agent_codein": "1000010180",
+            "currency_code": "AUD",
+            "currency_code_TT": "TT_CURRENCY",
+            "commission": 0
+        },
+        {
+            "agent_codein": "1000010180",
+            "currency_code": "KRW",
+            "currency_code_TT": "TT_CURRENCY",
+            "commission": 0
+        }
+    ],
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "
+xxxxx
+ "
+}
+1.1
+3
+   Get Agent Summary
+ In HKD
+ (
+戶口概
+況
+-
+折算成
+HKD)
+ 
+GetAgentSummary
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/apiSUN
+/
+{version_id}
+/
+GetAgentSummary
+InHKD
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+yearmth
+月份
+ (YYYYMM
+), 
+如
+不輸入代表當月
+.
+總轉碼
+, 
+總上下數
+, 
+本月消費
+, 
+津貼餘額
+Return
+currency_code
+I
+n 
+HKD 
+agent_codein
+Agent CodeIn
+marker
+UI label [
+總
+貸款
+]
+ 
+唱
+M (
+已簽額
+)
+deposit
+UI label [
+總存款
+]
+ 
+月息
+, 
+存單
+, 
+股本
+, 
+客人
+咭
+錢
+, 
+佣金
+rolling
+UI label [
+總轉碼
+]
+ (
+連下線
+)
+W
+in_loss
+UI label [
+總上下數
+]
+ (
+連下線
+)
+net_point
+UI label [
+積分餘額
+]
+ 
+本戶可
+用共通積分
++
+永利積分
+expense
+UI label [
+消費
+]
+ 
+本戶所有
+本月消費
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentSummary
+InHKD
+/
+?pData=
+{
+"agent_codein":
+"1000010180","yearmth":"201609"}
+-------------------------------------------------
+{
+  "data": [
+    {
+      "agent_codein": "1000010180",
+      "currency_code": "HKD",
+      "marker": 297791821.63,
+      "deposit": 1464683911.3069,
+      "rolling": 0,
+      "win_loss": 0,
+      "net_point": -424598.6625,
+      "expense": 4329.759
+    }
+  ],
+  "wMsg": ""
+}
+2. 
+ 
+Get Agent
+ (
+一
+熊
+戶口
+同步
+后
+獲取戶口資料
+)
+GetAgentSummary
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SUN/V1
+/
+GetAgent/{data}
+Parameter(s)
+agentcodein
+a
+gent
+code
+戶號
+s
+tart
+d
+ate
+time
+開
+始日期
+Return
+acsid
+Agent CodeIn
+a
+gent
+_type
+賬戶類型（
+AGENT
+、
+AUTH
+）
+agent_code_in
+Agent CodeIn
+old_agent_code
+舊戶號
+agent_code
+戶號
+agent_cn_name
+中文名稱
+agent_en_name
+英文名稱
+sex
+性別
+account_type_name
+賬戶類型名稱，用戶等級
+nationality
+國籍
+birth_date
+生日
+id_card_no
+身份證號碼
+id_card_type
+身份證類型
+tel_code
+電話區號
+tel
+電話號碼
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+api
+SUN
+/
+v1
+/GetAgent?pData={"agentcodein":"","agentcode":"
+001
+組
+ 22223
+","
+ s
+tart
+d
+ate
+time
+":null}
+ 
+http:/
+/
+{api_domain}
+/
+api
+SUN
+/
+v1
+/GetAgent?pData={"agentcodein":"","agentcode":"
+AA
+22223
+","
+s
+tart
+d
+ate
+time
+":null}
+ 
+http:/
+/
+{api_domain}
+/
+api
+SUN
+/
+v1
+/GetAgent?pData={"agentcodein":"10000
+49476
+","agentcode":"","
+s
+tart
+d
+ate
+time
+":null}
+http:/
+/
+{api_domain}
+/
+api
+SUN
+/
+v1
+/GetAgent?pData={"agentcodein":"","agentcode":"","
+s
+tart
+d
+ate
+time
+":2016/01/01}
+ 
+-------------------------------------------------
+Return:
+{"data":[
+{
+"
+acsid
+": "
+ 
+1000049476
+",
+      
+      
+"
+agent_type
+": "
+AGENT
+",
+            "agent_
+code_in
+ ": "
+陳水平
+",
+     
+     
+ 
+ 
+"
+old_agent_code
+": 
+“AA22223”
+,
+ "agent_code":"001
+組
+ 22223",
+ "
+agent_cn_name
+":"
+黄蓉
+",
+"
+agent_en_name
+":"huangrong",
+"
+sex
+": 
+“
+F
+”
+,
+ "
+account_type_name
+":"
+太陽客戶
+",
+ "
+nationality
+":"
+中國
+",
+ "
+birth_date
+":
+”
+1990-01-01T00:00:00
+”
+,
+             
+“
+id_card_no
+”
+:
+””
+,
+            
+“
+id_card_type
+”
+:
+”
+ID
+”
+,
+            
+“
+tel_code
+”
+:
+””
+            
+“
+tel
+”
+:
+”
++86789456123
+”
+ 
+}
+]
+,
+"
+wSuccess
+"
+:
+true
+,
+  "
+wMsg
+": ""
+}
+3.1   Get Agent In House Summary
+ (
+戶口動
+態
+)
+GetAgentInHouseSummary
+Method
+P
+ost
+[Taro-acc-activities-all.png]
+[Taro-acc-activities-in.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentInHouseSummary/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+date
+日期
+, yyyy-MM-dd, eg 2015-06-01
+如不輸入
+, 
+會以
+”
+當月
+”
+為數
+(
+當月載數開始日
+日期
+ 
+至
+當月載數最後
+日日期為限
+)
+agent_codein
+agentcodein
+grouping
+DATE: 
+按日期排序
+; CAGE: 
+按貴賓廳排序
+company_no
+如按貴賓廳排序
+, 
+則用此輸入公司編號
+,
+輸入
+0
+為顯示所有
+ 
+(
+改用
+3.2
+顯示所有廳
+)
+Return
+num_customer_in
+在場客人
+數
+num_customer_out
+離場客人數
+num_customer_total
+全日客人數
+rolling_cage_total
+廳轉碼總和
+ 
+currency_code
+rolling
+轉碼
+data
+company_no
+公司編號
+company_name
+公司名稱
+agent_code
+下線戶口名稱
+agent_codein
+下線
+agentCodeIn
+agent_name
+下線戶口姓名
+customer_name
+客人名稱
+currency_code
+貨幣碼
+currency_name
+貨幣名稱
+rolling
+本金
++
+加彩
+win_loss
+輸贏數
+checkin_time
+進場時間
+exit
+_time
+離場時間
+is_bplay
+是否
+B
+數
+ (N 
+–
+ 
+否
+, Y 
+–
+ 
+是
+), 
+*
+如果是
+BX 
+數及
+ 
+輸入
+parameter
+’
+s agentCodein<>
+下線
+agentCodeIn,
+便會顯示為
+Y
+is_telebet
+是否電投
+ (N 
+–
+ 
+否
+, Y 
+–
+ 
+是
+)
+is_operate
+是否營運
+ (N 
+–
+ 
+否
+, Y 
+–
+ 
+是
+)
+customer_count
+該轉帳房轉碼的客人數
+capital_remark
+本金備註
+ , 
+包括以下
+3 FIELD
+-  datetime
+日期
+/
+時間
+-  type
+出
+ / 
+入
+ 
+數
+-  remark
+備註
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentInHouseSummary/
+?pData=
+{"agent_codein":
+"1000010180", "
+date
+":"201
+6-02-29
+", "company_no":10}
+-------------------------------------------------
+Return:
+{
+  "num_customer_in"
+:
+ 0
+,
+  "num_customer_out"
+:
+ 2
+,
+  "num_customer_total"
+:
+ 2
+,
+  "rolling_cage_total"
+:
+ [
+    {
+      "currency_code": "HKD",
+      "rolling": 7130000
+    }
+  ]
+,
+  "data"
+:
+ [
+    {
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+      "company_no": 40,
+      "company_name": "
+新葡京
+",
+      "agent_code": "678
+組
+ 10980",
+      "agent_codein": "4000031468",
+      "agent_name": "
+許建峰
+",
+      "customer_name": "
+包總
+",
+  "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "HKD",
+      "currency_name": "
+港幣
+",
+      "rolling": 6980000,
+      "win_loss": 48000,
+      "checkin_time": "2016-02-29T08:56:00",
+      "exit_time": "2016-02-29T13:04:00",
+      "is_bplay": "N",
+      "is_telebet": "N",
+      "is_operate": "N",
+      "customer_count": 1,
+      "capital_remark": [
+        {
+          "datetime": "2016-02-29T13:04:16.7",
+          "type": "IN",
+          "remark": "
+贖
+200"
+        },
+        {
+          "datetime": "2016-02-29T13:04:16.7",
+          "type": "IN",
+          "remark": "
+取現
+4.8"
+        },
+        {
+          "datetime": "2016-02-29T12:21:39.797",
+          "type": "OUT",
+          "remark": "100M"
+        },
+        {
+          "datetime": "2016-02-29T09:01:12.7",
+          "type": "OUT",
+          "remark": "100M"
+        }
+      ]
+    
+},
+]
+,
+  "wSuccess"
+:
+ true
+,
+  "wMsg"
+:
+ ""
+,
+  "wMachineName"
+:
+ "DATACP-xxx"
+}
+3.
+2
+   Get Agent In House Summary
+ByCage (
+戶口動
+態
+)
+GetAgentInHouseSummary
+ByCage
+Method
+P
+ost
+[Taro-acc-activities-location-all.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentInHouseSummaryByCage/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+Return
+company_no
+ 0 
+company_name
+currency_code
+貨幣
+rolling
+廳轉碼總計
+wMsg
+Return message
+Example
+Request URI:
+http:
+/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentInHouseSummaryByCage/
+?pData=
+{"agent_codein":
+"1000010180"}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+      "company_no_TT": "TT_COMPANY",
+      "company_no": 0,
+      "company_name": "
+總計
+",
+      "currency_code_TT": "TT_CURRENCY",
+      "currency_code": "CNY",
+      "rolling": 882394100
+    },
+    {
+"company_no":16
+....
+ }
+]
+,
+ "wMsg": ""
+}
+4
+.1
+   Get Agent 
+Marker
+ Summary
+ (
+貸款批
+額
+)
+GetAgentMakerSummary
+Method
+P
+ost
+[Taro-acc-credit allowance- all open.png]
+[Taro-acc-credit allowance - all closed.png]
+[Taro-acc-credit allowance- open1_
+凍結罰息
+.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_i
+d}
+/
+GetAgentMa
+r
+kerSummary/{d
+ata}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+Return
+currency_code
+options: { HKD, CNY, PHP, AUD } 
+credit_total
+總批額
+({
+批
++U
+可簽
+}+
+營運
++
+海外
++
+股本
++
+月息
++
+娛樂場額
++
+個人
+)
+credit
+批額
+(
+批
++U
+可簽
+)
+credit_operate
+批額
+(
+營運
+)
+credit_foreign
+批額
+(
+海外
+)
+credit_capital
+批額
+(
+股本
+)
+credit_mthinterest
+批額
+(
+月息
+)
+credit_mastercasino
+批額
+(
+娛樂場額
+)
+credit_cashloan
+批額
+(
+個人
+)
+marker_total
+借貸
+(
+自己
++
+下線
+)
+marker
+借貸
+(
+自己
+)
+marker_under
+借貸
+(
+下線
+)
+marker_overdue_total
+過期借貸
+(
+自己
++
+下線
+)
+marker_overdue
+過期借貸
+(
+自己
+)
+marker_overdue_under
+過期借貸
+(
+下線
+)
+penalty
+_interest
+ _total
+罰息
+(
+自己
++
+下線
+)
+penalty
+_interest
+罰息
+(
+自己
+)
+penalty
+_interest
+_under
+罰息
+(
+下線
+)
+freeze_marker_total
+凍結貸款
+(
+自己
++
+下線
+)
+freeze_marker_self
+凍結貸款
+(
+自己
+)
+freeze_marker_sub
+凍結貸款
+(
+下線不包括自己
+)
+freeze_penalty_total
+凍結罰息
+(
+自己
++
+下線
+)
+freeze_penalty
+凍結罰息
+(
+自己
+)
+freeze_penalty_sub
+凍結罰息
+(
+下線不包括自己
+)
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v
+1
+/
+GetAgentMa
+r
+kerSummary/
+?
+pData=
+{"agent_codein":
+"1000010180"}
+-------------------------------------------------
+Return:
+{"data":[{
+"currency_code_TT": "TT_CURRENCY",
+  "currency_code": "HKD",
+  "credit_total": 100000000000,
+  "credit": 50000000000,
+  "credit_operate": 30000000000,
+  "credit_foreign": 20000000000,
+"credit_
+capital"
+: 20000000000,
+"credit_
+mthinterest"
+: 20000000000,
+"credit_
+mastercasino"
+: 20000000000,
+"credit_
+cashloan"
+: 20000000000,
+  "marker_total": 7000000000,
+  "marker": 5000000000,
+  "marker_under": 2000000000,
+  "marker_overdue_total": 7000000000,
+  "marker_overdue": 5000000000,
+  "marker_overdue_under": 3000000000,
+  "penalty_interest _total": 300000000,
+  "penalty_interest": 2000000000,
+  "penalty_interest _under": 1000000000
+,
+"freeze_marker_total": 722144000,
+   "freeze_marker_self": 704810000,
+   "freeze_marker_sub": 17334000
+   
+"
+ freeze_penalty_total
+": 1
+0
+000
+   
+"
+ freeze_penalty
+": 
+4000
+   
+"
+ freeze_penalty_sub
+": 
+600
+0
+  },
+  {"currency_code":"CNY",
+  ....
+  }]
+,
+"wMsg": ""
+}
+4.
+2
+   
+Get Agent Marker Detail by Type
+ (
+貸款批
+額
+-
+Marker
+明細
+)
+GetAgentMakerDetailByType
+Method
+P
+ost
+[Taro-acc-credit allowance- all open.png]
+[Taro-acc-credit allowance - all closed.png]
+!missing detail icon!
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_
+id}
+/
+GetAgentMa
+r
+kerDetailByType/{d
+ata}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+show_type
+marker: 
+借貸
+(
+自己
+) 
+marker_u: 
+借貸
+(
+下線
+)
+overdue: 
+過期借貸
+(
+自己
+)
+overdue_u: 
+過期借貸
+(
+下線
+)
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+Return
+data
+借貸明細
+, 
+包括以下
+7 field
+marker_type
+I: 
+普通借貸
+, F:
+海外
+, O:
+營運
+datetime
+借貸日期
+/
+時間
+borrower
+戶口名稱
+currency_code
+options: { HKD, CNY, PHP, AUD }
+amount
+借貸數
+iou_type
+借貸類型
+: 
+股本
+ (SO) / IOU (IO) / 
+公司
+ IOU (
+CIO
+)
+reference_no
+單號碼
+credit_day
+天數
+passed_day
+已簽天數
+borrower
+借款人
+outstanding
+尚欠貸款
+company
+_no
+公司編號
+company_name
+公司名稱
+update_by_name
+經手人
+is_expired
+Y: 
+已過期
+, N:
+未過期
+penalty
+罰息
+remark
+備註
+ (500
+字元
+)
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentMa
+r
+kerDetailByType/
+?
+pData=
+{"agent_codein":
+"1000010180","show_type":"marker","currency_code":"HKD"}
+-------------------------------------------------
+Return:
+"data": [
+    {
+      "
+marker
+_type": "I",
+"iou_type":"SO",
+      "datetime": "2016-01-07T12:23:30.804268",
+      "agent_code": "001
+組
+ 1",
+      "agent_codein": "1000010180",
+      "agent_name": "
+周焯華
+",
+      "currency_code": "HKD",
+      "amount": 42782000,
+      "reference_no": "A175186",
+      "credit_day": 0,
+      "passed_day": 22,
+      "borrower": "
+蘭州項目
+",
+      "outstanding": 42782000,
+      "company_no": 10,
+      "company_name": "
+星際
+",
+      "update_by_name": "
+徐偉俊
+",
+      "is_expired": "Y",
+      "penalty": 0,
+      "remark": "
+蘭州項目
+"
+    },"wMsg": ""
+}
+4.4   Get Agent Penalty Detail (
+貸款批額
+--
+罰息明細
+)
+GetPenaltyDetail
+Method
+P
+ost
+[Taro-acc-credit allowance- all open.png]
+[Taro-acc-credit allowance - all closed.png]
+!missing detail icon!
+Parameter/return  format
+json
+Request URL (http/https)
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/GetPenaltyDetail/
+{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+show_type
+All / Subsidiary / Peronal (A/S/P)
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+Return
+data
+trantype
+BF=
+本月前
+, CURRENT=
+本月
+datetime
+時間
+borrower
+借款人
+currency_code
+{ HKD
+, CNY, PHP, AUD
+...
+ }
+amount
+借貸數
+penalty
+_amount
+罰息
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/GetPenaltyDetail/?pData={"agent_codein":"1000010180","show_type":"A","currency_code":"HKD"}
+ 
+-------------------------------------------------
+Return:
+{"data":[
+    
+{
+      "trantype
+_TT
+": "
+TT_MARKER_TYPE
+",
+      "trantype": "BF",
+      "datetime": "2014-11-20T11:04:18.17",
+      "borrower": "test",
+      "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+      "currency_code": "HKD",
+      "amount": 80000,
+      "penalty_amount": 640
+    },
+      {
+      "trantype": "
+CURRENT
+",
+      "datetime": "2014-11-18T18:50:52.55",
+      "borrower": "ben",
+      "currency_code": "HKD",
+      "amount": 720000,
+      "penalty_amount": 5760
+    },
+]
+,
+"wMsg": ""
+}
+4.5
+   Get Freeze Marker Detail 
+凍結貸款明細
+GetFreeze
+Marker
+Dtl
+Method
+P
+ost
+[Taro-acc-credit allowance- all open.png]
+[Taro-acc-credit allowance - all closed.png]
+!missing detail icon!
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetFreeze
+Marker
+Dtl
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+a
+gent
+_
+codein
+agent CodeIn
+currency_code
+options: { HKD, CNY, PHP, AUD, KRW
+, 
+‘’ }
+ 
+不輸入顯示全部
+ 
+show_subsidiary
+N 
+自己
+Y 
+下線
+Return
+process_type
+process_date
+agent_codein
+agent_code
+agent_name
+company_no
+company_name
+reference_no
+currency_code
+marker_type
+iou_type
+freeze_marker
+remark
+存入/
+提取
+日期
+Agent Code In
+Agent Code
+Agent Name
+公司編號
+公司
+單號
+Currency Code
+I: 
+普通借貸
+, F:
+海外
+, O:
+營運
+借貸類型
+: 
+股本
+ (SO) / IOU (IO) / 
+公司
+ IOU (
+CIO
+)
+金額
+備註
+wMsg
+Return message
+Example
+Request URI:
+http:/
+/
+{api_domain}
+/
+apiSUN
+/
+v1
+/GetFreeze
+Marker
+Dtl
+/
+?pData=
+{"agent_codein":
+"1000010180"
+,"show_subsidiary":
+"N"}
+ 
+-------------------------------------------------
+Return:
+{ "data": [
+{
+“
+process_type_TT
+”
+:
+” TT_TRAN_TYPE”
+,
+"process_type": "
+存入
+",
+      "process_date": "2014-10-28T00:00:00",
+      "agent_codein": "1000010180",
+      "agent_code": "001
+組
+ 1",
+      "agent_name": "(AA) 001
+組
+ 1",
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+      "company_no": 31,
+      "company_name": "
+墨爾本皇冠
+",
+      "reference_no": "A000046-AZ",
+     "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+      "currency_code": "AUD",
+      "marker_type": "I",
+      "iou_type": "IO",
+      "freeze_marker": 10000,
+      "remark": "U#A000046-AZ"
+}
+ ],
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxXe
+"
+}
+4.
+6
+  GetFreezePenaltyDetail
+凍結
+罰息明細
+GetPenaltyDetail
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetFreezePenaltyDetail
+/
+{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+show_type
+All / Subsidiary / Peronal (A/S/P)
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+Return
+data
+agent_code
+001
+組
+ 1 (
+凍結戶口
+)
+agent_name
+周焯华
+ (
+凍結戶口姓名
+)
+iou_agent_code
+001
+組
+ 1 (
+被凍結戶口
+)
+iou_agent_name
+周焯华
+ (
+被凍結戶口姓名
+)
+reference_no
+A151001
+currency_code
+{ HKD
+, CNY, PHP, AUD
+...
+ }
+freeze_amount
+凍結金額
+penalty_freeze_amount
+凍結罰息
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/GetFreezePenaltyDetail
+/
+?pData={"agent_codein":"1000010180","show_type":"A","currency_code":"HKD"}
+ 
+-------------------------------------------------
+Return:
+{"data":[
+{"agent_code":"001
+組
+ 1","agent_name":"
+周焯华
+","iou_agent_code":"001
+組
+ 1","iou_agent_name":"
+周焯华
+","reference_no":"00532","currency_code":"HKD","freeze_amount":100000.000000,"penalty_freeze_amount":556.0000},{"agent_code":"001
+組
+ 1","agent_name":"
+周焯华
+","iou_agent_code":"001
+組
+ 1","iou_agent_name":"
+周焯华
+","reference_no":"00739","currency_code":"HKD","freeze_amount":150000.000000,"penalty_freeze_amount":
+123.0000
+},]
+,
+"wSuccess":true,
+"wMsg":"",
+"wMachineName"
+:{Computer_Name}
+}
+5.1
+  Get 
+Marker
+ Report
+ (
+報表
+- 
+借貸現況表
+)
+GetReportMarker
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportMarker/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+marker_type
+歸還資料
+ (Y = 
+顯示
+, N = 
+不顯示
+)
+return_type
+搜尋類型
+ (O = 
+顯示未歸還
+, C = 
+顯示已歸還
+)
+include_under
+包括下線
+(N = 
+個人
+(
+自己
+),  Y = 
+全部
+(
+包括下線
+)
+show_overdue_only
+只顯示過期借貸
+ (Y =
+只顯示過期
+, N = 
+顯示全部
+)
+company_no
+公司編號
+, 
+如多於一個用逗號分隔
+eg
+. 10
+,15,16,17,18
+…
+date
+截數日期
+ 
+language
+zh-TW=
+中文
+(
+繁體
+)
+ th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+ActiveReport
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/GetReportMarker
+/
+?pData=
+{"agent_codein":
+"1000010180","return_type":"O","include
+_under
+":"Y","show_overdue_only":"Y",
+"company_no":"
+10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90
+","date":
+"2015-08-30","language"
+:
+"zh-TW"}
+-------------------------------------------------
+5
+.2   Get 
+Marker Tran Report (
+報表
+- 
+借貸
+提存表
+)
+GetReportMarkerTran
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportMarkerTran/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+include_under
+包括下線
+(N = 
+個人
+(
+自己
+),  Y = 
+全部
+(
+包括下線
+)
+company_no
+公司編號
+, 
+如多於一個用逗號分隔
+eg
+. 10
+,15,16,17,18
+…
+date_from
+報表日期
+ 
+–
+ 
+由
+ 
+date_to
+報表日期
+ 
+–
+ 
+至
+ 
+marker_type
+借貸類型
+ : 
+股本
+ (S) / IOU (I) / 
+公司
+ IOU (CI)
+language
+zh-TW=
+中文
+(
+繁體
+)
+ th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+Excel
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetReportMarkerTran/
+?pData=
+{"agent_codein":
+"1000010180","marker_type":"I","include
+_under
+":"Y",
+"company_no":"
+10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90
+", "date
+_from":"2015-08-01","date_to":
+"2015-08-30","language"
+:
+"zh-TW"}
+5
+.
+3
+   Get 
+Store Report (
+報表
+- 
+存碼細
+數表
+)
+GetReportStore
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportStore/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+return_type
+搜尋類型
+ (B = 
+存卡
+, I = 
+存單
+)
+company_no
+公司編號
+date_from
+報表日期
+ 
+–
+ 
+由
+ 
+date_to
+報表日期
+ 
+–
+ 
+至
+ 
+language
+zh-TW=
+中文
+(
+繁體
+)
+th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+Active Report
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetReportStore/
+?pData=
+{"agent_codein":"1000010180","return_type":"I",
+"company_no":"
+10
+",
+"date
+_from": "2015-08-01","date_to":
+"2015-08-30","language"
+:
+"zh-TW"}
+5
+.
+4
+   Get Rolling Summary Report
+ (
+報表
+- 
+轉碼總數表
+)
+GetReportRollingSummary
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportRollingSummary/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+company_no
+公司編號
+, 
+如多於一個用逗號分隔
+eg
+. 10
+,15,16,17,18
+…
+include_under
+包括下線
+(N = 
+個人
+(
+自己
+),  Y = 
+全部
+(
+包括下線
+)
+period
+報表週期
+, YYYYMM , eg. 201508
+curreny_code
+options: { HKD, CNY, PHP, AUD, KRW }
+language
+zh-TW=
+中文
+(
+繁體
+)
+th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+Excel
+Example
+Request URI:
+http://{api_domain}/apiSUN/v1/GetReportRollingS
+ummary/?pData={"agent_codein":
+"1000010180","company_no":"10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90",
+"period":"201508"
+,"include_under":"Y","language":"zh-TW","curreny_code":"HKD"}
+5
+.
+5
+   Get Rolling Detail Report
+ (
+報表
+- 
+轉碼細數
+表
+)
+GetReportRollingSummary
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportRollingDetail/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+period
+報表週期
+, YYYYMM , eg. 201508
+company_no
+公司編號
+curreny_code
+options: { HKD, CNY, PHP, AUD, KRW }
+language
+zh-TW=
+中文
+(
+繁體
+)
+th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+Active Report
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetReportRolli
+ngDetail/?pData={"agent_codein":
+"1000010180","company_no":"
+10
+","period": "201508",
+"language"
+:
+"zh-TW"
+,"curreny_code":"HKD"
+}
+5
+.
+6
+   Get Expenses Report
+ (
+報表
+-
+消費報表
+)
+GetReportExpense
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportExpense/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+company_no
+公司編號
+date_from
+報表日期
+ 
+–
+ 
+由
+ 
+date_to
+報表日期
+ 
+–
+ 
+至
+ 
+language
+zh-TW=
+中文
+(
+繁體
+)
+th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+Active Report
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetReportExpense/
+?pData=
+{"agent_codein":
+"1000010180","company_no":"
+10
+",
+"date_from":"2015-08-01","date_to":
+"2015-08-30",
+"language"
+:
+"zh-TW"}
+5
+.
+7
+   Get Commission Report
+ (
+報表
+-
+出糧報表
+)
+GetReport
+Commission
+Method
+P
+ost
+[Taro-acc-report-date-range.png]
+ 
+[Taro-acc-report.png]
+Parameter  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetReportCommission/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+period
+週期
+language
+zh-TW=
+中文
+(
+繁體
+)
+th_TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+Return
+Active Report
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetReportCommission/
+?pData=
+{"agent_codein":"1000010180","period":"201405",
+"language"
+:
+"zh-TW"}
+5
+.
+8
+   Get 
+Marker
+ Report
+ (
+報表
+- 
+借貸現況表
+(
+海外
+))
+GetReportMarker
+Method
+P
+ost
+Ref API 6.1 design
+Parameter  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetReportMarkerForeign
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+return_type
+搜尋類型
+ (O = 
+顯示未歸還
+, C = 
+顯示已歸還
+)
+include_under
+包括下線
+(N = 
+個人
+(
+自己
+),  Y = 
+全部
+(
+包括下線
+)
+show_overdue_only
+只顯示過期借貸
+ (Y =
+只顯示過期
+, N = 
+顯示全部
+)
+company_no
+公司編號
+, 
+如多於一個用逗號分隔
+eg
+. 10
+,15,16,17,18
+…
+date
+截數日期
+ 
+language
+zh-TW=
+中文
+(
+繁體
+)
+th
+-
+TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+ref_no
+單號
+include_oth_line_grp
+包括外
+柜
+數
+(Y=
+包括外
+柜
+數
+, N=
+不包括外
+柜
+數
+)
+fdate
+結算開始日期
+tdate
+結算結束日期
+show_non_settle
+顯示未結算
+(
+Y=
+顯示未結算
+,N=
+顯示已結算
+)
+operate_ref_no
+營運編號
+overdue_days
+過期日數
+Return
+ActiveReport
+Example
+Request URI:
+http://
+{api_domain}
+/RollsMary.WebAPI.UO/
+apiSUN
+/v1/GetReportMarkerForeign/?pData={"agent_codein":"","return_type":"O","include_under":"N","show_overdue_only":"N","company_no":"10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90","ref_no":"","date":"2014-04-20","include_oth_line_grp":"Y","overdue_days":"0","fdate":"","tdate":"","show_non_settle":"N","operate_ref_no":"","language":"zh-TW"}
+-------------------------------------------------
+5
+.
+9
+   Get 
+Marker
+ Report
+ (
+報表
+- 
+借貸現況表
+(
+營運
+))
+GetReportMarker
+Method
+P
+ost
+Ref API 6.1 design
+Parameter  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetReportMarker
+Operate/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+Agent CodeIn
+return_type
+搜尋類型
+ (O = 
+顯示未歸還
+, C = 
+顯示已歸還
+)
+include_under
+包括下線
+(N = 
+個人
+(
+自己
+),  Y = 
+全部
+(
+包括下線
+)
+show_overdue_only
+只顯示過期借貸
+ (Y =
+只顯示過期
+, N = 
+顯示全部
+)
+company_no
+公司編號
+, 
+如多於一個用逗號分隔
+eg
+. 10
+,15,16,17,18
+…
+date
+截數日期
+ 
+language
+zh-TW=
+中文
+(
+繁體
+)
+th
+-
+TH=
+泰文
+ja-JP=
+日文
+en-US=
+英文
+ko-KR=
+韓文
+** 
+如沒有
+language parameter 
+會使用
+zh-TW
+ref_no
+單號
+include_oth_line_grp
+包括外
+柜
+數
+(Y=
+包括外
+柜
+數
+, N=
+不包括外
+柜
+數
+)
+fdate
+結算開始日期
+tdate
+結算結束日期
+show_non_settle
+顯示未結算
+(
+Y=
+顯示未結算
+,N=
+顯示已結算
+)
+operate_ref_no
+營運編號
+overdue_days
+過期日數
+Return
+ActiveReport
+Example
+Request URI:
+http://
+{api_domain}
+/RollsMary.WebAPI.UO/
+apiSUN
+/v1/GetReportMarkerOperate/?pData={"agent_codein":"","return_type":"O","include_under":"N","show_overdue_only":"","company_no":"10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95","ref_no":"","date":"2015-09-17","include_oth_line_grp":"N","overdue_days":"2559","fdate":"2008-08-16","tdate":"2013-09-03","show_non_settle":"N","operate_ref_no":"","language":"zh-TW"}
+-------------------------------------------------
+6
+.
+1
+   Get Agent SMS 
+By
+ Phone No
+ By Sequence
+. (SMS 
+查詢
+ 
+依
+Phone No.)
+get_agent_sms_notification_setting
+Method
+P
+ost
+[Taro-acc-message-list.png]
+[Taro-acc-message-starworld.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgentSMS
+ByPhoneNo
+BySequence
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+dial_code
+區號
+ e.g.:853 852   (
+數字
+) ,
+ 
+不可包含
+ (+. -)
+phone_no
+電話號碼
+ e.g. 
+66663300
+  (
+數字
+) , 
+不可包含
+ (+. -)
+datetime_from
+發送時間
+ 
+由
+                           <
+例
+:
+ 
+2016-09-01
+ 00:00:00
+>
+datetime_to
+發送時間
+ 
+至
+Top
+從發送時間起，
+get
+最新
+x
+條
+s
+ms_
+grp
+SMS_GRP_ACCOUNT
+SMS_GRP_COMMISSION
+SMS_GRP_EXPENSE
+SMS_GRP_IOU
+SMS_GRP_OTHER
+SMS_GRP_PROMO
+SMS_GRP_ROLLING
+SMS_GRP_STORE
+SMS_GRP_TELEBET
+sms_type
+Options
+{
+ 
+SMS_ACCOUNTTYPE: 
+戶口級別升降
+SMS_AGENTUPD: 
+戶口修改
+SMS_CREDIT: 
+批額修改
+SMS_WELCOME:  
+新開戶
+SMS_IOU: 
+借貸
+SMS_IOURTN: 
+借貸歸還
+SMS_IOURTN_FOREIGN: 
+海外借貸歸還
+SMS_IOURTN_OPERATE: 
+營運借貸歸還
+SMS_IOUWARN: 
+借貸提示
+SMS_ROLLDAILY: 
+轉碼日結
+ (
+如為股東則顯示
+ 
+轉碼日結
+(
+股東組
+SMS_ROLLING_CASH: 
+現金轉碼
+SMS_ROLLING_CASH_RTN 
+現金退碼
+SMS_TABLEROLL: 
+轉碼及上下數
+SMS_MONTH_END_SETTLE: 
+出
+佣
+訊息
+SMS_MONTH_END_SETTLE_CANCEL: 
+取消出
+佣
+訊息
+SMS_MONTH_END_SETTLE_CANCEL_COMPLEX 
+取消綜合出
+佣
+SMS_MONTH_END_SETTLE_COMPLEX 
+綜合出
+佣
+SMS_SETTLE_TRAN_INSTANT: 
+即出訊息
+SMS_SETTLE_TRAN_INSTANT_CANCEL: 
+取消即出訊息
+SMS_BONUSPOINTS_EXPIRE: 
+積分到期通知
+SMS_CAPITAL_C: 
+海外股本
+SMS_CAPITAL_F: 
+涷
+M
+SMS_CAPITAL_M: 
+月息
+SMS_CAPITAL_H 
+凍結存款單
+SMS_CAPITAL_S: 
+股本
+SMS_CHIPI
+：存單
+SMS_CUSTSTORE: 
+電投存卡
+SMS_MONTHLYINT: 
+存款回贈
+SMS_STORE:
+存卡
+SMS_EXP: 
+消費
+SMS_EXPDAILY: 
+每日集團消費報表
+SMS_EXPDAILY_SH: 
+每日集團轉碼報表
+SMS_SUBAGENT_INFO: 
+下線資料
+SMS_BECOMESHAREHOLDER: 
+成為股東
+SMS_BONUSPOINTS: 
+贈送積分
+SMS_SHAREROLLING_MACAU 
+轉碼日結
+(
+澳門股東
+)
+SMS_SHAREROLLING_MANILA 
+轉碼日結
+(
+馬尼拉股東
+)
+SMS_SHAREROLLING_MIX 
+轉碼日結
+(
+雙重股東
+)
+SMS_BONUSGIFT: 
+贈送禮物
+SMS_MANUAL: 
+手動
+SMS
+SMS_FOREIGN_ADDCAPITAL 
+海外加彩
+SMS_FOREIGN_CLOSE 
+海外離場
+SMS_FOREIGN_CLOSECONT 
+海外離場
+(
+續場
+)
+SMS_FOREIGN_OPEN 
+海外開場
+SMS_FOREIGN_OPENCONT 
+海外開場
+(
+續場
+)
+SMS_OPERATE_ADDCAPITAL 
+營運加彩
+SMS_OPERATE_CLOSE 
+營運離場
+SMS_OPERATE_CLOSECONT 
+營運離場
+(
+續場
+)
+SMS_OPERATE_OPEN 
+營運開場
+SMS_OPERATE_OPENCONT 
+營運開場
+(
+續場
+)
+SMS_TELB_AGENT_ROLLING
+買碼
+SMS_TELB_AGENT_WEBPW
+代理登入密碼
+SMS_TELB_NEWCUSTOMER
+新增客人
+SMS_TELB_OTBUYCHIP
+一次
+性買碼及
+儲存
+SMS_TELB_RESET_SH_PW
+重設關注戶口密碼
+SMS_TELB_RESETPW
+重設密碼
+SMS_TELB_STARTBET
+第一口電投訊息
+}; 
+不輸入顯示全部
+company_no
+Options {
+10
+星際
+15
+蘭桂坊
+16
+MGM
+18
+永利
+3
+19
+MGM33
+21
+銀河
+22
+永利
+鉅
+星
+23
+四季
+24
+銀河
+2
+25
+凱旋門
+2
+26
+凱旋門
+1
+27
+新
+濠
+天地
+30
+28
+金沙城
+29
+銀河
+3
+30
+卡
+卡
+灣
+31
+墨爾本皇冠
+33
+晨麗
+1
+34
+晨麗
+2
+35
+韓國華克
+36
+COD1
+37
+COD2
+38
+晨麗撲克
+王
+40
+新葡京
+50
+威尼斯人
+51
+越南皇冠
+60
+永利
+1
+61
+永利
+62
+撲克王
+70
+永利
+2
+80
+金沙
+85
+新
+濠
+鋒
+86
+MGM2
+90
+皇冠
+95
+中央賬房
+96
+馬尼拉財務
+97
+菲律賓中央帳房
+}
+不輸入顯示全部
+message_contain
+尋找信息關鍵字
+ (
+"" =  
+所有
+)
+Return
+agent_codein
+戶口
+ AgentCodeIn
+datetime
+SMS
+發送時間
+sms_type
+SMS
+類型
+, 
+見上面
+s
+ms_
+grp
+SMS
+類型組別
+, 
+見上面
+company_no
+公司編號
+,  
+見上面
+MessageId
+短信
+ id 
+號
+(UUID)
+S
+ms_message
+SMS
+內容
+wMsg
+Return message
+Example
+Request URI:
+http://
+{api_domain}
+/
+apiSUN
+/V1/GetAgentSMSByPhoneNo
+BySequence
+/
+?pData={"dial_code":"853","phone_no":"66663300","datetime_from":"","datetime_to":"",
+"top":10,
+"sms_type":"","company_no":0,
+"message_contain":""}
+ -------------------------------------------------
+Return:
+{"data":[{
+{
+"agent_codein": "
+1000010016
+",
+"sms_type": "
+SMS_ROLLING_CASH
+",
+"sms_grp": "
+SMS_GRP_ROLLING
+",
+"datetime": "
+2016-10-27T10:48:35.579509
+",
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+"company_no": 10,
+"company_name": "
+星際
+",
+"messageid": "10000000015900",
+"sms_message": "
+韓國華克太陽城
+ 
+您的下線
+ (AA) 001
+組
+ 1 
+周焯华
+ 5 
+黃海韶
+ 
+現金買碼
+: 2
+億
+ KRW 
+備註
+: 
+添加
+ 
+跟單員工
+: admin10 ACS.IT Admin 
+入數時間
+: 2016-10-27 10:37 UTC+8 (
+如有任何查詢，請致電聯絡我們
+,
+查詢電話
+: +82-24571777)"
+    }
+{
+"datetime":"
+2016-10-25T16:39:12.854602
+",
+...
+}
+],
+"wMsg":""
+}
+7
+.1
+ 
+Get 
+Sub Agent Latest (
+下線管理列表
+-
+依
+類型
+)
+ - - agent 
+輸入自己
+Get
+Sub
+Agent
+ByLatest
+Method
+P
+ost
+[Taro-acc-downline-management.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetSubAgentLatest/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+show_type
+顯示類型
+I: 
+借貸
+P: 
+罰息
+(
+借貸
+)
+PO: 
+罰息
+(
+營運
+)
+PF: 
+罰息
+(
+海外
+)
+O: 
+營運
+F: 
+海
+外
+R: 
+轉碼
+WL: 
+上下數
+C: 
+收益
+ (
+佣金
+)
+PS: 
+共通積分
+PN: 
+永利積分
+ 
+currency_code
+貨幣
+  
+options: { HKD, CNY, PHP, AUD, KRW 
+, 
+‘’ }
+不輸入顯示所有
+Return
+agent_codein_up
+戶口
+ AgentCodeIn
+agent_code_up
+戶口
+AgentCode
+agent_name_up
+戶口
+ 
+名稱
+data
+agent_code_uplevel
+直屬上線編號
+agent_codein_uplevel
+直屬上線
+Code In
+agent_name_uplevel
+直屬上線名稱
+agent_level_uplevel
+直屬上線
+ Level No
+agent_code
+下線戶口號碼
+a
+gent
+_codein
+agentcodein
+agent_name
+下線名稱
+currency_code
+貨幣
+amount
+金額
+agent_level
+A
+gent Level
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetSubAgentLatest/
+?pData=
+{"agent_codei
+n":"1000010330","show_type":
+"I","currency
+_code
+":""
+}
+-------------------------------------------------
+Return:
+{"
+agent_codein_up
+"
+:
+"
+1000010330
+"
+,
+"
+agent_code_up
+"
+:
+"
+AA330
+"
+,
+"
+agent_name_up
+"
+:
+"
+陳水平
+"
+,
+  "agent_level_up": 4,
+"data":[
+{
+"agent_code_uplevel": "
+ AA330
+",
+      
+      
+"agent_codein_uplevel": "
+1000010330
+",
+            "agent_name_uplevel": "
+陳水平
+",
+     
+     
+ 
+ 
+"agent_level_uplevel": 4,
+ "agent_code":"033
+組
+ 3459",
+ "agent_codein":"10000
+33459
+",
+"agent_level": 
+5
+,
+ "agent_name":"
+王建平
+",
+ "
+currency_code
+":"
+HKD
+",
+ "
+amount
+":
+70000000
+,
+ 
+}
+}
+,
+{"
+ agent_code
+ ":"
+033
+組
+3369
+",
+ 
+...
+}
+]
+,
+"wMsg": ""
+}
+7
+.
+2
+  Get 
+Sub 
+Agent
+ Information
+ (
+下線管理
+ 
+–
+ 
+下線戶口資料
+)
+ 
+Get
+Sub
+Agent
+Info
+Method
+P
+ost
+[Taro-acc-downline-management-lv3 account details.png]
+[Taro-acc-downline-management-lv3 account details1.png]
+[Taro-acc-downline-management-lv3 account details2.png]
+[Taro-acc-downline-management-lv3 account details3.png]
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetSubAgentInfo/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+戶口
+agentcodein
+Return
+agent_codein_up
+戶口
+ AgentCodeIn
+agent_codein
+下線
+AgentCode
+agent_code
+下線
+AgentCode
+agent_name
+下線名稱
+nationality
+_code
+下線戶籍編號
+:
+HKG=
+中國香港
+, MAC=
+中國澳門
+…
+.. (mCountry Table)
+nationality
+下線戶籍
+gender
+下線性別
+ M:
+男
+ / F: 
+女
+account_type_code
+級別編號
+:
+1=
+太陽客戶
+2=
+金太陽
+3=
+卓越
+4=
+非凡
+5=
+奇蹟
+6=
+傳奇
+7=
+至尊
+GOLDEN=
+金
+咭
+戶
+NORMAL=
+基本戶
+VIP
+=
+VIP
+VVIP
+=
+VVIP
+account_type
+下線級別
+id_no
+下線
+証
+件號碼
+create_date
+下線開戶日期
+phone_no
+下線電話號碼
+sms_no
+下線短訊號碼
+sms_no_rolling
+下線轉碼號碼
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgentSubGroupInfo/
+?pData=
+{"agent_codein":
+"1000010330"}
+-------------------------------------------------
+Return:
+{
+  "agent_codein_up":"1000010330",
+  "agent_codein":"1000244563",
+  "agent_code":"024
+組
+ 4563",
+  "agent_name":"
+林平之
+",
+  "nationality":"
+中國澳門
+",
+  "gender":"M",
+  "account_type":"
+金太陽
+",
+  "id_no":"148998(0)",
+  "create_date":"2011-08-05",
+  "phone_no":"+852 9314 0008",
+  "sms_no":"+852 9314 0008",
+  "sms_no_rolling":"852 9314 0008"
+  "
+wMsg
+": ""
+}
+7
+.
+2
+.
+1   Get Agent Level Info (
+上線列表
+)
+GetAgentLevelInfo
+Method
+P
+ost
+Parameter/return  format
+binary
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetAgent
+LevelInfo
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+戶口
+agent
+ 
+codein
+Return
+agent_code
+           
+戶口
+ Agent
+ 
+Code
+agent_codein
+       
+戶口
+ AgentCodeIn
+agent_name
+        
+戶口名稱
+agent_level
+          
+戶口
+ Level
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetAgent
+LevelInfo
+/
+?pData=
+{"agent_codein":
+"1000010180"}
+-------------------------------------------------
+Return:
+{
+  "data": [
+    {
+      "agent_code": "001
+組
+ 1",
+      "agent_codein": "1000010180",
+      "agent_name": "
+周焯华
+",
+      "agent_level": 3
+    },
+    {
+      "agent_code": "001
+組
+ 840",
+      "agent_codein": "9000013335",
+      "agent_name": "
+李德鵬
+",
+      "agent_level": 4
+    },
+    {
+      "agent_code": "001
+組
+ 1408",
+      "agent_codein": "1000011264",
+      "agent_name": "
+陳旭來
+",
+      "agent_level": 5
+    }
+  "
+wMsg
+": ""
+  ],
+7
+.
+3
+ Get 
+Sub 
+Agent 
+Credit
+ 
+(
+下線管理
+ 
+–
+ 
+下線戶口資料
+ 
+–
+ 
+批額資料
+)
+ 
+Get
+Sub
+Agent
+Credit
+Method
+P
+ost
+[Taro-acc-downline-management-lv3 account details2.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetSubAgentCredit/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+下線
+agentcodein
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+Return
+data
+轉碼明細
+, 
+包括以下
+6 field
+currency_code
+貨幣
+credit
+批額
+(
+個人
+)
+credit_operate
+批額
+(
+營運
+)
+credit_foreign
+批額
+(
+海外
+)
+credit_capital
+批額
+(
+股本
+)
+month_interest
+批額
+(
+月息
+)
+marker
+已簽額
+credit_balance
+可簽結餘
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetSubAgentCredit
+/
+?pData=
+{"agent_codein":
+"1000010180","currency_code":"HKD"}
+-------------------------------------------------
+Return:
+{"data":[
+{
+      "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+"currency_code":"HKD"
+,
+"
+credit
+":
+10000000
+,
+"
+credit_foreign
+":
+20000000
+,
+"
+credit_operate
+":
+6000000
+,
+"
+credit_capital
+":
+30000000
+,
+"
+month_interest
+":
+40000
+"
+marker
+":
+10000
+,
+"
+credit_balance
+":
+66030000
+,
+}
+,
+{"
+currency_code
+":"
+CNY
+",
+               
+…
+..
+}
+]
+,
+"wMsg": ""
+}
+7
+.
+4
+ Get 
+Sub 
+Agent 
+Rolling By Months
+ 
+(
+下線管理
+ 
+–
+ 
+下線戶口資料
+ 
+–
+ 
+最近
+3
+個月轉碼
+)
+ 
+Get
+Sub
+Agent
+RollingByMonths
+Method
+P
+ost
+[Taro-acc-downline-management-lv3 account details1.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetSubAgentRollingByMonths/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+下線
+agentcodein
+show_months
+3 , (= 
+取最近
+3
+個月
+)
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+Return
+data
+轉碼明細
+, 
+包括以下
+3 field
+month
+1: 
+本月
+, 2: 
+上月
+, 3:
+前月
+currency_code
+貨幣
+rolling
+轉碼數
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetSubAgentRollingByMonths
+/
+?pData=
+{"agent_codein":
+"1000010180","show_months":3,"currency_code":""}
+-------------------------------------------------
+Return:
+{"data":[
+{"
+month
+":"
+1
+",
+    "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+"currency_code":"HKD",
+ "
+rolling
+":
+3300300000
+}
+,
+{"
+month
+":"
+2
+",
+    "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+"currency_code":"HKD",
+ "
+rolling
+":
+380000000
+}
+    
+…
+.
+]
+,
+"wMsg": ""
+}
+7
+.
+5
+   Get 
+Sub 
+Agent Level Info (
+下
+線列表
+)
+GetAgentLevelInfo
+Method
+P
+ost
+Parameter/return  format
+B
+inary
+Request URL (http/https)
+http://
+{api_domain}/apiSUN
+/
+{version_id}
+/
+Get
+Sub
+Agent
+LevelInfo
+/{data}
+Parameter(s)
+version_id
+v1 
+(current version no.)
+agent_codein
+戶口
+agent
+ 
+codein
+Return
+agent_code
+           
+ 
+戶口
+ Agent
+ 
+Code
+agent_codein
+       
+ 
+戶口
+ AgentCodeIn
+agent_name
+        
+  
+戶口名稱
+agent_level
+          
+ 
+戶口
+ Level
+level
+                      
+  
+顯示層數
+sub_under             
+直屬人數
+sub_under_total  
+下線總人數
+ 
+date: [   
+agent_code_uplevel      
+上線
+戶口
+ Agent
+ 
+Code
+                        
+agent_codein_uplevel
+  
+上線
+戶口
+ Agent
+ 
+Code
+                   
+     
+ 
+ 
+    
+agent_name_uplevel
+    
+上線
+戶口名稱
+     
+  
+agent_level_uplevel
+        
+上線
+戶口
+Level
+            agent_code                      
+直屬下線
+戶口
+ Agent
+ 
+Code
+      
+      
+agent_codein
+                   
+直屬下線
+戶口
+ AgentCodeIn
+            agent_name                    
+直屬下線
+戶口名稱
+      
+      
+agent_level
+                      
+直屬下線
+戶口
+ Level
+      
+      
+level
+                                 
+顯示層數
+      
+      
+sub_under
+                      
+直屬下線的直屬人數
+      
+      
+sub_under_total
+           
+直屬下線的下線總人數
+]
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+GetSubAgentLevelInfo/
+?pData=
+{"agent_codein":"1000010180"}
+-------------------------------------------------
+Return:
+{
+  "agent_code": "001
+組
+ 1",
+  "agent_codein": "1000010180",
+  "agent_name": "
+周焯华
+",
+  "agent_level": 3,
+  "level": 0,
+  "sub_under": 1380,
+  "sub_under_total": 3796,
+  "data": [
+    {
+      "agent_code_uplevel": "001
+組
+ 1",
+      "agent_codein_uplevel": "1000010180",
+      "agent_name_uplevel": "
+周焯华
+",
+      "agent_level_uplevel": 3,
+      "agent_code": "001
+組
+ 10",
+      "agent_codein": "1000010181",
+      "agent_name": "
+高觀鋒
+",
+      "agent_level": 4,
+      "level": 1,
+      "sub_under": 0,
+      "sub_under_total": 0
+    },
+    {
+      "agent_code_uplevel": "001
+組
+ 1",
+      "agent_codein_uplevel": "1000010180",
+      "agent_name_uplevel": "
+周焯华
+",
+      "agent_level_uplevel": 3,
+      "agent_code": "001
+組
+ 11",
+      "agent_codein": "1000010182",
+      "agent_name": "
+何富強
+",
+      "agent_level": 4,
+      "level": 1,
+      "sub_under": 11,
+      "sub_under_total": 13
+    }
+],
+"wMsg": ""
+}
+8
+.
+1
+   Get 
+Sub 
+Agent Marker 
+(
+下線管理
+ - 
+下線貸款
+/
+下線營運
+ / 
+下線海外
+)
+Get
+Sub
+Agent
+Marker
+Method
+P
+ost
+[Taro-acc-downline-management-lv3 loan details.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetSubAgent
+Ma
+r
+ker/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+iou_type
+下線貸款
+(I)/
+下線營運
+(O) / 
+下線海外
+(F) /
+ empty for all
+include_under
+(S=
+個人
+[
+自己
+], A=
+全部
+[
+自己
++
+他的下線
+],D=
+只是下線
+) 
+**default =S
+Return
+data
+借貸明細
+, 
+包括以下
+ field
+agent_codein
+下線
+agent codeIn
+agent_code
+下線
+agent code
+agent_name
+下線名稱
+iou_type
+下線貸款
+(I)/
+下線營運
+(O) / 
+下線海外
+(F)
+marker_type
+借貸類型
+ : 
+股本
+ (S) / IOU (I) / 
+公司
+ IOU (CI)
+marker_datetime
+借貸日期
+currency_code
+貨幣
+marker
+借貸金額
+reference_no
+單號碼
+credit_day
+天數
+passed_day
+已簽天數
+borrower
+借款人
+outstanding
+尚欠貸款
+company
+_no
+公司編號
+company_name
+公司名稱
+update_by_name
+經手人
+is_expired
+Y: 
+已過期
+, N:
+未過期
+penalty
+罰息
+remark
+備註
+ (500
+字元
+)
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+ piSUN
+/
+v1
+/
+GetSubAgentMa
+r
+ker/
+?pData=
+{"agent_codein":
+"1000010180","currency_code":""
+,"include_under":"S"
+}
+-------------------------------------------------
+Return:
+{"data":[
+{
+ "
+agent_code
+":"
+051
+組
+ 888
+",
+             
+"
+agnet_codein
+":"
+10000051888
+",
+ "agent_name":"
+陳大文
+",
+ 
+"iou_type": "O"
+,
+ "marker_type":"S",
+"marker_datetime":
+"2014-03-21T14:01:01.057"
+,
+"currency_code
+_TT
+": "
+TT_CURRENCY
+",
+ "currency_code":"HKD",
+ "marker":1890000000,
+ "reference_no":"A363473",
+ "credit_day":20,
+ "passed_day":15,
+ "outstanding":900000,
+             
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+ 
+“
+company_no
+”
+:10,
+"company_name":"
+星際
+",
+ "update_by_name":"
+雪
+雪
+",
+ "
+is_expired
+":"
+Y
+",
+"penalty": 150,
+ "
+remark
+":"
+澳門宋玉生廣場
+blah blah blah
+…",
+}
+,
+"
+agent_code
+":"
+023
+組
+48
+",
+...
+}
+]
+,
+"wMsg": ""
+}
+註
+: 
+如果張單只有
+罰息
+, 
+也需
+return 
+相關單罰息
+8
+.2
+   Get 
+Sub 
+Agent 
+Rolling
+ 
+(
+下線管理
+ - 
+下線轉碼
+)
+Get
+Sub
+Agent
+Rolling
+Method
+P
+ost
+[Taro-acc-downline-management-lv3 rolling details.png]
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/
+GetSubAgentRolling/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+agent_codein
+agentcodein
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+}
+include_under
+(S=
+個人
+[
+自己
+], A=
+全部
+[
+自己
++
+他的下線
+],D=
+只是下線
+) 
+**default =S
+Return
+agent_codein_up
+戶口
+agentCodeIn
+agent_code_up
+戶口
+agentCode
+agent_name_up
+戶口名稱
+rolling_total
+下線轉碼總和
+currency_code
+貨幣
+data
+轉碼明細
+, 
+包括以下
+ field
+agnet_codein
+下線
+agent codeIn
+agent_code
+下線
+agent code
+agent_name
+下線名稱
+currency_code
+貨幣
+rolling
+轉碼金額
+win_loss
+上下數金額
+, 
+正數為上數
+checkin_time
+進場時間
+exit
+_time
+離場時間
+customer_name
+客人名稱
+wMsg
+Return message
+Example
+Request URI:
+http://{
+api_domain}
+/
+apiSUN
+/
+v1
+/
+ GetSubAgen
+tRolling
+/
+?pData=
+{"agent_codein":
+"1000010180","currency_code":"HKD","include_under":"S"}
+-------------------------------------------------
+Return:
+{
+"
+agent_codein_up
+"
+:
+"
+1000244563
+"
+,
+"
+agent_code_up
+"
+:
+"
+024
+組
+ 4563
+"
+,
+"
+agent_name_up
+"
+:
+"
+林平之
+"
+,
+"
+rolling_total
+"
+: 340000,
+      "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+"
+currency_code
+"
+: 
+"
+HKD
+"
+,
+"data":[
+{
+               
+"
+agnet_codein
+":"1000
+010099
+",
+ "
+agent_code
+":"
+001
+組
+ 9999
+",
+ "agent_name":"
+黃小虎
+",
+      "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+ "currency_code":"HKD",
+ "rolling":60000,
+ "win_loss":-90000,
+ "checkin_time":"2015-07-11 20:34:00",
+ "exit_time":"2015-07-13 10:32:00",
+ "customer_name":"
+李大貓
+",
+}
+,
+{"
+agent_codein
+":"
+1000010099
+",
+...
+}
+]
+,
+"wMsg": ""
+}
+8
+.
+3
+ Commission from sub agent (
+下線收益
+, 
+共通積分
+, 
+永利積分
+) 
+GetCompanyCommByAgent
+Method
+P
+ost
+[Taro-acc-downline-management-lv3 points details.png]
+Parameter/return  format
+J
+son
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/GetCompanyCommByAgent
+/{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+D
+ate
+date : 2012-04-01
+agent_codein
+1235467890
+dnagent_codein
+1233456666
+yearmth
+月份
+ (YYYYMM)
+company_no
+0 for All companies
+select_type
+All / 
+Subsidiary
+ / Peronal (A/S/P)
+currency_code
+貨幣
+options: { HKD, CNY, PHP, AUD
+, 
+‘’ }
+不輸入顯示所有
+L
+ocationgrp
+Location Group (mac01
+……
+.)
+Return
+D
+ata
+agent_name
+Agent Name
+agent_code
+Agent Code
+agent_codein
+Rolling Amount
+company_no
+Company No.
+company_name
+Company  Name
+currency_code
+貨幣
+rolling_amount
+Commission Amount
+commission_amount
+Agent Code In
+drink_share
+Points for common 
+共通積分
+drink_wynn
+P
+oints for Wynn 
+永利積分
+wMsg
+Return message
+Example
+P
+ost:
+ 
+http://
+{api_domain}
+/
+apiSUN
+/V1/GetCompanyCommByAgent/
+?pData={"agent_codein":"1000010180"
+,
+"ye
+armth":"201302","company_no":0,
+"select_type":"S","currency_code":"","locationgrp":""}
+Return:
+ 
+{
+  "data": [
+    {
+      "agent_name": "
+袁建江
+",
+      "agent_code": "001
+組
+ 1333",
+      "agent_codein": "1000011202",
+“
+company_no_TT
+”
+:
+”
+TT_COMPANY
+”
+,
+  "company_
+no
+": 
+21
+,
+  "company_name": "
+銀河
+",
+      "currency_code
+_TT
+": "
+TT_CURRENCY
+",
+  "currency_code": HKD",
+      "rolling_amount": 900940000,
+      "commission_amount": 0,
+      "drink_share": 0,
+      "drink_wynn": 0
+    }
+  ],
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "L
+xxxxxx
+"
+}
+9
+.1
+   Get 
+Code Dict(API for code 
+語言
+)
+Get
+CodeDict
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+apiSUN
+/
+{version_id}
+/ Get
+CodeDict /{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+Key
+e.g.
+”TT_CHIP_TRANTYPE”
+,
+” TT_COMP”
+,
+” TT_COMPANY”
+,
+”TT_COMPANY_GRP”
+,
+”TT_COUNTRY”
+,
+”TT_CURRENCY”
+,
+” TT_FORMAT_AGENTCODE”
+,
+” TT_GLOBAL”
+,
+” TT_IOU_TRAN_TYPE”
+,
+” TT_LINEGRP”
+,
+” TT_LOCATION”
+,
+” TT_ROLL_UNIT”
+L
+ang
+{
+“
+zh-TW
+”
+,
+”
+zh-CN
+”
+,
+”
+en-US
+”
+,
+”
+ th-TH
+”
+,
+”
+ ko-KR
+”
+,
+”
+ ja-JP
+”
+}
+ 
+(
+如
+不輸入顯示所有
+)
+Return
+D
+ata
+Key
+TT_LOCATION
+Code
+macau, a
+ustralia
+, korea, 
+philippines
+, manila
+Lang
+“
+zh-TW
+”
+,
+”
+zh-CN
+”
+,
+”
+en-US
+”
+,
+” th-TH”
+,
+” ko-KR”
+,
+” ja-JP”
+Value
+“
+澳門
+”
+,
+”
+澳洲
+”
+,
+”
+韓國
+”
+,
+”
+菲律賓
+”
+,
+”
+菲律賓
+”
+wMsg
+Return message
+Example
+Post
+http://{api_domain}/apiSUN/
+v1/GetCodeDict/?pData={"code":"TT_CURRENCY","lang":"zh-TW"}
+{
+  "data": [
+    {
+"
+Key
+”
+: "TT_LOCATION",
+"
+Code
+": "
+macau
+",
+      "
+Lang
+": "
+zh-TW
+",
+      "
+Value
+": "
+澳門
+"
+    } 
+,
+{
+"
+Key
+ ": " TT_LOCATION ",
+"
+Code
+ ": "
+australia
+ ",
+      "
+Lang
+ ": "
+ zh-TW
+ ",
+      "
+Value
+": "
+澳洲
+"
+    } 
+,
+…
+]
+  "wSuccess": true,
+  "wMsg": "",
+  "wMachineName": "
+xxxxxPCxxx
+"
+}

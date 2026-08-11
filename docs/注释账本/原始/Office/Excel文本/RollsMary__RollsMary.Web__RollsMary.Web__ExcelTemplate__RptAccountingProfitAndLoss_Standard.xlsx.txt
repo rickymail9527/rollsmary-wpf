@@ -1,0 +1,9 @@
+## xl/worksheets/sheet1.xml
+A1	損益表
+A2	會計周期:
+A3	選項:
+F3	列印日期:
+A4	公司:
+F4	列印地點:
+F5	地區:
+I6	月結

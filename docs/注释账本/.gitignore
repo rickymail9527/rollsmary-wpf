@@ -1,0 +1,6 @@
+# Optional: uncomment to keep only markdown indexes in git (raw harvest is large ~40MB+)
+# raw/
+# by-db/
+# by-cs-project/
+# _harvest-raw.txt
+# MASTER-STATS.txt

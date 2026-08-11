@@ -1,0 +1,14 @@
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:45:    // 百度地图API功能
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:50:    //指定鱼骨头控件的位置，样式
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:77:        circle = new BMap.Circle(point, inputradius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:107:            circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:150:    //按編輯的時候，提供给CS调用
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:156:        circle = new BMap.Circle(point, radius, { strokeColor: "#17B498", strokeWeight: 2, fillColor: "#17B498" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:165:    //按某個場館的時候，循環畫圓
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:169:        var marker = new BMap.Marker(point); // 创建标注
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:173:        circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:177:    //清空界面覆蓋域
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:188:    //地圖跳到指定範圍第一條記錄的地方
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:81:    // 百度地图API功能
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:108:        circle = new BMap.Circle(point, inputradius, { strokeColor: "blue", strokeWeight: 2, strokeOpacity: 0.5 }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:141:            circle = new BMap.Circle(point, radius, { strokeColor: "blue", strokeWeight: 2, strokeOpacity: 0.5 }); //创建圆

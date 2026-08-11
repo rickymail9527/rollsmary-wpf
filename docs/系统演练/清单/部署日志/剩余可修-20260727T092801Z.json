@@ -1,0 +1,462 @@
+{
+  "ts": "20260727T092801Z",
+  "classification": {
+    "n": 79,
+    "by_reason": {
+      "schema_drift_column": 33,
+      "unknown_no_log": 23,
+      "syntax": 3,
+      "linked_server": 3,
+      "ambiguous_column": 2,
+      "name_collision": 2,
+      "union_mismatch": 2,
+      "permission": 3,
+      "memory_optimized": 4,
+      "missing_object": 2,
+      "missing_external_db": 2
+    },
+    "output": "docs/系统演练/清单/结构漂移-剩余阻塞分类.tsv"
+  },
+  "fixes": {
+    "memory_oltp": [
+      "add_fg ok=True",
+      "add_file ok=True ",
+      "elevate ok=True"
+    ],
+    "sync_eUserEnquiryLog": "from_old ok=True",
+    "main_eUserEnquiryLog": "ok=True"
+  },
+  "retry": {
+    "verified_ok": 8,
+    "soft_no_object_events": 121,
+    "remaining_n": 71,
+    "remaining_by_schema": {
+      "RollsMary.dbo": 5,
+      "RollsMary.SUNCITY-GROUP_kris": 1,
+      "RollsMary.scvfin": 1,
+      "RollsMary.scvit": 1,
+      "RollsMary.scvmd": 1,
+      "RollsMary.scvvip": 1,
+      "RollsMary.mdRpt": 1,
+      "RollsMary.vipRpt": 1,
+      "RollsMary.apiGet": 9,
+      "RollsMary.spq": 19,
+      "RollsMary.CRMspq": 1,
+      "RollsMary.cel": 1,
+      "RollsMary.spa": 5,
+      "RollsMary.util": 3,
+      "SUNERP.dbo": 3,
+      "SUNERP.apiGet": 3,
+      "SUNERP.apiSet": 2,
+      "SUNERP.spq": 7,
+      "SUNERP.spa": 5,
+      "CRM.spa": 1
+    },
+    "remaining_sample": [
+      {
+        "db": "RollsMary",
+        "label": "dbo.'20170310_'",
+        "kind": "table",
+        "schema": "dbo",
+        "path": "RollsMary/Rollex.Db/dbo/Tables/'20170310_'.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "SUNCITY-GROUP_kris.kou.acs.krisinsert",
+        "kind": "table",
+        "schema": "SUNCITY-GROUP_kris",
+        "path": "DB-Source Control/RollsmaryDB/Tables/SUNCITY-GROUP_kris.kou.acs.krisinsert.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "dbo.mCRMHabit",
+        "kind": "table",
+        "schema": "dbo",
+        "path": "RollsMary/Rollex.Db/dbo/Tables/mCRMHabit.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "dbo.mCRMPassportIssuedCountry_old",
+        "kind": "table",
+        "schema": "dbo",
+        "path": "RollsMary/Rollex.Db/dbo/Tables/mCRMPassportIssuedCountry_old.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "scvfin.vwAgentExt",
+        "kind": "view",
+        "schema": "scvfin",
+        "path": "DB-Source Control/RollsmaryDB/Views/scvfin.vwAgentExt.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "scvit.vwAgentExt",
+        "kind": "view",
+        "schema": "scvit",
+        "path": "DB-Source Control/RollsmaryDB/Views/scvit.vwAgentExt.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "scvmd.vwAgentExt",
+        "kind": "view",
+        "schema": "scvmd",
+        "path": "DB-Source Control/RollsmaryDB/Views/scvmd.vwAgentExt.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "scvvip.vwAgentExt",
+        "kind": "view",
+        "schema": "scvvip",
+        "path": "DB-Source Control/RollsmaryDB/Views/scvvip.vwAgentExt.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "mdRpt.vwAgentProfile_MD",
+        "kind": "view",
+        "schema": "mdRpt",
+        "path": "DB-Source Control/RollsmaryDB/Views/mdRpt.vwAgentProfile_MD.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "vipRpt.vwAgentProfile_VIP",
+        "kind": "view",
+        "schema": "vipRpt",
+        "path": "DB-Source Control/RollsmaryDB/Views/vipRpt.vwAgentProfile_VIP.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.Finance_GetAgentInHouseSummary",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetAgentInHouseSummary.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.Finance_GetAgentSMSByTelWithFilter",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetAgentSMSByTelWithFilter.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.Finance_GetSubAgentInfoByType",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetSubAgentInfoByType.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.Finance_GetSubAgentMarker",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetSubAgentMarker.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.Finance_GetSubAgentRolling",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetSubAgentRolling.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetAgentCard",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCard.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetAgentCard_ByRowID",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCard_ByRowID.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "CRMspq.GetAgentFollowUp",
+        "kind": "procedure",
+        "schema": "CRMspq",
+        "path": "RollsMary/Rollex.Db/CRMspq/Stored Procedures/GetAgentFollowUp.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetAgentSummaryCredit_UpLvl_Dtl_V2",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V2.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "cel.GetGroupExpenseSummaryByDateAndRegion",
+        "kind": "procedure",
+        "schema": "cel",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/cel.GetGroupExpenseSummaryByDateAndRegion.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetIOUTran_ByRowID",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTran_ByRowID.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetOpSettlePeriod_ByYearMth",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "RollsMary/Rollex.Db/spq/Stored Procedures/GetOpSettlePeriod_ByYearMth.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetOpValue_SMSOperateShareTel_ByKeyList",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "RollsMary/Rollex.Db/spq/Stored Procedures/GetOpValue_SMSOperateShareTel_ByKeyList.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetRollingCenterLst",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCenterLst.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetRollingCentreInfo",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCentreInfo.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetRoveTranList",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveTranList.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetRoveTran_ByRowID",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveTran_ByRowID.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetRptMarkerList",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMarkerList.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetRptRove",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRove.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetSMSOperateCustStatus",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "RollsMary/Rollex.Db/spq/Stored Procedures/GetSMSOperateCustStatus.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetSMSOperateShareTelLst",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "RollsMary/Rollex.Db/spq/Stored Procedures/GetSMSOperateShareTelLst.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetStoreChipByCodeIn",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "RollsMary/Rollex.Db/spq/Stored Procedures/GetStoreChipByCodeIn.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetUsrCheck_ADAccount",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrCheck_ADAccount.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spq.GetUsr_ByRowID",
+        "kind": "procedure",
+        "schema": "spq",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsr_ByRowID.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "spa.MergeRoveTran",
+        "kind": "procedure",
+        "schema": "spa",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/spa.MergeRoveTran.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.OPDB_GetValue_SetPlaceQuitRollTran",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "RollsMary/Rollex.Db/apiGet/Stored Procedures/OPDB_GetValue_SetPlaceQuitRollTran.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.POKER_GetTeam",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.POKER_GetTeam.sql"
+      },
+      {
+        "db": "RollsMary",
+        "label": "apiGet.POKER_GetTeamAgentList",
+        "kind": "procedure",
+        "schema": "apiGet",
+        "path": "DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.POKER_GetTeamAgentList.sql"
+      }
+    ],
+    "log": "docs/系统演练/清单/部署日志/剩余可修重试-20260727T092801Z.log"
+  },
+  "classification_after": {
+    "n": 79,
+    "by_reason": {
+      "schema_drift_column": 33,
+      "unknown_no_log": 23,
+      "syntax": 3,
+      "linked_server": 3,
+      "ambiguous_column": 2,
+      "name_collision": 2,
+      "union_mismatch": 2,
+      "permission": 3,
+      "memory_optimized": 4,
+      "missing_object": 2,
+      "missing_external_db": 2
+    },
+    "output": "docs/系统演练/清单/结构漂移-剩余阻塞分类.tsv"
+  },
+  "rescan_exit": 1,
+  "rescan": {
+    "mode": "full",
+    "generated_at": "2026-07-27T09:28:47.797699+00:00",
+    "winner_total": 9125,
+    "comparable_n": 9050,
+    "present_n": 8886,
+    "missing_n": 164,
+    "skipped_security_n": 75,
+    "coverage_pct": 98.19,
+    "db_status": {
+      "RollsMary": "exists",
+      "SUNERP": "exists",
+      "CRM": "exists",
+      "RollsMary_Operate": "exists",
+      "RollsMary_Archive": "exists",
+      "RollexAcct": "exists",
+      "RollsMary_Sync": "exists"
+    },
+    "live_object_counts": {
+      "RollsMary": 5476,
+      "SUNERP": 2113,
+      "CRM": 1049,
+      "RollsMary_Operate": 255,
+      "RollsMary_Archive": 6,
+      "RollexAcct": 100,
+      "RollsMary_Sync": 2
+    },
+    "by_catalog_winner": {
+      "CRM": 1066,
+      "RollexAcct": 107,
+      "RollsMary": 5623,
+      "RollsMary_Archive": 6,
+      "RollsMary_Operate": 239,
+      "SUNERP": 2084
+    },
+    "by_kind_winner": {
+      "function": 210,
+      "procedure": 7114,
+      "security": 75,
+      "table": 1171,
+      "view": 546,
+      "db_trigger": 2,
+      "sequence": 4,
+      "type": 3
+    },
+    "missing_by_catalog": {
+      "CRM": 1,
+      "RollexAcct": 2,
+      "RollsMary": 141,
+      "SUNERP": 20
+    },
+    "missing_by_kind": {
+      "procedure": 112,
+      "table": 43,
+      "function": 2,
+      "view": 7
+    },
+    "missing_sample": [
+      "CRM.spa.SetHotelChangeCheckIn[procedure]",
+      "RollexAcct.rollex.mCompany[procedure]",
+      "RollexAcct.dbo.Sheet1_[table]",
+      "RollsMary.test.fnGetLevelListWithFilter01[function]",
+      "RollsMary.CRMspq.GetAgentFollowUp[procedure]",
+      "RollsMary.apiGet.Finance_GetAgentInHouseSummary[procedure]",
+      "RollsMary.apiGet.Finance_GetAgentSMSByTelWithFilter[procedure]",
+      "RollsMary.apiGet.Finance_GetSubAgentInfoByType[procedure]",
+      "RollsMary.apiGet.Finance_GetSubAgentMarker[procedure]",
+      "RollsMary.apiGet.Finance_GetSubAgentRolling[procedure]",
+      "RollsMary.apiGet.OPDB_GetValue_SetPlaceQuitRollTran[procedure]",
+      "RollsMary.apiGet.POKER_GetTeam[procedure]",
+      "RollsMary.apiGet.POKER_GetTeamAgentList[procedure]",
+      "RollsMary.apiGet.SUNCRM_GetAgentListForSMS[procedure]",
+      "RollsMary.cel.GetGroupExpenseSummaryByDateAndRegion[procedure]",
+      "RollsMary.dbo.spqGetRollPotentialAgentCheck[procedure]",
+      "RollsMary.dbo.spqGetRptRove[procedure]",
+      "RollsMary.spa.MergeRoveTran[procedure]",
+      "RollsMary.spa.SetAgentInsert[procedure]",
+      "RollsMary.spa.SetOperateTranSection[procedure]",
+      "RollsMary.spa.SetProcessRollingCentre[procedure]",
+      "RollsMary.spa.SetSettleInstant_OP[procedure]",
+      "RollsMary.spq.GetAgentCard[procedure]",
+      "RollsMary.spq.GetAgentCard_ByRowID[procedure]",
+      "RollsMary.spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode[procedure]",
+      "RollsMary.spq.GetAgentSummaryCredit_UpLvl_Dtl_V2[procedure]",
+      "RollsMary.spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm[procedure]",
+      "RollsMary.spq.GetIOUTran_ByRowID[procedure]",
+      "RollsMary.spq.GetOpSettlePeriod_ByYearMth[procedure]",
+      "RollsMary.spq.GetOpValue_SMSOperateShareTel_ByKeyList[procedure]",
+      "RollsMary.spq.GetRollingCenterLst[procedure]",
+      "RollsMary.spq.GetRollingCentreInfo[procedure]",
+      "RollsMary.spq.GetRoveTranList[procedure]",
+      "RollsMary.spq.GetRoveTran_ByRowID[procedure]",
+      "RollsMary.spq.GetRptMarkerList[procedure]",
+      "RollsMary.spq.GetRptRove[procedure]",
+      "RollsMary.spq.GetSMSOperateCustStatus[procedure]",
+      "RollsMary.spq.GetSMSOperateShareTelLst[procedure]",
+      "RollsMary.spq.GetStoreChipByCodeIn[procedure]",
+      "RollsMary.spq.GetUsrCheck_ADAccount[procedure]"
+    ],
+    "outputs": {
+      "full": "docs/系统演练/清单/结构漂移-Docker-全量.tsv",
+      "missing_only": "docs/系统演练/清单/结构漂移-Docker-全量-缺失.tsv",
+      "summary": "docs/系统演练/清单/结构漂移-Docker-全量.json"
+    }
+  }
+}

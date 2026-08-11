@@ -1,0 +1,460 @@
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Functions/dbo.fnGetPitTranLogType.sql:8:	版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Functions/dbo.fnGetPitTranLogType.sql:9:	Remark : Task #35630 日誌log 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetProgramCentreLabelList.sql:8:	版面：頁面:PROGRAM 大LIST Label
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCallPeriod.sql:9:		版面：個人化設定Api-->14.Get Agent Profile Call Period接收電話時段getAgentProfileCallPeriod
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetTelebetWalletBal.sql:358:		--update data to telb.eTelebetAgentWalletBal  注意：需要先update 再 Insert，不然的話會重複update
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserPrivateLoginPassword.sql:9:    版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTeleBetExtGroupApprovalFundInComplete.sql:7:	版面：E城出碼電投部分團M確認完成
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetDailyInfo.sql:10:	版面：報表->E城->日結報表(E城)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileCheckInSMSSet.sql:8:	  版面：sms 獲取下線接收現金開工信息設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileCheckInSMSSet.sql:14:	  Remark: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsApiAuthTran.sql:9:		Remark:OP#36912, API, 密碼認證
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentIVR.sql:11:		版面: 獲取 IVR密碼 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.GetAgentBenefits.sql:9:	版面: FOR SUNPEOPLE API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileHoldChipTran.sql:8:	版面: OP#30231 個人化Phase2 凍結下線存款相關的Set,有處理Check的Logic
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetCreditControlDashboard.sql:8:		版面: SUNPEOPLE 信貸dashboard
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_UnlockAgentTel.sql:9:	版面: 15.14 Unlock Agent Tel [BO] 電話操作 - 解鎖
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetLoginTelAgentList.sql:8:	Remark: OP#36912,Finance API, 獲取登錄電話相關戶口的信息，因為密碼是單向加密，所以需要去Server判斷
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetIOUNewCreditDayUpdateHistory.sql:12:		版面: 直接授信MARKER天期報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranWinLossSum.sql:10:	版面： MARY客人列表中總上下數(footer)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_LogoutAndExpireCurrentJWTToken.sql:9:	版面: 1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlAgentFilterList.sql:7:		版面: 信貸監控V4 filter 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetGameHistByAdmissionID.sql:7:	版面:OP#19874 電投記錄管理V3,點數Popup，顯示此場所有點數的浮動記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_SetCustomerLoginPw.sql:8:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlGroupedMarkerSummaryDtl.sql:8:		版面: 還款記錄 - 現碼還M, 匯款還M,  WIN C 還M combined  pop up
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRecentAgentBenefitsList.sql:9:	版面: 顯示禮遇清單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetFloorPlan.sql:8:	版面：場面平面圖， Ipad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/test.GetPitTranWinLossSum.sql:10:	版面： MARY客人列表中總上下數(footer)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCashLoanPenaltyProblem_ByRefNo.sql:8:	版面: 現金借貸 - 聯絡紀錄 - 利息問題
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileSet.sql:14:	版面: OP#30231 個人化Phase2 ON/OFF 股東是否可在APP進行修改,有處理Check的Logic
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessManualAgentAccountTypeV4.sql:8: 版面： 查數易->手動編輯會籍->保存
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlAgentRolling.sql:8:	版面: 信貸 - 業績紀錄 - 轉碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetApi_FundInBPlayInfo.sql:7:	版面：E城電投確認完成後的處理的最後步驟
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentAccTypeInfoByAgentCodeIn.sql:8:版面： 手動編輯會籍功能優化->取得戶口 會籍信息 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentWynnPointSpecialSet.sql:9:	 版面： 戶口特批的通用設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSAccountTypeUp.sql:8:		版面：R#63634,OP#34381 會籍部需要發送SMS, 會籍已升級
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTran_MDAgentType.sql:10:	版面：IPAD抄錶
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTran_MDAgentType.sql:11:	Remark: 抄錶下面的庄、閒等List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCashLoanContactHistory.sql:13:	版面: 聯絡紀錄 - 聯絡記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerTranCentreResponse_ByRowID.sql:8:      版面：POKER出碼確認->修改
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessImportManualAgentAccountTypeV4.sql:8: 版面： 查數易->手動編輯會籍->匯入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerCustWinLossTranList.sql:8:		版面:查數易-->Poker最近輸贏數	
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRollTranPlaceAgentPhoto.sql:9:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/test.GetRptCustWinLoss_Mark.sql:11:	/*版面:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetAgentCreditByAgentCodeIn.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.ProcessPitTranLog.sql:8:		版面： 場面管理->客人; 場面平面圖->客人
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.ProcessPitTranLog.sql:9:		備註 : Task #35630 場面客人 日誌log
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueue_CheckInRemindComp.sql:7:		Remark: R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentBySearchStr.sql:8:	版面: 1.13 Get Agent By Search Str 獲取戶口帳戶 (按搜索字符串)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsApiAuthDone.sql:17:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQuickTranRequest.sql:111:        --Task #44737 判斷交數接收人和枱跟單員工是否同一個人,避免交數時枱已經改變跟單人 --20180228
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossReading.sql:8:	版面：IPad抄錶
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTeleBetGameRollingHistByAdmissionID.sql:7:		版面:OP#19874 電投記錄管理V3,轉碼數POPUP，顯示此場所有轉碼記錄(即輸錢記錄)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptPokerCounterBal.sql:10:	版面: 櫃數表, 好E投櫃數表, B數櫃數表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelbCageBuyChipInfo.sql:9:		版面: 電投 --> 電投客人管理 -->賬房買碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelbCageBuyChipInfo.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionEasybetFundInAssignPoint.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.DeleteInvalidRollTran.sql:7:	版面:因為某些原因，譬如：E城由於數據問題，生成了一些無效的轉碼卡和轉碼卡的場面記錄，需要delete重新來過
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerAgentRollManagementLst.sql:9:		版面:一條龍管理 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetNewRollTran.sql:7:	版面：電投-->電投確認整個流程確認完， 需要GEN轉碼卡，場面記錄， 參考sp: [RollsMary].[spa].[SetWinLoss_PLACE] 和 [SUNERP].[spa].[SetProcessTelebetAdjustRolling] 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn.sql:8:		版面: SUN APP 通報審批狀態列表數
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranLabelList.sql:8:	版面：MARY agent label 身份級別
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSysTable_ByItemCode.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSysTable_ByItemCode.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetTranTransferFund.sql:10: 版面：報表->E城-> e城點數轉移報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetTranTransferFund.sql:11: Remark: SCM V3 (OP#23489, [SCM V3] 報表)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetTelebetCreditTran.sql:8:		Remark:RollsMary.WebAPI.SCM.Controllers.V3 的api:getTelebetCreditTran
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetCreditControlNotice_ByNoticeGrp.sql:8:		版面: SUN APP 通報審批
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileOverdueApproval.sql:10:       版面:個人化設定API-下線過期貸款批示
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsEasyBetSunPeopleDailySMS.sql:7:		版面：需要用job去call，insert data 到RollsMary.dbo.eQueProcs
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsEasyBetSunPeopleDailySMS.sql:8:		Remark: R#55694,OP#23490,[SP] 好E投戶口日結 SMS (SUNPEOPLE) （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTableSummary.sql:8:	版面：貴賓房配置管理 ->所有Table
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_OpTeleBetMonitoringSMS.sql:8:		版面：SCM_V3 API裡面的 營運電投轉枱追蹤訊息
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentWynnPointSpecialSetByRowID.sql:9:  版面： 戶口特批的通用設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetBlackList.sql:8:	版面: 戶口-->黑名單管理  OP#33185 save黑名單信息.  
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GenMarkerRerurnDayToIOUPenaltySet.sql:7:   版面: 同步app設定回M數期至RollsMary
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentSummaryProfileNotifyByAgentCodeIn.sql:10:    版面：RollsMary -> 查數易
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranCustDataLabelList.sql:8:	版面：iPad場面平面圖客人List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileCustCredit.sql:14:		Remark:個人化設定Api-->13.Set Agent Profile Cust Credit獨立客人批額setAgentProfileCustCredit
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GetRowID_MutV2.sql:7: Remark:超過10萬Record 直接Next 將會很慢, V2改為超過10萬的用SESTART
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileLocationList.sql:7:版面：個人化設定->地區列表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_LogoutAndExpireCurrentJWTToken.sql:9:	版面: 1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_DisableAgentTel.sql:9:	版面: 15.7 Disable Agent Tel [BO] 停用戶口電話號碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackList_ByRowID.sql:7: 版面: 戶口-->黑名單管理 根據RowID查詢要修改黑名單信息
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentProfileComm.sql:8:     版面：個人化設定->[本戶/下線]佣金率&可得積分設定 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerAgentFundIn_ByPokerAgentRollRID.sql:8:      版面：POKER出碼確認->修改
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_UpdateAgentTelSysStatus.sql:9:	版面: 15.7 Update Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GenOpTeleBetMonitoringSMS.sql:7:	版面:2019-01-02 OP#21797,營運電投轉枱追蹤訊息
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.FinApp_CheckResetAgentPasswordStatus.sql:9:	Remark: 1.8.22 Set Request Id 需要一次性密碼認證請求 – 重置密碼 (sysFunction = BO_RESET_AGENT_PW)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_AgentFollowLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCommSetCompList.sql:8:	版面:SUN API: 18.4.3 BaseLevel=3  OP#30231 個人化Phase2 佣金設定的Get 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.Action_SetAgentProfileHoldChipTran.sql:8:		版面: 股東下線設定 --> 凍結下線存款 --> 新增股東凍結下線存款 (只給新增)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueProcs_AccountTypeKeep.sql:7:		版面：每日12点需要用job去call，insert data 到SUNERP.dbo.SMSQueProcs
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueProcs_AccountTypeKeep.sql:8:		Remark: R#63633,OP#34381 會籍部需要發送SMS, 會籍保持身份
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueProcs_AccountTypeRemind.sql:7:		版面：每个月15號12点需要用job去call，insert data 到SUNERP.dbo.SMSQueProcs
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueProcs_AccountTypeRemind.sql:8:		Remark: R#65399,OP#35135 尊華會新提醒SMS
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueProcs_AccountTypeRemind.sql:51:	--最后一次層級變動是在上個月，並且是升級，而且這個月沒任何的層級改變（注意：如果這個月有平級的暫時不需要）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileCommSet.sql:9:	版面: OP#30231 個人化Phase2 佣金設定的Set , 有處理Check的Logic
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControl_ChipTran_Dtl.sql:7:		版面：信貸V4-->結存-->popup (明細)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelbCustAvailCredit.sql:9:		Remark:獲取電投客人的可用上限(餘額)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GenAgentProfileCommSetMonthly.sql:8:		版面:job 跳月份的時候(暫定是每個月的月尾12點，譬如:8月31號)，需要Gen出下個月的佣金設定，譬如現在是8月31號12點，賬房是9月，就會Gen出10月份的佣金設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetProgramCentreList.sql:8:	版面：單場單次/Program客人LIST
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetPlaceQuitRollTran.sql:10:	  版面:場面管理-->離場輸贏
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetPitShiftCut.sql:7:版面：場面截更
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetPitShiftCut.sql:8:Remark:2019-03-28 增加電投&好E投場面截更的Queue(SCMV3_ACTIONSHIFTCUT_PROCESS)處理，生成轉碼卡，場面數等
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranRequest_APIList.sql:8:	版面：iPad查數易APPS預約LIST
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetVerifyAllPass.sql:9:		版面: APPS API, 一次性密碼認證
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetVerifyAllPass.sql:11:		Remark:參考sp:[RollsMary].[apiSet].[SC_SetVerifyAllPass]
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetVerifyAllPass.sql:291:						-- 戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetVerifyAllPass.sql:425:						 --戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetVerifyAllPass.sql:440:					  	  --戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionUpLvlCustLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetTransferPreview.sql:45:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentSearch.sql:9:	版面: 15.5 Get Agent Search Result 獲取戶口搜索結果
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsApiReceiveTran.sql:9:		Remark: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsTelebetAgentDailySumSMS.sql:7:		版面：需要用job去call，insert data 到RollsMary.dbo.eQueProcs
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsTelebetAgentDailySumSMS.sql:8:		Remark: R#52773,OP#23490,[SP] 每日電投總結(代理戶口), 用QUEUE 發 （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileActualCommSetList.sql:8:    版面:OP#30231 取得真實佣金設定, 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranCheckOutByAdmissionID.sql:7:	版面:OP#19874 電投記錄管理V3,上下數Popup
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranByCompV2.sql:10:		版面:場面-->場面管理, 報表-->場面管理 (輸嬴數)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranByCompV2.sql:11:		Remark: 報表-->場面管理(輸嬴數) 目前界面上還沒有，代碼已經存在
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionTelebetTranSettle.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_SendTelebetSMS.sql:7:	版面:R#54757,OP#23490 重發密碼(代理戶口/電投戶口)（E城）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileCommCondition.sql:9:     版面：個人化設定->特批轉碼條件設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_UnlockAgentTel.sql:9:	版面: 15.14 Unlock Agent Tel [BO] 電話操作 - 解鎖
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTableStaff_ShifCut.sql:8:/*  版面：	ipad場面平面圖->交接
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTableStaff_ShifCut.sql:9:	Remark: 	參考 [spq].[GetFloorPlan]  ISNULL(@pIsShowCustInTable,0) = 1 獲取台號客人
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlNotice_ByRowID.sql:8:		版面: 聯絡紀錄 - 通報紀錄 POPUP
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedMemberAgentApplication.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionTelebetAssignPoint.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlAgentContactHistory.sql:14:	版面: 聯絡紀錄 - 聯絡記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlPenaltyProblem_ByAgentCodeIn.sql:8:	版面: 信貸 - 聯絡紀錄 - 利息問題
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSysTableValue_ByCompNo.sql:8:	Remark:	根據wItemCode, wCompNo , wLocationGrp 獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerAgentSignIn.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranRequest_ByImportRID.sql:8:	版面：iPad查數易APPS預約DTL
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginActive.sql:9:    版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentInfoByAgentCodeIn.sql:8:	版面: 1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentMD.sql:7:	版面: 客人轉碼確認, 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileOthers_ByAgentCodeIn.sql:9:    版面：RollsMary穫取 個人化設定中上線給当前戶口的設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileConditionSet.sql:7:  版面: OP#30672  SunERP->本戶同下線 GET 個SETTING  
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.DailyGenNeedRecalSCMv3TelebetPitTran.sql:7:	Remark:這個sp只是為了處理昨天已經離了場，但是在截更後或者離場後改了TelebetGameHis的記錄, 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.DailyGenNeedRecalSCMv3TelebetPitTran.sql:10:	注意：因為有下面幾種情況會導致沒場面記錄，這些情況在這個sp是不做處理的
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsEasyBetAgentDailySMS.sql:7:		版面：需要用job去call，insert data 到RollsMary.dbo.eQueProcs
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsEasyBetAgentDailySMS.sql:8:		Remark: R#54663,OP#23490,[SP] 好E投戶口日結 SMS (代理戶口) （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentTelSysStatus.sql:9:	版面: 15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentProfileHoldChipTran.sql:8:	版面: OP#30231 個人化Phase2 凍結下線存款的Set
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetIVR.sql:9:		版面: API, 重設交易認證密碼/修改交易認證密碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetIVR.sql:10:		Remark: 參考[RollsMary].[apiSet].[SUN_SetIVR]
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_TempOneTimePassword.sql:8:    版面: 15.xx Temp One Time Password 臨時驗證碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileCommSetList.sql:8:    版面:個人化OP#30672, SUNERP->股東下線設定 ->下線戶口條件設定/下線獨立戶口設定 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetFinanceAppsAgentTelLock.sql:11:	版面: Agent Summary > Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUNCRM_GetAgentGiftSummary.sql:10:		Remark:参考sp: [CRM].[spq].[GetGiftLst], 參考界面是：市場推廣-->送禮/特批管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetCreditControlNotice_ByNoticeGrpV2.sql:8:		版面: SUN APP 通報審批
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSQueProcs.sql:7:	版面：Queue
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentWynnPointSpecialSet.sql:8:	 版面： 戶口特批的通用設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentTel.sql:9:    版面: 15.2, BO 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentTel.sql:264:			--注意：Rollsmary.dbo.eUsrSMSTel的wSunBinding已經是沒用的了,如果一開始wStatus=T的，修改後也是新增一條wStatus=A的，原因是為了Keep Log
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetBlackListImport.sql:8:	版面：黑名單管理-黑名單匯入 OP#35169  新增黑名單匯入功能
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetSMSQueProcsDailyRollingV3.sql:8:  版面:Job_每日集團轉碼報表V3
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsApiAuthTranDtl.sql:9:		Remark: API, 密碼認證
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranFundInRequestByRowID.sql:7: 版面: 出碼確認List-->確認Button ->Popup
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTeleBetApprovalFundInComplete.sql:7:	版面：E城電投確認完成後的處理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfile.sql:9:     版面：個人化設定-> 個人化設定page保存
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetAgentTelSysStatus.sql:9:	版面: 15.7 Set Agent Tel SysStatus [BO] 停用/啟用電話號碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetTelebetWalletTran.sql:15:Remark: 2019-06-18 OP#22095 好E投錢包轉碼比例， 即是清空錢并且客人全部交易完成的時候需要重新計算轉碼比例，做法是加一pair wActionType IN ('RESET_CASH_IN','RESET_WALLET')數據來平 wActionType = 'CASH_IN' AND wType = 'CAPITAL'
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetApprovalFundInCompleteByRowID.sql:7:		版面：E城出碼 確認後 -->好E投錢包管理Flow完成-->call api 和 sp需要的參數
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff.sql:9:		版面: ipad場面平面圖-->枱號跟單員工 ; 場面->枱號跟單員工管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff.sql:190:		---Task #35630 增加日誌log	----begin	
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff.sql:357:		---Task #35630 增加日誌log	----end
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionTelebetExit.sql:7:版面: API 離場  SP
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossForLog.sql:9:	版面：
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossForLog.sql:10:	Remark: 獲取與日誌[dbo].[eCustWinLossTranLog]對應的column
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_AgentFollowLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRtpTelebetTranTransferFund.sql:9: 版面：報表->E城-> e城點數轉移報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRtpTelebetTranTransferFund.sql:10: Remark: SCM V3 (OP#23489, [SCM V3] 報表)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.FinApp_GetLoginTelUser.sql:8:	Remark: OP#36912,Finance API, 獲取登錄電話相關戶口的信息，因為密碼是單向加密，所以需要去Server判斷
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetTips.sql:7:		版面：報表-->水錢(E城)報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetTips.sql:8:		Remark:OP#26411 [SCM v3]水錢
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessBlackList.sql:8:    版面: 戶口-->黑名單管理  OP#33185  save 黑名單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.WriteAgentProfileLog.sql:8:	版面: OP#31598 股東下線設定 操作日誌報表->用於記錄個人化Log History
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlMarkerDtl.sql:12:		版面: 信貸監控v2 現碼還M POP up, M還M POP up
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileRollingRelated.sql:9:    版面：個人化設定->業績連結設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranListDetail.sql:8:	版面：iPad場面平面圖客人Detail
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptAgentData.sql:8:		版面:		報表-> 客戶數據表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptAgentData.sql:9:		Remark:		-- be called by SUN API GetAgentMDData
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetTelebetCustomerByAgentCodeIn.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCheckActionAuthority.sql:10:		版面: 二次授權Checking (for Client & API)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetAgentBal.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlNotice_ByAgentCodeIn.sql:8:		版面: 聯絡紀錄 - 通報紀錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetOperateTranDtl_PLACE_ForPlace.sql:9:	版面:	營運確認
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetOperateTranDtl_PLACE_ForPlace.sql:10:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCompany @ function
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.CheckCustWinLossSeat.sql:9:		版面: 場面管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsSCMv3MoreThanEightMillionDailySMS.sql:7:		版面：需要用job去call，insert data 到RollsMary.dbo.eQueProcs
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetQueProcsSCMv3MoreThanEightMillionDailySMS.sql:8:		Remark: R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgent.sql:9:		版面：當Rollsmary 新增/修改/刪除 某一個戶口/戶口資料時, 會直接經下面API射data去一熊後台
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgent.sql:10:		Remark:新版太陽城apps 將取代現有的API - https://sunapps.suncity-group.com/account.php?r=CustomerData/CustomerInformation ;
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetTransferCentre.sql:24:		版面：RollsMary.WebAPI.SCM > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_ActionCageLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GetRowID_MutV3.sql:7: Remark:超過10萬Record 直接Next 將會很慢, V2改為超過10萬的用SESTART
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranList.sql:8:	版面：電投-->電投記錄管理V3
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:9:		版面: SFAPPS API, Log住不同形式登入的內容
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.RetryTeleBetApprovalFundInComplete.sql:7:	版面：電投記錄管理V3,重試E城電投確認call api fundInComplete後update data
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptPlaceDtlChange.sql:9:    /*  版面：	場面數修改明細報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptPlaceDtlChange.sql:35:    @pStatus	   CHAR(1),	  --加多1個Filter ----> 'A':所有, O在場,C:已離場 20170906 Task #35630 日誌log 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedTelebetTranFundInRequest.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的e城出碼提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessRollingCentreSpecialSet.sql:7:	 版面： 系統-->[一條龍]一條龍後特別轉碼設定 -->Save
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessRollingCentreSpecialSet.sql:8:	 Remark: OP#25772 Feature 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentProfileRollingRelated.sql:9:     版面：個人化設定->業績連結設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileOverdueMarkerSet.sql:8:	 版面:SC1.1.7 SetAgentProfileOverdueMarkerSet 儲存下線過期出碼通知 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionEasybetFundInRequest.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranFundInRequestCount.sql:8:		Remark:用於顯示RollsMary MainPage 最下面的e城出碼提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetTelebetChangeZone.sql:7: 版面: API SCMv3/changeZone
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPlaceNotifyTranLst.sql:9:	版面:		場面管理->現金確認
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPlaceNotifyTranLst.sql:10:	Remark:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.Action_SetAgentProfileCondSet.sql:8:   版面:個人化OP#30672, SUNERP->股東下線設定 ->下線戶口條件設定/下線獨立戶口設定 SET(佣金設定, )
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlMarkerSummaryDtl.sql:11:		版面: 借貸還款詳情 - 現碼還M, 匯款還M,  WIN C 還M pop up
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_SetPitGamingInfo.sql:13:		Remark:OP#24350,海外現場路紙機加On/off tag，存本金，輸贏數，離檯數
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTableDtl_ByTableCodeIn.sql:9:   版面：貴賓房配置管理 ->貴賓房配置記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetRequestId.sql:9:		版面: OP#36912, 一次性密碼請求
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetRequestId.sql:335:							-- 戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentListByUpLvlAgentCodeIn.sql:8:	版面:SUN API: 18.11 OP#30231  取得下線戶口List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_CheckTelBindingStatus.sql:8:	Remark: 1.7.Check Tel Binding Status  查詢戶口電話連結狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.SetUnlockFinanceAppAgentTel.sql:11:	版面: Agent Summary > Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCommSetCurrCodeList.sql:8:	版面:SUN API: 18.4.4 BaseLevel=4  OP#30231 個人化Phase2 佣金設定的Get 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetAdjustRolling.sql:7:	版面：電投-->電投轉碼調整
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetWinLoss_PLACE.sql:11:		版面: 場面app
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlMarkerAnalysis.sql:8:		版面: 信貸 - 數據分析 - 簽碼及批額分析
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranDtlTransferAllTran.sql:7:		版面:電投記錄管理右手邊 詳情button popup
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLoss_PLACE.sql:9:	版面：場面app, 場面->新增客人/修改客人
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetRolling.sql:9:	版面: 報表->E城->E城轉碼月結報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetRolling.sql:10:	Remark:參考RollsMary.spq.GetRptEasyBetRolling
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetUsrByUsrId.sql:8:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GenMarkerRerurnDayToMaryByQueue.sql:7:      版面: job - 同步回M數期至RollsMary罰息設定(Queue 处理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_TelbAgentResetWebPasswordSMS.sql:7:	版面: 2019-07-31 R#60822,重發代理登入密碼（代理戶口）（E城）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessUpdateCommissionSettingToAgentProfileCommSet.sql:8:	版面:月結 --> 佣金設定 ->修改股東佣金 Sync to AgentProfileCommSet(Call by RollsMary.[spa].[SetSettleItemSet])
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptMDV5WinLossInfo.sql:12:		Remark:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCashLoanAssess_ByRefNo.sql:8:		版面: 信貸 - 聯絡紀錄 - 評估及意見
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileSetEnableAppsSetting.sql:9:	版面: OP#30231 個人化Phase2 股東是否可在APP進行修改
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_StartTeleBettingSMS.sql:7:	版面:R#52776,OP#23490 第一口電投訊息(E城)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedAccountAgentApplication.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SC_GetCustInfo.sql:8:		版面: 場面app
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackListInfoByMatchKeyV2.sql:7:  版面: 綜合理財/ 綜合借貸/查數易/存卡 時選戶口或查看單據,Check黑名單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerTranCentreRequestByRowID.sql:9:	   版面:POKER出碼確認->修改
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerTranCentreRequestByRowID.sql:10:	   Remark: 修改時,SP要一齊改 [spq].[GetPokerTranCentreRequest]
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCustList.sql:8:		版面：個人化設定Api-->12.Get Agent Profile Cust List獨立客人批額列表getAgentProfileCustList
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTeleBetApprovalFundInComplete_End.sql:7:	版面：E城電投確認完成後的處理的最後步驟
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileHoldChipTranList.sql:9:		版面：RollsMary - 存儲 - 凍結下線存款
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebeWalletTran.sql:7:		版面：報表-->[SP] 太陽城錢包出入數 (e城) 報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentAccountList.sql:8:	版面: 1.6.GetAgentAccountList 獲取戶口帳戶列表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.FinApp_CheckTempAgentPasswordStatus.sql:9:	Remark: 1.8.23 Set Request Id 需要一次性密碼認證請求 – 臨時密碼 (sysFunction = BO_TEMP_AGENT_PW)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptBlackListTranLog.sql:8:  版面:黑名HIT中的交易Log 報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetUsrByUsrId.sql:8:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSCheckInRemindComp.sql:8:		版面：R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessEasyBetApprovalFundInComplete_End.sql:7:	版面：E城電投確認完成後的處理的最後步驟
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:9:		版面:場面-->場面管理, 報表-->場面管理 (輸嬴數)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:10:		Remark: 報表-->場面管理(輸嬴數) 目前界面上還沒有，代碼已經存在
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:261:		ISNULL(draft.wStatus,cwt.wStatus) AS wIpadStatus,		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:318:	LEFT JOIN RollsMary.dbo.eCustWinLossDtl_Draft AS draft		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedCentralCreditAgentApplication.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRollTranInForPlaceByCageV2.sql:10:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRecentAgentBenefitsListV2.sql:9:	版面: 顯示禮遇清單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlContactChart.sql:9:	版面: 信貸 - 數據分析 - 聯絡分析 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileHoldChipTranFre.sql:8:	  版面: Apps - 凍結下線存款- 凍結或解凍存款單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileLocationList.sql:7:  版面:個人化設定API-地區列表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitChangeSeatStatus.sql:8:	版面：iPad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_CheckResetAgentPasswordStatus.sql:9:	Remark: 1.8.22 Set Request Id 需要一次性密碼認證請求 – 重置密碼 (sysFunction = BO_RESET_AGENT_PW)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileCommSetVersion.sql:9:	版面: OP#30231 個人化Phase2 佣金設定Version QueProcs call的SP
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileExt.sql:9:    版面：個人化設定->積分設定/即出設定/B數設定/簽碼設定/下線過期貸款批示
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginPassword.sql:9:    版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsLoginStatus.sql:9:		Remark:OP#36912, UE APPS API, 登錄賬號的狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionCageLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetCreditFollowSnapshotAgentList.sql:8:		版面: SUN APP 通報審批狀態列表數
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.Action_SetAgentProfileOverdueMarkerSet.sql:8:		版面: React - 儲存下線過期出碼通知 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetTeleBetApprovalAfterCallApiFundInComplete.sql:7:	版面：E城出碼確認版面call api fundInComplete後update data，因為考慮到如果是不批准的情況下，曾經買碼成功，這個時候要update為303
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetTran.sql:7:	版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlCustWinLossTranList.sql:9:		版面: 信貸 - 業績紀錄 - 最近輸贏數
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlAgentListV4.sql:7:		版面: 信貸監控V4 Search List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.RecalTelebetWalletBal_ByAgentCodeIn.sql:7:	 版面: 重新算TelebetWalletBal
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileCancelHoldChipTran.sql:8:		版面: SC1.1.18 SetAgentProfileCancelHoldChipTran 凍結下線存款  (解凍)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentProfileCommSet.sql:10:	版面: OP#30231 個人化Phase2 佣金設定的Set 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileCreditSetList.sql:8:  版面: OP#31878  SunERP->下線獨立設定 GET批額SETTING  
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSFinanceAppsOneTimePassword.sql:7:		Remark: R88,OP#36912,[UE]一次性密碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/test.GetPitTranLabelList.sql:8:	版面：MARY agent label 身份級別
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackListByIDNoInEmployeeBlackList.sql:7:	版面: 黑名單管理-新增員工黑名單 系統檢查新增的證件號碼是否已經存在於員工黑名單中(中止的紀錄不用檢查)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsLoginInfo.sql:9:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSAgentIdentityLst.sql:11:	版面: 查數易 > 客戶分類
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSAgentIdentityLst.sql:12:	Remark:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCreatePersonRelation.sql:7:		Remark: OP#17630 ??dataset:dating_dataset 20180330 branch: UAT_MDV2
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.CheckCustWinLossSeat_Offline.sql:10:		版面: 場面管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedTelebetTranList.sql:8:		Remark:用於顯示RollsMary MainPage 最下面的e城結算提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.POKER_ActionCageLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranDtlLst_ByAdmissionID.sql:7:		版面：電投記錄管理V3右手邊Lst
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_GenTeleBetMonitoringSMS.sql:8:		版面：SCM_V3 API裡面的 電投/好E投實時下水監察訊息
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinanceAppsLoginInfo.sql:10:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControl_AmountByCurrCode.sql:7:		版面: 信貸V4LIST POPUP  (結存)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranList.sql:8:	版面：iPad場面平面圖客人List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackListImportList.sql:7:	   版面：黑名單管理-黑名單匯入 OP#35169  新增黑名單匯入功能
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetCustWinLossTran.sql:7:	版面：E城出碼-->電投確認整個流程確認完， 需要GEN轉碼卡，場面記錄， 參考sp: [RollsMary].[spa].[SetWinLoss_PLACE] 和 [SUNERP].[spa].[SetProcessTelebetAdjustRolling] 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetCustWinLossTran.sql:9:	Remark:加彩的時候，用同一個客人記錄，然後
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTran.sql:1099:				------------Task #35630 日誌log2017年7月26日 begin-----------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTran.sql:1277:				------------Task #35630 日誌log2017年7月26日 end-----------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCommSetLocationList.sql:8:	版面:SUN API: 18.4.2  OP#30231 個人化Phase2 佣金設定的Get 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetBlackList.sql:8:    版面: 戶口-->黑名單管理  OP#35169,API save 員工黑名單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentAccTypeInfoByAgentCodeInV4.sql:8:版面： 手動編輯會籍功能優化->取得戶口 會籍信息 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletTranByRowID.sql:9:		版面: 電投 - > 好易投錢包管理V3
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletTranByRowID.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPlaceNotifyTranMDLst.sql:9:	版面:		場面管理->客戶接待確認
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPlaceNotifyTranMDLst.sql:10:	Remark:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileOverdueMarkerSet.sql:8:	版面: OP#30231 個人化Phase2 下線過期出碼通知相關的Set,有處理Check的Logic
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitFloorPlan.sql:8:	版面：iPad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.POKER_AgentLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionAgentLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentOverdueMarkerSummaryByAgentCodeIn.sql:10:    版面：RollsMary -> 轉碼 -> 賬房轉碼 ->加彩（現金入場）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinAppsLoginInfo.sql:10:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedCageAgentApplication.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedPitRequest.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentBenefitsLst.sql:7:	版面: 查數易-禮遇清單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlIOUSum.sql:8:	版面：信貸v4 footer
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.POKER_GetPlayerSummary.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTelebetWalletTranComplete.sql:7:	版面：好E投錢包做完綜合理財後最後的更新動作
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.RecalSCMv3TelebetPitTran.sql:7:	Remark:這個sp只是為了處理已經離了場，但是場面記錄有問題的
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:9:		版面: SFAPPS API, Log住不同形式登入的內容
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.CheckCanBPlayMaxRatio.sql:8:		版面:B數-->B數管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.FinApp_GetAgentTelLock.sql:9:	版面: 15.14 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossTranList.sql:8:		版面:查數易-->最近輸贏數
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossIPadTableAmt.sql:8:/*  版面：	ipad場面平面圖->交接
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCustWinLossIPadTableAmt.sql:9:	Remark: 	參考 [spq].[GetFloorPlan]  ISNULL(@pIsShowCustInTable,0) = 1 獲取台號客人
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessCustExternalRoll.sql:9:	版面: 客人轉碼確認, API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetRollingSumByCage.sql:10:	 版面: 報表->E城->E城轉碼月結報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlMarkerSummary.sql:11:		版面: 借貸還款 - 現碼還M, 匯款還M,  WIN C 還M
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentProfileHoldChipTranStatus.sql:9:	 版面: RollsMary - 凍結下線存款- 解凍後更改狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRecentPurchaseAndActivityList.sql:12:	版面: 顯示禮遇清單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSysURL_SUNPBX.sql:8:	Remark:	根據wItemCode, wCompNo , wLocationGrp 獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlNotice_ByAgentCodeInForUpdate.sql:8:		版面: 聯絡紀錄 - 通報紀錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileCallPeriod.sql:13:		Remark:個人化設定Api-->15.Set Agent Profile Call Period接收電話時段setAgentProfileCallPeroid
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptCustWinLoss.sql:11:	/*版面:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentInsert.sql:13:    版面: OP#36912, Finance APPS API, 戶口新增授權人
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebet.sql:9:	  版面: 報表->E城->E城報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRollingCentreSpecialSetList.sql:7:  版面： 系統-->[一條龍]一條龍後特別轉碼設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRollingCentreSpecialSetList.sql:8:  Remark: OP#25772 Feature 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetAgentTel.sql:9:    版面: 15.2, BO 新增或修改戶口電話綁定手機
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetAgentTel.sql:268:			--注意：Rollsmary.dbo.eUsrSMSTel的wSunBinding已經是沒用的了,如果一開始wStatus=T的，修改後也是新增一條wStatus=A的，原因是為了Keep Log
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptBlackListByFilter.sql:8:	 	版面: 戶口-->黑名單管理->匯出報表 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetDialCodeList.sql:6:--版面: 15.6 [BO] 獲取電話區號列表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetAgentByAgentCode_Old.sql:8:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/test.GetPitTranList.sql:8:	版面：iPad場面平面圖客人List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetFundInBPlayInfo.sql:7:		Remark: R#56133,OP#25532,[UI] E城出碼電投部分 整個流程完成之後如果有B數單，需要 call api fundInBPlayInfo
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranPlayTypeInfoByTelebetTranDtlRID.sql:9:		版面: E城出碼確認-->B數管理 Save
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranPlayTypeInfoByTelebetTranDtlRID.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSysTable_ByItemCode_SMS.sql:8:	版面: SMS
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSysTable_ByItemCode_SMS.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_LogoutAgentTel.sql:9:	版面: 15.8 Logout Agent Tel [BO] 登出戶口電話號碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileHoldChipTran.sql:9:		版面: SC1.1.17 SetAgentProfileHoldChipTran 儲存凍結下線存款
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCompTable.sql:9:	版面:		場面管理->客人
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletTranList.sql:9:		版面: 電投 - > 好易投錢包管理V3
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletTranList.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionTelebetFundOutProcess.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_GetTelebetCustomerByUpLvlCustRID.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSAccountTypeRemind.sql:8:		版面：R#65399,OP#35135 尊華會新提醒SMS
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetTelRequest.sql:7:		版面: 重設IVR認證密碼/修改交易認證密碼/密碼認證時，獲取電話請求
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSAccountTypeKeep.sql:8:		版面：R#63633,OP#34381 會籍部需要發送SMS, 會籍保持身份
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCommSetList.sql:8:	版面:SUN API: 18.4.1  OP#30231 個人化Phase2 佣金設定的Get(API佣金設定是設置下個月)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptMDV4WinLossInfo.sql:12:		Remark:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAgentProfileCustCreditList.sql:10:		版面：個人化設定Api-->10.Get Agent Profile Cust Credit List獨立客人批額列表getAgentProfileCustCreditList 這個api @pCustomerRID傳0
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.GetAgentListByUpLvlAgentCodeIn.sql:8:	版面:SUN API: 18.11 OP#30231  取得下線戶口List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.Sync_AgentProfileCommSet_To_eSettleItemSet_Monthly.sql:8:		版面:R#60786,[SP]To Mary--> Two way update commission setting (AgentProfileCommSet To Mary),每個月同步個人化設定的值到佣金設定表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionCustLogin.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptAgentAccTypeGInternalCond.sql:6:	/*版面:報表--MD報表->尊悅卡（內部條件）報表 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptAgentAccTypeGInternalCond.sql:231:			   SUM(IIF(tptc.PlayType = 'A' AND mc.wCompNo IS NOT NULL,  tptc.WinLoss, 0)) * -1 / @sBaseAmt AS CurMthWinLossAPlay10k, --當月下水(萬)(A數), 注意：有可能顯示負數，代表贏錢
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptAgentAccTypeGInternalCond.sql:232:			   SUM(IIF(tptc.PlayType = 'B' AND bct.wCompNo IS NOT NULL, tptc.WinLoss, 0)) * -1 /@sBaseAmt AS CurMthWinLossBPlay10k --當月下水(萬)(B數), 注意：有可能顯示負數，代表贏錢
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.DailyGenNeedRecalSCMv3EasyBetPitTran.sql:7:	Remark:這個sp只是為了處理E城好E投PitTran的記錄不正確的数据
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_TelbAgentWebPasswordSMS.sql:7:	版面:R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackListImportDtl.sql:8:	   版面：黑名單管理-黑名單匯入管理詳情 OP#35169  新增黑名單匯入功能
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranPlayTypeInfoList.sql:9:		版面: 電投 --> 電投記錄管理 -->電投玩法記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranPlayTypeInfoList.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlAssess_ByAgentCodeIn.sql:8:		版面: 信貸 - 聯絡紀錄 - 評估及意見
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.Action_SetAgentProfileCancelHoldChipTran.sql:8:		版面: 股東下線設定 --> 凍結下線存款 --> 取消股東凍結下線存款 (只給取消)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileCommList.sql:9:    版面：個人化設定-[本戶/下線]佣金率&可得積分設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/util.ReSetTelebetChangeZone.sql:7:	版面：這個sp是用於有些changeZone失敗的情況，重新補返TelebetChangeZone的記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetMDBossPhoto_ByAgentCodeIn.sql:9:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackListInfoByMatchKey.sql:7:  版面: 綜合理財/ 綜合借貸/場面入場 時選戶口,或客人Check黑名單
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranCustDataList.sql:10:	版面：iPad場面平面圖客人List
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTable.sql:8:  版面：貴賓房配置管理 ->貴賓廳
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetChangeUpdatedQuickTranRequest.sql:10:		版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetChangeUpdatedQuickTranRequest.sql:11:		Remark　： Task #35629 RollsMary auto refresh 20170728
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_CheckTempAgentPasswordStatus.sql:9:	Remark: 1.8.23 Set Request Id 需要一次性密碼認證請求 – 臨時密碼 (sysFunction = BO_TEMP_AGENT_PW)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTran_Offline.sql:1590:            ------------Task #35630 日誌log2017年7月26日 begin-----------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTran_Offline.sql:1811:        ------------Task #35630 日誌log2017年7月26日 end-----------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:10:		版面:  場面管理->客人管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:132:		-------------------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 part1 begin ------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:184:		-------------------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 part1 end ------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:233:		-----------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 20171016 part2 begin-----------------	
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:260:		-----------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 20171016 part2 end-----------------
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinAppLoginInfo.sql:9:		Remark:密碼登入
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_LogoutAgentTel.sql:9:	版面: 15.8 Logout Agent Tel [BO] 登出戶口電話號碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_SetTelebetGunnerType.sql:9:		Remark:RollsMary.WebAPI.SCM.Controllers.V3 的api:setGunnerType
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetAuthAgentTelList.sql:8:		版面：個人化設定Api-->16.Get Auth Agent Tel List接收電話時段getAgentProfileTelList
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlMaxCreditMarker.sql:9:		版面:信貸 數據分析 - 半年內每月最高峰總簽額
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetHoldChipTranCount.sql:8:		版面:用於顯示RollsMary MainPage 最下面的凍結存款提示的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetRequestId.sql:9:		版面: OP#36912, 一次性密碼請求
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetRequestId.sql:312:							-- 戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentWynnPointSpecialSetLst.sql:8:  版面： 戶口特批的通用設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GenAllAgentAssistantContactToApps.sql:7:      版面: 同步Mary所有股東下線配對助手接觸設定到APPS設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditAgentFollowerLst.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletTranAmountInfo.sql:8:版面:好E投錢包管理V3--> Click 客人錢包點數(萬) -->POPUP的頁面(電投登入戶口 &  客人錢包點數)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinAppLoginStatus.sql:9:		Remark:OP#36912, UE APPS API, 登錄賬號的狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:9:		版面：Ipad場面平面圖-->交接	
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:124:        --Task #44737 判斷原跟單員工是否有交數請求正在進行 --20180228
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:133:        --Task #44737 END
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:182:		---Task #35630 增加日誌log	----------begin	
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:349:		---Task #35630 增加日誌log	----------end
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBPlayAgentProfileExt.sql:9:		版面:B數-->B數管理
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranList_ByAdmissionID.sql:7:		版面：電投轉碼調整 check AdmissionID存不存在
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossRemark_Offline.sql:12:	  版面：場面管理Dtl->本金備注, IPad場面->本金備注, IPAD抄錶->買碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossRemark_Offline.sql:13:	  Remark:IPAD抄錶->買碼要加多一條Record入錶紙table
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMSAccountTypeUpComp.sql:8:		版面：R#65941,OP#35317,[新會籍]Sunpeople會籍部升降級推送，新會籍客人升降级提醒(場館)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUNMD_GetHasActivityAgentCountByDate.sql:10:	    Remark: 參考了 sp [apiGet].[SUNMD_GetAgentActivityByDate]  根據API : GetAgentActivityByDate, 現需要一個API 做前置的取出Agent的動作, 把當日有 activity內容的戶口先get一次出來.
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTable_Maroon.sql:8:		版面: 場面ipad, 顯示所有枱編號 ([房號] + [枱號] + [使用狀態])
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SUN_GetCreditFollowSnapshot.sql:8:		版面: SUNPEOPLE AGENT欠款概況/ DashBoard
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossReading_Offline.sql:9:	版面：IPad抄錶
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileOthers.sql:9:    版面：個人化設定->戶口APPS個人化設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetTranListCount.sql:8:		Remark:用於顯示RollsMary MainPage 最下面的e城結算提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletBalByAgentCodeIn.sql:9:		版面: 電投 - > 好易投錢包管理Dtl
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetTelebetWalletBalByAgentCodeIn.sql:10:		Remark:  OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerTranCentreRequest.sql:7:	   版面:POKER出碼確認
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerTranCentreRequest.sql:8:	   Remark: 修改時,SP要一齊改 [spq].[GetPokerTranCentreRequestByRowID]
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitTranRequestAPI_AllImportRID.sql:8:	版面：iPad查數易APPS cancel 時拎哂所有importRID pass俾查數易APP做cancel API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessTeleBetApprovalFundInComplete_Begin.sql:7:	版面：E城出碼確認電投部分做完綜合理財或者借貸單之後要處理的動作
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetSkipVerifyAllPass.sql:9:		版面: APPS API, 跳過一次性密碼認證的確認
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetSkipVerifyAllPass.sql:11:		Remark:參考sp:[RollsMary].[apiSet].[SC_SetVerifyAllPass]
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentProfileOverdueMarkerSet.sql:17:		版面: OP#30231 個人化Phase2 下線過期出碼通知相關的Set 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlGroupedMarkerSummary.sql:9:		版面: CreditControl V4 還款紀錄 - 現碼還M, 匯款還M,  WIN C 還M combined
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessEasyBetApprovalFundInComplete_Begin.sql:7:	版面：E城電投確認完成後的處理的最後步驟的Begin
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetAgentProfileCommCondition.sql:9:     版面：個人化設定->特批轉碼條件設定
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileAppsSetting.sql:10:    版面：RollsMary -> 获取個人化設定AppsSetting
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentPrivateLoginPassword.sql:9:    版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControl_AllIOUTrace.sql:11:      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptEasyBetDailyInfoSCMv3.sql:9:	版面：報表->E城->日結報表(E城)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlOverCreditMarker.sql:9:		版面:信貸 - 數據分析 - 半年內簽過額
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetAgentProfileConditionSetByAgentCodeIn.sql:9:    版面：RollsMary -> 轉碼 -> 賬房轉碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetPitGamingInfoTotalAmt.sql:7:		版面: 場面管理/場面管理V2-->修改場面記錄 Check 本金/輸贏數/枱面數是否正確
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCountUpdatedRemittanceTranExchange.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentTelLock.sql:9:	版面: 15.14 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptTelebetWalletRemainAmount.sql:7:	 版面:  報表->E城-> E城好e投結餘點報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileOverdueApproval.sql:10:	 版面:個人化設定API-下線過期貸款批示
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_ResetOneTimePassword.sql:8:    版面: 1.10 Reset One Time Password 重設一次性密碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SUN_SetAgentProfileCommSet.sql:9:	版面:SC1.1.9  SC1.1.10 SC1.1.11 SC1.1.12   Set OP#30231 個人化Phase2 佣金設定的Set 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessBlackListTranLog.sql:8:    版面: 用於: 綜合理財,綜合借貸,場面 填寫客人時, 有Hit中黑名單(身份證/姓名+身份名)時, 要Save下來.
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessBlackListImport.sql:8:	版面：黑名單管理-黑名單匯入 OP#35169  新增黑名單匯入功能
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserLoginPassword.sql:9:    版面: 
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_ActionTelebetFundInRequest.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetTransferCentre.sql:25:		版面：RollsMary.WebAPI.SCM > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.GenSetAgentProfileHoldChipTranUnFreeze.sql:7:      版面: job - 自動解凍到期存款單(Queue 处理)
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlSpecComm_ByAgentCodeIn.sql:8:	版面: 信貸 - 聯絡紀錄 - 特批佣金差
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossRemark.sql:11:	  版面：場面管理Dtl->本金備注, IPad場面->本金備注, IPAD抄錶->買碼
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetCustWinLossRemark.sql:12:	  Remark:IPAD抄錶->買碼要加多一條Record入錶紙table
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlAppointmentAnalysis.sql:9:		版面: 信貸- 數據分析 - 約見分析
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptRoveTranDetail.sql:7:	/*版面:巨額交易資料報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptMDWinLossMthDtl.sql:9:	版面: 報表->MD殺數報表
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetRptMDWinLossMthDtl.sql:10:	Remark:
+/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetBlackListList.sql:8:	 	版面: 戶口-->黑名單管理  OP#33185 

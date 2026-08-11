@@ -1,0 +1,2002 @@
+電投登入
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System
+ID
+*
+systemId
+Text
+ACSRollex
+LicenseKey
+*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+Cust
+L
+ogin
+Cust
+omer 
+ID
+*
+cust
+I
+d
+Text
+AA1-00
+0
+1,AA1-0
+0
+02
+Password
+p
+assword
+Text
+123456
+Encrypt
+*compulsory field
+Xml
+POST 
+ http://10.200.88.12:20429/Api_For_SunCity
+/
+Telebet
+.aspx?systemId=ACSRollex&licenseKey=4f59dbc7-f478-46a7-8090-cecd80532b0a&apiName=
+CustLogin
+&
+custId
+=
+AA1-001
+&
+password
+=
+123456
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+Success
+: 0001
+Fail
+: see errorCode section below
+M
+essage
+msg
+Text
+Success
+Success, or explanation if error
+Name
+c
+ust
+N
+ame
+Text
+陳大文
+ 
+AA1-0
+0
+01
+Credit
+credit
+Decimal
+3000
+Available
+ 
+Credit
+avail
+C
+redit
+Decimal
+2500
+Tel
+ 
+List
+te
+l
+L
+ist
+Text
++852-12345678,+852-1254894
+More than one tel
+SessionID
+session
+I
+d
+Text
+2ad646fd156846
+N
+ot blank if reconnect
+RollTranID
+rolltran
+I
+d
+Bigint
+1000094385
+N
+ot blank if first 
+買碼
+existed
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+  <resultCode>
+000
+1</resultCode>
+  <msg>Success</msg>
+  <
+cust
+N
+ame
+>
+陳大文
+ 
+AA1-001
+</
+cust
+N
+ame
+>
+<
+credit
+>
+3000
+</
+credit
+>
+<
+avail
+C
+redit
+>
+2500
+</
+avail
+C
+redit
+>
+<
+tel
+L
+ist
+>
++852-12345678,+852-1254894
+</
+tel
+L
+ist
+>
+<
+session
+I
+d
+>
+2ad646fd156846
+</
+session
+I
+d
+>
+<
+rolltran
+I
+d
+>
+1000094385
+</
+rolltran
+I
+d
+>
+</result>
+電投開場或加彩
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+Cust
+BuyChip
+Session
+ 
+ID
+*
+s
+ession
+I
+d
+Text
+2ad646fd156846
+Customer
+ ID
+ 
+*
+cust
+I
+d
+Text
+AA1-00
+0
+1
+RollTranID
+r
+oll
+t
+ran
+I
+d
+  
+Bigint
+1000094385
+(If Null is 
+開場
+ Not Null is 
+加彩
+)
+Rolling
+*
+r
+ollingAmt
+Decimal
+1
+買碼
+(
+即係加彩
+)
+Tel SMS
+*
+t
+el
+S
+ms
+DateTime
++852-12345678
+Only one telephone selected
+Zone Code*
+zoneCd
+I
+nt
+10, 16, 30 etc
+暫定等於
+Rollex CompNo
+*compulsory field
+Xml
+POST 
+  http://10.200.88.12:20429/Api_For_SunCity/
+ 
+Telebet
+.aspx?
+systemId=ACSRollex&licenseKey=4f59dbc7-f478-46a7-8090-cecd80532b0a&apiName=Cust
+BuyChip
+&
+s
+ession
+id
+=
+2ad646fd156846
+&cust
+I
+d
+=
+AA1-001&rolltranId=
+1000094385
+&
+RollingAmt
+=1&telSms=
++852-12345678
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 
+–
+ Fail
+確認收到
+Request
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+  <resultCode>1</resultCode>
+  <msg>Success</msg>
+</result>
+電投離場
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+CustPlayExit
+Session
+ 
+ID
+*
+s
+ession
+I
+d
+Text
+2ad646fd156846
+Customer
+ ID
+ *
+cust
+I
+d
+Text
+AA1-00
+0
+1
+RollTranID
+r
+oll
+t
+ran
+I
+d
+  
+Bigint
+1000094385
+(If Null is 
+開場
+ Not Null is 
+加彩
+)
+Tel SMS
+*
+t
+el
+S
+ms
+Text
++852-12345678
+Only one telephone selected
+*compulsory field
+Xml
+POST 
+  http://10.200.88.12:20429/Api_For_SunCity/
+ 
+Telebet
+.aspx?
+systemId=ACSRollex&licenseKey=4f59dbc7-f478-46a7-8090-cecd80532b0a&apiName=CustPlay
+Exit
+&
+s
+ession
+Id
+=
+2ad646fd156846
+&
+cust
+I
+d
+=
+AA1-001&rolltranId=
+1000094385
+&telSms=
++852-12345678
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+  <resultCode>1</resultCode>
+  <msg>Success</msg>
+</result>
+Agent Customer Info
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+CustSummary
+Customer
+ ID
+ 
+cust
+id
+Text
+AA1-0
+00
+1
+Empty for all
+Customer Name
+custName
+Text
+周焯華
+Empty for all
+Customer Status
+S
+tatus
+Text
+A/T
+A=Active, T=Terminate
+Last session
+’
+s date
+lastUpdateFrom
+Date
+2015-01-01
+Only date part is accepted, 
+lastUpdateTo
+Date
+2015-01-31
+w
+ill cut off time
+Page Number
+pNo
+Integer
+1
+預設0
+Page Size
+pSize
+Integer
+50
+預設20
+*compulsory field
+(
+Name, ID, status, date
+ 
+range
+ 
+不輸入
+ 
+顯示所有
+)
+Xml
+POST 
+http://10.200.88.12:20429/Api_For_SunCity/Telebet.aspx?systemId=ACSRollex&licenseKey=4f59dbc7-f478-46a7-8090-cecd80532b0a&apiName=CustSummary&custId=AA9707-888&custName=&status=&lastUpdateF
+ro
+m=&lastUpdateTo&pNo=0&
+p
+Size=4
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Record count
+count
+Int
+20
+Agent
+ 
+Code
+agentCode
+Text
+AA1
+Customer
+ 
+ID
+cust
+Id
+Text
+AA1-0
+00
+1
+Customer internal Id
+customerIntRid
+Text
+1000094425
+Customer Name
+custName
+Text
+陳大文
+Credit
+C
+redit
+Decimal
+3000
+Available
+ 
+Credit
+availCredit
+Decimal
+2500
+Tel List
+telSms
+Text
++852-12345678,+852-1254894
+R
+egister Date
+registerDate
+Date
+2014-12-01
+Last session date
+lastUpdate
+Date
+2015-03-30
+L
+ast session activity date
+Current SessionID
+currentSessionId
+Text
+2ad646fd156846
+Have value if Play existed
+Current RollTranID
+currentRollTranId
+BigInt
+1000094385
+Have value if Play existed
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+  <resultCode>0</resultCode>
+  <msg>Success</msg>
+  <count>
+1
+</count>
+  <dateTime>2015-04-01 09:57:24.358</dateTime>
+  <Data>
+    <agentCode>
+ 
+001
+組
+ 9707
+ </agentCode
+>
+    <custId>AA9707-888</custId>
+    <custName>
+結算兄
+</custName>
+    <status>A</status>
+    <credit>200,000</credit>
+<
+availCredit
+>
+2500
+</
+availCredit
+>
+    <telSms>+853-9991118</telSms>
+    <registerDate></registerDate>
+    <lastUpdate></lastUpdate>
+    <currentSessionId />
+    <currentRollTranId />
+  </Data> 
+</result>
+Agent Login
+Data Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System
+ID
+*
+systemId
+Text
+ACSRollex
+LicenseKey
+*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+AgentLogin
+Agent Login
+ 
+ID
+*
+custI
+d
+Text
+aa0910
+Password
+password
+Text
+aa1234
+*compulsory field
+Xml
+POST 
+ 
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=AgentLogin&agentLoginID=aa0910&agentLoginPW=aa1234
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+000
+1
+Success
+: 0001
+Fail
+: see errorCode section below
+M
+essage
+msg
+Text
+Success
+Success, or explanation if error
+Agent Id
+agentId
+Text
+AA0910
+Agent 
+Name
+agentCName
+Text
+陳大文
+Agent Code Intenal
+agentCodeIn
+Text
+1000094385
+Date Time
+dateTime
+Date Time
+2015-05-22 13:02:28.207
+Customer Id
+custId
+Text
+AA09106-0001
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    <agentId>AA09106</agentId>
+    <agentCName>Mark06</agentCName>
+    <agentCodeIn>1000064158</agentCodeIn>
+    <dateTime>2015-05-28 19:52:56.541</dateTime>
+    <memberDataList>
+        <memberData>
+            <custId>AA09106-0001</custId>
+        </memberData>
+        <memberData>
+            <custId>AA09106-0002</custId>
+        </memberData>
+    </memberDataList>
+</result>
+Get customer list by a
+gen
+t
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+GetCustLstByAgentCodeIn
+Customer
+ ID
+cust
+id
+Text
+AA1-0
+00
+1
+Empty for all
+Customer Name
+custName
+Text
+周焯華
+Empty for all
+Customer Status
+S
+tatus
+Text
+A/T
+A=Active, T=Terminate
+Last session
+’
+s date
+lastUpdateFrom
+Date
+2015-01-01
+Only date part is accepted, 
+lastUpdateTo
+Date
+2015-01-31
+will cut off time
+Page Number
+pNo
+Integer
+1
+預設0
+Page Size
+pSize
+Integer
+50
+預設20
+Agent Code Internal
+*
+agentCodeIn
+Text
+1000010180
+Empty for all
+*compulsory field
+(
+Name, ID, status, date range
+ 
+不輸入
+ 
+顯示所有
+)
+Xml
+POST 
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=AgentLogin&agentLoginID=aa0910&agentLoginPW=aa1234
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Record count
+count
+Int
+20
+Agent
+ 
+Code
+agentCode
+Text
+AA1
+Customer
+ 
+ID
+cust
+Id
+Text
+AA1-0
+00
+1
+Customer internal Id
+customerIntRid
+Text
+1000094425
+Customer Name
+custName
+Text
+陳大文
+Credit
+C
+redit
+Decimal
+3000
+Available
+ 
+Credit
+availCredit
+Decimal
+2500
+Tel List
+telSms
+Text
++852-12345678,+852-1254894
+R
+egister Date
+registerDate
+Date
+2014-12-01
+Last session date
+lastUpdate
+Date
+2015-03-30
+L
+ast session activity date
+Current SessionID
+currentSessionId
+Text
+2ad646fd156846
+Have value if Play existed
+Current RollTranID
+currentRollTranId
+BigInt
+1000094385
+Have value if Play existed
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0</resultCode>
+    <msg>Success</msg>
+    <count>239</count>
+    <dateTime>2015-05-22 12:47:35</dateTime>
+    <memberDataList>
+        <memberData>
+            <agentCode>001
+組
+ 9999</agentCode>
+            <custId>AA9999-0001</custId>
+            <customerIntRid>1000094425</customerIntRid>
+            <custName>cust02</custName>
+            <status>A</status>
+            <credit>5,000,000</credit>
+            <telSms></telSms>
+            <registerDate>2015-05-04 18:30:58</registerDate>
+            <lastUpdate>2015-05-04 18:30:58</lastUpdate>
+            <currentSessionId>3489</currentSessionId>
+            <currentRollTranId>-1</currentRollTranId>
+            <zoneCd>B</zoneCd>
+        </memberData>
+    </memberDataList>
+</result>
+Update
+ 
+Cust
+omer 
+Credit
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+UpdateCustCredit
+Agent code
+ 
+Internal*
+agentCodeIn
+Text
+1000010180
+Customer 
+row id*
+customerRid
+Text
+1000050757
+Customer new credit amount*
+custNewCreditAmt
+Text
+123456
+*compulsory field
+Xml
+POST 
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=UpdateCustCredit&agentCodeIn=1000010180&customerRid=1000050757&custNewCreditAmt=123456
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Customer credit amount
+credit
+Decimal
+123,456
+Customer available use credit amount
+availCredit
+Decimal
+-
+396,544
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    <credit>123,456</credit>
+    <availCredit>-396,544</availCredit>
+    <dateTime>2015-05-28 19:52:36</dateTime>
+</result>
+Third Party 
+C
+ust
+omer 
+Login
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+ThirdPartyCustLogin
+Third
+ 
+Party
+ 
+Comp
+ 
+Code
+*
+thirdPartyCompCode
+Text
+Sg
+Third
+ 
+Party
+ 
+User
+ 
+ID
+*
+thirdPartyUserID
+Text
+nst02
+Third
+ 
+Party
+ 
+User
+ 
+Desc
+*
+thirdPartyUserDesc
+Text
+Tester02
+Third
+ 
+Party
+ 
+User
+ 
+Tel
+ 
+Sms
+*
+thirdPartyUserTelSms
+Text
++85212345678
+Session
+ 
+Id
+sessionId
+Text
+123457
+Tran
+ 
+N
+umber
+tranNo
+Text
+7
+Curr
+ency
+ 
+Code
+currCode
+Text
+CNY
+Third
+ 
+Party
+ 
+Funding
+ 
+Am
+oun
+t
+thirdPartyFundingAmt
+Decimal
+3000
+*compulsory field
+ (
+Session
+ 
+Id
+, 
+Tran
+ 
+N
+umber, 
+Curr
+ency 
+Code
+, 
+Third
+ 
+Party
+ 
+Funding
+ 
+Am
+oun
+t
+ is optional.)
+Xml
+POST 
+http://192.168.0.147/Rollex.web/api_For_Suncity/Telebet.aspx?apiName=ThirdPartyCustLogin&thirdPartyCompCode=Sg&thirdPartyUserID=nst02&thirdPartyUserDesc=Tester02&thirdPartyUserTelSms=+85212345678
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Customer
+ 
+ID
+customerID
+Text
+AA9999-0004
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    <customerID>AA9999-0004</customerID>
+    <dateTime>2015-07-06 16:13:52.660</dateTime>
+</result>
+Third Party FundIn/Out
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+ThirdPartyFundInOut
+Session
+ 
+Id
+*
+sessionId
+Text
+123457
+Tran
+ 
+N
+umber
+*
+tranNo
+BigInt
+7
+Third
+ 
+Party
+ 
+Comp
+ 
+Code
+*
+thirdPartyCompCode
+Text
+Sg
+Third
+ 
+Party
+ 
+User
+ 
+ID
+*
+thirdPartyUserID
+Text
+nst02
+Curr
+ency
+ 
+Code
+*
+currCode
+Text
+CNY
+Third
+ 
+Party
+ 
+Funding
+ 
+Am
+oun
+t
+*
+thirdPartyFundingAmt
+Decimal
+-3000
+*compulsory field
+Xml
+POST 
+http://192.168.0.147/Rollex.web/api_For_Suncity/Telebet.aspx?apiName=ThirdPartyFundInOut&sessionId=123457&tranNo=6&thirdPartyCompCode=Sg&thirdPartyUserID=nst02&currCode=CNY&thirdPartyFundingAmt=-3000
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Agent
+ 
+Code
+agentCode
+Text
+001
+組
+ 9999
+Customer
+ 
+ID
+cust
+Id
+Text
+AA9999-0005
+Customer internal Id
+customerIntRid
+Text
+3300020051
+Customer Name
+custName
+Text
+陳大文
+Credit
+C
+redit
+Decimal
+0
+Available
+ 
+Credit
+availCredit
+Decimal
+1
+2500
+Tel List
+telSms
+Text
++852-12345678,+852-1254894
+R
+egister Date
+registerDate
+Date
+2014-12-01
+Last session date
+lastUpdate
+Date
+2015-03-30
+L
+ast session activity date
+Current SessionID
+currentSessionId
+Text
+2ad646fd156846
+Have value if Play existed
+Current RollTranID
+currentRollTranId
+BigInt
+Have value if Play existed
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    <memberDataList>
+        <memberData>
+            <agentCode>001
+組
+ 9999</agentCode>
+            <custId>AA9999-0005</custId>
+            <customerIntRid>3300020051</customerIntRid>
+            <custName>Tester02</custName>
+            <status>A</status>
+            <credit>0</credit>
+            <availCredit>16,000</availCredit>
+            <telSms>+85212345678</telSms>
+            <registerDate></registerDate>
+            <lastUpdate></lastUpdate>
+            <currentSessionId>-1</currentSessionId>
+            <currentRollTranId />
+            <zoneCd />
+        </memberData>
+    </memberDataList>
+    <dateTime>2015-07-06 16:26:08.494</dateTime>
+</result>
+Insert BofoPay Transaction
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+InsertBofoPayTran
+bofoPay
+ 
+Tran
+saction 
+N
+umber
+*
+bofoPayTranNo
+Text
+%23123456789123456789
+Cust
+omer 
+Id
+*
+custId
+Text
+AA0910-0012
+*compulsory field
+Xml
+POST 
+http://192.168.0.147/rollex.web/api_For_Suncity/Telebet.aspx?apiName=InsertBofoPayTran&bofoPayTranNo=%23123456789123456789&custId=AA0910-0012
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    
+<memberDataList>
+        <memberData>
+            <agentCode>001
+組
+ 9999</agentCode>
+            <custId>AA9999-0005</custId>
+            <customerIntRid>3300020051</customerIntRid>
+            <custName>Tester02</custName>
+            <status>A</status>
+            <credit>0</credit>
+            <availCredit>16,000</availCredit>
+            <telSms>+85212345678</telSms>
+            <registerDate></registerDate>
+            <lastUpdate></lastUpdate>
+            <currentSessionId>-1</currentSessionId>
+            <currentRollTranId />
+            <zoneCd />
+        </memberData>
+    </memberDataList>
+    <dateTime>2015-07-06 16:40:13.567</dateTime>
+</result>
+New
+ 
+Teleb
+et 
+Customer
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+NewTelebCustomer
+Agent
+ 
+Login
+ 
+ID
+*
+agentLoginID
+Text
+aa0910
+Cust
+omer 
+Tel
+ number
+*
+custTelSms
+Text
++85212345678
+Cust
+omer 
+C
+hinese 
+Name
+*
+custCName
+Text
+陳大文
+Cust
+omer English 
+Name
+custEName
+Text
+Tester
+Cust
+omer 
+Nick
+ 
+Name
+custNickName
+Text
+Test
+*compulsory field
+ (
+Cust
+omer English 
+Name
+, 
+Cust
+omer 
+Nick
+ 
+Name
+ Optional
+)
+Xml
+POST 
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=NewTelebCustomer&agentLoginID=aa0910&custCName=tester25&custTelSms=+2B85212345678
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    <customerID>AA9999-0004</customerID>
+    <dateTime>2015-07-06 16:40:13.567</dateTime>
+</result>
+Update
+ 
+Teleb
+et 
+Customer
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+UpdateCustomer
+Customer
+ 
+ID
+*
+custId
+Text
+aa0910-0025
+Cust
+omer 
+Tel
+ number
+custTelSms
+Text
++85212345678
+Cust
+omer 
+C
+hinese 
+Name
+custCName
+Text
+陳大文
+Cust
+omer English 
+Name
+custEName
+Text
+Tester
+Cust
+omer 
+Nick
+ 
+Name
+custNickName
+Text
+Test
+*compulsory field
+ (
+Cust
+omer 
+Tel
+ number,
+ 
+Cust
+omer 
+C
+hinese 
+Name
+, 
+Cust
+omer English 
+Name
+, 
+Cust
+omer 
+Nick
+ 
+Name
+ Optional
+)
+Xml
+POST 
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=UpdateCustomer&custId=aa0910-0025
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    
+<customerID>AA9999-0004</customerID>
+    <dateTime>2015-07-06 16:40:13.567</dateTime>
+</result>
+Reset password (Agent / Customer)
+Data 
+Structure
+ (Input Parameter)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+System 
+ID
+*
+systemId
+Text
+ACSRollex
+License Key*
+licenseKey
+Text
+4f59dbc7-f478-46a7-8090-cecd80532b0a
+Api Name*
+apiName
+Text
+ResetPassword
+User 
+ID
+*
+userId
+Text
+aa0910
+ / aa0910-0001
+User Type*
+userType
+Text
+AGENT / CUST
+*compulsory field
+Xml
+POST 
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=ResetPassword&userId=AA0910&userType=AGENT
+http://melon-rollex.acsdev.net/api_For_Suncity/Telebet.aspx?apiName=ResetPassword&userId=AA0910-0023&userType=CUST
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+M
+essage*
+msg
+Text
+Success
+Success, or explanation if error
+Return
+ed
+ Data
+Re
+turned
+ as xml (content-type: application/xml)
+<result>
+    <resultCode>0001</resultCode>
+    <msg>Success</msg>
+    <dateTime>2015-07-06 16:40:13.567</dateTime>
+</result>
+電投
+API after 
+加彩
+success 
+(
+Call Telebet API)
+Parameter (TBC)
+Field
+Schema Name
+Field Type
+Example
+Remarks
+Session ID
+sessionId
+Text
+2ad646fd156846
+RollTran
+ ID
+ 
+rolltranId
+Text
+1000094385
+Rolling
+rollingAmt
+Decimal
+600
+Tel SMS
+telSms
+Text
++852-12345678
+Cash
+ 
+Type
+cashType
+Text
+N / R
+N=
+泥碼
+, R=
+現金碼
+Return
+ed
+ Data
+ Structure
+Field
+Schema Name
+Field Type
+Example
+Remarks
+R
+esult
+resultCode
+Int
+1
+1 
+–
+ Success
+0 - Fail
+List of Result Code
+Code
+Description
+Remark
+0001
+Success
+5003
+MEMBER PASSWORD MISMATCH
+C
+ustomer found but password not match
+500
+0
+1
+50002
+50003
+50004
+50005
+50006
+500013
+Invalid input parameters
+Missing i
+nput parameters; See 
+msg
+ for the description
+50001
+4
+ROLLING LESS THAN ZERO
+Rolling amount cannot smaller than 0
+50000
+Internal error
+DB insert failed etc
+50007
+LAST SESSION NOT FOUND
+想離場
+ 
+或非一次性買碼但找不到之前的
+record
+50008
+SESSION END
+Customer has exited, cannot buychip
+ / Exit again
+50001
+5
+LAST SESSION NOT END
+Last Session XXX has not end. 
+客人未離場但又用另一個
+SESSIONid 
+登入
+5004
+MEMBER NOT FOUND
+MEMBER NOT FOUND
+5005
+MEMBER E
+XPIRED
+MEMBER EXPIRED
+500010
+AGENT NOT FOUND
+AGENT NOT FOUND 
+客人沒有代理
+500011
+RECORD NOT FOUND
+找不到需要
+UPDATE
+的
+RECORD

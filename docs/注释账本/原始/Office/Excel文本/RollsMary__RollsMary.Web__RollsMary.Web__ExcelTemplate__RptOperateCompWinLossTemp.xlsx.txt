@@ -1,0 +1,24 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	營運公司上/下數報表
+A2	公司：
+N2	銀碼以(萬)為單位
+A3	日期：
+D3	結算狀態：
+N3	列印日期：
+A4	截數日期
+B4	交易編號
+C4	公司名稱
+D4	戶口
+E4	名稱
+F4	地點
+G4	貨幣
+H4	匯率
+I4	本金
+J4	佔成%
+K4	轉碼
+L4	上下數
+M4	公司 (HKD)
+N4	佣金差額 (HKD)
+O4	碼佣

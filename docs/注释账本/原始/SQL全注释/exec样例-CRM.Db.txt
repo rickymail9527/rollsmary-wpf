@@ -1,0 +1,1082 @@
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RoomAllotment.sql:142:				EXEC spq.GetRowID @pMainCompNo, @sChildTableName,@sChildRowID OUTPUT;								
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateTableBasicSP.sql:12:		EXEC util.GenerateGetRecordSP @pTableName = @pTableName, -- varchar(50)
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateTableBasicSP.sql:16:		EXEC util.GenerateGetListSP @pTableName = @pTableName, -- varchar(50)
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateTableBasicSP.sql:20:		EXEC util.GenerateSetSP @pTableName = @pTableName, -- varchar(50)
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalReqBookingQty.sql:168:        EXEC spa.SetReqBookingFilterLog @pXML           = @vXML, 
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateSetSP.sql:5:	EXEC [util].[GenerateSetSP] @pTableName='mWarehouse', @pCreate='Y'
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateSetSP.sql:100:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateSetSP.sql:128:								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateSetSP.sql:210:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateSetSP.sql:218:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateSetSP.sql:225:                EXEC sp_executesql @sSQLString;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPerson.sql:34:            EXEC util.RecalVIPPersonForAuthorizer @pAgentCodeIn, @pAuthorizerAgentCodeIn, @pActionType;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPerson.sql:76:                EXEC util.RecalVIPPersonForAgent @pAgentCodeIn, 'I';
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPerson.sql:88:                EXEC util.RecalVIPPersonForAgent @pAgentCodeIn, 'U';
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPerson.sql:122:                EXEC spa.WriteErrorLog 99, 99, @sProcedureName, @sErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalComplaintRequestActionLog.sql:26:                EXEC spa.SetAdviceChange @pAdviceXML     = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalComplaintRequestActionLog.sql:36:                EXEC spa.SetComplaintChange @pComplaintXML  = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/dba/Stored Procedures/MoveIndexToFileGroup.sql:125:				EXEC sp_executesql @SQL, N'@RetVal Bit OUTPUT', @RetVal OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/dba/Stored Procedures/MoveIndexToFileGroup.sql:142:		EXEC sp_executesql @SQL,N'@RetVal Bit OUTPUT',@RetVal OUTPUT  
+/root/rollsmary-wpf/RollsMary/CRM.Db/dba/Stored Procedures/MoveIndexToFileGroup.sql:192:  EXEC sp_executesql @SQL,N'@RetVal Int OUTPUT',@RetVal OUTPUT  
+/root/rollsmary-wpf/RollsMary/CRM.Db/dba/Stored Procedures/MoveIndexToFileGroup.sql:213:   EXEC sp_executesql @SQL,N'@RetVal Int OUTPUT',@RetVal OUTPUT  
+/root/rollsmary-wpf/RollsMary/CRM.Db/dba/Stored Procedures/MoveIndexToFileGroup.sql:268:		EXEC sp_executesql @IndexSQL
+/root/rollsmary-wpf/RollsMary/CRM.Db/dba/Stored Procedures/MoveIndexToFileGroup.sql:401:   EXEC sp_executesql @FinalSQL  
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateGetRecordSP.sql:5:	EXEC [util].[GenerateGetRecordSP] @pTableName='mWarehouse', @pCreate='N'
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateGetRecordSP.sql:60:                EXEC sp_executesql @sSQLString;
+/root/rollsmary-wpf/RollsMary/CRM.Db/dbo/Functions/fnValidateBookingPickUpServiceByStatus.sql:25:  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/InitSequence.sql:41:			EXEC (@vSQL);
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalInventory.sql:13:        EXEC [test].[RecalInventory]
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalInventory.sql:38:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalInventory.sql:418:                    EXEC spa.SetStockInventory @pXML = @sRecalInventoryXML, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalInventory.sql:466:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalInventory.sql:473:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/WriteMaryAgentActivitiesApiLog.sql:5:	EXEC [util].[WriteMaryAgentActivitiesApiLog] 10000000008855,'HOTEL','A'
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/WriteMaryAgentActivitiesApiLog.sql:95:					EXEC [RollsMary].spa.GetRowID 10, 'eApiLog', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/WriteMaryAgentActivitiesApiLog.sql:155:			EXEC [RollsMary].spa.GetRowID 10, 'eApiLog', @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/WriteMaryAgentActivitiesApiLog.sql:233:		EXEC spa.WriteErrorLog 0, 0, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/dbo/Functions/fnValidateUpdateCheckInServiceByStatus.sql:21:  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalReqBookingHotelStatus.sql:90:        EXEC spa.SetReqBooking @pXML = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/dbo/Functions/fnValidateUpdateBookingHeliByStatus.sql:21:  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAuthorizer.sql:219:                EXEC util.RecalVIPPersonForCredit @sInXML, @sOutXML OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAuthorizer.sql:271:                    EXEC spq.GetRowID 99, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAuthorizer.sql:463:                EXEC util.RecalVIPPersonForCredit @sInXML, @sOutXML OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAuthorizer.sql:523:                EXEC spa.WriteErrorLog 99, 99, @sProcedureName, @sErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/dbo/Functions/fnValidateBookingTourByStatus.sql:25:  EXEC sp_xml_preparedocument @sDocHandle OUTPUT,
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateGetListSP.sql:5:	EXEC [util].[GenerateGetListSP] @pTableName='mWarehouse', @pCreate='N'
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/GenerateGetListSP.sql:77:                EXEC sp_executesql @sSQLString;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalSequence.sql:85:                        EXEC sp_executesql
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalSequence.sql:106:                                        EXEC sp_executesql
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonBirthday.sql:178:                        EXEC spq.GetRowID 99, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonBirthday.sql:495:                    EXEC spa.WriteErrorLog 99, 99, @sProcedureName, @sErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAgent.sql:210:                EXEC util.RecalVIPPersonForCredit @sInXML, @sOutXML OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAgent.sql:262:                    EXEC spq.GetRowID 99, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAgent.sql:450:                EXEC util.RecalVIPPersonForCredit @sInXML, @sOutXML OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/RecalVIPPersonForAgent.sql:510:                EXEC spa.WriteErrorLog 99, 99, @sProcedureName, @sErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdviceChange.sql:200:        EXEC spa.SetAdviceActionLog @pXML           = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdviceChange.sql:212:            EXEC spa.SetComplaintRequestAssistantMonitorSummary @pTableName = 'eAdvice',
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:403:            EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:406:            EXEC [spa].[SetHotelCheckIn] @sXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:409:            EXEC [spa].[SetPassengerDetailsRoomBooking] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:412:            EXEC [spa].[SetRoomBookingDetails] @pXMLRoomBookingDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pRoomBookingDetailRid OUTPUT, @pSeqNo OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:422:            EXEC [spa].[SetPassengerDetailsRoomBooking] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:425:            EXEC [spa].[SetPassengerTravelDocRoomBooking] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:428:            EXEC [spa].[SetHotelCheckIn] @sXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:435:            EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'ROOM';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:456:                EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomBookingDetails.sql:503:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:162:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:217:                    EXEC [spa].[SetBooking] @sXMLBookingRoom, 'U', @pMainCompNo, @pNonceToken, 'N', @sRoomBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:287:                    EXEC [spa].[SetRoomBookingDetails] @sXMLRoomDetails, 'U', @pMainCompNo, @pNonceToken, 'N', @sRoomBookingRid, @sRoomBookingRid OUTPUT, @sSeqNo OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:290:            EXEC [spa].[SetHotelChange] @pXML, @pMainCompNo, 0, @pNonceToken, 'Y', @pBookingRid, @pErrCode OUT, @pErrMsg OUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:292:                EXEC [spa].[SetBookingRoomByHotelChange] @pXML, @pActionType, @pMainCompNo, @pErrCode OUT, @pErrMsg OUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:313:                        EXEC [spa].[SetHotelCheckIn] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'Y', 'N', @pBookingRoomRowId, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:316:                    EXEC [spa].[SetAdditionaExpensesFromChangeCheckInDate] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @sOldBookingRoomRid, @pBookingRoomRowId, @sUpdatedBy, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:318:                    EXEC [spa].[SetClientDetailsFromChangeCheckInDate] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @sOldBookingRoomRid, @pBookingRoomRowId, @sUpdatedBy, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:320:                    EXEC [CRM_Doc].[spa].[SetRelatedDocumentFromChangeCheckIn] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @sOldBookingRoomRid, @pBookingRoomRowId, @sUpdatedBy, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:325:                        EXEC [spa].[SetHotelCheckIn] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'Y', 'N', @sOldBookingRoomRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:350:                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sBookingRid, @pBookingType = 'ROOM';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:388:                EXEC spa.SetCrmExpTran  @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelChangeCheckIn.sql:437:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/qa/Stored Procedures/GetSpParameterList.sql:5:		EXEC [qa].[GetSpParameterList] 'spq.GetAgentByAgentCode_UserControl', ''
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVisaCollection.sql:39:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVisaCollection.sql:83:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVisaCollection.sql:183:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVisaCollection.sql:262:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVisaCollection.sql:269:        EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc.sql:67:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc.sql:144:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc.sql:151:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHotel.sql:32:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHotel.sql:35:                EXEC [spa].[SetBookingHotel] @pXMLBookingHotel, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pHotelBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 			    			 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHotel.sql:56:                EXEC spa.SetDeptRoomBookingHotel @pXML        = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHotel.sql:100:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/qa/Stored Procedures/IsGetFirstResultObject.sql:6:		EXEC [qa].[IsGetFirstResultObject] 'spq.GetAgentByAgentCode_UserControl', @pColumnCount= @sColumnCountRtn output, @pErrMsg= @sErrMsgRtn output
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonMemberCard.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonMemberCard.sql:66:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonMemberCard.sql:120:								EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonMemberCard.sql:197:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonMemberCard.sql:204:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestDtl.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXMLHotelBookingRequest;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestDtl.sql:70:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXMLHotelBookingRequestDtl;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestDtl.sql:109:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestDtl.sql:186:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestDtl.sql:289:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestDtl.sql:296:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQuery.sql:37:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQuery.sql:70:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQuery.sql:177:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQuery.sql:186:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:45:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:148:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:326:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:806:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:975:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:1048:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:1127:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsCheckInServices.sql:1134:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintRequestAssistantMonitorSummary.sql:112:                        EXEC RollsMary.spa.SUNMD_SetAssistantMonitorSummary @pUserXML   = @vUserXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotel.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotel.sql:94:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotel.sql:246:            EXEC spa.SUNTrip_SetHotelChange @pOldXML = @vOldXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotel.sql:285:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotel.sql:288:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockInventory.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockInventory.sql:64:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockInventory.sql:169:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockInventory.sql:178:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotmentDailyRecord.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotmentDailyRecord.sql:128:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotmentDailyRecord.sql:131:        EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:45:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:203:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:356:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:428:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:449:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:596:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:636:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTravelPackage.sql:643:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAllotmentHotel.sql:84:                EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAllotmentHotel.sql:178:            EXEC [spa].[SetAllotmentHotel] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pwAllotmentHotelRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAllotmentHotel.sql:180:            EXEC [spa].[SetAllotmentHotelDtl] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pwAllotmentHotelRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAllotmentHotel.sql:227:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAllotmentHotel.sql:231:		    EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonPreference.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonPreference.sql:68:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonPreference.sql:132:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonPreference.sql:206:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonPreference.sql:213:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetSpaDetail.sql:24:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetSpaDetail.sql:89:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetSpaDetail.sql:217:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetSpaDetail.sql:222:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesDtl.sql:45:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesDtl.sql:99:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesDtl.sql:212:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesDtl.sql:219:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBookingHotel.sql:135:                EXEC spa.SetReqBookingHotelChange @pReqBookingXML       = @vReqBookingXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBookingHotel.sql:172:                EXEC spa.SetReqBooking @pXML            = @vReqBookingXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBookingHotel.sql:212:                EXEC spa.SetReqBookingHotel @pXML           = @vReqBookingHotelXML, 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBookingHotel.sql:259:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVendor.sql:37:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVendor.sql:60:								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVendor.sql:128:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVendor.sql:136:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:42:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:177:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:347:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:422:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:444:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:578:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:618:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAdditionalExpenses.sql:625:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:13:EXEC spa.setComplaint 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:47:        EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:120:                    EXEC spq.GetRowID @pMainCompNo, @vThisTableName, @vRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:245:            EXEC spa.SetComplaintChange @pComplaintXML  = @pComplaintXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:263:                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @vRowID, @pBookingType = 'eComplaint';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:309:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaint.sql:316:        EXEC sp_xml_removedocument @vDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEventCode.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEventCode.sql:113:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEventCode.sql:238:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEventCode.sql:243:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:87:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:103:                            EXEC [spa].[SetAdditionExpenseBooking] @pXML, @pActionType, @pMainCompNo, 0, 'N', @pTempRowRid, @pBookingRefRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:240:                                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:253:                                        EXEC [spa].[SetAdditionExpenseBooking] @pXML, 'I', @pMainCompNo, @pNonceToken, 'N', @pTempRowId, @pBookingRefRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:270:                                        EXEC [spa].[SetAdditionExpenseBooking] @pXML, 'U', @pMainCompNo, @pNonceToken, 'N', @pOldBookingRefRid, @pBookingRefRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:273:                                EXEC [spa].[SeteVoucherForAdditionalExp] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pOldBookingRefRid, @pBookingRefRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:358:                        EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:398:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionalExpenses.sql:405:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferDtl.sql:34:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferDtl.sql:76:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferDtl.sql:227:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferDtl.sql:235:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:40:                    EXEC @errorMsg= [dbo].[fnValidateBookingPickUpServiceByStatus] @pXml = @pXMLBooking, @pActionType = @pActionType;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:47:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:69:                EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, -1, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:72:                EXEC [spa].[SetBookingPickUp] @pXMLBookingPickUp, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingTourRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:75:                EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:79:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:83:                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'PICKUP_SERVICE';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:100:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPickUp.sql:151:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBirthday.sql:36:                EXEC spa.SetBirthday @pXMLBirthday, 'U', @pMainCompNo, @pNonceToken, @pBirthdayRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBirthday.sql:39:                EXEC spa.SetBirthdayGift @pXMLBirthdayGift, @pBirthdayRid, @pMainCompNo, @pNonceToken, @sBirthdayGiftRid OUTPUT, @pErrCode OUTPUT,  @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBirthday.sql:111:                EXEC CRM_Doc.spa.SetDocumentWithThumbnail @pXMLBirthdayGiftImg, @pOFile, @pMFile, @pSFile, @sActionType, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT,  @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBirthday.sql:150:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:55:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:157:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:350:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:643:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:848:                    EXEC spa.WriteErrorLog @pMainCompNo = 99, -- int
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:857:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:930:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:1010:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails_ForAir.sql:1017:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetWarehouse.sql:12:EXEC spa.SetWarehouse 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetWarehouse.sql:44:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetWarehouse.sql:132:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetWarehouse.sql:233:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetWarehouse.sql:240:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTravelPackage.sql:35:            EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 									      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTravelPackage.sql:38:            EXEC [spa].[SetBookingTravelPackage] @pXMLBookingTravelPackage, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTravelPackageRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTravelPackage.sql:40:        EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInServices, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTravelPackage.sql:43:            EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDocCheckInServices, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTravelPackage.sql:47:        EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 					
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTravelPackage.sql:85:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipDownlineSettings.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipDownlineSettings.sql:98:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipDownlineSettings.sql:229:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipDownlineSettings.sql:236:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetReqBookingFilterLog.sql:179:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesItem.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesItem.sql:68:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesItem.sql:172:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSalesItem.sql:181:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUserReadLog.sql:129:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterAllotment.sql:50:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterAllotment.sql:86:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterAllotment.sql:129:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterAllotment.sql:207:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterAllotment.sql:211:		 EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetUsr.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetUsr.sql:65:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetUsr.sql:156:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetUsr.sql:160:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotel.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotel.sql:67:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotel.sql:175:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotel.sql:182:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucherForAdditionalExp.sql:31:	    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucherForAdditionalExp.sql:103:								EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucherForAdditionalExp.sql:223:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucherForAdditionalExp.sql:227:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:65:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:116:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:302:            EXEC util.RecalDeptRoomStatus @pXML = @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:314:                EXEC util.RecalReqBookingHotelStatus @pXML = @pXML, @pMainCompNo = @pMainCompNo, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:365:                        EXEC [CRM].[spa].[SetSMSDeptResponseRoom] @pDeptRespRoomRid = @sDeptRespRoomRid, @pMainCompNo = @pMainCompNo, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:382:                EXEC spa.SetDeptRespRoomChange  @pDeptRespRoomXML = @vDeptRespRoomXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptResponseRoom.sql:430:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonShip.sql:25:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonShip.sql:39:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonShip.sql:170:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEvent.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEvent.sql:107:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEvent.sql:234:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetEvent.sql:237:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSales.sql:46:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSales.sql:285:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSales.sql:324:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSales.sql:420:            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSales.sql:522:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockSales.sql:529:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintChange.sql:280:        EXEC spa.SetComplaintActionLog @pXML            = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintChange.sql:292:            EXEC spa.SetComplaintRequestAssistantMonitorSummary @pTableName = 'eComplaint',
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemCategory.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemCategory.sql:100:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemCategory.sql:194:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemCategory.sql:203:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentsofFerryRecord.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentsofFerryRecord.sql:93:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentsofFerryRecord.sql:213:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentsofFerryRecord.sql:216:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:38:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:41:                EXEC [spa].[SetBookingFerry] @pXMLBookingFerry, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:44:				EXEC [spa].[SetAllotmentTicket] @pXMLAllotmentTicket, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:52:				EXEC [spa].[SetTicketCollection] @pXMLTicketCollection,	@sActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketCollRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:57:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:60:                EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInServices, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:63:                EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDocCheckInServices, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:66:                EXEC [spa].[SetAdditionalExpenses] @pXMLAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:70:				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'FERRY';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:87:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingFerry.sql:138:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:83:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:544:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;        
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:1016:                                    EXEC RollsMary.apiSet.CRM_ActionDepositDone @pXML = @vXMLVoidDeposit, -- nvarchar(max)
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:1055:                                        EXEC RollsMary.dbo.spqGetCompPeriod @vwCompNo, @vwCompNo, @sDebitDt, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:1140:                                            EXEC RollsMary.spa.SetExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:1229:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBooking.sql:1236:        EXEC sp_xml_removedocument @sDocHandle; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgency.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgency.sql:110:                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgency.sql:131:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,@sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgency.sql:277:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgency.sql:281:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRequestDtl.sql:30:			EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRequestDtl.sql:125:							EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,@pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRequestDtl.sql:128:			EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranUsr.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranUsr.sql:71:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranUsr.sql:167:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranUsr.sql:176:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonRelationship.sql:40:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonRelationship.sql:85:                    EXEC spq.GetRowID @pMainCompNo, 'mPerson',
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonRelationship.sql:118:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonRelationship.sql:183:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonRelationship.sql:260:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonRelationship.sql:267:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCashTransfer.sql:38:                EXEC [spa].[SetCashTransfer] @pXMLCashTransfer, @pXMLTransferCentre, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCashTransfer.sql:45:                EXEC [spa].[SetCashTransferDtl] @pXMLCashTransferDtl,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCashTransfer.sql:89:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:50:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:136:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:270:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:445:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:466:                EXEC spa.WriteErrorLog @pMainCompNo = 0, -- int
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:600:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:648:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelChange.sql:658:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:50:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:241:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:395:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:455:                    EXEC RollsMary.spa.SetExpTran 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:529:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:551:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:707:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:746:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHeli.sql:753:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVoucher.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVoucher.sql:94:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVoucher.sql:204:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVoucher.sql:208:        EXEC sp_xml_removedocument @sDocHandle;		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHotel.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHotel.sql:91:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHotel.sql:205:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHotel.sql:244:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingHotel.sql:251:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetLookUp.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetLookUp.sql:227:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetLookUp.sql:231:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollection.sql:28:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollection.sql:66:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollection.sql:169:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollection.sql:178:        EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAddExpForSettleItem.sql:136:                    EXEC spq.GetRowID @pMainCompNo, @sBookingTableName, @sBookingRid OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAddExpForSettleItem.sql:140:                    EXEC spq.GetRowID @pMainCompNo, @sAddExpTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAddExpForSettleItem.sql:359:                        EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientInfo.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientInfo.sql:73:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientInfo.sql:205:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientInfo.sql:212:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetType.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetType.sql:213:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheetType.sql:220:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRoomRepStatus.sql:74:                EXEC spa.SetDeptResponseRoom @pXML          = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:52:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:61:                EXEC [spa].[SetBookingAirTicket] @pXMLBookingAirTicket, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pClientTicketId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:66:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:72:                    EXEC [spa].[SetTicketCollection] @pXMLTicketCollection, @sTicketCollectionActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketCollRId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:75:                    EXEC [spa].[SetPassengerDetails_ForAir] @pXMLPassengerDetailsForAir, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 'AIRTICKET', 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;  -- temp
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:78:                    EXEC [spa].[SetAirTicketRouteDtl] @pXMLAirTicketRouteDtl, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 'AIRTICKET', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:81:                    EXEC [spa].[SetUpdateAirTicketRouteLineSeq] @pXMLAirTicketRouteDtl, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 'AIRTICKET', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:84:                    EXEC [spa].[SetPassengerTravelDoc] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:87:                    EXEC [spa].[SetAdditionalExpenses] @pXMLAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:92:				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'AIRTICKET';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:109:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAirTicket.sql:159:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotelDtl.sql:30:		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotelDtl.sql:247:				EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotelDtl.sql:387:						EXEC spq.GetRowID @pMainCompNo, @sChildTableName,@sChildRowID OUTPUT;								
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotelDtl.sql:601:				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentHotelDtl.sql:608:		EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRestaurantSetting.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;                     
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRestaurantSetting.sql:229:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRestaurantSetting.sql:233:		  EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounter.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounter.sql:94:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @pStrCounterId OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounter.sql:249:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounter.sql:253:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGenerateInvoice.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGenerateInvoice.sql:76:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGenerateInvoice.sql:161:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGenerateInvoice.sql:168:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAccountRelationshipsAnalysis.sql:28:                EXEC [spa].[SetAccountAnalysis] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAccountRelationshipsAnalysis.sql:29:                EXEC [spa].[SetAccountRelationshipDownlineSettings] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAccountRelationshipsAnalysis.sql:30:                EXEC [spa].[SetAccountRelationshipUplinerSettings] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionAccountRelationshipsAnalysis.sql:70:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/GetSMSHeliChange.sql:11:	exec  [test].[GetSMSHeliChange] @pBookingRid , @pChangeActionXML, @pGuid , @pLangCd
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/GetSMSHeliChange.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pChangeActionXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/GetSMSHeliChange.sql:200:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranParticipant.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranParticipant.sql:71:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranParticipant.sql:140:                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTranParticipant';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranParticipant.sql:182:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTranParticipant.sql:189:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdviceActionLog.sql:115:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdviceActionLog.sql:262:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUserReadMessage.sql:42:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUserReadMessage.sql:80:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUserReadMessage.sql:160:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUserReadMessage.sql:163:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:44:                    EXEC @errorMsg= [dbo].[fnValidateUpdateBookingHeliByStatus] @pXml = @pXMLBooking, @pActionType = @pActionType;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:49:                    EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:53:                EXEC [spa].[SetBookingHeli] @pXMLBookingHeli, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:75:                EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInService, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:78:                EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDocCheckInService, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:82:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 			    				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:86:				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'HELI';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:103:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingHeli.sql:154:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomAllotment.sql:31:                EXEC [spa].[SetRoomAllotment] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomAllotmentNameRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomAllotment.sql:32:                EXEC [spa].[SetServiceCounterAllotment] @pXML , @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomAllotmentNameRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;			    				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionRoomAllotment.sql:71:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SUNTrip_SetHotelRoomPriceChange.sql:150:                EXEC spa.SUNTrip_WriteApiLogForHotelRoomPrice  @pType = 'Price', @pXML = @vXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/CompareResourceWithRollsmary.sql:28020:EXEC sp_xml_preparedocument @hDocRollsmary OUTPUT, @xmlRollsmary
+/root/rollsmary-wpf/RollsMary/CRM.Db/util/Stored Procedures/CompareResourceWithRollsmary.sql:28021:EXEC sp_xml_preparedocument @hDocCRM OUTPUT, @xmlCRM
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:44:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:227:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:380:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:452:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:473:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:607:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:646:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingTour.sql:653:        EXEC sp_xml_removedocument @sDocHandle; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAdditionalExpenses.sql:43:					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAdditionalExpenses.sql:45:					EXEC [spa].[SetBookingAdditionalExpenses] @pXMLBookingAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAdditionalExpenses.sql:49:                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAdditionalExpenses.sql:66:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingAdditionalExpenses.sql:116:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SUNTrip_SetHotelChange.sql:147:                EXEC spa.SUNTrip_WriteApiLogForHotelRoomPrice  @pType = 'Hotel', @pXML = @vXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoomPricing.sql:26:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoomPricing.sql:116:                EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoomPricing.sql:463:        EXEC spa.SUNTrip_SetHotelRoomPriceChange @pOldXML = @vOldXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoomPricing.sql:506:    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoomPricing.sql:510:    EXEC sp_xml_removedocument @sDocHandle;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/RecalReqBookingQty.sql:168:        EXEC spa.SetReqBookingFilterLog @pXML       = @vXML, 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowDetails.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowDetails.sql:99:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowDetails.sql:259:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowDetails.sql:262:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirTicketRouteDtl.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirTicketRouteDtl.sql:286:                            EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirTicketRouteDtl.sql:429:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirTicketRouteDtl.sql:438:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SetBookingAdditionalExpenses.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SetBookingAdditionalExpenses.sql:202:                    EXEC spa.SetCrmExpTran 
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SetBookingAdditionalExpenses.sql:229:                                EXEC spq.GetRowID @pMainCompNo, @sThisTableName,@sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SetBookingAdditionalExpenses.sql:358:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, ''
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SetBookingAdditionalExpenses.sql:398:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SetBookingAdditionalExpenses.sql:405:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirport.sql:28:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirport.sql:121:                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirport.sql:142:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirport.sql:250:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAirport.sql:254:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetReqBookingHotel.sql:148:                        EXEC spq.GetRowID @pMainCompNo, @sThisTable, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetReqBookingHotel.sql:292:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketPricing.sql:34:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketPricing.sql:157:           EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketPricing.sql:411:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketPricing.sql:415:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestAssign.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestAssign.sql:87:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestAssign.sql:244:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequestAssign.sql:251:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:14:	EXEC spa.SetPurchase 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:25:	EXEC spa.SetPurchase 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:60:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:198:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:330:            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:400:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchase.sql:409:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRespRoomChange.sql:267:        EXEC spa.SetDeptRespRoomActionLog @pXML          = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseSubtype.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseSubtype.sql:71:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseSubtype.sql:200:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseSubtype.sql:204:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SUNTrip_WriteApiLogForHotelChange.sql:167:            EXEC RollsMary.spa.WriteApiLog @pCompNo     = @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountAnalysis.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountAnalysis.sql:89:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountAnalysis.sql:219:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountAnalysis.sql:226:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintActionLog.sql:145:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintActionLog.sql:332:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPerson.sql:26:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPerson.sql:101:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPerson.sql:260:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPerson.sql:267:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdvice.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdvice.sql:79:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdvice.sql:173:            EXEC spa.SetAdviceChange @pAdviceXML     = @vAdviceXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdvice.sql:189:                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eAdvice';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdvice.sql:235:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdvice.sql:244:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptReqRoomLog.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptReqRoomLog.sql:44:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptReqRoomLog.sql:78:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptReqRoomLog.sql:171:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;        
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustment.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustment.sql:99:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustment.sql:179:            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustment.sql:226:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustment.sql:233:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:45:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;                       
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:226:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:376:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:449:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:470:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                              
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:614:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:652:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingVisa.sql:659:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEvent.sql:13:EXEC spa.setcorpEvent 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEvent.sql:41:        EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEvent.sql:76:                            EXEC spq.GetRowID @pMainCompNo, @vThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEvent.sql:195:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEvent.sql:204:        EXEC sp_xml_removedocument @vDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientTravelDocInfo.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientTravelDocInfo.sql:66:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientTravelDocInfo.sql:137:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientTravelDocInfo.sql:216:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientTravelDocInfo.sql:223:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftDetails.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftDetails.sql:88:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftDetails.sql:217:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftDetails.sql:222:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:43:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:233:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:385:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:458:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:479:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:643:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:683:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPickUp.sql:690:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SUNTrip_SetHotelChange.sql:297:                    EXEC spq.GetRowId @pMainCompNo, 'eBooking', @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SUNTrip_SetHotelChange.sql:404:                    EXEC spq.GetRowId @pMainCompNo, 'eHotelChange', @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SUNTrip_SetHotelChange.sql:497:                    EXEC spq.GetRowId @pMainCompNo, 'eHotelCheckIn', @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/SUNTrip_SetHotelChange.sql:730:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetSMSDeptResponseRoom.sql:46:                EXEC RollsMary.spa.SetQueProcsDeptRespRoomSMS @pDeptRespRoomRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetSMSDeptResponseRoom.sql:85:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActionAffectedTableLog.sql:14:EXEC spa.SetActionAffectedTableLog 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActionAffectedTableLog.sql:42:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActionAffectedTableLog.sql:134:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActionAffectedTableLog.sql:143:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAirTicket.sql:38:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAirTicket.sql:160:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAirTicket.sql:343:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAirTicket.sql:383:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingAirTicket.sql:390:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRoomBookingHotel.sql:81:            EXEC spa.SetDeptResponseRoom @pXML          = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:76:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:131:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:285:                    EXEC [spa].[SetDeptResponseRoom] @pProcessXML, 'I', @pMainCompNo, 'N', 0, @sErrCode OUTPUT, @sErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:466:                EXEC spa.SetDeptRespRoomChange @pDeptRespRoomXML = @vDeptRespRoomXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:485:                EXEC util.RecalReqBookingHotelStatus @pXML = @pXML, @pMainCompNo = @pMainCompNo, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRequsetRoom.sql:528:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketPrice.sql:25:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketPrice.sql:62:                EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketPrice.sql:192:        EXEC spa.WriteErrorLog @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketPrice.sql:199:    EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:44:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:215:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:369:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:441:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:462:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:583:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:623:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingLeading.sql:630:        EXEC sp_xml_removedocument @sDocHandle; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateFerryHelicopterTicketsCost.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateFerryHelicopterTicketsCost.sql:107:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateFerryHelicopterTicketsCost.sql:333:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateFerryHelicopterTicketsCost.sql:336:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucher.sql:49:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucher.sql:148:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucher.sql:225:                                EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucher.sql:347:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SeteVoucher.sql:354:        EXEC sp_xml_removedocument @sDocHandle; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/GetSMSPrivatePlaneBooking_Reminder.sql:5:		EXEC test.GetSMSPrivatePlaneBooking_Reminder '1000010180', '<DataSet><Record wBookingRid="10000000011554"/></DataSet>', '', 'zh-TW'		
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/GetSMSPrivatePlaneBooking_Reminder.sql:22:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pBookingRidXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/GetSMSPrivatePlaneBooking_Reminder.sql:177:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingStatus.sql:188:                    EXEC spa.SetDeptRoomRepStatus @pXML         = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingStatus.sql:242:                    EXEC spa.WriteErrorLog 0, 0, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/ActionBookingAdditionalExpenses.sql:33:					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/ActionBookingAdditionalExpenses.sql:35:					EXEC [test].[SetBookingAdditionalExpenses] @pXMLBookingAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pIsRelatedRefRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/ActionBookingAdditionalExpenses.sql:37:					EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/test/Stored Procedures/ActionBookingAdditionalExpenses.sql:78:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipUplinerSettings.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipUplinerSettings.sql:100:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipUplinerSettings.sql:267:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAccountRelationshipUplinerSettings.sql:274:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonBirthday.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonBirthday.sql:74:                EXEC util.RecalVIPPersonBirthday @sYear, 'Y', 0;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonBirthday.sql:86:                    EXEC util.RecalVIPPerson NULL, @sAuthorizerAgentCodeIn, 'U';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonBirthday.sql:126:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonBirthday.sql:133:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoom.sql:124:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoom.sql:270:            EXEC spa.SUNTrip_SetHotelRoomChange @pOldXML = @vOldXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRoom.sql:309:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingRoomByHotelChange.sql:19:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/WriteErrorLog.sql:9:		exec spa.WriteErrorLog 10, 10, N'測試1', N'測試2',0,0
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollectionPoint.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollectionPoint.sql:95:                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollectionPoint.sql:116:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollectionPoint.sql:242:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTicketCollectionPoint.sql:246:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentTicket.sql:28:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentTicket.sql:171:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAllotmentTicket.sql:178:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:25:	exec spa.SC_SetGrpAdviceAndReq  @pAdviceAndReqXML, @pTaskSheetXML, @pErrCode OUTPUT, @pErrMsg  OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:72:        EXEC sp_xml_preparedocument @sDocHandle_AdviceAndReq OUTPUT, @pAdviceAndReqXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:73:        EXEC sp_xml_preparedocument @sDocHandle_TaskSheet OUTPUT, @pTaskSheetXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:250:                    EXEC [spa].[SetAdvice] @sXMLStr, @sActionType, @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:313:                            EXEC [spa].[SetTaskSheet] @sXMLStr, 'I', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:367:                            EXEC [spa].[SetTaskSheet] @sXMLStr, 'U', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:433:            EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:437:        EXEC sp_xml_removedocument @sDocHandle_AdviceAndReq;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetGrpAdviceAndReq.sql:438:        EXEC sp_xml_removedocument @sDocHandle_TaskSheet;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionExpenseBooking.sql:30:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionExpenseBooking.sql:147:                        EXEC [spa].[SetBooking] @sXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionExpenseBooking.sql:203:                        EXEC [spa].[SetBooking] @sXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionExpenseBooking.sql:244:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionExpenseBooking.sql:251:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SUNTrip_SetHotelRoomChange.sql:159:                EXEC spa.SUNTrip_WriteApiLogForHotelRoomPrice  @pType = 'Room', @pXML = @vXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:31:			EXEC [spa].[SetPassengerDetailsCheckInServices] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 1, @pCheckinServiceRid, @pErrCode OUTPUT, @pErrMsg OUTPUT                 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:32:			EXEC [spa].[SetPassengerTravelDocCheckInServices]  @pXML, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:35:				EXEC [spa].[SetAdditionalExpenses] @pXML, 'U', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:41:			EXEC [spa].[SetPassengerDetails_ForAir] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid,'PASSENGER',0, @pErrCode OUTPUT, @pErrMsg OUTPUT                 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:44:				EXEC [spa].[SetPassengerTravelDoc_ForAir] @pXML, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid,'PASSENGER', @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:45:				EXEC [spa].[SetAirTicketRouteDtl] @pXML, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid,'PASSENGER', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:46:				EXEC [spa].[SetAdditionalExpenses] @pXML, 'U', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionPassengerDetails.sql:86:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,                                
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryFilter.sql:37:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryFilter.sql:70:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryFilter.sql:180:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryFilter.sql:189:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:37:					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:39:					EXEC [spa].[SetBookingVisa] @pXMLBookingVisa, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pVisaInfoId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:41:					EXEC [spa].[SetVisaCollection] @pXMLVisaCollection, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:43:					EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInServices, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:45:					EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDocCheckInServices,'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT			 				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:49:                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:65:						EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingVisa.sql:118:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingLeading.sql:32:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingLeading.sql:35:                EXEC [spa].[SetBookingLeading] @pXMLBookingLeading, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingLeadingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  							
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingLeading.sql:39:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingLeading.sql:43:                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'LEADING_SERVICE';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingLeading.sql:60:                    EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingLeading.sql:108:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetReqBooking.sql:175:                        EXEC spq.GetRowID @pMainCompNo, @sThisTable, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetReqBooking.sql:316:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftHandoverDetails.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftHandoverDetails.sql:92:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftHandoverDetails.sql:214:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShiftHandoverDetails.sql:219:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGift.sql:16:EXEC spa.SetGift @pXML = 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGift.sql:54:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGift.sql:146:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGift.sql:276:                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGift.sql:328:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetGift.sql:334:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonForAgent.sql:39:                    EXEC util.RecalVIPPerson NULL, @pAgentCodeIn, 'I';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonForAgent.sql:55:                        EXEC util.RecalVIPPersonBirthday @sYear, 'N', @sVIPPersonRid, 'Y';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonForAgent.sql:62:                    EXEC util.RecalVIPPerson NULL, @pAgentCodeIn, 'U';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonForAgent.sql:68:                    EXEC util.RecalVIPPersonBirthday @sYear, 'N', @sVIPPersonRid, 'Y';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonForAgent.sql:75:                EXEC util.RecalVIPPerson @pAgentCodeIn, NULL, 'I';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetVIPPersonForAgent.sql:79:                EXEC util.RecalVIPPersonBirthday @sYear, 'Y', @sVIPPersonRid, @pAgentCodeIn;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterContact.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterContact.sql:72:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterContact.sql:146:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterContact.sql:248:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterContact.sql:253:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUnqualified.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUnqualified.sql:60:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUnqualified.sql:182:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUnqualified.sql:191:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventImport.sql:38:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventImport.sql:88:                            EXEC spq.GetRowID @pMainCompNo, @sGuestTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventImport.sql:207:                            EXEC spq.GetRowID @pMainCompNo, @sAgentTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventImport.sql:311:            EXEC spa.SetCorpEvent @vXMLCorpEvent, 'U', @pMainCompNo, @pNonceToken, 'N', @pErrCode, @pErrMsg;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventImport.sql:347:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventImport.sql:356:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionVIPPerson.sql:33:                EXEC spa.SetVIPPerson @pXMLVIPPerson, @pActionType, @pMainCompNo, @pNonceToken, @pVIPPersonRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionVIPPerson.sql:36:                EXEC spa.SetVIPPersonShip @pXMLVIPPersonShip, @pVIPPersonRid, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT,  @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionVIPPerson.sql:43:                EXEC [util].[RecalVIPPersonBirthday] @sYear, 'N', @pVIPPersonRid; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionVIPPerson.sql:56:                    EXEC util.RecalVIPPerson NULL, @sAuthorizerAgentCodeIn, 'U';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionVIPPerson.sql:95:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/GenrateChangeCheckInRecord.sql:82:                EXEC [spa].[SetBooking] @sXMLBooking, 'I', @pMainCompNo, @pNonceToken, 'N', @sBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/GenrateChangeCheckInRecord.sql:131:                EXEC [spa].[SetHotelChange] @sXMLHotelChange, @pMainCompNo, 0, @pNonceToken, 'N', @sBookingRid, @pErrCode OUT, @pErrMsg OUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAlterationOfShare.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAlterationOfShare.sql:71:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,@sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAlterationOfShare.sql:193:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAlterationOfShare.sql:197:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCounterLog.sql:31:    EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCounterLog.sql:73:						EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCounterLog.sql:188:        EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCounterLog.sql:192:	EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingHistory.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingHistory.sql:81:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingHistory.sql:212:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingHistory.sql:221:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsRoomBooking.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsRoomBooking.sql:80:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsRoomBooking.sql:205:                                EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;     
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsRoomBooking.sql:348:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetailsRoomBooking.sql:355:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequest.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequest.sql:149:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequest.sql:338:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelBookingRequest.sql:345:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionServiceCounter.sql:33:					EXEC [spa].[SetServiceCounter] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pStrCounterId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionServiceCounter.sql:34:					EXEC [spa].[SetServiceCounterContact] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pStrCounterId, @pErrCode OUTPUT, @pErrMsg OUTPUT; 			    			   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionServiceCounter.sql:37:					EXEC [spa].[SetServiceCounter] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pStrCounterId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionServiceCounter.sql:79:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonInfo.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonInfo.sql:80:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonInfo.sql:186:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonInfo.sql:190:        EXEC sp_xml_removedocument @sDocHandle;		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:43:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:236:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:387:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:461:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:482:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:647:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetShowTicketBooking.sql:654:        EXEC sp_xml_removedocument @sDocHandle;            
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails.sql:86:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails.sql:205:                                EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;     
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails.sql:534:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerDetails.sql:541:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdatePlaneRouteLineSeq.sql:34:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdatePlaneRouteLineSeq.sql:140:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdatePlaneRouteLineSeq.sql:148:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionClientSettings.sql:32:                EXEC [spa].[SetClientInfo] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionClientSettings.sql:33:                EXEC [spa].[SetClientTravelDocInfo] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionClientSettings.sql:34:                EXEC [spa].[SetPersonMemberCard] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionClientSettings.sql:35:                EXEC [spa].[SetPersonPreference] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionClientSettings.sql:36:                EXEC [spa].[SetPersonRelationship] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionClientSettings.sql:76:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchaseDtl.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchaseDtl.sql:90:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchaseDtl.sql:212:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPurchaseDtl.sql:221:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingRemarks.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingRemarks.sql:62:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingRemarks.sql:155:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTradingRemarks.sql:164:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:45:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;                           
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:249:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:401:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:473:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:494:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;     
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:654:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:693:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingPrivatePlane.sql:700:        EXEC sp_xml_removedocument @sDocHandle;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDepartmentTeam.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDepartmentTeam.sql:71:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDepartmentTeam.sql:180:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDepartmentTeam.sql:184:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgencyInvoice.sql:29:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgencyInvoice.sql:78:									EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;          
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgencyInvoice.sql:216:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelAgencyInvoice.sql:220:        EXEC sp_xml_removedocument @sDocHandle;		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SUNTrip_WriteApiLogForHotelRoomPrice.sql:253:                EXEC RollsMary.spa.WriteApiLog  @pCompNo = @sMainCompNo, 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferCageDtl.sql:24:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferCageDtl.sql:61:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferCageDtl.sql:144:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransferCageDtl.sql:153:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementDtl.sql:37:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementDtl.sql:99:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementDtl.sql:211:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementDtl.sql:218:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSRoomBookingAgency_Reminder.sql:3:		exec spq.GetSMSRoomBookingAgency_Reminder '1000044076', '<DataSet><Record wRoomBookingRid="19000000010175" wCheckInDate="2017-07-03"/></DataSet>' , '','zh-TW'
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSRoomBookingAgency_Reminder.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pBookingRoomRidXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSRoomBookingAgency_Reminder.sql:90:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRespRoomActionLog.sql:145:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetDeptRespRoomActionLog.sql:329:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPerson.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPerson.sql:79:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPerson.sql:223:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPerson.sql:227:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementItem.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementItem.sql:68:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementItem.sql:172:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovementItem.sql:181:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelDailyCheckInRecord.sql:31:			EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelDailyCheckInRecord.sql:138:							EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelDailyCheckInRecord.sql:142:			EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionaExpensesFromChangeCheckInDate.sql:151:			EXEC [spa].[SetBooking] @sXMLBooking, 'I', @pMainCompNo, @pNonceToken, 'N', @sBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionaExpensesFromChangeCheckInDate.sql:203:			EXEC [spa].[SetBookingAdditionalExpenses] @sXMLBookingAdditionalExpenses, 'I', @pMainCompNo, @pNonceToken,'N', @aBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetAdditionaExpensesFromChangeCheckInDate.sql:244:			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:168:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'spa.SetRoomBookingDetails', @eXml, @eErrCode OUTPUT, @eErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:226:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:363:                    EXEC spa.SetBookingStatus @pwRequestIRId, @updateBy, @sHotelBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:418:                    EXEC spa.GenrateChangeCheckInRecord @roomBookingRowId, @updateBy, @pMainCompNo, @roomBookingStatus, @pNonceToken, @pHotelChangeRid OUT,  @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:478:                    EXEC spa.SetBookingStatus @pwRequestIRId, @updateBy, @sHotelBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:504:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:542:                        EXEC RollsMary.spa.SetExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:601:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomBookingDetails.sql:607:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:56:                    EXEC @errorMsg= [dbo].[fnValidateUpdateCheckInServiceByStatus] @pXml=@pXMLBooking,@pActionType= @pActionType
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:59:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:66:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:69:                EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInServices, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, @pCheckinServiceRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;        
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:72:                EXEC [spa].[SetCheckInService] @pXMLCheckInService, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pCheckinServiceRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;        
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:76:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:79:                EXEC [spa].[SetTicketCollection] @pXMLTicketCollection, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketCollRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:82:                EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDocCheckInServices, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:86:                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'CHK_IN_SVC';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:103:                    EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionCheckInService.sql:158:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;                                
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:13:EXEC [spa].[SetCorpEventGuest]
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:41:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:84:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:200:            EXEC spa.SetCorpEventAgent @vXMLCorpEventAgent, 'U', @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:245:            EXEC spa.SetCorpEvent @vXMLCorpEvent, 'U', @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:286:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventGuest.sql:295:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBooking.sql:6:EXEC spa.ActionReqBooking @pXML = N'<DataSet>
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBooking.sql:95:                    EXEC spa.ActionReqBookingHotel @pXML            = @sReqBookingXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionReqBooking.sql:165:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetCorpEventGuestLst.sql:10:EXEC spq.GetCorpEventGuestLst 1, '1000010180', 'en-GB', 9999, 1
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCrmExpTran.sql:779:				EXEC RollsMary.spa.SetExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCrmExpTran.sql:827:				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelPackageType.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelPackageType.sql:80:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelPackageType.sql:189:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTravelPackageType.sql:194:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:37:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:40:                EXEC [spa].[SetShowTicketBooking] @pXMLShowTicketBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingShowRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:54:                    EXEC [spa].[SetBookingShowTicket] @pXMLBookingShowTicket, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingShowRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:58:                EXEC [spa].[SetTicketCollection] @pXMLTicketCollection, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketCollRId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:62:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:66:				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'SHOWTICKET';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:83:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingShowTicket.sql:136:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseType.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseType.sql:99:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseType.sql:224:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetExpenseType.sql:228:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentDtl.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentDtl.sql:102:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentDtl.sql:207:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentDtl.sql:214:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocRoomBooking.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocRoomBooking.sql:65:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocRoomBooking.sql:140:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocRoomBooking.sql:147:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetLockServiceCounterForHotelRequest.sql:31:			EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetLockServiceCounterForHotelRequest.sql:114:							EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,@pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetLockServiceCounterForHotelRequest.sql:117:			EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:42:                    EXEC @errorMsg= [dbo].[fnValidateBookingTourByStatus] @pXml = @pXMLBooking, @pActionType = @pActionType;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:48:                        EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:50:                        EXEC [spa].[SetBookingTour] @pXMLBookingTour, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingTourRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:52:                        EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetails, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, -1, @pErrCode OUTPUT, @pErrMsg OUTPUT;                 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:54:                        EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;   					
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:59:                        EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:61:                        EXEC [spa].[SetBookingTour] @pXMLBookingTour, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingTourRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:66:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:70:                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'TOUR';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingTour.sql:110:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterLog.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterLog.sql:72:								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterLog.sql:159:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetServiceCounterLog.sql:167:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthday.sql:25:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthday.sql:55:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthday.sql:96:                    EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthday.sql:222:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransfer.sql:155:                    EXEC RollsMary.spa.SetTransferCentre @pXMLTransferCentre, @sTryRun,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransfer.sql:185:                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @pCashTransferRid OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransfer.sql:320:                    EXEC RollsMary.spa.SetTransferCentreRollBack @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransfer.sql:386:                EXEC [spa].[SetCashTransferCageDtl] @sXMLStr , 'I', @pMainCompNo, @pErrCode OUTPUT , @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCashTransfer.sql:431:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTrading.sql:14:	EXEC spa.SetPointsTrading 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTrading.sql:43:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTrading.sql:86:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTrading.sql:210:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPointsTrading.sql:219:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoute.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoute.sql:113:                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoute.sql:146:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoute.sql:259:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoute.sql:263:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:53:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:56:                EXEC [spa].[SetBookingPrivatePlane] @pXMLPrivatePlane, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingPrivatePlaneRid OUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:59:                EXEC [spa].[SetPrivatePlaneRouteDtl] @pXMLPrivatePlaneRouteDtl, @pMainCompNo, 0, @pNonceToken, 'N', @pBookingPrivatePlaneRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;             
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:62:                EXEC [spa].[SetUpdatePlaneRouteLineSeq] @pXMLPrivatePlaneRouteDtl, @pMainCompNo, 0, @pNonceToken, 'N', @pBookingPrivatePlaneRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;             
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:65:                EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInServices, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, -1, @pErrCode OUTPUT, @pErrMsg OUTPUT;                 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:68:                EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDocCheckInServices, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:71:                EXEC [spa].[SetAdditionalExpenses] @pXMLAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:75:            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:79:				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'PP';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:96:					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingPrivatePlane.sql:148:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:44:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:249:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:397:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:469:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:493:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:680:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:717:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCheckInService.sql:724:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPrivatePlaneRouteDtl.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPrivatePlaneRouteDtl.sql:90:								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPrivatePlaneRouteDtl.sql:166:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPrivatePlaneRouteDtl.sql:174:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventAgent.sql:13:EXEC [spa].[SetCorpEventAgent]
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventAgent.sql:42:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventAgent.sql:86:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventAgent.sql:214:                            EXEC [spa].[SetCorpEventGuest] @vXMLUpdateGuest,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventAgent.sql:254:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCorpEventAgent.sql:263:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotment.sql:30:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotment.sql:70:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotment.sql:197:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetRoomAllotment.sql:200:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc_ForAir.sql:33:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc_ForAir.sql:67:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc_ForAir.sql:147:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDoc_ForAir.sql:154:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemSerial.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemSerial.sql:68:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemSerial.sql:170:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItemSerial.sql:179:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:42:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:235:                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:386:                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:445:                    EXEC RollsMary.spa.SetExpTran 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:519:                    EXEC spa.SetGift @sXMLeGift, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:541:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:724:                    EXEC spa.SetActivityLog @pXML = @vActivityLogXML, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:748:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:787:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingFerry.sql:794:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingShowTicket.sql:39:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingShowTicket.sql:74:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingShowTicket.sql:120:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingShowTicket.sql:161:			EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, ''
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingShowTicket.sql:199:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingShowTicket.sql:206:        EXEC sp_xml_removedocument @sDocHandle;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintFollow.sql:13:EXEC spa.SetComplaintFollow 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintFollow.sql:43:		EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintFollow.sql:77:                            EXEC spq.GetRowID @pMainCompNo, @vThisTableName, @vRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintFollow.sql:167:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetComplaintFollow.sql:174:        EXEC sp_xml_removedocument @vDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetReqBookingHotelChange.sql:231:                    EXEC spa.SetDeptRequsetRoom @pXML           = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTran.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTran.sql:93:                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTran.sql:215:                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eContactTran';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTran.sql:258:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetContactTran.sql:265:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonTravelDoc.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonTravelDoc.sql:74:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonTravelDoc.sql:198:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPersonTravelDoc.sql:202:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetAgentHoldAmount_ByCurrCode_CRM.sql:26:           EXEC RollsMary.spq.GetAgentHoldAmount_ByCurrCode @pAgentCodeIn,@pCurrCode;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActivityLog.sql:15:EXEC spa.SetActivityLog @pXML = N'
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActivityLog.sql:45:		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActivityLog.sql:75:							EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActivityLog.sql:170:				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetActivityLog.sql:177:		EXEC sp_xml_removedocument @sDocHandle	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingRestaurant.sql:34:                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingRestaurant.sql:37:                EXEC [spa].[SetBookingRestaurant] @pXMLBookingRestaurant, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingRestaurantId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingRestaurant.sql:41:                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'RESTAURANT';
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionBookingRestaurant.sql:88:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelCheckIn.sql:23:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelCheckIn.sql:103:			EXEC spq.GetRowID @pMainCompNo, @sThisTableName,@sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelCheckIn.sql:159:		EXEC sp_xml_removedocument @sDocHandle;			
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelCheckIn.sql:266:			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelCheckIn.sql:276:		EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocCheckInServices.sql:31:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocCheckInServices.sql:65:                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocCheckInServices.sql:146:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetPassengerTravelDocCheckInServices.sql:153:        EXEC sp_xml_removedocument @sDocHandle; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateAirTicketRouteLineSeq.sql:22:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateAirTicketRouteLineSeq.sql:161:	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUpdateAirTicketRouteLineSeq.sql:168:		EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingRestaurant.sql:32:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;                     
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingRestaurant.sql:142:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingRestaurant.sql:262:            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I',
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingRestaurant.sql:304:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBookingRestaurant.sql:313:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientDetailsFromChangeCheckInDate.sql:57:                EXEC spq.GetRowID @pMainCompNo, 'ePassengerDetails',
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetClientDetailsFromChangeCheckInDate.sql:181:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheet.sql:35:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheet.sql:100:                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheet.sql:294:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetTaskSheet.sql:303:        EXEC sp_xml_removedocument @sDocHandle; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelBookingRequest.sql:32:                    EXEC [spa].[SetHotelBookingRequest] @pXMLHotelBookingRequest, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pHotelBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelBookingRequest.sql:35:                    EXEC [spa].[SetHotelBookingRequestDtl] @pXMLHotelBookingRequest,@pXMLHotelBookingRequestDtl,@pActionType,@pMainCompNo, @pNonceToken, 'N', @pHotelBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/ActionHotelBookingRequest.sql:74:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRequest.sql:47:			EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRequest.sql:153:							EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetHotelRequest.sql:157:			EXEC sp_xml_removedocument @sDocHandle;	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthdayGift.sql:27:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthdayGift.sql:57:        EXEC sp_xml_removedocument @sDocHandle;  
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthdayGift.sql:111:                        EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetBirthdayGift.sql:238:                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovement.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovement.sql:114:                              EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovement.sql:175:            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovement.sql:250:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockMovement.sql:257:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItem.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItem.sql:84:                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItem.sql:107:								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItem.sql:176:					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetItem.sql:184:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUnitPriceAndCostByRowId.sql:184:            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetUnitPriceAndCostByRowId.sql:188:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:25:	exec spa.SC_SetComplaintAndFollow  @pComplaintXML, @pFollowXML, @pErrCode OUTPUT, @pErrMsg  OUTPUT
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:71:        EXEC sp_xml_preparedocument @sDocHandle_Complaint OUTPUT, @pComplaintXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:72:        EXEC sp_xml_preparedocument @sDocHandle_Follow OUTPUT, @pFollowXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:354:                    EXEC [spa].[SetComplaint] @sXMLStr, @sActionType, @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:407:                            EXEC [spa].[SetComplaintFollow] @sXMLStr, 'I', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:452:                            EXEC [spa].[SetComplaintFollow] @sXMLStr, 'U', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:518:            EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:522:        EXEC sp_xml_removedocument @sDocHandle_Complaint;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SC_SetComplaintAndFollow.sql:523:        EXEC sp_xml_removedocument @sDocHandle_Follow;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentItem.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentItem.sql:68:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentItem.sql:172:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetStockAdjustmentItem.sql:181:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/SC_GetLookUpByTypeList.sql:16:	exec [spq].[SC_GetLookUpByTypeList] @pXML, 'zh-TW', @pErrCode, @pErrMsg	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/SC_GetLookUpByTypeList.sql:46:	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/SC_GetLookUpByTypeList.sql:66:	EXEC sp_xml_removedocument @sDocHandle	
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetCorpEventAgentLst.sql:9:EXEC spq.GetCorpEventAgentLst 1, 'en-GB', 9999, 1
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetCRMReportLst.sql:51:	EXEC [spa].[WriteErrorLog]
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetAgentSMSPreference.sql:4:		EXEC  [spq].[GetAgentSMSPreference] '1000031235', 'SMS_CRM_ADDITIONALEXPENSESBOOKING'
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/SC_GetTaskSheetTypeList.sql:4:		exec [spq].[SC_GetTaskSheetTypeList] '', 'zh-TW'
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetRptBirthday.sql:384:        EXEC spq.GetBirthdayBudget @sXMLAgentCodeIn, @pBirthday, @sXMLResult OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSPrivatePlaneBooking_Reminder.sql:5:		EXEC spq.GetSMSPrivatePlaneBooking_Reminder '1000010180', '<DataSet><Record wBookingRid="10000000011554"/></DataSet>', '', 'zh-TW'		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSPrivatePlaneBooking_Reminder.sql:22:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pBookingRidXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSPrivatePlaneBooking_Reminder.sql:173:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketBookingWait_Reminder.sql:3:		EXEC spq.GetSMSAirTicketBookingWait_Reminder '1000044076', N'<DataSet><Record wPassengerRid="10000000010935" wPassengerName="陳小明、陳大陸"/><Record wPassengerRid="10000000010905" wPassengerName="王二"/>', '', 'zh-TW'
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketBookingWait_Reminder.sql:21:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pPassengerRidXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketBookingWait_Reminder.sql:138:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetGiftLst.sql:17:EXEC [spq].[GetGiftLst] @pAgentCodeIn = '', @pDate = '0001-01-01', @pCompNo = 10, @pType = NULL, @pDeptCd = '', @pStatus = ' ', @pLangCd = 'zh-TW', @pPageNum = 1, @pPageSize = 20;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketBooking_Reminder.sql:3:		EXEC CRM.spq.GetSMSAirTicketBooking_Reminder '1000044076', N'<DataSet><Record wPassengerRid="10000000010935" wPassengerName="陳小明、陳大陸" wIsWait="|2_Y||||3_Y"/></DataSet>', '', 'zh-TW'		
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketBooking_Reminder.sql:19:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pPassengerRidXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketBooking_Reminder.sql:136:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSAirTicketChange.sql:12:	exec  [spq].[GetSMSAirTicketChange] @pBookingRid , @pChangeActionXML, @pGuid , @pLangCd
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSRoomBooking_Reminder.sql:4:		exec spq.GetSMSRoomBooking_Reminder '1000044076', '<DataSet><Record wRoomBookingRid="10000000001059" wCheckInDate="2017-09-13"/></DataSet>',  '', 'zh-TW'
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSRoomBooking_Reminder.sql:36:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pBookingRoomRidXML;    
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSRoomBooking_Reminder.sql:91:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetRowID.sql:34:        EXEC sp_executesql @sDynamicSql;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetRowID.sql:38:   	EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output', @sNextValue OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetRptDeptRequestRoom.sql:284:        EXEC util.GetRollingAndWinLoss @pXML = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/SC_GetComplaintFollowByComplaintRid.sql:4:		exec [spq].[SC_GetComplaintFollowByComplaintRid] 99000000010007
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetBirthdayMonthSummary.sql:208:            EXEC spq.GetBirthdayBudget @sXMLAgentCodeIn, @pBirthdayMonth, @sXMLResult OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/CRM_GetUsrSMSGroupBySMSType.sql:10:           EXEC [RollsMary].[spq].[GetUsrSMSGroupBySMSType] @pType, @pCompNo, @pSMSType; 	 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetDeptRequestRoomLst.sql:301:    EXEC util.GetRollingAndWinLoss @pXML = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/CRM_GetUsrSMSTel_ForManage.sql:11:           EXEC [RollsMary].[spq].[GetUsrSMSTel_ForManage] @pUserLineGrp, @pSMSType, @pLvlAgentCodeIn,@pCompNo; 	 													      
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetRptBirthdayApproval.sql:373:        EXEC spq.GetBirthdayBudget @sXMLAgentCodeIn, @pBirthday, @sXMLResult OUTPUT;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetAgentChipsByCage_CRM.sql:28:           EXEC RollsMary.spq.GetAgentChipsByCage @pAgentCodeIn,@pLocationGrp,@pCurrCode,@puserRid;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryColumn.sql:37:        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryColumn.sql:70:                                    EXEC spq.GetRowID @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryColumn.sql:186:                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spa/Stored Procedures/SetCustomQueryColumn.sql:195:        EXEC sp_xml_removedocument @sDocHandle;
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetRollingWinLossForDeptRoom.sql:59:        EXEC util.GetRollingAndWinLoss @pXML = @vXML,
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetSMSHeliChange.sql:11:	exec  [spq].[GetSMSHeliChange] @pBookingRid , @pChangeActionXML, @pGuid , @pLangCd
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/SC_GetTaskSheetByRelatedRid.sql:4:		exec [spq].[SC_GetTaskSheetByRelatedRid] 'eAdvice', 99000000010056
+/root/rollsmary-wpf/RollsMary/CRM.Db/spq/Stored Procedures/GetBirthdayGiftLst.sql:113:            EXEC spq.GetBirthdayBudget @sXMLAgentCodeIn, @pBirthday, @sXMLResult OUTPUT;

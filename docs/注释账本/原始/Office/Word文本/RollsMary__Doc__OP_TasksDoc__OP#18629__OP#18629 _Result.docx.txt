@@ -1,0 +1,12 @@
+OP#18629 New API : apisuncrm/V1/GetAgentSavingHistoryV2
+ 
+B
+ranch: 
+[GZ-LittleTask
+-Complete
+]
+效果如下：
+1.
+27
+GetAgentSavingHistoryV2
+http://localhost/RollsMary.WebAPI.SUN/ApiSUNCRM/V1/GetAgentSavingHistoryV2?agent_codein=1000010233&cutoff_date=2018-06-01&page_index=1&token=&user_id=

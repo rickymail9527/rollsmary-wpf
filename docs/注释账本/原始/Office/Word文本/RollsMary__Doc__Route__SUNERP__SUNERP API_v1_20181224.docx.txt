@@ -1,0 +1,106 @@
+雙面轉碼
+ Turnover
+1.1
+SetTurnoverTranBetHist
+ 
+ 
+添加
+/
+修改
+投注記錄
+SetTurnoverTranBetHist
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiRoute
+/v1/SetTurnoverTranBetHist
+Parameter(s)
+rowI
+d
+記錄
+id
+（
+not null
+,  > 
+ 
+0
+）
+routeSessionId
+路址機
+編號（
+not null
+）
+tranDatetime
+投注時間（
+not null, 
+format: yyyy-MM-dd HH:mm:ss.fffffff
+）
+betAmount
+投注金額（
+not null
+）
+r
+esult
+輸贏（
+not null, 
+ 
+WIN
+/
+LOSS
+/TIE
+）
+status
+記錄狀態（
+not null, 
+ 
+N --> normal, C --> cancel
+）
+Return
+code
+Message code
+.
+message
+Return message
+Example
+Param:
+[
+    {
+        "rowId": 3,
+        "routeSessionId": "1",
+        "tranDatetime": "2018-12-14 17:50:20.1235432",
+        "betAmount": 10,
+        "result": "WIN",
+        "status":"C"
+    },
+    {
+        "rowId": 2,
+        "routeSessionId": "2",
+        "tranDatetime": "2018-12-14 17:50:20.1235432",
+        "betAmount": 100,
+        "result": "LOSS",
+        "status":"N"
+    },
+    {
+        "rowId": 4,
+        "routeSessionId": "2",
+        "tranDatetime": "2018-12-14 17:50:20.1235432",
+        "betAmount": 100,
+        "result": "TIE",
+        "status":"N"
+    }
+]
+-------------------------------------------------
+Return:
+{
+  "
+code
+": 0,
+  "
+message
+": null
+}

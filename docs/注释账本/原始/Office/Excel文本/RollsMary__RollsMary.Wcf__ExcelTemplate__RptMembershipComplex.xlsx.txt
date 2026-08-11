@@ -1,0 +1,190 @@
+## xl/worksheets/sheet1.xml
+H1	積分累數
+AF1	本月到期積分
+AZ1	折現積分
+BP1	殺分
+A2	列印時間:
+E2	週期:
+H2	澳門
+N2	菲律賓
+V2	澳洲
+Y2	韓國
+AA2	越南
+AC2	柬埔寨
+AF2	澳門
+AH2	菲律賓
+AP2	澳洲
+AS2	韓國
+AU2	越南
+AW2	柬埔寨
+AZ2	澳門
+BB2	菲律賓
+BF2	澳洲
+BI2	韓國
+BK2	越南
+BM2	柬埔寨
+BP2	澳門
+BR2	菲律賓
+BV2	澳洲
+BY2	韓國
+CA2	越南
+CC2	柬埔寨
+A3	戶口
+B3	姓名
+C3	股東
+D3	身份
+E3	玩家/代理
+F3	開戶日期
+G3	卡號
+H3	永利不通用累數
+(HKD)
+I3	永利不通用累數
+(CNY)
+J3	通用館累數
+(HKD)
+K3	通用館累數
+(CNY)
+L3	永利通用累數
+(HKD)
+M3	永利通用累數
+(CNY)
+N3	通用館累數
+(HKD)
+O3	通用館累數
+(CNY)
+P3	通用館累數
+(PHP)
+Q3	通用館累數
+(TWD)
+R3	活動累數
+(HKD)
+S3	活動累數
+(CNY)
+T3	活動累數
+(PHP)
+U3	活動累數
+(TWD)
+V3	澳洲累數
+(CNY)
+W3	澳洲累數
+(HKD)
+X3	澳洲累數
+(AUD)
+Y3	韓國累數
+(KRW)
+Z3	韓國累數
+(CNY)
+AA3	越南累數
+(HKD)
+AB3	越南累數
+(CNY)
+AC3	柬埔寨累數
+(USD)
+AD3	柬埔寨累數
+(HKD)
+AE3	柬埔寨累數
+(CNY)
+AF3	通用館到期
+(HKD)
+AG3	通用館到期
+(CNY)
+AH3	通用館到期
+(HKD)
+AI3	通用館到期
+(CNY)
+AJ3	通用館到期
+(PHP)
+AK3	通用館到期
+(TWD)
+AL3	活動到期
+(PHP)
+AM3	活動到期
+(HKD)
+AN3	活動到期
+(CNY)
+AO3	活動到期
+(TWD)
+AP3	澳洲到期
+(CNY)
+AQ3	澳洲到期
+(HKD)
+AR3	澳洲到期
+(AUD)
+AS3	韓國到期
+(KRW)
+AT3	韓國到期
+(CNY)
+AU3	越南到期
+(HKD)
+AV3	越南到期
+(CNY)
+AW3	柬埔寨到期
+(USD)
+AX3	柬埔寨到期
+(HKD)
+AY3	柬埔寨到期
+(CNY)
+AZ3	澳門折現
+(HKD)
+BA3	澳門折現
+(CNY)
+BB3	菲律賓折現
+(HKD)
+BC3	菲律賓折現
+(CNY)
+BD3	菲律賓折現
+(PHP)
+BE3	菲律賓折現
+(TWD)
+BF3	澳洲折現
+(CNY)
+BG3	澳洲折現
+(HKD)
+BH3	澳洲折現
+(AUD)
+BI3	韓國折現
+(KRW)
+BJ3	韓國折現
+(CNY)
+BK3	越南折現
+(HKD)
+BL3	越南折現
+(CNY)
+BM3	柬埔寨折現
+(HKD)
+BN3	柬埔寨折現
+(CNY)
+BO3	柬埔寨折現
+(USD)
+BP3	活動殺分
+(HKD)
+BQ3	活動殺分
+(CNY)
+BR3	活動殺分
+(HKD)
+BS3	活動殺分
+(CNY)
+BT3	活動殺分
+(PHP)
+BU3	活動殺分
+(TWD)
+BV3	活動殺分
+(CNY)
+BW3	活動殺分
+(HKD)
+BX3	活動殺分
+(AUD)
+BY3	活動殺分
+(KRW)
+BZ3	活動殺分
+(CNY)
+CA3	活動殺分
+(HKD)
+CB3	活動殺分
+(CNY)
+CC3	活動殺分
+(HKD)
+CD3	活動殺分
+(CNY)
+CE3	活動殺分
+(USD)

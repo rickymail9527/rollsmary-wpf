@@ -1,0 +1,269 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/Model/DateTimeStringConvertion.cs:10:        //public const string STR_DATETIME = "yyyy-MM-dd HH:mm:ss";//直接用ConstantString.STR_DATETIME
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/View/BFTranTransferDtlView.xaml.cs:5:    /// DrinkBFTransferDtlView.xaml 的交互逻辑
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/Model/GetSettleInstantCommSetLstResult.cs:13:        //深克隆
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/View/BFTranTransferLstView.xaml.cs:5:    /// DrinkBFTransferLstView.xaml 的交互逻辑
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV2ViewModel.cs:1094:                // 如有B數時, 但沒有自定即出咭, Warning User
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV2ViewModel.cs:1272:            //支出即出佣SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV2ViewModel.cs:1287:            // Print Out the commisssion Slip 列印佣金單            
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkComplexDtlViewModel.cs:344:            // 取消出佣需二次授課的情況
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkComplexDtlViewModel.cs:345:            // - 非即出  - 佣金>0  - 非外線  - 非中央帳房(CHECK帳房經手人時已經做左)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:19:    /// 版面：出糧管理、綜合出糧管理 -> 管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:109:            //必需要有一行記錄作檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:110:            //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:183:        /// 過濾器： 週期,戶口,中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:192:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:203:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:212:                    //中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:276:                if (_spvm.wText1 != null && _spvm.wText1.Length == 6 && int.TryParse(_spvm.wText1, out Period)) { // wText1 週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:278:                        //普通出糧
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdminModeViewModel.cs:339:                        ////綜合出糧
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/AWPointSpecialSetDtlViewModel.cs:188:        //OP#27709 新增一行 顯示永利通用積分 永利不通用積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetUpdViewModel.cs:51:        //股東組
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetUpdViewModel.cs:63:        //股東
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetUpdViewModel.cs:75:        //個人戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetUpdViewModel.cs:86:        //轉碼戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:123:        //1. 即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:132:        //2.好E投即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:141:        //3. 即出會員消費咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:150:        //4. 即出久前消費咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:159:        //5.自訂即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:170:        //6.B數即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:692:                    wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:735:                        wSettleCurrCode = _data.wSettleCurrCode, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3_ByTranNoViewModel.cs:953:            //支出即出佣SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsDtlViewModel.cs:15:    /// 月結-->贈送積分管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsDtlViewModel.cs:66:        //這裡考慮到前臺顯示空，不顯示0，所以不直接綁定到前臺
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:22:    /// 轉碼月轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:123:        //控制wDisplayPlayType的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:232:                pRt.pLineGrp = LoginInfo.wLineGrp;//2017-05-03參考舊版，設置pLineGrp
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:287:                //這裡調用保存sp
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:294:                //需要一次一次的Set，因为每次Set可能需要很久
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:311:                        //break;//失败之后就停止，不需要重新加载
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/RollingMonthlyAdjustLstViewModel.cs:334:                //    LoadData();//成功之後要重新加載
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsLstViewModel.cs:52:                    //戶口， 输入期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsLstViewModel.cs:131:                _rt.pLineGrp = LoginInfo.wLineGrp; //2017 - 05 - 15 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetLstViewModel.cs:58:                    //地區
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetLstViewModel.cs:68:                    //股東組
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetLstViewModel.cs:76:                    //股東
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetLstViewModel.cs:84:                    //個別戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetLstViewModel.cs:102:                    //包括外團設定
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:105:                    //戶口， 狀態，顯示，戶口，中文姓名，日期，出糧地點，顯示預視資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:284:            //必需要有一行記錄作檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:285:            //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:309:                //update 中央信貸部CHECKBOX
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:785:                    //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:798:                    //取消出佣必須二次授權 // maybe not in use
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:868:                        // Setting base on Location (not same locationgrp and not foreign Commission 取 from macau)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:896:                            // if Central Cage Login and Settle (1-3個月)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:901:                            // if Central Cage Login and Settle < 6個月 and eailer than 2014-01
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:906:                            // or not Central Cage Login and Settle < 3個月
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:911:                        // Commission <=0 and not 外線
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:953:            // 重置
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLst_DICJViewModel.cs:960:            SearchPanelVM.UcCompanyVM2.wCageCodeIn = ""; // 分cage, 轉用wCageCodeIn
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsWorkLstViewModel.cs:165:                    // 输入期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsWorkLstViewModel.cs:167:                    // 状态
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsWorkLstViewModel.cs:193:                // 翻页之后未保存的数据还原
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsWorkLstViewModel.cs:236:                    pLineGrp = LoginInfo.wLineGrp,//2017-05-16 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:85:                    pLineGrp = LoginInfo.wLineGrp//2017-05-16 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:140:            // 发送sms成功的集合
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:143:                // 發送sms
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:144:                // 開始發送...
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:145:                // 还没完成发送的代码
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:149:                // 发送成功之后，修改状态
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BonusPointsApproveViewModel.cs:153:            // 讲发送sms成功的记录保存
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetOtherLstViewModel.cs:20:    /// 月結其他設定記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetOtherLstViewModel.cs:61:                    //週期，戶口， 設定名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetOtherLstViewModel.cs:94:        //控制px_ProcessAction裏面調用的
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:145:                    //地區，公司，戶口，輸入期，顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:336:        private string _YearMth;//這個是用來判斷輸入新增積分扣減的執行期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:439:            if (IsRtn && !string.IsNullOrEmpty(BFTranDtlResult.wPeriodCodeIn_Process) && BFTranDtlResult.wPeriodCodeIn_Process.Length >= 12 &&//這裡是用來判斷歸還時 輸入期不能小於執行期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:444:            if (IsRtn && !string.IsNullOrEmpty(_YearMth) && string.Compare(UcDateVM.wYearMth, _YearMth) < 0) {//這裡是用來判斷新增積分扣減時 輸入期不能小於執行期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:506:                InquiryModel.pShowType = SearchPanelVM.UcList1VM.SelectedItem.Key;//A,S,O(所有，已歸還，尚欠費)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:519:                InquiryModel.pLineGrp = LoginInfo.wLineGrp;//这个跟欠前消费一样，不过欠前消费不是在这里赋值
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:595:                //if (IsRtn) {//單純用IsRtn來判斷是不行的，比如Rtn Edit的時候IsRtn=false
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:694:        //還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:744:        //還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:778:            IsNew = false;//舊代碼用： InvokeOperation ioUpdateBfTranSingle = __wcf.ioUpdateBfTranSingle(_data, AcsShared.LoginInfo.wCompNo, AcsShared.LoginInfo.wCageCodeIn);
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:826:            if (UcAmountVM.wAmount == 0)//舊版是給UcAmountVM設置最小值，這裡直接賦值為1
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:828:            if (UcAmountVM.wAmountHKD == 0)//舊版是給UcAmountVM設置最小值，這裡直接賦值為1
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:861:        //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:916:                //编辑的时候wExpirePeriod的值会被修改了，所以这里先注释掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:1021:                            _YearMth = pYearMth;//這里是用來判斷輸入期小於執行期的（這裡的GetBFTranOutStanding是根據pYearMth拿到的）
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:1031:            // 地區, 公司, 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:1040:            // 代理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:1043:            // 輸入期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFLstViewModel.cs:1050:            // 限期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferLstViewModel.cs:101:                    //（地区，货币），由戶口，至戶口，輸入期，是否共用，積分類
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferLstViewModel.cs:112:                    // 輸入期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferLstViewModel.cs:200:            // 地區, 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferLstViewModel.cs:219:                //A,S,N(全部，共用，不共用)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferLstViewModel.cs:229:                InquiryModel.pLineGrp = LoginInfo.wLineGrp;//2017-05-16 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferDtlViewModel.cs:230:        /// 设置部分控件启用
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferDtlViewModel.cs:344:        /// 判断输入的搬积分是否大于总余数
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/BFTranTransferDtlViewModel.cs:357:            //如果总积分数大于要搬的积分数
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdditionalFeeSetLstViewModel.cs:57:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdditionalFeeSetLstViewModel.cs:65:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdditionalFeeSetLstViewModel.cs:75:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranAdditionalFeeSetLstViewModel.cs:226:            //    SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/GroupMarkerSettleLstViewModel.cs:71:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:89:                    //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:209:            if (DataType == "OPR" && !string.IsNullOrEmpty(BFTranDtlResult.wPeriodCodeIn_Process) && BFTranDtlResult.wPeriodCodeIn_Process.Length >= 12 &&//這裡是用來判斷歸還時 輸入期不能小於執行期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:215:            //if (IsRtn && !string.IsNullOrEmpty(_YearMth) && string.Compare(UcDateVM.wYearMth, _YearMth) < 0) {//這裡是用來判斷新增積分扣減時 輸入期不能小於執行期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:225:            //積分調整的記錄是不可以刪除的,只可以修改備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:352:                //積分調整情況,金額不可以修改,只有備註可以修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:433:                    _rt.pAmount = -UcAmountVM.wAmountHKD; //負消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/DrinkBFDtlViewModel.cs:437:                    _rt.pYearMth = UcDateVM.wYear + UcDateVM.wMonth; //2021-03-04,OP#43072 行程積分生成負消費按選擇週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantViewModel.cs:265:        // 被隐藏的列的字典
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantViewModel.cs:1308:                // 如有B數時, 但沒有自定即出咭, Warning User
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantViewModel.cs:1540:            // Print Out the commisssion Slip 列印佣金單
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/MonthEndAdjustViewModel.cs:112:            //重置按鈕
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SalarySettlementLstViewModel.cs:72:                    //地區
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SalarySettlementLstViewModel.cs:82:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SalarySettlementLstViewModel.cs:90:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SalarySettlementLstViewModel.cs:379:        //flag用來區分是剛加載頁面還是重置頁面
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:90:                    //戶口， 狀態，顯示，地區，戶口，中文姓名，日期，出糧地點，顯示預視資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:326:            // 重置
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:339:            //必需要有一行記錄作檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:340:            //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:361:                //update 中央信貸部CHECKBOX 
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:683:            // 中央信貸部 no need auth same agent twice within 30 minutes, need update wAuthBy and wAuthUpdDt
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:728:                //外線不用IVR 及 2次授權 
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:951:                    //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:964:                    //取消出佣必須二次授權 // maybe not in use
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1035:                                //Show 多個貨幣佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1054:                                // Setting base on Location (not same locationgrp and not foreign Commission 取 from macau)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1082:                                    // if Central Cage Login and Settle (1-3個月)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1087:                                    // if Central Cage Login and Settle < 6個月 and eailer than 2014-01
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1092:                                    // or not Central Cage Login and Settle < 3個月
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1097:                                // Commission <=0 and not 外線
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranLstViewModel.cs:1107:                                //Show 多個貨幣佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemDrinkSetLstViewModel.cs:232:            // 地區, 公司, 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemDrinkSetLstViewModel.cs:241:            // 代理
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:51:                    //地區
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:61:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:70:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:77:                    //連下線,單一
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:88:                    //中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:96:                    //英文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:104:                    //開戶日期-至
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:115:                    //電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:123:                    //主要語言
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:134:                    //類型,所有/個別設定
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:147:                    //可累積月
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:276:        //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:358:                //如果進行分頁并本頁有修改記錄就將記錄保存在_tempResult集合中
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:439:        //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:471:                        //obj.wDrinkStatus = (flag && obj.wDrinkStatus == 'O')? 'C' : 'O';--wDrinkStatus 永遠不可能為OC所有此代碼不可能執行
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:503:            //將兩個集合中的數據全部放在同一個集合中進行更新
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDrinkLstViewModel.cs:530:                //如果tempReult表裡面有記錄則進行保存操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetDtlViewModel.cs:82:        //ListView上面幾個控件的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:63:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:74:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:88:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:97:                    //中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:106:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:115:                    //出量地點
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:127:                    //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:142:                    //會員卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:329:                //不採取任何操作
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:470:        //打印PDF
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranInstantLstViewModel.cs:568:                // Skip Check , 如客人即出了7月份, 但在8月份某種原因需要取消, 如那又未做7月份月結(Confirm) e.g. 8月3日才做
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetOtherDtlViewModel.cs:15:    /// 月結其他設定記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetOtherDtlViewModel.cs:109:            if (string.IsNullOrEmpty(UcAgentCdVM.wAgentCode) || string.IsNullOrEmpty(SettleItemSetOtherResult.wYearMth) || string.IsNullOrEmpty(SettleItemSetOtherResult.wSetCode)) {//週期長度只能為6
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:45:        //用於存全部的記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:118:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:130:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:139:                    //線組
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:305:        //加載cbCurrCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:504:                // 馬尼拉 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:508:                    // 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:511:                    // 非 馬尼拉 & 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:516:            // Setting Base on Rolling System Version -- not Common case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleOutlineItemSetLstViewModel.cs:522:            // Roll Type 現金 case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstV2ViewModel.cs:70:            //SearchCommand直接在React 搜尋
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkDtlViewModel.cs:178:            // 取消出佣需二次授課的情況
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleRemarkDtlViewModel.cs:179:            // - 非即出  - 佣金>0  - 非外線  - 非中央帳房(CHECK帳房經手人時已經做左)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:58:        //股東組
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:71:        //股東
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:83:        //個人戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:100:        //日期的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:103:        //個人股東可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:106:        //股東可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:109:        //tbDownIndvCreditDay文本的控制
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:112:        //tbDownIndvPenaltyRate文本的控制
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:118:        //CheckBox的可用性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:169:            //地點，公司，貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:175:            //股東組，股東，戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:185:            //借貸來源，股東天數/息率，下線天數/息率
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:221:            //通過判斷ActionType來決定頁面           
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:228:            //設置標題
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltySetDtlViewModel.cs:256:            //說明是新加
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:105:                    //戶口， 狀態，顯示，戶口，中文姓名，日期，出糧地點，顯示預視資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:195:        //OP#23106, 綜合出糧管理加入特批佣金差資料 begin
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:420:            //必需要有一行記錄作檢查
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:421:            //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:445:                //update 中央信貸部CHECKBOX
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:887:            // 中央信貸部 no need auth same agent twice within 30 minutes, need update wAuthBy and wAuthUpdDt
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:923:                //外線不用IVR 及 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1176:                    //if no agent, need 2次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1189:                    //取消出佣必須二次授權 // maybe not in use
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1259:                        // Setting base on Location (not same locationgrp and not foreign Commission 取 from macau)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1287:                            // if Central Cage Login and Settle (1-3個月)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1292:                            // if Central Cage Login and Settle < 6個月 and eailer than 2014-01
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1297:                            // or not Central Cage Login and Settle < 3個月
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1302:                        // Commission <=0 and not 外線
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1499:            // 重置
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleTranComplexLstViewModel.cs:1506:            SearchPanelVM.UcCompanyVM2.wCageCodeIn = ""; // 分cage, 轉用wCageCodeIn
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/AWPointSpecialSetLstViewModel.cs:120:                        //搜索框 
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/AWPointSpecialSetLstViewModel.cs:123:                    //種類
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/AWPointSpecialSetLstViewModel.cs:136:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/AWPointSpecialSetLstViewModel.cs:144:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/AWPointSpecialSetLstViewModel.cs:159:                    //時間
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:43:        //用於存全部的記錄        
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:87:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:99:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:108:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:115:                    //連下線,單一,介紹人
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:127:                    //中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:135:                    //英文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:143:                    //開戶日期-至
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:154:                    //電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:162:                    //主要語言
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:173:                    //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:187:                    //本月有轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:195:                    //佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:203:                    //飲食率
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:261:        //ListView上面幾個控件的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:358:        //控制兩個ListView前三列顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:365:        //控制公司的可見
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:369:        //控制wAgentCode08的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:373:        //控制wSttleCurrCode的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:377:        //控制wDrinkToCashRate
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:647:            // OP#29505, 公U佣金條件鎖定 (3.09) 今轉唔上住
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:650:            //        // Check 公司佣金係咪0
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:656:            //        // check 代理佣金率是否高過公司預設
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:765:        //加載兩個ListView
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:970:        //加載cbChipCode的數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:997:        //加載cbCurrCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1028:        //加載lbRollTypeCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1246:        //對應原來代碼的GetPeriodCodeIn
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1303:                // 馬尼拉 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1309:                    // 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1314:                    // 非 馬尼拉 & 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1321:            // Setting Base on Rolling System Version -- not Common case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1333:            // Roll Type 現金 case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1896:            //先將原來的copy到__SettleItemSetTot，用于以后對數據是否修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1905:            //Load新頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1916:                //替換法后續的頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleItemSetLstViewModel.cs:1924:                //最後一頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltyAdjLstViewModel.cs:364:        //還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/IOUPenaltyAdjLstViewModel.cs:434:                    pShowType = SearchPanelVM.UcList1VM.SelectedItem.Key,//A,S,O(所有，已歸還，尚欠費)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:122:        //1. 即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:131:        //2.好E投即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:140:        //3. 即出會員消費咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:149:        //4. 即出久前消費咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:158:        //5.自訂即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:169:        //6.B數即出咭戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:683:                    wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:726:                        wSettleCurrCode = _data.wSettleCurrCode, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+/root/rollsmary-wpf/RollsMary/RollsMary.Settlement/ViewModel/SettleInstantV3ViewModel.cs:944:            //支出即出佣SMS

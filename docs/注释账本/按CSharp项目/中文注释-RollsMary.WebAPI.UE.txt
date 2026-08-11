@@ -1,0 +1,36 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:23:        //1. Get Agent(一熊戶口同步后獲取戶口資料)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:62:                    //        // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:63:                    //        tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:64:                    //        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? ""    //去掉Tel后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:86:                        // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:87:                        tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:88:                        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:112:        // 2   Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Controllers/V1/ApiUEController.cs:173:        //3   Get Code Dict(API for code 語言)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:113:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:123:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:233:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:248:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:268:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:287:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:359:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:390:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:437:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:439:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:440:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:457:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:464:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:477:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:513:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:515:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:516:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:518:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:519:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/AcsUtils.cs:958:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/WebApiInfo.cs:210:                            item.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = item.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/WebApiInfo.cs:211:                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = item.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/WebApiInfo.cs:212:                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = item.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/WebApiInfo.cs:243:                    pRt.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/WebApiInfo.cs:244:                    pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Service/WebApiInfo.cs:245:                    pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.UE/Models/ApiUE.cs:6:    // 1   Get Agent(戶口信息)

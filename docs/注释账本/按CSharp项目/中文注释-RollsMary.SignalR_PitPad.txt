@@ -1,0 +1,1 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.SignalR_PitPad/Helper/LogUtil.cs:18:                //為了方便Check問題，Debug是包含了Info, Warn, Fatal

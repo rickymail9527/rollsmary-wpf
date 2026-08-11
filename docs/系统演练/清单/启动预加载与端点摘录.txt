@@ -1,0 +1,119 @@
+# auto 2026-07-26T13:54:09+02:00
+
+===== AppSettings endpoints =====
+19:    <add key="EndPointAddress" value="http://localhost/RollsMary.Wcf/Services/" />
+20:    <add key="CRM_EndPointAddress" value="http://localhost/CRM.Wcf/Services/" />
+21:    <add key="OP_EndPointAddress" value="http://localhost/RollsMary.Wcf/Services/" />
+22:    <add key="IM_EndPointAddress" value="http://localhost/IM.WebAPI/WebServices/" />
+23:    <add key="AutoUpdateOn" value="False" />
+25:    <add key="IsAllowTryDomainLogin" value="true" />
+
+===== client endpoint address (first 40) =====
+272:      <endpoint address="http://localhost/RollsMary.Wcf/Services/AccountingService.svc"
+275:      <endpoint address="http://localhost/RollsMary.Wcf/Services/BaseService.svc"
+278:      <endpoint address="http://localhost/RollsMary.Wcf/Services/ReportService.svc"
+281:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CreditControlService.svc"
+284:      <endpoint address="http://localhost/RollsMary.Wcf/Services/ExpenseService.svc"
+287:      <endpoint address="http://localhost/RollsMary.Wcf/Services/MarkerService.svc"
+290:      <endpoint address="http://localhost/RollsMary.Wcf/Services/MasterService.svc"
+293:      <endpoint address="http://localhost/RollsMary.Wcf/Services/RollingService.svc"
+296:      <endpoint address="http://localhost/RollsMary.Wcf/Services/StoreService.svc"
+299:      <endpoint address="http://localhost/RollsMary.Wcf/Services/PlaceService.svc"
+302:      <endpoint address="http://localhost/RollsMary.Wcf/Services/OthersService.svc"
+305:      <endpoint address="http://localhost/RollsMary.Wcf/Services/IVRService.svc"
+308:      <endpoint address="http://localhost/RollsMary.Wcf/Services/EnquiryService.svc"
+311:      <endpoint address="http://localhost/RollsMary.Wcf/Services/SettlementService.svc"
+314:      <endpoint address="http://localhost/RollsMary.Wcf/Services/BPlayService.svc"
+317:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CoreService.svc"
+320:      <endpoint address="http://127.0.0.1/RollsMary.Wcf/Services/CoreService.svc"
+323:      <endpoint address="http://127.0.0.1/RollsMary.Wcf/Services/CoreService.svc"
+326:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CoreService.svc"
+
+===== Wcf configSource =====
+219:	<connectionStrings configSource="DbConfigForAll.config" />
+220:	<!--<connectionStrings configSource="DBConfigForAllLocalReadOnly.config"/>-->
+221:	<!--<connectionStrings configSource="DbConfigForAllLAB.config"/>-->
+222:	<!--<connectionStrings configSource="DbConfigForAllUAT.config"/>-->
+223:	<!--<connectionStrings configSource="DbConfigForAllUAT0630.config"/>-->
+224:	<!--<connectionStrings configSource="DbConfigForAllLive.config"/>-->
+225:	<!--<connectionStrings configSource="DBConfigForAll_QAT.config"/>-->
+
+===== LoginViewModel preload-ish calls =====
+95:                LoadRegister();
+96:                GetCompany_UserControl();
+97:                GetSysTable();
+106:                GetAddressList();
+107:                Task task = new Task(() => { ProcessStartUp(); });
+117:                GetLookup();
+118:                GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
+120:                GetCreditDaySet();
+121:                GetSMSDisplayTypeList();
+143:                GetLookup();
+144:                GetCompany_UserControl();
+145:                GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
+146:                GetSysTable();
+147:                GetDepartment();
+148:                GetCRMDBLookup();
+149:                GetCreditDaySet();
+150:                GetAddressList();
+648:        protected void LoadRegister() {
+747:                            GetLoginInfo(LoginInfo.wCompMainNo, LoginInfo.wCageMainCodeIn, wCompNo, wCageCodeIn, LoginInfo.wLineGrp, DateTime.MinValue, null, (long)_rtn.ProcessLogin.wUsrRid, true, LoginInfo.wIsOffline);
+820:        private void GetLoginInfo(int pCompMainNo, string pCageMainCodeIn, int pCompNo, string pCageCodeIn,
+822:            GetLoginInfoRt _rt = new GetLoginInfoRt() {
+836:            GetLoginInfoRp _rtn = __repository.GetLoginInfo(_rt);
+909:                    GetRoleFunctionList_OfflineRp _rp = __repository.GetRoleFunctionList_Offline(LoginInfo.wUserId);
+913:                    GetRoleFunctionListRp _rp = __repository.GetRoleFunctionList(LoginInfo.wUserId);
+925:                GetChipList();
+928:                GetCRMDBLookup();
+929:                GetDepartment();
+938:                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.GetLoginInfoSysParam("ON_TELB", "") != "Y") {//新SCM系統不需要顯示Monitor
+962:        private void GetCompany_UserControl() {
+963:            GetCompany_UserControlRp _u = __repository.GetCompany_UserControl();
+998:        private void GetLookup() {
+1014:        private void GetCRMDBLookup() {
+1016:                GetCRMDBLookupRp _u = __repository.GetCRMDBLookUp(new GetCRMDBLookupRt() { pLang = LoginInfo.wUsrSysLang });
+1112:        private async void GetChipList() {
+1113:            GetChipListRp _rp = await __repository.GetChipList(new GetChipListRt() {
+1142:        private void GetSysTable() {
+1143:            GetSysTableRp _u = __repository.GetSysTable();
+1161:        private void GetAddressList() {
+1162:            GetAddressListRp _rp = new GetAddressListRp();
+1163:            _rp = __repository.GetAddressList(new GetAddressListRt() {
+1177:        private async void GetDepartment() {
+1178:            GetDepartmentRp _u = await __repository.GetDepartment();
+1197:        private async void GetCreditDaySet() {
+1198:            GetCreditDaySetRp _u = await __repository.GetCreditDaySetAsync();
+1272:        private void GetSMSDisplayTypeList() {
+1273:            GetSMSDisplayTypeListRp _rp = __repository.GetSMSDisplayTypeList();
+1289:        public void ProcessStartUp() {
+
+===== Wcf Services *.svc =====
+AccountingService.svc
+AgentService.svc
+BaseService.svc
+BPlayService.svc
+CoreService.svc
+CreditControlService.svc
+EMIService.svc
+EnquiryService.svc
+ExpenseService.svc
+ForeignService.svc
+IVRService.svc
+MarkerService.svc
+MarketingService.svc
+MasterService.svc
+OperateDbService.svc
+OperateService.svc
+OthersService.svc
+PlaceService_NotePad.svc
+PlaceService.svc
+PokerService.svc
+ReportService.svc
+RollingService.svc
+SettlementService.svc
+SMSOperateDbService.svc
+SMSService.svc
+StoreService.svc
+TelebetService.svc
+UpdateClientService.svc
+VIPService.svc

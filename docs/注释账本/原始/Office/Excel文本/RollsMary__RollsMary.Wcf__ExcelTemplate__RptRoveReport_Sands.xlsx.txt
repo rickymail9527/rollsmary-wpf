@@ -1,0 +1,518 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet1.xml
+AO3	Report No.:
+L4	Large Sum Transaction Report (ROVE)
+AO4	報告書編號:
+L5	巨額交易報告書
+AO5	Transaction Date:
+BC5	(DD/MM/YYYY)
+AO6	交易日期:
+BC6	(日/月/ 年)
+A8	1.
+D8	Please check here if this form is submitted to amend a prior ROVE report and attach a copy of the original ROVE report
+AF8	2.
+AG8	2.
+AH8	Casino Name :
+AO8	Sands
+AS8	Venetian
+AY8	Plaza
+BC8	Sands Cotai Central
+AH9	娛樂場:
+AO9	金沙
+AS9	威尼斯人
+AY9	百利宮
+BC9	金沙城中心
+D10	請於方格内打        如此報告是用於修正之前已提交之報告書並提交原有巨額交易報告書之副本
+AH10	Room Name:
+AO10	Parisian
+AH11	貴賓廳:
+AO11	巴黎人
+A13	PART I
+F13	Participant(s) Involved In The Transaction(s)     參與交易的人員
+A16	3.
+C16	Multiple Person(s):
+M16	No
+Q16	Yes (Please provide ID attachments and complete PART IB)
+C17	多名交易參與者:
+M17	否
+Q17	是    (請提交身份証明文件附件並填寫第IB部分)
+A18	PART IA
+F18	Player Information  客人資料
+A21	4.
+C21	Promoter Name:
+AO21	5.
+AQ21	Promoter License No.:
+C22	博彩中介人名字:
+AQ22	博彩中介人准照號碼:
+A24	6.
+C24	Player’s First Name:
+AE24	7.
+AG24	Player’s Last Name:
+C25	客人名字:
+AG25	客人姓氏:
+A27	8.
+C27	Name in Chinese:
+P27	9.
+R27	Gender:
+W27	Male
+AA27	Female
+AE27	10.
+AG27	VML Patron ID:
+C28	中文姓名:
+R28	性別:
+W28	男
+AA28	女
+AG28	威尼斯人客戶編號：
+A30	11.
+C30	Date of Birth:
+P30	( DD / MM / YYYY )
+Y30	12.
+AA30	Place of Birth:
+AH30	China
+AL30	Macau
+AQ30	Hong Kong
+AW30	Other (Please Specify:
+BL30	)
+C31	出生日期:
+P31	(日/月/年)
+AA31	出生地點:
+AH31	中國
+AL31	澳門
+AQ31	香港
+AW31	其他    (請註明:
+BL31	)
+A33	13.
+C33	Identification:
+K33	China Entry Permit
+U33	Macau ID
+AC33	Hong Kong ID
+AK33	Passport
+AQ33	Other (Please Specify:
+BL33	)
+C34	身份証明文件:
+K34	中國公民港澳通行証
+U34	澳門居民身份証
+AC34	香港居民身份証
+AK34	護照
+AQ34	其他    (請註明:
+BL34	)
+A36	14.
+C36	Identification Issued In:
+N36	China
+S36	Macau
+X36	Hong Kong
+AE36	Other (Please Specify:
+AT36	)
+AW36	15.
+AX36	Nationality :
+BL36	)
+C37	身份証明文件發出地點:
+N37	中國
+S37	澳門
+X37	香港
+AE37	其他    (請註明:
+AT37	)
+AX37	國籍 :
+BL37	)
+A39	16.
+C39	Identification No.:
+V39	17.
+X39	Expiry Date:
+AI39	( DD / MM / YYYY)
+AR39	18.
+AT39	Occupation (Please define business nature):
+C40	身份証明文件號碼:
+X40	有效日期:
+AI40	(日/月/年)
+AT40	職業 (請說明業務性質):
+A42	19.
+C42	Address (Please provide residential address; PO Box or Hotel Address is not acceptable):
+C43	住址 (請提供居住地址；郵箱或酒店住址不能被接納):
+A45	20.
+C45	Source Of Fund:
+K45	Personal Income
+T45	Business / Investment Earnings
+AH45	Marker/IOU
+AO45	Savings
+AT45	Winnings
+BB45	Other (Please Specify:
+BL45	)
+C46	資金來源:
+K46	個人薪金
+T46	企業 / 投資盈收
+AH46	借貸
+AO46	儲蓄
+AT46	贏取之博彩彩金
+BB46	其他(請註明:
+BL46	)
+A47	PART IB
+F47	Third Party(s) Involved     第三方參與者
+A49	Please attach supplementary sheet(s) if there were more than 1 third party involved. 若多於一名第三方參與者，請填寫附頁。
+A50	No. of third parties involved 第三方參與者人數：
+AA50	0
+AE50	1
+AI50	2
+AM50	3
+AQ50	4
+AU50	Others 其他  (Pls Specify 請註明：
+BL50	)
+A52	No. of supplementary sheets 附頁數：
+AA52	0
+AE52	1
+AI52	2
+AM52	3
+AQ52	4
+AU52	Others 其他  (Pls Specify 請註明：
+BL52	)
+B54	Third Party (1)  第三方參與者（一）：
+A56	a)
+C56	Role in Transaction  在交易中之角色分類：
+C58	A/C holder
+J58	Agent/runner
+R58	Fund provider
+Z58	Ultimate owner of the business company
+AS58	Guarantor
+AZ58	Beneficiary owner/user
+C59	帳戶持有人
+J59	代理人
+R59	資金提供者
+Z59	與業務公司有關的擁有人
+AS59	擔保人
+AZ59	實際受益人
+C61	Others （Pls. Specify:
+BK61	)
+C62	其他 （請註明：
+BK62	)
+A65	b)
+C65	Description of the Party Disclosed:
+C66	參與者在交易中之角色詳述：
+A68	c)
+C68	First Name:
+AE68	d)
+AG68	Last Name:
+C69	名字:
+AG69	姓氏:
+A71	e)
+C71	Name in Chinese:
+P71	f)
+R71	Gender:
+W71	Male
+AA71	Female
+AE71	g)
+AG71	Company Name (if applicable):
+C72	中文姓名:
+R72	性別:
+W72	男
+AA72	女
+AG72	公司名稱（如適用）：
+A74	h)
+C74	Date of Birth:
+P74	( DD / MM / YYYY )
+Y74	i)
+AA74	Place of Birth:
+AH74	China
+AL74	Macau
+AQ74	Hong Kong
+AW74	Other (Please Specify:
+BL74	)
+C75	出生日期:
+P75	(日/月/年)
+AA75	出生地點:
+AH75	中國
+AL75	澳門
+AQ75	香港
+AW75	其他    (請註明:
+BL75	)
+A77	j)
+C77	Identification:
+K77	China Entry Permit
+U77	Macau ID
+AC77	Hong Kong ID
+AK77	Passport
+AQ77	Other (Please Specify:
+BL77	)
+C78	身份証明文件:
+K78	中國公民港澳通行証
+U78	澳門居民身份証
+AC78	香港居民身份証
+AK78	護照
+AQ78	其他    (請註明:
+BL78	)
+A80	k)
+C80	Identification Issued In:
+P80	China
+U80	Macau
+Z80	Hong Kong
+AG80	Other (Please Specify:
+AT80	)
+AW80	l)
+AX80	Nationality :
+BL80	)
+C81	身份証明文件發出地點:
+P81	中國
+U81	澳門
+Z81	香港
+AG81	其他    (請註明:
+AT81	)
+AX81	國籍 :
+BL81	)
+A83	m)
+C83	Identification No.:
+V83	n)
+X83	Expiry Date:
+AI83	(DD/MM/YYYY)
+AR83	o)
+AT83	Occupation (Please define business nature):
+C84	身份証明文件號碼:
+X84	有效日期:
+AI84	(日/月/ 年)
+AT84	職業 (請說明業務性質):
+A86	p)
+C86	Address (Please provide residential address; PO Box or Hotel Address is not acceptable):
+C87	住址 (請提供居住地址；郵箱或酒店住址不能被接納):
+A88	PART II
+F88	Type And Total Amount Of Transaction(s)    交易類別及總金額
+A91	21.
+C91	Multiple Transactions within 24 hours (0:00 – 23:59):
+AA91	No
+AE91	Yes (Please provide supporting documents for all transactions)
+C92	24小時内多項交易( 0：00 – 23：59):
+AA92	否
+AE92	是   (請提供所有涉及交易的証明文件)
+A94	22.
+C94	Cross Border Transaction(s)
+AA94	No
+AE94	Yes
+C95	跨境交易
+AA95	否
+AE95	是
+A97	23.
+C97	INFLOW Type 存入款項:
+X97	Amount 交易金額:
+AG97	24.
+AI97	OUTFLOW Type 支付款項:
+BD97	Amount
+BG97	交易金額:
+A99	A.
+C99	Sales of cash chips and / or tokens
+X99	$
+AG99	K.
+AI99	Redemption of cash chips and / or tokens
+BD99	$
+C100	出售現金籌碼或代金券
+AI100	贖回現金籌碼或代金券
+A101	B.
+C101	Sales of non-negotiable chips
+X101	$
+AG101	L.
+AI101	Redemption of non-negotiable chips
+BD101	$
+C102	出售泥碼
+AI102	贖回泥碼
+A103	C.
+C103	Sales of CPV or other local gaming instruments
+X103	$
+AG103	M.
+AI103	Redemption of CPV or other local gaming instruments
+BD103	$
+C104	出售籌碼兌換劵及其他本地博彩文據
+AI104	(including gaming cheque)
+A105	D.
+C105	Front money deposit
+X105	$
+AI105	贖回籌碼兌換劵或其他本地博彩文據
+C106	櫃台現金存款
+AI106	（包括博彩支票）
+A107	E.
+C107	Marker redemption/Repayment of gaming credit
+X107	$
+AG107	N.
+AI107	Front money withdrawal
+BD107	$
+C108	贖回借據或償還貸款
+AI108	櫃台現金提款
+C109	(Marker Slip No.
+V109	)
+AG109	O.
+AI109	Gaming settlement paid (including commission)
+BD109	$
+C110	（借貸票據號碼
+V110	）
+AI110	博彩中介人與顧客結算時之支出 (包括佣金的支付)
+A111	F.
+C111	Tournament / Contest entrance fee
+X111	$
+AG111	P.
+AI111	Granting of Gaming Credit / Marker
+BD111	$
+C112	博彩竸賽入場費
+AI112	博彩中介人給予與客人之博彩貸款 / 借據
+A113	G.
+C113	Gaming Settlement received
+X113	$
+AI113	(Marker Slip No.
+BB113	)
+C114	博彩結算收入
+AI114	（借貸票據號碼
+BB114	）
+A115	H.
+C115	Other inflow (Please specify:                                   )
+X115	$
+AG115	Q.
+AI115	Verified winning
+BD115	$
+C116	其他流入資金款項的類別 (請註明:                              )
+AI116	已確認的贏取博彩彩金
+AG117	R.
+AI117	Slot machine jackpots payout
+BD117	$
+AI118	角子機累積大獎支付
+AG119	S.
+AI119	Slot machine hand pay / cancelled credit
+BD119	$
+AI120	角子機餘額支付 / 積分取消
+AG121	T.
+AI121	Tournament / contest payment (including prize
+BD121	$
+AI122	paid-out) 博彩竸賽支出(包括競賽獎品的支付)
+AG123	U.
+AI123	Other outflow (Please specify:                              )
+BD123	$
+AI124	其他流出資金款項的類別 (請註明:
+BA124	)
+V127	Total Inflow  總存入金額
+X127	$
+BA127	Total Outflow  總支付金額
+BD127	$
+A129	25.
+C129	Method of Transaction 交易方式
+D131	Cash 現金
+AI131	Cash - FOREX 外幣
+AR131	(Currency type幣別：
+BL131	)
+D133	Cash Chips 現金碼
+AA133	NN Chips 泥碼
+AV133	Foreign Chips 外館碼
+D135	XP transfer 跨娛樂場轉帳
+O135	(from轉自 /to轉至：
+X135	Casino 娛樂場
+AQ135	Concessionaire 承批給人
+BL135	)
+D137	Patron-to-Patron transfer 客人之間戶口轉帳
+V137	(from轉自 /to轉至：
+AE137	Patron Name 客人名字
+BL137	)
+C139	For the following payment methods, please provide 以下的付款方式，請提供：
+C140	Name of Bank 銀行名稱：
+C142	Cheque / Cashier Order / TT / Credit Card / Debit Card No.  支票/本票/電匯/信用卡/借記卡號碼：
+D144	Cashier Order - Patron 銀行本票 - 來自客人
+AJ144	Cashier Order - Lic. Junket 銀行本票 - 來自持牌博彩中介人
+D146	Personal Cheque 個人支票
+AJ146	Business Cheque 公司支票
+D148	Traveler's Cheque 旅行支票
+D150	Casino Cheque 娛樂場支票
+AJ150	Junket Gaming Cheque 博彩中介人發出的支票
+D152	Credit Card 信用卡
+AJ152	Debit Card 借記卡
+D154	Wire Transfer / Telegraphic Transfer 電匯
+AJ154	Local Bank Transfer 本地銀行轉帳
+D156	Money Changer 外幣兌換商
+P156	(Name of Money Changer 外幣兌換商名稱：
+BL156	)
+D158	Other Casino Instrument 其它娛樂場文據
+U158	(Pls. specify nature of transaction 請註明交易性質：
+BL158	)
+D160	Other Bank Instrument 其它銀行票據
+U160	(Pls. specify nature of transaction 請註明交易性質：
+BL160	)
+D162	Other 其他   (Pls. Specify 請註明:
+BL162	)
+A164	PART III
+F164	To be completed by Promoter’s Personnel
+F165	只適合博彩中介人職員填寫
+A166	26.
+C166	Please identify by ticking the boxes if copies of any supporting documents listed below are attached and be reminded that junkets must keep the originals of all the supporting documents and a copy of this report on file for 5 years for government inspection purpose.
+C168	請以打   方式確認下列文件之副本是否已連同本報告書之正本提交。請謹記博彩中介人需保存所有有關文件之正本以及本報告書之副本5年以供政府機構查閱。
+A170	Type of Supporting Documents
+W170	Type of Supporting Documents
+AR170	Type of Supporting Documents
+A171	有關交易証明文件之類別
+W171	有關交易証明文件之類別
+AR171	有關交易証明文件之類別
+C173	Valid ID/passport copy of player (Note: a new copy of ID/passport must be obtained if the previous ID/passport copy has expired)
+D174	客人有效之身份證明，如身份證或護照副本 (註: 如存檔之身份證或護照已過期，則需取得新的身份證或護照副本方為有效)
+C177	Valid ID/passport copy of collaborator / agent
+Y177	Cashier’s Order Copy
+AT177	Chips Redemption Record
+C178	合作人/代理人有效之身份證明，如身份證或護照副本
+Y178	銀行本票副本
+AT178	籌碼兌換現金記錄
+C182	A copy of the ROVE filed/submitted to the government
+Y182	Deposit Receipt
+AT182	Winning Cheque Application Form
+Y183	存款收據
+AT183	贏錢支票申請表
+C184	呈交到政府的《巨額交易報告書》之副本
+C187	Receipt of repayment
+Y187	Front money/chips deposit or withdrawal log
+AT187	Winning Cheque Copy
+C188	還款收據
+Y188	櫃台現金/籌碼存入或提款帳簿
+AT188	贏錢支票副本
+C191	Buy–In Slip
+Y191	Settlement Document e.g. monthly commission settlement sheet
+AT191	Marker / IOU Receipt
+C192	買碼表
+AT192	借貸收據
+Y193	結算文件，例如每月佣金支付表
+C195	Cheque Copy
+Y195	Rolling Card or Related Rolling Record
+AT195	Other (Pls specify:
+BL195	)
+C196	支票副本
+Y196	轉碼咭或有關記錄
+AT196	其他    (請註明
+BL196	)
+A198	PART IV
+F198	To be completed by Promoter’s Personnel
+F199	只適合博彩中介人職員填寫
+A201	27.
+C201	This report is prepared by:
+AR201	29.
+AT201	Signature of Reporter  報告書製作人員簽名:
+C202	報告書製作人員姓名:
+A204	28.
+C204	Staff ID:
+C205	職員號碼:
+A207	30.
+C207	This report has been reviewed by:
+AR207	33.
+AT207	Signature of Reviewer  報告書審核人員簽名:
+C208	報告書審核人員姓名:
+A210	31.
+C210	Reviewer’s Staff ID & Position Title :
+C211	報告書審核人員之職員號碼及職銜:
+A213	32.
+C213	Review Date:
+R213	( DD / MM / YYYY )
+C214	審核日期:
+R214	(日/月/ 年)
+A216	PART V
+F216	To be completed by VML
+F217	只適合VML填寫
+A219	34.
+C219	This report has been reviewed by:
+AD219	35.
+AF219	TM ID No:
+AR219	36.
+AT219	Signature of Reviewer  報告書審核人員簽名:
+C220	報告書審核人員姓名:
+AF220	員工號碼:
+A222	37.
+C222	Position:
+AD222	38.
+AF222	Review Date:
+C223	職位:
+AF223	審核日期:
+B225	* Please be reminded to submit this completed original ROVE on a daily basis and keep a copy of this report for your record.
+C226	請謹記每日必須交回《巨額交易報告書》正本並保留該等報告書之副本以作 貴公司存檔。

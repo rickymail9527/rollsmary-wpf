@@ -1,0 +1,304 @@
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.BTM/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.CRM/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/CRM.Wcf/Default.aspx:4:<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+./RollsMary/CRM.Wcf/Default.aspx:6:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/QueryBuilder/QueryBuilder.aspx:10:    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+./RollsMary/QueryBuilder/QueryBuilder.aspx:25:            //var SaveAction = e.GetById(DevExpress.Designer.QueryBuilder.ActionId.Save);
+./RollsMary/QueryBuilder/QueryBuilder.aspx:26:            //SaveAction.visible = false;       
+./RollsMary/QueryBuilder/QueryBuilder.aspx:115:            <!--<input type="button" value="Generate Query"  onclick="GenerateQuery();"/>-->
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.POKER/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/SupportTools/Views/Manage/Index.cshtml:34:             See <a href="http://go.microsoft.com/fwlink/?LinkId=403804">this article</a>
+./RollsMary/SupportTools/Views/Manage/Index.cshtml:59:                There are no two-factor authentication providers configured. See <a href="http://go.microsoft.com/fwlink/?LinkId=403804">this article</a>
+./RollsMary/QueryBuilder/QueryResult.aspx:8:        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+./RollsMary/QueryBuilder/QueryResult.aspx:10:        <script src="https://unpkg.com/ag-grid-enterprise@18.0.1/dist/ag-grid-enterprise.min.noStyle.js"></script>
+./RollsMary/QueryBuilder/QueryResult.aspx:11:        <link rel="stylesheet" href="https://unpkg.com/ag-grid@18.0.1/dist/styles/ag-grid.css">
+./RollsMary/QueryBuilder/QueryResult.aspx:12:        <link rel="stylesheet" href="https://unpkg.com/ag-grid@18.0.1/dist/styles/ag-theme-balham.css">
+./RollsMary/QueryBuilder/QueryResult.aspx:28:                    // let the grid know which columns and what data to use
+./RollsMary/QueryBuilder/QueryResult.aspx:38:                    // lookup the container we want the Grid to use
+./RollsMary/QueryBuilder/QueryResult.aspx:40:                    // create the grid passing in the div to use together with the columns & data we want to use
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.OpAPI/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/SupportTools/Views/Manage/ManageLogins.cshtml:15:                There are no external authentication services configured. See <a href="http://go.microsoft.com/fwlink/?LinkId=313242">this article</a>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.SUN/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/QueryBuilder/DBLogin.aspx:3: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+./RollsMary/QueryBuilder/DBLogin.aspx:4:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/QueryBuilder/DBLogin.aspx:10:    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous"/>
+./RollsMary/QueryBuilder/DBLogin.aspx:57:                                            <!--<asp:Button ID="LoginButton" runat="server" CommandName="Login" Text="Log In" ValidationGroup="LoginControl" CssClass="fas fa-sign-in-alt" />--></td>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.EMI/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/QueryBuilder/WinLogin.aspx:2: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+./RollsMary/QueryBuilder/WinLogin.aspx:3:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/QueryBuilder/Default.aspx:3:<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+./RollsMary/QueryBuilder/Default.aspx:4:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.UO/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/SupportTools/Views/Account/_ExternalLoginsListPartial.cshtml:11:                There are no external authentication services configured. See <a href="http://go.microsoft.com/fwlink/?LinkId=403804">this article</a>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.CRMDB/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/public/index.html:7:    <!--
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/public/index.html:9:      homescreen on Android. See https://developers.google.com/web/fundamentals/engage-and-retain/web-app-manifest/
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/public/index.html:13:    <!--
+./RollsMary/RollsMary.Web/Rollsmary.Web.KPI/public/index.html:30:    <!--
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.TG/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.UE/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:107:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615543">Help Page</a> for documenting your Web APIs</li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=615519">Bootstrap</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320957">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320958">NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320959">Get started with HTTP services using ASP.NET Web API</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320960">Change the site's theme</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320961">Add more libraries using NuGet</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320962">Configure authentication</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320963">Scaffold an ASP.NET Web API from a model</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615545">Secure your web API</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615544">Access your web API on different devices</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615546">Enable tracing for testing and debugging</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615530">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615531">Add components using Scaffolding</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615533">Share your project</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:134:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615534">Ensure your app is ready for production</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615535">Microsoft Azure</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615536">Hosting providers</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:143:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615537">Get help</a></li>
+./RollsMary/RollsMary.WebAPI.LIMO/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=615538">Get more templates</a></li>
+./RollsMary/RollsMary.Web/RollsMary.Web/ActiveReport.aspx:5:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:30:    <!-- Bootstrap core CSS -->
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:33:    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:34:    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=Qq3M0YvMubHv2aRN4xCajN01WjPezUtx"></script>
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:45:    // 百度地图API功能
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:50:    //指定鱼骨头控件的位置，样式
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:77:        circle = new BMap.Circle(point, inputradius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:107:            circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:119:            //circle.enableEditing();
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:150:    //按編輯的時候，提供给CS调用
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:156:        circle = new BMap.Circle(point, radius, { strokeColor: "#17B498", strokeWeight: 2, fillColor: "#17B498" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:165:    //按某個場館的時候，循環畫圓
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:169:        var marker = new BMap.Marker(point); // 创建标注
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:173:        circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:177:    //清空界面覆蓋域
+./RollsMary/RollsMary.Wcf/HTMLPage/CompanyGPSCoverageMap.html:188:    //地圖跳到指定範圍第一條記錄的地方
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:32:    <!-- Bootstrap core CSS -->
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:35:    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:36:    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=Qq3M0YvMubHv2aRN4xCajN01WjPezUtx"></script>
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:81:    // 百度地图API功能
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:108:        circle = new BMap.Circle(point, inputradius, { strokeColor: "blue", strokeWeight: 2, strokeOpacity: 0.5 }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:141:            circle = new BMap.Circle(point, radius, { strokeColor: "blue", strokeWeight: 2, strokeOpacity: 0.5 }); //创建圆
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:170:        //document.getElementById("radius").innerHTML="Radius = " + circle.getRadius().toString();
+./RollsMary/RollsMary.Wcf/HTMLPage/SetCompanyCoverageMap.html:171:        //document.getElementById("point").innerHTML="lng = " + circle.getCenter().lng.toString() + " , lat = " + circle.getCenter().lat.toString() ;
+./RollsMary/SupportTools/Project_Readme.html:108:                <li>Theming using <a href="http://go.microsoft.com/fwlink/?LinkID=320754">Bootstrap</a></li>
+./RollsMary/SupportTools/Project_Readme.html:109:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320755">Authentication</a>, if selected, shows how to register and sign in</li>
+./RollsMary/SupportTools/Project_Readme.html:110:                <li>ASP.NET features managed using <a href="http://go.microsoft.com/fwlink/?LinkID=320756">NuGet</a></li>
+./RollsMary/SupportTools/Project_Readme.html:117:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320757">Get started with ASP.NET MVC</a></li>
+./RollsMary/SupportTools/Project_Readme.html:118:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320758">Change the site's theme</a></li>
+./RollsMary/SupportTools/Project_Readme.html:119:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320759">Add more libraries using NuGet</a></li>
+./RollsMary/SupportTools/Project_Readme.html:120:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320760">Configure authentication</a></li>
+./RollsMary/SupportTools/Project_Readme.html:121:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320761">Customize information about the website users</a></li>
+./RollsMary/SupportTools/Project_Readme.html:122:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320762">Get information from social providers</a></li>
+./RollsMary/SupportTools/Project_Readme.html:123:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320763">Add HTTP services using ASP.NET Web API</a></li>
+./RollsMary/SupportTools/Project_Readme.html:124:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320764">Secure your web API</a></li>
+./RollsMary/SupportTools/Project_Readme.html:125:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320765">Add real-time web with ASP.NET SignalR</a></li>
+./RollsMary/SupportTools/Project_Readme.html:126:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320766">Add components using Scaffolding</a></li>
+./RollsMary/SupportTools/Project_Readme.html:127:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320767">Test your app with Browser Link</a></li>
+./RollsMary/SupportTools/Project_Readme.html:128:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320768">Share your project</a></li>
+./RollsMary/SupportTools/Project_Readme.html:135:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320769">Ensure your app is ready for production</a></li>
+./RollsMary/SupportTools/Project_Readme.html:136:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320770">Microsoft Azure</a></li>
+./RollsMary/SupportTools/Project_Readme.html:137:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320771">Hosting providers</a></li>
+./RollsMary/SupportTools/Project_Readme.html:144:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320772">Get help</a></li>
+./RollsMary/SupportTools/Project_Readme.html:145:                <li><a href="http://go.microsoft.com/fwlink/?LinkID=320773">Get more templates</a></li>
+./RollsMary/RollsMary.Web/RollsMary.Web/ExcelExport.aspx:5:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx:5:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/GunnerApp.aspx:5:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.Wcf/Default.aspx:4:<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+./RollsMary/RollsMary.Wcf/Default.aspx:6:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.Web/RollsMary.Web/Default.aspx:4:<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+./RollsMary/RollsMary.Web/RollsMary.Web/Default.aspx:6:<html xmlns="http://www.w3.org/1999/xhtml">
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/public/index.html:7:    <!--
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/public/index.html:9:      homescreen on Android. See https://developers.google.com/web/fundamentals/engage-and-retain/web-app-manifest/
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/public/index.html:13:    <!--
+./RollsMary/RollsMary.Web/RollsMary.Web.SCService/public/index.html:29:    <!--

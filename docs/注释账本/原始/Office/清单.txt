@@ -1,0 +1,819 @@
+docx: 270
+xlsx: 475
+pdf: 5
+doc_legacy: 60
+
+=== DOCX ===
+RollsMary/Doc/AGENT/OP#14257 查數易加顯示Top5消費.docx
+RollsMary/Doc/AGENT/OP#14874 Bug 戶口電話區號更改_外部API調用.docx
+RollsMary/Doc/AGENT/OP#15096, Feature 編輯戶口通訊資訊.docx
+RollsMary/Doc/AGENT/OP#15282 Feature 客戶分類 加入[消費特批].docx
+RollsMary/Doc/BookCoins/Bookcoins API.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_1.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_2.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_3.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_4.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_5.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_6.docx
+RollsMary/Doc/CISCO/RollsMaryAPI_ForCisco_V1_7.docx
+RollsMary/Doc/CISCO/SC_APISpecification(v1.3).docx
+RollsMary/Doc/CISCO/SC_APISpecification(v1.7.1).docx
+RollsMary/Doc/CRM/API/Rollsmary - API Request20151007.docx
+RollsMary/Doc/CRM/API/Rollsmary - API Request20160905.docx
+RollsMary/Doc/CRM/API/Rollsmary - API Request20160907.docx
+RollsMary/Doc/CRM/API/Rollsmary - API Request20161124.docx
+RollsMary/Doc/CRM/API/Suncity_CRM_2015_API_Specification_V0_2.docx
+RollsMary/Doc/CRM Dashboard/CRM Bar 1.04.docx
+RollsMary/Doc/CRM Dashboard/CRM Detail Info 20170608.docx
+RollsMary/Doc/EMI/API/EMI API_v1_20170112.docx
+RollsMary/Doc/IM/SUNVIP/IM API_v1_20190918.docx
+RollsMary/Doc/IM/SUNVIP/IM API_v1_20190919.docx
+RollsMary/Doc/IPAD3BO/太陽城新三寶接口說明文檔for ACS V1.3.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20160914.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20161020.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20170522.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20171022.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20171116.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20171205.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20180517.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20180827.docx
+RollsMary/Doc/LIMO/API/LIMO API_v1_20191120.docx
+RollsMary/Doc/MARKETING/BookingTripFlowExample.docx
+RollsMary/Doc/MARKETING/CustWinLossTripFlowExample.docx
+RollsMary/Doc/OPERATE/Task #41337 (Story #41334) OP#15163 Feature 營運客人黑名單Phase 2）Example.docx
+RollsMary/Doc/OP_TasksDoc/OP#11788/OP#11788_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#13401/OP#13401_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#13615/OP#13615_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#14766/OP#14766_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#14782/OP#14782_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#15282/OP#15282_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#15884/OP#15884_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#15915/OP#15915_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16122/OP#16122_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16177/OP#16177_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16195/OP#16195_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16290/OP#16290_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16359/OP#16359_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16387/OP#16387_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16388/OP#16388_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16443/OP#16443_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16618/OP#16618_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16849/OP#16849_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#16925/OP#16925_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17022/OP#17022_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17039/OP#17039_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17308/OP#17308_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17327/OP#17327_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17347/OP#17347_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_ 錢包出入數(SCM)報表_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_SMS_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_好E投錢包管理Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17393/OP#17393_好E投錢包記錄增加顯示戶口的貨幣,點數,佔成 .docx
+RollsMary/Doc/OP_TasksDoc/OP#17549/OP#17549_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17630/OP#17630_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17664/OP#17664_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17904/OP#17904_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17936/OP#17936_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#17936/OP#17936_Result2018-06-13.docx
+RollsMary/Doc/OP_TasksDoc/OP#18500/OP#18500_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18507/OP#18507_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18509/OP#18509_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18510/OP#18510_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18513/OP#18513_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18514/OP#18514_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18515/OP#18515_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18519/OP#18519_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18629/OP#18629 _Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18637/OP#18637_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18661/OP#18661_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18744/OP#18744_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18807/OP#18807_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18857/OP#18857_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#18918/OP#18918_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19300/OP#19300_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19539/OP#19539_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19652/OP#19652_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19654/OP#19654_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19665/OP#19665_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19668/OP#19668_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19745/OP#19745_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#19759/OP#19759_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20007/OP#20007_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20053/OP#20053_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20113/OP#20113_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20117/OP#20117_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20163/OP#20163_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20181/OP#20181_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20297/OP#20297_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20324/OP#20324_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20576/OP#20576_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20646/OP#20646_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#20931/OP#20931_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21076/OP#21076_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21211/OP#21211_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21393/OP#21393_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21811/OP#21811_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21891/OP#21891_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21893/OP#21893_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#21894/OP#21894_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#22220/OP#22220_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23013/OP#23013_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23086/OP#23086_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23106/OP#23106_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23112/OP#23112_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23116/OP#23116_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23439/OP#23439_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52772/R#52772_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52773/R#52773_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52774/R#52774_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52776/R#52776_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52777/R#52777_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52783/R#52783_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#52784/R#52784_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54658/R#54658_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54659/R#54659_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54663/R#54663_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54739/R#54739_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54742/R#54742_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54743/R#54743_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54744/R#54744_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54745/R#54745_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54757/R#54757_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#54842/R#54842_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#55694/R#55694_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23490/R#55695/R#55695_OP#23490_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23496/R#55509/R#55509_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23600/OP#23600_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#23862/OP#23862_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#24006/OP#24006_Deploy注意事項.docx
+RollsMary/Doc/OP_TasksDoc/OP#24105/OP#24105_Deploy注意事項.docx
+RollsMary/Doc/OP_TasksDoc/OP#24155/R#53923/R#53923_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#24155/R#53931/R#53931_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#24155/R#54547/R#54547_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#24349/OP#24349_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#24350/OP#24350_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#24353/OP#24353_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#25261/OP#25261_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#34517/OP#34517_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#35099/OP#35099_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#35175/OP#35175_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#35970/OP#35970_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#36187/OP#36187_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#4953/OP#4953_Result.docx
+RollsMary/Doc/OP_TasksDoc/OP#6019/OP#6019_Result.docx
+RollsMary/Doc/OP_TasksDoc/R#47842/R#47842_Result.docx
+RollsMary/Doc/OP_TasksDoc/R#48306/R#48306_Result.docx
+RollsMary/Doc/OP_TasksDoc/R#48861/R#48861_Result.docx
+RollsMary/Doc/OP_TasksDoc/R#49665/R#49665_Result.docx
+RollsMary/Doc/OP_TasksDoc/R#60706/R#60706_Result.docx
+RollsMary/Doc/OP_TasksDoc/R#60822/R#60822_Result.docx
+RollsMary/Doc/OpAPI/OpAPI API_v1_20171127.docx
+RollsMary/Doc/OpAPI/OpAPI API_v1_20171128.docx
+RollsMary/Doc/OpAPI/OpAPI API_v1_20171207.docx
+RollsMary/Doc/OpAPI/OpAPI API_v1_20171220.docx
+RollsMary/Doc/OpAPI/OpAPI API_v1_20180815.docx
+RollsMary/Doc/OpAPI/OpAPI API_v1_20180829.docx
+RollsMary/Doc/Route/SUNERP/SUNERP API_v1_20181224.docx
+RollsMary/Doc/SC/EMI/SUNCITY API.docx
+RollsMary/Doc/SC/SC API_v1_20190116.docx
+RollsMary/Doc/SC/SC CallerInfo.docx
+RollsMary/Doc/SC/SC IVR Checking_IPAD3BO.docx
+RollsMary/Doc/SC/SC OneTimePassword v1.docx
+RollsMary/Doc/SC/SCService_08_2019.docx
+RollsMary/Doc/SC/SC_API_encrypt.docx
+RollsMary/Doc/SC/SC_WebAPI_VER_1.1.docx
+RollsMary/Doc/SC/SC_WebAPI_VER_1.2.docx
+RollsMary/Doc/SUN/20170516-Beary_Suncity_Apps_API_v6_1.13draft.docx
+RollsMary/Doc/SUN/20170518-Beary_Suncity_Apps_API_v6_withUI.docx
+RollsMary/Doc/SUN/NSLN/SUN_NSLN_API.docx
+RollsMary/Doc/SUN/SUN API 20161201.docx
+RollsMary/Doc/SUN/SUN API 20161206.docx
+RollsMary/Doc/SUN/SUN API 20180312.docx
+RollsMary/Doc/SUN/SUN API MD Agent Data.docx
+RollsMary/Doc/SUN/SUN API.docx
+RollsMary/Doc/SUN/SUNCRM/SUNCRM API.docx
+RollsMary/Doc/SUN/SUNCRM/SUNCRM API_v1_20181212.docx
+RollsMary/Doc/SUN/SUNKPI/SUNMDKPI API_v1_20180723.docx
+RollsMary/Doc/SUN/SUNKPI/SUNMDKPI API_v1_20180724.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20171031.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20171222.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20171227.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180108.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180110.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180130.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180328.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180330.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180503.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180525.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180528.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180604.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180620.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20180622.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v1_20190426.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v2_20190426.docx
+RollsMary/Doc/SUN/SUNMD/SUNMD API_v3_20190722.docx
+RollsMary/Doc/SUN/SUNTrip/SUNTrip API_v1_20190408.docx
+RollsMary/Doc/SUN/SUNTrip/SUNTrip API_v1_20190704.docx
+RollsMary/Doc/SUN/SUNTrip/SUNTrip API_v1_20191017.docx
+RollsMary/Doc/SUN/SUNVIP/SUNMD API_v1_20180628.docx
+RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20180725.docx
+RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20181204.docx
+RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20190619.docx
+RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20190912.docx
+RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20190919.docx
+RollsMary/Doc/SUN/SUNVIP/SUNVIP API_v1_20200324.docx
+RollsMary/Doc/SUN/SUN_API_encrypt.docx
+RollsMary/Doc/SUN/Suncity Apps IVR_v1.3.docx
+RollsMary/Doc/SUN/Suncity Apps IVR_v1.4.docx
+RollsMary/Doc/SUNKitchen/SUNKitchen API_v1_20190129.docx
+RollsMary/Doc/SUNTrip/20180309-SUN Trip API_v1.docx
+RollsMary/Doc/SUNTrip/20180314-SUN Trip API_v1.docx
+RollsMary/Doc/SUNTrip/20190925-SUN_Trip_API_v1.docx
+RollsMary/Doc/SignalR/LogFile_Info.docx
+RollsMary/Doc/SunCity/Floor Plan App API/Suncity Internal Host Apps v1.docx
+RollsMary/Doc/SunCity/月息API/SUNCITY API.docx
+RollsMary/Doc/TG/API/20161116-Travel Globe Apps API_v1.docx
+RollsMary/Doc/Telebet/[Rollsmary][Function][SCM][SCMv3 出碼確認] – 批准資料(道具碼).docx
+RollsMary/Doc/Telebet/[Rollsmary][SP][SCM][SetTelebetTipsTransfer] - SCM 水錢自動交收.docx
+RollsMary/Doc/UO/API/20160627-Suncity Apps API_v25.docx
+RollsMary/Doc/UO/API/20160627-Suncity Apps API_v25a.docx
+RollsMary/Doc/UO/API/20160905-Suncity Apps API_v25.docx
+RollsMary/Doc/UO/API/20160906-Suncity Apps API_v25.docx
+RollsMary/Doc/UO/API/20160909-Suncity Apps API_v25.docx
+RollsMary/Doc/UO/API/20160920-Suncity Apps API_v25.docx
+RollsMary/Doc/UO/API/20161026-Suncity_Apps_API_v26.docx
+RollsMary/Doc/UO/API/20161101-Suncity_Apps_API_v27.docx
+RollsMary/Doc/UO/API/20161108-Suncity_Apps_API_v27.docx
+RollsMary/Doc/UO/API/20180312-Suncity_Apps_API_v27.docx
+RollsMary/Doc/UO/API/Suncity Apps API_v1_20151015.docx
+RollsMary/Doc/UO/API/Suncity Apps API_v1_20151118.docx
+RollsMary/Doc/UO/API/Suncity Apps API_v1_20151120.docx
+RollsMary/Doc/UO/API/Suncity Apps API_v1_20151121.docx
+RollsMary/Doc/UO/API/UO API.docx
+RollsMary/Doc/UO/API/UO API_20161124.docx
+RollsMary/Doc/UO/API/UO API_20180226.docx
+RollsMary/Doc/UO/API/UO API_20180312.docx
+RollsMary/Doc/V Line/VLine_API_20190828.docx
+RollsMary/Doc/YeaLink/RollsMaryAPI_GetCallerInfo.docx
+RollsMary/Doc/YeaLink/YeaLink_API_V1_20180913.docx
+RollsMary/Doc/電投/TelebetFlow.docx
+RollsMary/Doc/電投/電投 API.docx
+RollsMary/Doc/電投/電投系統.docx
+RollsMary/Module Spec/Rollsmary/Master/Master貨幣匯率管理.docx
+RollsMary/Module Spec/Rollsmary/Master/Master部門設定.docx
+RollsMary/Module Spec/Rollsmary/Master/Operate營運場地組別.docx
+RollsMary/Module Spec/Rollsmary/Master/道具碼管理.docx
+RollsMary/Module Spec/Rollsmary/Operate/Operate營運公司記錄.docx
+RollsMary/Module Spec/Rollsmary/Operate/Operate營運場地組別.docx
+RollsMary/Module Spec/Rollsmary/Operate/Operate營運客人管理.docx
+RollsMary/OP Tasks/Archive/Doc/營運場地管理_Result.docx
+RollsMary/OP Tasks/OP#28922/RelatedDoc.docx
+RollsMary/OP Tasks/OP#36274/ReviewingStepAddedCreditApplicationAPI.docx
+RollsMary/OP Tasks/OP#37429/CreditApplicationAPI.docx
+RollsMary/OP Tasks/OP#38332/AgentApplicationAPI.docx
+RollsMary/OP Tasks/OP#38428/CreditApplicationAPI.docx
+Rollsmary/Module Spec/Rollsmary/Master/Master貨幣匯率管理.docx
+=== XLSX ===
+RollsMary/CRM.Booking/BookingReceipt/BookingReceiptTemplate.xlsx
+RollsMary/CRM.Share/Templates/TravelAgencyInvoiceTemplate.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/AdditionalExpensesRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/AdviceRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingAirTicketRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingCheckInServiceRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingFerryRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingHeliRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingPickupRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingPrivatePlaneRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/BookingShowTicketRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/CheckBookingExpenseRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/CheckFlightBookingExpenseRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/ComplaintRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/CorpEventRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/CounterLogRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/DeptRequestRoomProgressRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/DeptRequestRoomRollingRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/DeptRequestRoomRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/DeptRequestRoomSummaryRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/FerryAllotmentTicketRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/GiftRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/HotelCheckInRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/HotelRoomPriceRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/PointsTrandingRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/PurchaseRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/SUNCRM_DeptRoomSummaryRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/StockAdjustmentRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/StockMovementRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/StockSalesRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/TaskSheetRpt.xlsx
+RollsMary/CRM.Wcf/ExcelTemplate/VoucherRpt.xlsx
+RollsMary/Doc/OP_TasksDoc/OP#16079/Requirement.xlsx
+RollsMary/Doc/OP_TasksDoc/OP#16460/OP#16460_Mary.xlsx
+RollsMary/Doc/OP_TasksDoc/OP#18052/OP#18052 - 統一系統TERMS計算公式.xlsx
+RollsMary/Doc/Others/ApiNameList.xlsx
+RollsMary/Doc/Others/MultiLangReport.xlsx
+RollsMary/Doc/Others/Use_Of_eApiLog.xlsx
+RollsMary/Doc/SCMv3FunctionSummary/SCMv3FunctionSummary.xlsx
+RollsMary/Doc/SUN/SUNCRM/SUNCRM_WebApi_URL.xlsx
+RollsMary/Doc/SUN/一熊Server list_v3_to parties.xlsx
+RollsMary/Doc/SunCity/Company_List.xlsx
+RollsMary/Doc/即出_月結/Commission_Auth.xlsx
+RollsMary/Doc/即出_月結/澳門_海外_結算_20140715_1224.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AgentMDContactNoteRPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptAccTypeUpDnTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptBPlaySettleItemSet.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptChipTran2Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptChipTran3Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptCounterBalSettleTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptCounterBalTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptCustWinLossSumTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptCustWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptCustWinLossTemp2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptDepositCondTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptHotelRoomReservedTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptIOU1Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptIOU2Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerLstOpTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerLstOsTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerLstTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerLstTranTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerOpTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerOsTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptMarkerTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptRolling1Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptRolling2Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptRollingOpenPlace.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptRollingShareTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptRollingShare_CompGroupTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSalarySummaryTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSalarysettlementlstTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSalarysettlementlstTempV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSettleItemSet.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSettleItemSetV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSpecialMarkerLstTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptSpecialMarkerTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/AtRptTelebetConfirmTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExAGENTTYPEIMPORTDTL_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExAgentAccountTypeImportDtl_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExKPICommSet_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExKPIRoleCommSet_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExMDVIPFOLLOWACTIONDTL_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptAgentCreditPreset.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptAgentStatusTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptGiftApprovalRecord.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptGiftSummary.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptGiftTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptLatestWinLoss.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptMDContactTranList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptMDINFO_TEMPLATE.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptMEMAGENTFOLLOWMOVEMENTDTL_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptMemberKpi.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPIRptAchievementDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPIRptAgentReturnLossRpt.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPIRptCommissionDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPIRptCommissionSummary.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPIRptMarkerDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPIRptMarkerOpDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/KPITeamTargetSet_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/ReturnMCommSetRPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccQueFormDataSum.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccTypeUpDn.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccTypeWillUpDn.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountRateDiff.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingBalanceSheet.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingCompSalary.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingIncome.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingIncomeDividend.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingLineGrpRolling.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingProfitAndLoss.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingProfitAndLoss_Standard.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingSharedItem.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingShareholderProfitAndLoss.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingSummary.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAccountingSupportComp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgWLYearMth.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentAccTypeGInternalCond.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentAccTypeGUpDownLevel.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentBookingProgressive.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentCardCreditAmt.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentChipBookMoreThanMarker.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentCreditAmount.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentCreditOver100KRollUnder1M.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentData.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentExpenseWithoutRollingList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentFirstCheckInLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentFollowHistory.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentInfo.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentLevelInfo.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentLevelLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentLock.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentNegativeStore.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentPointDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentProfileLog.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentRemarkHisLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentSpecialCreate.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentSummary_Credit.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentType.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentTypeLog.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptAgentWinLossTop20.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBFControl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBPlayCompWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBPlayConfirmSheet.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBPlayCustWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBPlaySHRSettleDrinkInOut.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBirthday.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBlackList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBlackListImportDtl_Template.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBlackListTranLog.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBonusGift.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBonusPointsLog.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptBusinessRolling.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCRMContactTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCapitalTranB.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCapitalTranTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCardExpense.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCardExpenseTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCheckOutSettleInstant.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipNoMove.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipStore2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipStore2_F.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipStore2_M.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipStore2_TB.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipTranBTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipTranBTemp_DICJ.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipTranON.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipTranTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptChipTranTemp_DICJ.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptComMarker.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptComMarkerCutPenaltyLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptComMarkerLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptComMarkerReturnTypeList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptComMarkerTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCompWinLoss.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCompWinLossRolling.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCounterBalAudit.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditAndRollingList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditControl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditControlLabel.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditControlTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditControl_Agent_TraceReport.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditIsDirectAccExpire.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditRollingRatio.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCreditTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCustFavourite.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptCustStayInfo.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptDirectCreditMarkerMaxIOULoanDay.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptEMIDepositWithdraw.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptEntranceCounterTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptExpTranDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptExpenseBF.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptExpenseTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptExtraCommissionByIOU.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptFBPlayCompWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptFollowZZSAccount.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptFollower.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptFoodDrinkBF.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptForeignCompWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptForeignCompWinLossTempV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptForeignCustWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptForeignCustWinLossTempV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptFreezeSettle.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptFreezeStatus.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptGamblingIOU.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptGamingCommission.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptGamingCommissionV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptGroupMarker_Day.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptHighDepositAgentLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptIOUPenaltyPreview.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptIOUPenaltySet.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptIOUPenaltySettle.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptIOUPenaltyStatus.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptIOUTranByCage.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptIOUWarning.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptInterestRate.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptLatest30DaysFirstMarkerAccount.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDAgentDetailInfo.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDAgentInfoEnquiryHistory.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDAgentLossRecover.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDAssistTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDBusiness.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDCommRpt.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDContactNotes.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDPeriodFollow.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDShiftUserTemplate.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDWinLossForm.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDWinLossFormV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDWinLossFormV3.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDWinLossFormV4.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMDWinLossFormV5.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptManageKpi.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMarkerCutPenaltyLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMarkerOpTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMarkerOsTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMarkerReturnTypeListTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMarkerTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMaxRollingKey.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMembership.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMembershipComplex.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMonthTotalPoint.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMonthlyInterest.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMthEndAdjustForAccount.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMthEndAdjustForAccount_Simple.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMthEndAdjustForIT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMthEndAdjustForMembership.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptMthEndRpt.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptNewAgentCreditRolling.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptNoMarkerList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateCapitalTranMonthly.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateCapitalTranMonthlySummary.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateCompWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateCustWinLossByCurrCodeTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateCustWinLossTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateExternalPeriodReport.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateExternalReport.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateExternalReportWeek.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateExternalV2Report.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOperateTranCustEnquiry.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptOutstandingCommission.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPersonalPerformance.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPitContact.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPitFollower.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPitTranRequestApi.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPlaceCust.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPlaceDtlChange.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPlaceNotifyTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPointTransfer.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPokerAgentAndUpLvlAgentCommAmt.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPokerAgentRollAndWinLoss.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPokerCounterBarInfo.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPokerMthWinLoss.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptPokerTotalRolling.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptProgramCentreSettle.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRETELEBTMTHRPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRETELEBTROLLINGRPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRETELEBTROLLINGSCMV3RPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRETELEBTRPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRETELEBTSCMV3RPT.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptReCalAgentTypeTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptReTelebtDailyRpt.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptReTelebtDailySCMv3.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRealTimeWorkRecord.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRemittance.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRemittanceTranList.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRemittanceV2.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRemittanceV2_Cage.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRemoteOperation.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoleDtlTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollChkSum.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollTranInTouch.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollTranInTouchManagement.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollingCenterListTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollingDaily.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollingGiftRatingByPeriod.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollingGiftRatingDtlByPeriod.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollingListDtl.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRollingNationLog.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveCODReport.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveGalaxy.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveReport.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveReport_Sands.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveReport_Wynn.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveSJM.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveSamples.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveSamplesCOD.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveSamplesMGM.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveSamplesSVP.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveSamplesWynn.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptRoveTranDetail.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSMSType.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptServiceRecord.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSettleTranInstantLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSpecialMarker.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSpecialMarkerCutPenaltyLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSpecialMarkerLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSpecialMarkerTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSplitIOUPenaltyStatus.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptStoreTypeTranLstTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSubstandardAgentCreditOver1M.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptSunPosExpTran.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTableFollower.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTeamAchieveData.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTelebWalletTran_SCMTemp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTelebWalletTran_SCMv3Temp.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTelebetAgentWalletRemainAmount.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTelebetTipsSCMv3.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTelebetTranTransferFundSCMV3.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTelebetWalletRemainAmountSCMv3.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTipsTranReport.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTopVIPRollTree.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptTripPoint.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptUserEnquiryLog.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptVIPInOutTime.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptVIPRollTranInTouch.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptVIPUsage.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptVouDtlLst.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/RptWinLossReward.xlsx
+RollsMary/RollsMary.Wcf/ExcelTemplate/~$RptRealTimeWorkRecord.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptAccTypeUpDnTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptChipTran2Temp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptChipTran3Temp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptCounterBalSettleTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptCounterBalTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptCustWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptCustWinLossTemp2.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptDepositCondTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptHotelRoomReservedTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptIOU1Temp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptIOU2Temp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerLstOpTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerLstOsTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerLstTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerLstTranTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerOpTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerOsTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptMarkerTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptRolling1Temp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptRolling2Temp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptRollingShareTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptSalarySummaryTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptSalarysettlementlstTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptSettleItemSet.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptSpecialMarkerLstTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/AtRptSpecialMarkerTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAccTypeUpDn.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAccountingBalanceSheet.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAccountingProfitAndLoss.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAccountingProfitAndLoss_Standard.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgWLYearMth.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentBookingProgressive.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentChipBookMoreThanMarker.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentCreditAmount.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentCreditOver100KRollUnder1M.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentExpenseWithoutRollingList.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentFirstCheckInLst.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentInfo.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentLevelLst.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentLock.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptAgentWinLossTop20.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptBFControl.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptBPlayCompWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptBPlayConfirmSheet.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptBPlayCustWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptBonusGift.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptBonusPointsLog.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCapitalTranB.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCapitalTranTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCardExpense.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCardExpenseTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipNoMove.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipStore2.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipStore2_F.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipStore2_M.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipStore2_TB.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipTranBTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptChipTranTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCounterBalAudit.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCreditAndRollingList.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCreditControl.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCreditControlTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCreditIsDirectAccExpire.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCreditTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCustFavourite.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptCustStayInfo.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptEntranceCounterTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptExpenseBF.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptExpenseTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptFBPlayCompWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptFollowZZSAccount.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptFoodDrinkBF.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptForeignCompWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptForeignCustWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptGamingCommission.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptIOUPenaltyPreview.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptIOUPenaltySettle.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptIOUPenaltyStatus.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptIOUTranByCage.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptIOUWarning.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptInterestRate.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptLatest30DaysFirstMarkerAccount.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMDPeriodFollow.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMarkerOpTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMarkerOsTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMarkerReturnTypeListTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMarkerTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMonthlyInterest.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMthEndAdjustForAccount.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMthEndAdjustForAccount_Simple.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMthEndAdjustForIT.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMthEndAdjustForMembership.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptMthEndRpt.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptNewAgentCreditRolling.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptNoMarkerList.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateCapitalTranMonthly.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateCapitalTranMonthlySummary.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateCompWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateCustWinLossTemp.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateExternalPeriodReport.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateExternalReport.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptOperateExternalReportWeek.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptPokerAgentRollAndWinLoss.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRemittance.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRemoteOperation.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRollChkSum.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRollingDaily.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRollingListDtl.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveGalaxy.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveSJM.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveSamples.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveSamplesCOD.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveSamplesMGM.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveSamplesSVP.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptRoveSamplesWynn.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptSMSType.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptSettleTranInstantLst.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptSpecialMarker.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptSpecialMarkerLst.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptSpecialMarkerTran.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptSubstandardAgentCreditOver1M.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptTopVIPRollTree.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptUserEnquiryLog.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptVIPInOutTime.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptVIPUsage.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptVouDtlLst.xlsx
+RollsMary/RollsMary.Web/RollsMary.Web/ExcelTemplate/RptWinLossReward.xlsx
+RollsMary/RollsMary.WebAPI.SUN/ExcelTemplate/RptMDWinLossFormV3.xlsx
+RollsMary/RollsMary.WebAPI.SUN/ExcelTemplate/RptMDWinLossFormV4.xlsx
+RollsMary/RollsMary.WebAPI.SUN/ExcelTemplate/RptMDWinLossFormV5.xlsx
+RollsMary/RollsMary.WebAPI.SUN/ExcelTemplate/bak.xlsx
+RollsMary/RollsMary.WebAPI.UO/ExcelTemplate/AtRptRolling1Temp.xlsx
+RollsMary/RollsMary.WebAPI.UO/ExcelTemplate/RptMarkerTran.xlsx
+=== PDF ===
+RollsMary/Doc/CISCO/SC_APISpecification(v2.3).pdf
+RollsMary/Doc/CISCO/Visio-IVR_Action_Verification_Flow.pdf
+RollsMary/Doc/UO/API/Suncity_Apps_-_customer_version 20150820.pdf
+RollsMary/RollsMary.Wcf/PDFTemplate/Rove_CEG.pdf
+RollsMary/RollsMary.Wcf/PDFTemplate/Rove_CEG_v2.PDF
+=== DOC ===
+RollsMary/Doc/CISCO/SC_APISpecification(v1.1).doc
+RollsMary/Doc/CISCO/SC_APISpecification(v1.2).doc
+RollsMary/Doc/OP_TasksDoc/OP#11093/OP#11093_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#15894/OP#15894_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#16056/OP#16056_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#16079/OP#16079_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#16132/OP#16132_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#20576/OP#20576_deploy注意事項.doc
+RollsMary/Doc/OP_TasksDoc/OP#21797/OP#21797_deploy注意事項.doc
+RollsMary/Doc/OP_TasksDoc/OP#23496/R#52778/R#52778_deploy注意事項.doc
+RollsMary/Doc/OP_TasksDoc/OP#24422/OP#24422_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#24801/OP#24801_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#24903/OP#24903_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#25066/OP#25066_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#25373/OP#25373_Result.doc
+RollsMary/Doc/OP_TasksDoc/OP#25379/OP#25379_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#26411/OP#26411_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#29655/OP#29655_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30229/OP#30229_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30418/OP#30418_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30680/R#59991_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#30769/OP#30769_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31167/R#63450_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31457/OP#31457_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31790/OP#31790_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31878/R#60557_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31884/OP#31884_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#31933/R#61731_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#32202/R#61843_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#32467/OP#32467_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#32722/R#61340_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#33835/R#62873_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#33889/R#63448_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34339/R#63677_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34362/OP#34362_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34369/OP#34369_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34381/R#63629/Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34381/R#63631/Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#34700/OP#34700_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35022/OP#35022_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35030/OP#35030_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35063/OP#35063_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35095/OP#35095_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35277/OP#35277_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35293/OP#35293_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35483/OP#35483_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35622/OP#35622_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35685/OP#35685_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35687/OP#35687_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#35774/OP#35774_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#36266/OP#36266_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38401/OP#38401_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38618/OP#38618_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38752/OP#38752_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#38809/OP#38809_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#39500/OP#39500_Result .doc
+RollsMary/Doc/OP_TasksDoc/OP#4997/OP#4997_Result.doc
+RollsMary/Doc/V Line/SmartSoft Push API v1.38.doc
+RollsMary/Doc/即出_月結/InstantSettle_Test_Flow.doc
+RollsMary/OP Tasks/OP#32688/OP#32688_Result.doc

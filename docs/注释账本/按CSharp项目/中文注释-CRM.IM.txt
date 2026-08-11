@@ -1,0 +1,24 @@
+/root/rollsmary-wpf/RollsMary/CRM.IM/Helper/XMPPHelper.cs:19:        /// 默認登錄密碼
+/root/rollsmary-wpf/RollsMary/CRM.IM/Helper/XMPPHelper.cs:75:        /// 创建XMPP用户
+/root/rollsmary-wpf/RollsMary/CRM.IM/Helper/XMPPHelper.cs:77:        /// <param name="userid">建议用Mary的UserID</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/Helper/XMPPHelper.cs:78:        /// <param name="password">密码</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:15:        /// 收到讯息时，包括群组讯息
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:19:        /// 收到群组讯息时
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:23:        /// 新用户进入群组时
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:27:        /// 有邀请时
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:49:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:82:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:138:        ///// 创建聊天室并且进入
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:141:        ///// <param name="nickname">聊天室里使用的昵称</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:152:        /// 邀请一人加入聊天室，只能创建聊天室的人邀请
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:163:        /// 邀请多人加入聊天室，只能创建聊天室的人邀请
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:177:        /// 进入聊天室
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:179:        /// <param name="nickname">聊天室里使用的昵称</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:198:        /// 离开现有聊天室
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:209:        /// 单对单发信息
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:211:        /// <param name="recepient">收件人userid</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:212:        /// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:224:        /// 进入聊天室后，发群组讯息
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:226:        /// <param name="msg">讯息</param>
+/root/rollsmary-wpf/RollsMary/CRM.IM/ViewModel/WeChatWindowViewModel.cs:75:            //this.MessageLst.Add(new MessageModel("2", MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = "張三", BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")) });
+/root/rollsmary-wpf/RollsMary/CRM.IM/ViewModel/WeChatWindowViewModel.cs:79:            //使用agsXMPP类库后需要调用UI线程

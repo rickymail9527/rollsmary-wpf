@@ -1,0 +1,240 @@
+## xl/worksheets/sheet1.xml
+B1	Reference No.
+P1	High Value Transaction Report
+D2	MGM
+L2	/14
+AC3	(ROVE)
+B7	1  If this Form is submitted to amend a prior report check here:
+AC7	and attach a copy of the original ROVE to this form.
+AY7	2  Location:
+B8	Part I
+E8	Participant(s) Involved in Transaction(s)
+B9	Section A--Person(s) on Whose Behalf Transaction(s) Is Conducted (Customer)
+AY9	3                        Junket Customer
+B10	4   Customer Type:
+J10	Mass-gaming Customer
+S10	Premium Customer
+AB10	Junket Customer
+AK10	Other Customer (Please specify):
+BR10	0
+BS10	0
+BT10	0
+BU10	0
+B12	5   Individual’s Last Name or Organization’s Name
+AL12	6   First Name or License Number
+BI12	7   M.I.
+B14	8   Permanent Address (number, street, and apt. or suite no.)
+AU14	9  Place of Birth
+B16	10   Country
+AI16	11   Date of Birth
+AR16	/
+AU16	/
+AP17	MM
+AS17	DD
+AV17	YYYY
+B18	12   Describe Identification Credential:
+O18	a
+Q18	Passport
+V18	b
+X18	ID Card
+AE18	c
+AG18	Visa
+AO18	d
+AQ18	Others(Please specify)
+BR18	0
+BS18	0
+BT18	0
+BU18	0
+O19	g
+P19	Issued By:
+AJ19	h
+AK19	Number:
+AY19	i
+AZ19	Nationality:
+B21	13   Profession / Occupation:
+Y21	14   Sex
+AF21	Male
+AQ21	15   Customer's Account Number:
+BR21	0
+AF22	Female
+BR22	0
+B23	16   Source of Funds :
+J23	Business Earnings
+Q23	Salary/Wages
+W23	Winnings
+AB23	Savings
+AG23	Not applicable
+AN23	Other Source of Funds (Please specify)：
+BR23	0
+BS23	0
+BT23	0
+BU23	0
+BV23	0
+BW23	0
+B25	Section B -- Individual(s) Conducting Transaction(s) - If other than above (Agent)
+B26	18   Customer Type:
+J26	Mass-gaming Customer
+S26	Premium Customer
+AB26	Junket Customer
+AK26	Other Customer (Please specify)：
+BR26	0
+BS26	0
+BT26	0
+BU26	0
+B28	19   Junket Promoter's Name
+AL28	20   License Number
+B29	21  Individual’s Last Name
+AL29	22 First Name
+BI29	23   M.I.
+B31	24   Permanent Address (number, street, and apt. or suite no.)
+AU31	25  Place of Birth
+B33	26   Country
+AI33	27   Date of Birth
+AR33	/
+AU33	/
+AP34	MM
+AS34	DD
+AV34	YYYY
+B35	28   Describe Identification Credential:
+O35	a
+Q35	Passport
+V35	b
+X35	ID Card
+AE35	c
+AG35	Visa
+AO35	d
+AQ35	Others(Please specify)
+BR35	0
+BS35	0
+BT35	0
+BU35	0
+O36	g
+P36	Issued By:
+AJ36	h
+AK36	Number:
+AY36	i
+AZ36	Nationality:
+B38	29   Profession / Occupation:
+K38	Junket Operator
+Q38	Junket Representative
+Y38	30   Sex
+AF38	Male
+AQ38	31    Account Number:
+BR38	0
+B39	Others (please specify)
+AF39	Female
+BR39	0
+B40	32   Source of Funds :
+J40	Business Earnings
+Q40	Salary/Wages
+W40	Winnings
+AB40	Savings
+AG40	Not applicable
+AN40	Other Source of Funds (Please specify)：
+BR40	0
+BS40	0
+BT40	0
+BU40	0
+BV40	0
+BW40	0
+B42	Part II
+E42	Amount and Type of Transaction(s).  Complete all items that apply.
+AX42	33       Multiple transactions
+B43	34   INFLOW: (in MOP equivalent)
+Q43	Amount\Transaction Description
+AF43	35   OUTFLOW: (in MOP equivalent)
+AX43	Amount\Trans. Description
+S44	交易金額\交易方式
+AZ44	交易金額\交易方式
+B45	A. Sales of cash chips/TITO ticket
+AF45	K. Redemption of cash chips
+B46	銷售現金籌碼/角子機票據(TITO)
+Q46	$
+AF46	贖回現金籌碼
+AX46	$
+B47	B. Sales of non-negotiable chips
+AF47	L. Redemption of non-negotiable chips
+B48	銷售泥碼
+Q48	$
+AF48	贖回泥碼
+AX48	$
+B49	C. Sales of CPV and other gaming instruments
+AF49	M. Redemption of CPV or other gaming instruments
+B50	銷售籌碼購買券及其他同等博彩憑證
+Q50	$
+AF50	贖回籌碼購買券及其他同等博彩憑證
+AX50	$
+B51	D. Front money deposit
+AF51	N. Front money withdrawal
+B52	本金存款
+Q52	$
+AF52	本金提存
+AX52	$
+B53	E. Marker redemption/repayment of gaming credit
+AF53	O. Gaming settlement paid (including commision)
+B54	博彩信貸贖回/償還
+Q54	$
+AF54	博彩結算(包括佣金)
+AX54	$
+B55	F. Tournament/contest entrance fee
+AF55	P. Granting of gaming credit (for junket only)
+B56	聯賽/競賽門券
+Q56	$
+AF56	提供博彩信貸(博彩中介人)
+AX56	$
+B57	G. Gaming settlement received
+AF57	Q. Table verified winnings
+B58	客戶與娛樂場結算
+Q58	$
+AF58	已證實的賭檯奬金
+AX58	$
+B59	H. Other inflow - please specify
+AF59	R. Slot machine jackpots payout
+B60	其他流入(請指明)
+Q60	$
+AF60	角子機累積奬支付
+AX60	$
+AF61	S. Slot machine handpay/cancelled credit
+AF62	角子機取消積分支付
+AX62	$
+AF63	T. Tournament/contest payment
+AF64	聯賽/競賽結算
+AX64	$
+AF65	U. Other outflow - please specify
+AF66	其他流入(請指明)
+AX66	$
+B68	36   Date of Transaction
+K68	/
+N68	/
+S68	37 Comments:
+I69	MM
+L69	DD
+O69	YYYY
+B70	Part III
+E70	Casino Reporting Transactions
+B71	38   Casino's Trade Name
+W71	39   Casino's Legal Name
+AT71	40   Promoter's License Number
+E72	Suncity Asia VIP Club
+W72	Suncity Gaming  Promotion Company Limited
+AT72	E281
+B74	41  Address Where Transaction Occurred
+AO74	42   Country
+B75	Avenida Dr. Sun Yat Sen, NAPE,MGM Macau
+AO75	Macau
+B76	Sign
+Here
+F76	43   Title of Approving Official
+AA76	44   Signature of Approving Official
+AV76	45   Date of Signature
+F77	Cage Cashier
+BB77	/
+BE77	/
+AZ78	MM
+BC78	DD
+BF78	YYYY
+F79	46   Type or Print Report Writer
+AA79	47   Report Writer Signature
+AV79	48   Contact Telephone Number
+F80	Cage Cashier
+AV80	8891 1633

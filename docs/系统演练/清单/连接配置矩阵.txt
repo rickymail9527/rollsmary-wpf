@@ -1,0 +1,5 @@
+# 连接配置矩阵（密码已打码）
+# 生成: 2026-07-27T21:51:05+02:00
+# 根: /root/rollsmary-wpf
+
+path|DataSource|Catalog|UserId

@@ -1,0 +1,28 @@
+OP#18500 API 1.15 
+GetAgentNetPointInHKD
+ 
+加
+兩
+個
+return 
+:
+1. 
+共用積分餘額
+ [
+share_point_remain
+] 
+2. 
+永利積分餘額
+ [
+nonshare_point_remain
+]
+ 
+B
+ranch: 
+[GZ-
+LittleTask
+]
+效果如下：
+http://localhost/RollsMary.WebAPI.SUN/ApiSUN/V1/GetAgentNetPointInHKD?pData={%22agent_codein%22:%221000010180%22
+,%
+22yearmth%22:%22201801%22}

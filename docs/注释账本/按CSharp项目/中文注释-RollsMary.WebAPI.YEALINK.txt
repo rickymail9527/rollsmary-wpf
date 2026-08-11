@@ -1,0 +1,2 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.YEALINK/Controllers/V1/MainController.cs:228:                        _rtn.code = (_errCode ?? 70001).ToString();//不確定的error默認70001
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.YEALINK/Controllers/V1/MainController.cs:242:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false

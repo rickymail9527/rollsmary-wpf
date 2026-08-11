@@ -1,0 +1,608 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Service/AgentRepository.cs:366:        //查數易-->積分-->積分概況-->前累積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Service/IAgentRepository.cs:139:        //查數易-->積分-->積分概況-->前累積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/AgentLstView.xaml.cs:5:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:15:        // 是否忽略此條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:18:        // Filter名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:21:        // Filter類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:24:        // 排序
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:27:        // Filter是系統默認，還是Usr自選
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:34:        // Filter名稱
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/Model/FilterModel.cs:47:        // 是否允許為空
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/CustomerLstView.xaml.cs:5:    /// 戶口資料 > 客人管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/NewAgentCodeLstView.xaml.cs:5:    /// 戶口資料 > 開戶格仔表
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/AgentDtlMDBossView.xaml.cs:5:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:26:    /// RollsMary > 戶口 > 巨額報表管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:263:        //將類型不是在列表的轉為其他(OTHER)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:367:                        //轉類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:384:                            //轉類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:543:                        //21 銀河1,  24 銀河2, 10星際,20 星際(營運)(+ 17 星際3f)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:551:                        //50 威尼斯, 28 金沙城,  23 四季, 80 金沙,
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:559:                        //70 永利2, 22 永利鉅星 (+60	永利1 ,18	永利3)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:569:                        //90 新濠, 27 新濠30 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveDtlViewModel.cs:576:                        //15 蘭桂坊, 40 新葡京, 26 25 凱旋門1 & 21 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/AgentDtlView.xaml.cs:5:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRoveLstViewModel.cs:19:    /// 巨額用戶管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRoveLstViewModel.cs:56:                    //戶口， 狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRoveLstViewModel.cs:59:                    //日期，日期，公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRoveLstViewModel.cs:63:                    //戶口號碼，姓名, 電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/AgentRemarkHisDtlView.xaml.cs:6:    /// 戶口資料 > 戶口備註管理 dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSysIdentifyDtlViewModel.cs:97:                    ////部門
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSysIdentifyDtlViewModel.cs:108:                    ////戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSysIdentifyDtlViewModel.cs:116:                    //修改類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/AgentRemarkHisLstView.xaml.cs:5:    /// 戶口資料 > 戶口備註管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/CustomerDtlView.xaml.cs:5:    /// 戶口資料 > 客人管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:53:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:55:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:57:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:186:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:194:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:226:            //罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:248:            //SCM客人概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:263:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:265:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:267:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:389:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:397:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:406:            //還款方案Dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:452:                // CompAllStatus 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:505:                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:514:                //轉碼概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:557:                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:637:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:649:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:661:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:672:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:847:                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:856:                    //因爲罰息不Show， 所以跟原來的， _GridView.Columns.Add(_Col_wToCurrCode);
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:858:                    //因爲罰息不Show， 所以跟原來的，_GridView.Columns.Add(_Col_wBFRemain_RatedTo);
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:860:                    //UI上有重複個人借貸到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:863:                    //因爲罰息不Show， 所以跟原來的，_GridView.Columns.Add(_Col_wInAmt_RatedTo);
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:1163:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:1173:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:1183:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:1193:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:1681:                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/UserControls/UcPopUpControlViewModel.cs:1730:                //IsFixedHeight = true, //Fix  Popup 可以跟番果 main page location (dual mon)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/View/AgentDtlV2View.xaml.cs:5:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRemarkHisLstViewModel.cs:25:    /// 戶口資料 > 戶口備註管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRemarkHisDtlViewModel.cs:19:    /// 戶口資料 > 戶口備註管理 dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRemarkHisDtlViewModel.cs:122:                //2018-10-19 OP#21811, 新增戶口備註內加入自動剔選功能
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRemarkHisDtlViewModel.cs:215:        /// type:P,R ,P是部门，R是备注
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRemarkHisDtlViewModel.cs:238:        /// type:P,R ,P是部门，R是备注
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRemarkHisDtlViewModel.cs:319:                    //AgentRemarkResult.wLocationStr 修改為 AgentRemarkResult.wLocation
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/RoveLstViewModel.cs:25:    /// RollsMary > 戶口 > 巨額報表管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/BlackListDtlViewModel.cs:15:    /// 巨額用戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/BlackListDtlViewModel.cs:107:        //2019-09-02 黑名單類型為賭場黑名單時場館可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/BlackListDtlViewModel.cs:125:        //2020-05-13 OP#38426 FEATURE [黑名單]新增優化   
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentProfileViewModel.cs:44:                //OP#30672 個人化Phase2:  Agentprofilev2/mainpage
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:21:    /// 會員白卡列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:234:            AcctType = "0";                             // 0: 太陽城卡  1: Poker King卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:235:            CardType = "3";                             // 3: 主卡      6: 附屬卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:236:            CName_Last = "";                            // 中文姓
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:237:            CName = _resultSet.wCName;                  // 中文名
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:238:            EName_Last = "";                            // 英文姓
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:239:            EName = _resultSet.wEName;                  // 英文名
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:240:            BirthDay = _resultSet.wBirthDate;           // 生日日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:241:            IDNo = _resultSet.wIDNo;                    // 證件編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:242:            ConsumptonMethod = "N";                     // 消費方式 N: 不能消費 S:共用信用額 D: 獨立信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:243:            IsSMSSend = "1";                            // 主卡是否接收附屬卡消費訊息  0: 否 1: 是
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:244:            IsActive = "0";                             // 是否立即取卡（必填）0: 稍後取卡 1: 立即取卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/NewMemberCardLstViewModel.cs:321:                    //    ShowMessage(DialogType.Caution, "本代理不能開多於一張主卡");
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentFollowDtlViewModel.cs:737:                            if ((team.wDepartmentCode == "DEVELOP" || team.wDepartmentCode == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y' && _isSendIntroduceFollowStaffSMS == false) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentFollowDtlViewModel.cs:763:                    if (_isSendIntroduceFollowStaffSMS) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentFollowDtlViewModel.cs:912:                //市場拓展部 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExpCreditLstViewModel.cs:53:                    //上線戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExpCreditLstViewModel.cs:60:                    //上線戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRoveDtlViewModel.cs:14:    /// 巨額用戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentContactLstViewModel.cs:150:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentContactLstViewModel.cs:169:                _rt.pLineGrp = LoginInfo.wLineGrp; //2017-05-15 R#30577 加上wLineGrp處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/StaffFollowDtlViewModel.cs:279:                        {string.Format(Lang.global_msgInfoFieldSelectMissing, Lang.txtStaff), UcDepartmentVM.SelectedTeamMember.wUsrRID == null}, //必需填入代理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/StaffFollowDtlViewModel.cs:563:                        if ((UcCopyDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcCopyDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/StaffFollowDtlViewModel.cs:600:                        if ((UcDepartmentVM.SelectedDepartment.Key == "DEVELOP" || UcDepartmentVM.SelectedDepartment.Key == "HOUSEKEEPER") && item.wIsMainInCharge == 'Y') {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/StaffFollowDtlViewModel.cs:619:                    await Task.Run(() => _smsIntroduceFollowStaffAgentLst.ForEach(e => SendIntroduceFollowStaffSMS(e)));//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupDLAgentExpCreditListViewModel.cs:68:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSMSMessageWithTelViewModel.cs:74:                //2018-11-20 OP#23707,沒有電話號碼自動变不活躍，填入電話變為活躍
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSMSMessageWithTelViewModel.cs:660:                        //2019-09-27,OP#32175,新增字段wNewStarCount，wPopStarCount，刪除字段 wNormalCount 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSMSMessageWithTelViewModel.cs:1109:                if (string.IsNullOrEmpty(_oldTel) == true && string.IsNullOrEmpty(_newTel) == true) {// null和""算沒改變
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentSummaryListViewModel.cs:79:                    WithHiddenPlay= ((PopupAgentSummaryListModel)ParamIn).pWithHiddenPlay;//OP#44927,保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentSummaryListViewModel.cs:108:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentSummaryListViewModel.cs:825:                            pIsSysTran = "Y",//2019-03-31 Fix 有Case 存單在集團概況->存單 可以看到金額，但Poup出來時的右邊Details沒有(e.g.AA9477)，發現Record是wIsSysTran = 'Y'，所以加上這個Param
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentListViewModel.cs:55:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentListViewModel.cs:123:            //裏面綁定的是wAgentCode_Display 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentListViewModel.cs:125:            //裏面綁定的是wAgentCode 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentListViewModel.cs:133:            //還款方案 Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopUpAgentAccTypeImportPreviewViewModel.cs:81:                    ////戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopUpAgentAccTypeImportPreviewViewModel.cs:89:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentPrintCardViewModel.cs:56:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCommentViewModel.cs:237:        //    _CommentType.Add(new Option() { Key = "A", Title = "全部" });
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCommentViewModel.cs:238:        //    _CommentType.Add(new Option() { Key = "R", Title = "意見/需求" });
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCommentViewModel.cs:239:        //    _CommentType.Add(new Option() { Key = "C", Title = "投訴" });
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCommentViewModel.cs:477:                                wArgumentDesc = string.Format("{0}{1}", i, Lang.wMonth),//1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCommentViewModel.cs:511:                                wArgumentDesc = string.Format("{0}{1}", i, Lang.wMonth),//1月
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentSummaryListV2ViewModel.cs:116:            Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentSummaryListV2ViewModel.cs:718:                            pIsSysTran = "Y",//2019-03-31 Fix 有Case 存單在集團概況->存單 可以看到金額，但Poup出來時的右邊Details沒有(e.g.AA9477)，發現Record是wIsSysTran = 'Y'，所以加上這個Param
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/MDAccountDataTrackingViewModel.cs:59:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupByCageItemViewModel.cs:128:            else if (__listViewName == "CustomerRatio")//這里是否需要匯出？
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupByCageItemViewModel.cs:187:                    pYearMth = ParamIn.bRefNo,//為了少加一個字段，這裡先用bRefNo存放YearMth
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustomerDtlViewModel.cs:59:        //由于单纯赋值wAgentCodeIn给UcAgentVM会导致wAgentCodeIn最后变为空,所以暂时用临时变量
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustomerDtlViewModel.cs:295:        //舊版本是分成兩個的，當時New的時候要Check是否重複，當時Edit的時候要Check是否Double
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustomerDtlViewModel.cs:370:            if (_IsAgentRove == false) {//不是巨額用戶不能添加巨額客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:89:        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:273:            //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:274:            //20180130 - 將不會上Live因此Comment
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:361:            //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:650:        // fix bug OP#17327 修改戶口記錄里的會籍部搬到查數易
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:693:            //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtMembershipViewModel.cs:882:                        //可負數帳戶監控 SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:245:            //2019-08-22 17:23:02 UE不Show 計算會籍的Buttton
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:487:            //如果有等待審批中的數據直接返回ERROR
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:503:            //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:510:            //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:702:                        //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:722:                        //2020-04-14_10:52:11 查數易-->編輯資訊 Fix 更新戶口時，沒有傳經手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:749:                            //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料 20180315 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:836:            //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:850:        //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentExtViewModel.cs:904:                    //OP#34846  FEATURE [新會籍] 尊悅條件更新 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustomerLstViewModel.cs:41:            //這ViewModel有兩個FunctionCd,在Set_InitObject里已經做相應處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/BlackListLstViewModel.cs:107:                    //狀態Default  有效
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:30:        /// 第一次Save時， 要強制彈出經手人
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:363:            //2019-05-30  save 的時候, 需要行動碼. 有時會顯示出要求行動碼, 但是會有時閃走左.,
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:364:            //2019-5-29 Poup時Click有填經手人, 再Save時就不會再操作,所以加上,不管外面有沒填過, 都再填一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:374:            //    //外面沒填經手人, 本身會彈經手人, 避免彈兩次
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:380:        //2019-05-28 加上經手人check
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:409:                    //2020-05-19 取戶口級別時間(舊)&會籍時間(舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:442:                    //2019-20-25  取上線信息，用於保存判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:474:            //2020-05-18 OP#35292,判斷會籍升降級
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:489:            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01,S01,S02會籍日期不可延長
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:525:                //如果只修改了級別日期,  會先顯示他們系統幫他們延伸的日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:577:            //2019-10-16 OP#33693 [新會籍] 手動編輯會籍功能優化 1.再沒有任何升降級的限制，任何level都可以隨時更改會籍 2.身份限制還是存在，上線是代理，下線必是尊盈，上線是玩家，下線必定是尊悅，如果上線是股東，下線只能是尊盈3.可save同層級
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:606:            //2019-10-16 OP#33693 去掉下列判斷條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:617:            //2019-09-10 10:18:05 OP#33491, LEVEL3的尊悅戶口可以更改到任何級別（尊悅標準，尊悅星級，尊悅王者），尊華會可以改到尊悅層級 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:618:            //級別說明:N 尊華,G 尊悅, A 尊盈,S 尊皇
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:678:                    //2020-05-19 手動編輯頁面點保存時,加一個Preview
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupAgentAccountTypeDtlViewModel.cs:683:                        //refresh查數易AccountType
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustBlackListDtlViewModel.cs:17:    /// 巨額用戶記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustBlackListDtlViewModel.cs:86:        //2019-08-23 黑名單類型為賭場黑名單時顯示多選不同賭場
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustBlackListDtlViewModel.cs:132:        //2019-08-24 賭場黑名單 多選不同賭場可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustomerMergerDtlViewModel.cs:248:                            LoadData();//这里执行成功之后重新获取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CustomerMergerDtlViewModel.cs:254:                        //這裡還差SetTranLog,記得加上
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentRecentRemarkHisViewModel.cs:23:    /// 戶口資料 > 戶口備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:20:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:104:                    //層，戶口類型，狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:108:                    //開戶日期,出生日期,公司,
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:113:                    //上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:123:                    //戶口號碼，姓名，電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:143:            //status有效
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentLstViewModel.cs:226:        //    /* 同樣的Class，不用再判斷tag. comment by simon 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSMSMessageViewModel.cs:939:                if (string.IsNullOrEmpty(_oldTel) == true && string.IsNullOrEmpty(_newTel) == true) {// null和""算沒改變
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:159:        //<!--信貸監控 CreditControl-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:667:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:676:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:685:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:695:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:1275:                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 新增現金M單利息到期日  
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:1281:                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日  
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCreditViewModel.cs:1381:            //根據信貸額概況V2的數值做計算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardViewModel.cs:1082:        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:86:        //Popup AgentSummary_CompAll 集團概況  For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:353:        //集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:363:        //轉碼概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:677:                            //過濾wCurrCode,再popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:814:                        pWithHiddenPlay = "Y"//OP#44927保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:866:        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:1002:        //AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:1053:        //轉碼概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentAchieveViewModel.cs:1162:            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:268:                //其他消費 RefNo like 'D%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:272:                //機票預訂  RefNo like 'A%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:276:                //流動登機  RefNo like 'C%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:280:                //船票訂務  RefNo like 'F%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:284:                //直升機票預訂  RefNo like 'L%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:288:                //警察開路預訂  RefNo like 'E%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:292:                //機場貴賓服務  RefNo like 'U%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:296:                //私人飛機預訂  RefNo like 'P%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:300:                //餐廳預訂  RefNo like 'R'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:304:                //表演門票預訂  RefNo like 'S%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:308:                //導遊預訂  RefNo like 'G%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:312:                //旅遊套票  RefNo like 'K%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:316:                //簽證  RefNo like 'V%'
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:320:                //房間預訂 eBookingRoom.RowID
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardBookingViewModel.cs:324:                //酒店查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentCheckInViewModel.cs:135:        //<!--最近輸贏數 LastestWinLoss-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:193:        //積分概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:421:                AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfo_MDDResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:432:        //會員卡翻頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:511:                    string _LocationGrp = ValueStr[5]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:525:                    //Check is 前累積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:550:                    string _LocationGrp_EXP = EXPValueStr[3]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentExpenseViewModel.cs:584:                    string _LocationGrp_CurrMTH = CurrMTHValueStr[3]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:832:            **批額 > IOU > 公U 只有直接授信可以簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:849:                //decimal _TtlIOUAmountHKD = Math.Floor(UcAmountVM.wAmountHKD / 10000) * 10000; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:850:                decimal _TtlIOUAmountHKD = UcAmountVM.wAmountHKD; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:852:                decimal _tmpTTLIOUAmountHKD = 0; //已扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:854:                decimal _OutStandingAmountHKD = 0; //餘數
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:856:                decimal _wRealAmount = 0; //實借金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:857:                decimal _finalAmount = 0; //尾數
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:900:                            //    //如果月息負數,要先扣
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:944:                            //    //如果股本負數,要先扣
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:976:                            //直接授信---------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1029:                                //如果批額..轉為借上線-----> 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1030:                                //搵直接授信/ 如果無就第三層
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1039:                                ////如果批額已經用過..(即下線已用) 需要先扣除, 而BAL 不能 大過 直接授信批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1040:                                ////批額不能大過上線 總可借批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1094:                                //可以用批額ge條件係一定要係 直接授信 / 第三層 中左其中一個就係真批額 (其他有批額的要睇上線簽緊咩去顯示)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1123:                            //只去到直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1132:                    //凍卡出M | 凍佣出M | 凍柴出M | 及時M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1150:                    //最後一層 如果乜都冇出公U
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1226:                        //如果股本細過 0 即為爆數, 咁只會用海外額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1234:                            //其他額只加正數, 因為負數會比之後額扣掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1265:                    //最後一層 如果乜都冇出第三層IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1334:                    //1. 市場部線的第三層/直接授信 -->出碼時爆額/過期數大於股本加月息減凍結 / M大數(已簽額+營運未結算)大於股本加月息減凍結有過期 需打市場部, +853 6300 9911
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1335:                    //2. 非市場部線的第三層/直接授信 -->出碼時爆額/過期數大於股本加月息減凍結 / M大數(已簽額+營運未結算)大於股本加月息減凍結有過期 需打給信貸部. 熱線1: 62539191 / 熱線1: WINNIE : 62777555
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1352:                    //2400-0800 如果要CALL 信貸部轉為CALL 市場
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1430:            // 如果有餘額需要+1萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/Popup/PopupMarkerCalculatorViewModel.cs:1436:            //如果 剩餘扣數額 > 0 需 CUT 致萬位
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryMainViewModel.cs:568:            //2018-09-04 OP#20576,會計開戶條件，每次入查数易都需要check
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:331:        //戶口備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:688:        //戶口文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:951:                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1236:        //2019-05-17 添加會籍日期  級別日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1254:        //2019-05-23 是否顯示會籍日期 級別日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1637:                            //用戶各廳概況舊版沒有，先不用處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1783:                    if (string.IsNullOrEmpty(_model.wTranslateRemark) && !string.IsNullOrEmpty(_model.wRemark)) {//翻譯過就不需要重新翻譯了
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1925:                    //2019-05-17 尊華會 OP#28415, (新會籍) 新查數易介面)  判斷會籍日期 級別日期是否為2099-12-31,若是 顯示永久
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1942:                        //2019-09-30，OP#32175 加了新級別，都需要顯示級別日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1956:                    //N01 時才顯示類別 2019-08-19
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:1966:        //2019-07-18,OP#25379, [新會藉]尊華會系統更改Rollsmary: 界面顯示需求
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:2099:        //        // Fix Bug:Task #21424 查數易沒有顯示不活躍戶口的備註 (OP#3399)，去掉GetAgentByAgentCode，
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:2100:        //        // 不活躍的這個去掉GetAgentByAgentCode sp Get不出來，也可以不用Get
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:2122:                // Fix Bug:Task #21424 查數易沒有顯示不活躍戶口的備註 (OP#3399)，去掉GetAgentByAgentCode，
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:2123:                // 不活躍的這個去掉GetAgentByAgentCode sp Get不出來，也可以不用Get
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/CRMDashboard/CRMDashboardAgentIdentityViewModel.cs:2285:                    //轉類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:37:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:108:        //2018-06-29 新授權SMS 原授權信息(未修改前)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:122:        private bool __isCategoryInActiveWhiteList = false;//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:137:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:139:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:229:            //如果有等待審批中的數據直接返回ERROR
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:329:                ////2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:337:                if (!__isCategoryInActiveWhiteList) {//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:338:                    //2018-11-20 OP#23707,沒有電話號碼自動变不活躍，填入電話變為活躍
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:353:            // 鉅星新戶口格式
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:380:                else if (!Regex.IsMatch(_code, @"V[0-9][0-9][0-9]$"))                                               // Check 最左手面第一個位必須是 V
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:390:                        ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgBeginAgentNoMustBeAlpha);        //下線編號開始必須是英文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:421:                //        ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgBeginAgentNoMustBeAlpha);        //下線編號開始必須是英文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:424:                //    //下線開 must V005[A-Z]
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:430:                //    ////下線開 must V005[A - Z] ===> must A to Z
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:445:                //        // else if (rg_alpha.Matches(_code.Substring(_code.Length - 1, 1)).Count == 0)     // Check 最右手面必須是 [A-Z]
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:447:                //        else if (_code.Length < 3)                                                      // Check 長度必須3個或以上
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:449:                //        else if (_code.Substring(0, 1) != "V")                                          // Check 最左手面第一個位必須是 V
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:451:                //        //  else if (rg_numeric.Matches(_code.Substring(1, 1)).Count == 0)                  // Check 最左手面第二個開始1個位必須是 [0-9]
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:459:                //    else if (_code.Substring(0, 1) != "V")                                          // Check 最左手面第一個位必須是 V
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:646:            // OP#32910, 修改所有值都要加入二次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:688:            //2020-03-10 OP#37134, 是否check黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:1625:            //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:2140:            //OP#12731 - 代理,玩家及股東級別            
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:2831:        private async void SendSMSToLvl4To9() {//2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）,注意：上線需要有VIP同事跟進才發
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:2858:        private async void SendSpecialCreateSMS() {//2018-07-23 OP#20576 會計開戶條件，特批開戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3340:                //國籍
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3475:                //Reset 借貸合同號
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3480:                //Reset 二級授信合同號
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3485:                //Reset個人借貸合同號
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3563:                //授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3585:                    //已賦值
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3594:                //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3595:                //20180130 - 將不會上Live因此Comment
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3685:            //2020-03-13 OP#37134 check黑名單 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:3747:                    //AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";//Save的时候有赋值了
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:4243:                //2018-06-29 新授權SMS 原授權信息(未修改前)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:4396:            //Bug:如果在DTL 版面 > 新增下線, 介紹人沒有清除,
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:4443:            // for Suncity Version and level 2 股東組
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:4768:                //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:4769:                //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口  -->OP#21863,編輯戶口內聯絡資料設定
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:4834:                    //如果敏感資料有修改, 需要審批
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5033:                                        //2018-06-11 OP#19652 授權人授權項目修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5258:                                SendSpecialCreateSMS(); //2018-07-23 OP#20576,會計開戶條件，特批開戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5517:                                //文字訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5521:                                //聯絡方式
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5525:                                //授權身份
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5539:                                    //2018-06-29 授權新修改SMS模板
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5540:                                    //賬房授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5544:                                    //消費授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5549:                                    //賬房授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5560:                                    //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5649:                                    //可負數卡Send Email
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5728:                                //可負數帳戶監控 SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5758:                                // 戶口跟進人變動
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5782:                                //        // 2020-11-02 OP#39785 戶口歸屬變動SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5783:                                //        if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5785:                                //            SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5786:                                //        } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5806:                                //2018-08-30 OP#21575  SMS 3. 如(1) / (2) 儲存時經手人和二次授權人都會收到SunPeople 發出訊息 (使用audit.sunpeople發送)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5816:                                    //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5818:                                    // 4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發 -->OP#21863,編輯戶口內聯絡資料設定
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5822:                                    //   6.編輯A  本身沒有電話, 需要轉成I, 發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:5916:            //2018-06-11 OP#19652 授權人授權項目修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6392:            //    _sensitiveContentChangeStr += Lang.txtIDExpireDate + " " + Environment.NewLine + "由" + (_oldAgent.wPassptExpiry != null ? ((DateTime)_oldAgent.wPassptExpiry).ToString(ConstantString.STR_DATE) : "") + " 改為 " + (_newAgent.wPassptExpiry != null ? ((DateTime)_newAgent.wPassptExpiry).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6430:            //文字訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6434:            //聯絡方式
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6438:            //授權身份
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6464:                //2018-06-29 授權新修改SMS模板
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6465:                //賬房授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6469:                //消費授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6474:                //賬房授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6497:                //消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6666:                        if (pIsResend) {//2019-07-31 R#60822,重設代理登入密碼（代理戶口）（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:6717:                if (string.IsNullOrEmpty(_oldTel) == true && string.IsNullOrEmpty(_newTel) == true) {// null和""算沒改變
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7519:            //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7526:            //OP#12731 - 代理,玩家及股東級別
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7572:                    //新增的時候用當前時間去判斷，修改的時候用wCreateDate去判斷
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7579:                            //2018-07-23 OP#20576,會計開戶條件，wType != "AGENT"/修改的時候 不可以修改特批開戶信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7584:                                //開戶24小時后，45天內，wIsSpecialCreateQualified = "F"的才可以修改F到I，其他任何情況不可以修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7655:        //2020-03-10 OP#37134，新增黑名單提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7684:                            //獲取圖片
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentDtlViewModel.cs:7751:        /// 是否Check黑名單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:152:        // AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:174:        //Popup AgentSummary_CompAll 集團概況  For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:184:        //跟進組別詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:678:                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:949:        //集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:967:        //積分概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:975:                    _UcCreditDescVM.SearchLabelCommand = new RelayCommand<string[]>((param) => OnSearchLabelCommand(param));  //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1538:        //戶口備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1562:        //戶口文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1574:        //戶口關係文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1670:        //<!--最近輸贏數 LastestWinLoss-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1690:        //<!--會員卡 MemberCard-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1732:        //<!--轉碼概況-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1740:        //<!--信貸監控 CreditControl-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1805:        //<!--SCM客人概況-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1809:        //<!--信貸額概況 CreditStatus-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1831:        //<!--信貸額概況 CreditStatus--> For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1844:         * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1845:         * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1846:         * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1847:         * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1848:         * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1849:         * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1850:         * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1851:         * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1853:         * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1854:         * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1946:        //AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:1950:        //AgentSummary_CompAll 集團概況  For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2193:            //OP#30229 2019-06-25 根據個人化設定，顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2218:                // Fix Bug:Task #21424 查數易沒有顯示不活躍戶口的備註 (OP#3399)，去掉GetAgentByAgentCode，
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2219:                // 不活躍的這個去掉GetAgentByAgentCode sp Get不出來，也可以不用Get
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2459:                            //用戶各廳概況舊版沒有，先不用處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2481:                //OP#24155, 加載個人化設定 20190106
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2484:                //OP#30229 2019-06-25 根據個人化設定，顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2817:                AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:2921:                    //轉類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3141:                     * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3142:                     * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3143:                     * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3144:                     * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3145:                     * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3146:                     * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3147:                     * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3148:                     * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3150:                     * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3151:                     * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3377:                                    // 消費信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3385:                                    // 批額, Ｕ額, 營運額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3390:                                    // 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3393:                                    //月息存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3625:        //AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3636:                    //pLocation = "", --2015年7月28日09:26:53
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3639:                    //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3663:        //AgentSummary_CompAll 集團概況 for Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:3764:                    if (string.IsNullOrEmpty(_model.wTranslateRemark) && !string.IsNullOrEmpty(_model.wRemark)) {//翻譯過就不需要重新翻譯了
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:4024:        //將類型不是在列表的轉為其他(OTHER)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:4078:        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:4876:        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5032:            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5062:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5064:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5066:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5201:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5209:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5242:            //罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5264:            //OP#38950 個人借貸Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5273:            //SCM客人概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5278:            //修改明細
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5511:                //CompAllStatus 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5721:                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5815:                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5828:                    //UI上有重複個人借貸到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:5868:                //上線　借單詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:6071:                        _type = GetAgentCredit_AgentSummary_type_Credit; //信賃額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:6073:                        _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:6075:                        _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:6077:                        _type = GetAgentCredit_AgentSummary_type_CREDITAMTFOREIGN; //海外
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:6079:                        _type = GetAgentCredit_AgentSummary_type_CREDITAMTYELLOW; //營運
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:6913:                        pWithHiddenPlay = "Y"//OP#44927保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7203:                            //過濾wCurrCode,再popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7286:                            //過濾wCurrCode,再popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7633:                    string _LocationGrp = ValueStr[5]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7647:                    //Check is 前累積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7728:                    string _LocationGrp_EXP = EXPValueStr[3]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7766:                    string _LocationGrp_CurrMTH = CurrMTHValueStr[3]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7831:                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7839:                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7922:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7924:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:7926:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8048:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8056:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8092:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8104:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8116:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8126:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8304:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8317:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8330:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:8343:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9005:        /// 2019-05-29 OP#28413,獲取月結按XXX，label
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9129:            //用凍M減M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9187:                //用月息減 IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9212:                //用下線股本減 IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9248:                case "M": // 出M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9262:                case "T": // 存/取/轉帳
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9274:                case "C": // 出佣
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9287:                case "O": // 訂務
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9301:                case "A": // 全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9442:        //借貸追蹤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9453:        //最近輸贏數翻頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9464:        //會員卡翻頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummary_DICJViewModel.cs:9528:                    HighlyValuedRemark = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").FirstOrDefault()?.wRemark;  //2019-07-16 OP#30769,鼠標移過加上提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:168:        // AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:190:        //Popup AgentSummary_CompAll 集團概況  For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:200:        //跟進組別詳細
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:721:        //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:787:                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);  //2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:927:                        //現金客 不能於查數易即出..改為一條龍離場即出
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:928:                        //離場即出只限澳門
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1126:        //集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1144:        //積分概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1152:                    _UcCreditDescVM.SearchLabelCommand = new RelayCommand<string[]>((param) => OnSearchLabelCommand(param));  //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1755:                    //2020-05-14，OP#38426,[黑名單]新增優化,"相關客人" 只擊該客人才彈出黑名單提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1783:        //戶口備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1807:        //戶口文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1823:        //戶口關係文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1920:        //<!--最近輸贏數 LastestWinLoss-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1928:        //<!--Poker最近輸贏數 PokerLastestWinLoss-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:1962:        //<!--會員卡 MemberCard-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2071:        //<!--轉碼概況-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2079:        //<!--信貸監控 CreditControl-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2144:        //<!--SCM客人概況-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2148:        //<!--信貸額概況 CreditStatus-->
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2170:        //<!--信貸額概況 CreditStatus--> For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2183:         * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2184:         * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2185:         * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2186:         * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2187:         * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2188:         * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2189:         * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2190:         * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2192:         * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2193:         * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2295:        // 保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2307:        //AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2311:        //AgentSummary_CompAll 集團概況  For Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2623:                            Remark = item.Remark,                                                                                                               //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2624:                            RemarkTitle = (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(_hitBlackListTitle, item.CheckName, _blackListType) : ""), //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2625:                            IsDisplayRemarkTitle = !string.IsNullOrWhiteSpace(item.CheckName),                                                                    //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2644:            //OP#30229 2019-06-25 根據個人化設定，顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2669:                // Fix Bug:Task #21424 查數易沒有顯示不活躍戶口的備註 (OP#3399)，去掉GetAgentByAgentCode，
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2670:                // 不活躍的這個去掉GetAgentByAgentCode sp Get不出來，也可以不用Get
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:2975:                            //用戶各廳概況舊版沒有，先不用處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3001:                ////OP#24155, 加載個人化設定 20190106
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3004:                //OP#30229 2019-06-25 根據個人化設定，顯示提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3007:                //2020-04-14，OP#37040,查數易內相關客人HIT中黑名單時需要彈出提示 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3011:                // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  AG_SUMMARY_AUTH  查數易 戶口/授權 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3017:                //2020-12-10 OP#41856 - 查數易監控訊息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3432:                AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3632:                    //轉類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3852:                     * 股本       --SO
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3853:                     * 月息       --M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3854:                     * 娛樂場額   --CASINOCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3855:                     * 信貸額     --CREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3856:                     * U可簽額    --CREDITAMTU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3857:                     * POKER額    --CREDITAMTPOKER
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3858:                     * 個人借貸   --CASHTYPECH
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3859:                     * 凍結       --FREEZE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3860:                     * 消費信用額 --EXPCREDITAMT
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3862:                     * 海外       --FOREIGN
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:3863:                     * 營運       --OPERATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4124:                                    // 消費信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4132:                                    // 批額, Ｕ額, 營運額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4137:                                    // 股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4140:                                    //月息存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4366:        //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4387:        //AgentSummary_CompAll 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4398:                    //pLocation = "", --2015年7月28日09:26:53
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4400:                    //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4425:        //AgentSummary_CompAll 集團概況 for Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4545:                    if (string.IsNullOrEmpty(_model.wTranslateRemark) && !string.IsNullOrEmpty(_model.wRemark)) {//翻譯過就不需要重新翻譯了
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4809:        //將類型不是在列表的轉為其他(OTHER)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:4859:        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:5953:        // VIP客戶資料
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:5976:        //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6032:                        //2020-04-28 OP#37040,查數易內Click開相關客人,HIT中黑名單時需要彈出提示 
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6163:            //R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6193:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6195:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6197:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6334:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6348:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6381:            //罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6403:            //OP#38950 個人借貸Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6412:            //SCM客人概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6417:            //修改明細
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6449:            // R#48167，資料來源
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6452:            //OP#40412,R#7033, 積分概況優化-消費來源 @2021-02-19
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6683:                //CompAllStatus 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:6908:                    _GridView.Columns.Add(_Col_wAmountHKD_Total);//2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7004:                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7017:                    //UI上有重複個人借貸到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7070:                //上線　借單詳情
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7275:                        _type = GetAgentCredit_AgentSummary_type_Credit; //信賃額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7277:                        _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7279:                        _type = GetAgentCredit_AgentSummary_type_POKER; //POKER額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7281:                        _type = GetAgentCredit_AgentSummary_type_POKERPROS; //POKER柴額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7283:                        _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7285:                        _type = GetAgentCredit_AgentSummary_type_CREDITAMTFOREIGN; //海外
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:7287:                        _type = GetAgentCredit_AgentSummary_type_CREDITAMTYELLOW; //營運
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:8503:                            //過濾wCurrCode,再popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:8586:                            //過濾wCurrCode,再popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9017:                    string _LocationGrp = ValueStr[5]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9031:                    //Check is 前累積分
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9112:                    string _LocationGrp_EXP = EXPValueStr[3]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9150:                    string _LocationGrp_CurrMTH = CurrMTHValueStr[3]; //菲律賓特殊處理 傳過去philip 獲取的是philip01和philip02
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9215:                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9223:                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9374:            //裏面綁定的是wAgentCode_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9376:            //裏面綁定的是wAgentCode_Display,  但wAgentCodeIn參數為 wAgentCodeIn_Display
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9378:            //裏面綁定的是wAgentCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9500:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9508:            //還款方案
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9544:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9556:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9568:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9578:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9762:                //已簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9776:                //過期
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9790:                //未結算
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:9804:                //暫存未取
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10573:        /// 2019-05-29 OP#28413,獲取月結按XXX，label
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10697:            //用凍M減M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10755:                //用月息減 IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10780:                //用下線股本減 IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10816:                case "M": // 出M
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10831:                case "T": // 存/取/轉帳
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10844:                case "C": // 出佣
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10859:                case "O": // 訂務
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:10875:                case "A": // 全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11019:        //借貸追蹤
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11030:        //最近輸贏數翻頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11053:        //會員卡翻頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11064:        //SUNPOS消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11075:        //匯款概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11139:                    HighlyValuedRemark = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").FirstOrDefault()?.wRemark;  //2019-07-16 OP#30769,鼠標移過加上提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11157:        /// 戶口備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11162:        /// 相關客人
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11167:        /// 集團概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11172:        /// 積分概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11177:        /// SCM客人概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11182:        /// 信貸額概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11187:        /// 信貸監控
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11192:        /// 最近輸贏數
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11197:        /// 會員卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11202:        /// SUNPOS消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11207:        /// 轉碼概況
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11212:        /// 戶口文件
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11217:        /// 信貸額概況 V2
+/root/rollsmary-wpf/RollsMary/RollsMary.Agent/ViewModel/AgentSummaryViewModel.cs:11222:        /// 匯款概況

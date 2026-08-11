@@ -1,0 +1,392 @@
+Information Technology
+ 
+Suncity
+ Group Ltd.
+Information Technology
+ 
+Suncity
+ Group Ltd.
+     
+     
+Suncity APPS IVR
+System API 
+& UI 
+Reference
+Suncity APPS IVR
+System API 
+& UI 
+Reference
+Table of Content
+VERSION HISTORY
+2
+API REFERENCE
+3
+1.1 SetIVRAction
+3
+1.2 GetAppsLatestStatus
+3
+2.1 AgentPasswordActionSubmit
+4
+Rollsmary UI
+5
+1. Suncity Apps Verification Request
+5
+2. IVR Result Notification
+6
+3. IVR Action
+6
+Suncity Apps UI
+7
+1. IVR Notification
+7
+2. IVR Password Verification / Change Password
+8
+VERSION HISTORY
+Version #
+Revision Date
+Author
+Reason
+1.0
+2017-0
+5
+-
+04
+L.
+L.
+Initial design definition draft
+1.1
+2017-05-05
+L.L.
+- 
+Changed password from full to partial verification
+- Updated API#2.1
+1.2
+2017-05-
+16
+C.L
+- Changed password partial verification in 4 digits
+- 
+Updated API#1.1 & 1.2
+1.3
+2017-05-24
+C.L
+- 
+Updated API#1.1
+- Add button in 
+Rollsmary
+ UI
+API 
+REFERENCE
+API #
+1.1 
+SetIVRAction
+Service
+Beary
+API
+{host}/
+suncitygroup
+/
+apiSunApps
+/
+SetIVRAction
+/
+测试环境
+Host
+：
+http://10.201.102.36:8888/suncitygroup/apiSunApps/SetIVRAction
+正式环境
+Host
+：
+http://sunappapi01.suncity-group.com:7047/
+or
+http://sunappapi02.suncity-group.com:6306/
+Method
+POST 
+Format
+json
+Header
+"Accept": "application/vnd.suncitygroup.v1.0+json"
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / Suncity Apps)
+request_id
+Rollsmary Request ID
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+SMS_number
+8 digit SMS number to display on SMS and Suncity Apps for matching
+action
+“R” = RESET
+ 
+(APPS現時不會有)
+“C” = CHANGE
+ 
+(即A
+pps 
+的重設)
+“P” = PARTIAL VERIFICATION
+verify_digits
+ 
+optional field; required when 
+“
+action”=
+”P”
+,
+ “
+R
+”
+,
+ “
+C
+”
+format {0}
+-{
+1}-{2}
+-{3}
+ separate by “-“
+e.g. 1-4-5
+-6
+ (first, fourth, fifth
+, sixth
+ digit of the password)
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+Example
+API #
+1.2 
+Get
+AppsLatestStatus
+Service
+Beary
+API
+{host}
+/
+suncitygroup
+/
+apiSunApps
+/
+GetAppsLatestStatus
+/
+Method
+POST 
+Format
+json
+Header
+"Accept": "application/vnd.suncitygroup.v1.0+json"
+Parameter(s)
+ 
+form param
+token
+unique token for different source (e.g. Rollsmary / Suncity Apps)
+registered_tel
+Suncity
+ Apps registered phone number
+tel_code
+Mobile 
+area code
+tel
+mobile
+agent_codein
+Rollsmary
+ 
+wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+status
+“A” = ACTIVE
+“I” = INACTIVE
+“N” = NOT FOUND
+last_action_datetime
+customer last use Apps date and time (datetime format)
+Example
+API #
+2
+.
+1
+ 
+AgentPasswordActionSubmit
+Service
+ACS
+API
+{host}
+/
+api
+SC
+/
+{
+version_id
+}
+/
+SetVerifyAllPass
+/{data}
+UAT: 
+10.201.80.11:89
+02
+Method
+POST 
+Format
+json
+Parameter(s)
+version_id
+v1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+wRequestID
+Request ID 
+wOneTimePassword
+Customer will get one time Password by SMS (encrypted)
+NOTES: Encryption method 
+please check on
+ APPENDIX 1
+wIVRPassword
+A
+gent’
+s IVR Code (encrypted)
+NOTES: Encryption method 
+please check on
+ APPENDIX 1
+wIVRPasswordNew
+New Agent’s IVR Code 
+(encrypted)
+NOTES: Encryption method 
+please check on
+ APPENDIX 1
+Return
+code
+“0” = SUCCESS
+“999” = ERROR
+“101” = License Key Not Found
+“101” = Missing One Time Password
+“112” = 
+RequestID
+ Not Found
+“113” = Already Checked and Valid Before
+“128” = Request Not for SUN system API
+“114” = Verify Time-Out
+“115” = 
+已超過核對錯誤次數
+“121” = IVR and One Time Password Fail
+“122” = IVR, One Time Password Fail and Over Retry Limit
+“123” = IVR Password Fail
+“124” = One Time Password Fail and Over Retry Limit
+“125” = One Time Password Fail
+“12
+34
+” = Fail
+ 
+to decrypt
+msg
+Error messag
+e
+ 
+Example
+Request URI:
+http:/
+{
+api_domain
+}
+/
+apiSC
+/v1/
+SetVerifyAllPass
+/?
+pData
+={ 
+   "license_key":"cc944270-fa49-404b-b602-1473f6e117dd", 
+   "wRequestID":"99000000010014",  
+   "wOneTimePassword":"Jc4O8dJyYQqi7Qo4R%2Bnfs%3D",  
+   "wIVRPassword":"KWZSw3MUYInKJATmas7WYKQJqg%3D",
+   "wIVRPasswordNew":"KWZSw3MUYInKJATmas7WYKQJqg%3D" 
+}
+ 
+-------------------------------------------------
+Return:
+{
+  "
+code
+": "
+0
+",
+  "
+msg
+": "
+ 
+SUCCESS
+"
+} 
+Rollsmary UI
+1
+. 
+Suncity
+ Apps Verification Request
+ 
+(A
+pps
+修改密碼放到修改介面)
+The new [Apps
+認證
+] will trigger the below action
+1. Call API#1.2 
+GetAppsLatestStatus
+ to check if the customer has installed Suncity Apps or not; only status = “ACTIVE” can continue the process
+2. If status = “ACTIVE” prompt the customer last use Suncity Apps date and time on screen for cage user to confirm if process continue or not
+3. If cage user 
+continues
+ the process, send 
+a
+ 
+one-time-passcode
+ (6 digits numbers) with below template:
+尊敬的客戶：手機短訊
+一次性
+動態密碼
+{
+one_time_passcode
+}
+，短訊序號
+{
+SMS_number
+}
+。
+4. Once customer submit the password, no matter correct or not, the result will prompt on the screen
+2
+. IVR Action
+[
+認証
+]
+ ACTION = “F”
+[
+修改戶口認証密碼
+] ACTION = “C”
+[
+重設戶口認証密碼
+] ACTION = “R”
+Suncity Apps UI
+1. IVR Notification
+    
+When IVR action submit from Suncity cage user, a notification badge will show on the setting icon
+.  If no IVR action and user click on the menu, an error message will be shown on the screen.
+2
+. IVR Password Verification / Change Password
+   
+ 
+测试
+环境
+Host
+：
+http://103.233.191.21
+正式环境
+Host
+：
+http://sunappapi01.suncity-group.com:7047/
+http://sunappapi02.suncity-group.com:6306/

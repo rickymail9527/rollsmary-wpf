@@ -1,0 +1,109 @@
+Customer buy chip
+s
+Introduction
+: 
+Every request is HTTP POST with post content as json.
+Every response body is in json.
+Example
+http://
+{ API_domain}
+/V1/
+cust_buy_chip
+Parameters
+Name (Case Sensitive)
+Data Type
+Value(Case Sensitive)
+Remark
+l
+icense
+_k
+ey
+string
+39574982-6f5f-4660-b380-9a687aa36200
+License Key for call WebAPI 
+c
+omp
+_n
+o
+int
+E.g. 10,16,20,30
+Rollsmary company number
+c
+ustomer
+_id
+string
+E.g. 
+B
+c001, bc002
+Customer unique id or value
+c
+ust
+_cn
+ame
+string
+E.g. 
+陳大文
+, 
+陳小明
+Customer 
+Chinese
+ name
+amount
+Decimal
+ 
+E.g.
+ 
+10000, 200000
+Buy chip amount
+Return
+ Data
+Name (Case Sensitive)
+Data Type
+Value(Case Sensitive)
+Remark
+customer_rid
+long
+E.g. 
+10000000010328
+Rollsmary customer internal ID(unique)
+session_id
+long
+E.g. 
+10000000010
+001
+Rollsmary u
+nique Id for each Session
+code
+string
+E.g.
+ 0, 1001, 999
+errCd= 0 -> 
+success
+errCd> 0 -> Error
+msg
+string
+E.g. success
+Error Code
+Return param: 
+wErrCode
+ = Error Code
+wMsg
+ = Message
+Error Code
+Error Message (English)
+Error Message (Chinese)
+1001
+INVALID_INPUT
+錯誤參數
+1002
+ERR_COMP_NOT_EXIST
+公司不存在
+10
+03
+ERR_ALREADY_BUY_CHIP
+買碼記錄已存在
+999 / Other error codes
+System failed
+系統發生錯誤
+, 
+請聯絡工作人員

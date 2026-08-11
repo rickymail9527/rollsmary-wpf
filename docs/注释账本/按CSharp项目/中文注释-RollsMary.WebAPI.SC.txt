@@ -1,0 +1,127 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:427:                    //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1562:                                    case "SET_AG_OVERDUE_MARKER_SET": // SC1.1.7 SetAgentProfileOverdueMarkerSet 下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1603:                                    case "SET_AG_CONDITION_SET":  // SC1.1.8  SetAgentProfileConditionSet 下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1644:                                    case "SET_AG_COMMSET":  // SC1.1.9  SetAgentProfileCommSet 佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1684:                                    case "SET_AG_COMMSET_LOCATION": // SC1.1.10  SetAgentProfileCommSetLocation 佣金設定-地区 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1724:                                    case "SET_AG_COMMSET_COMP":   // SC1.1.11   SetAgentProfileCommSetComp 佣金設定-公司 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1765:                                    case "SET_AG_COMMSET_CURRCODE": //SC1.1.12  SetAgentProfileCommSetCurrCode  佣金設定-貨幣 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1805:                                    case "SET_AG_BPLAYRATIO":  // SC1.1.13  SetAgentProfileBPlayRatio B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1846:                                    case "SET_AG_BPLAYRATIO_COMP":  // SC1.1.14 SetAgentProfileBPlayRatioComp B仔佔成-地區
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1886:                                    case "SET_AG_SELF_CONDITIONSET": // SC1.1.15 SetAgentProfileSelfConditionSet 下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1926:                                    case "SET_AG_DOWN_CONDITIONSET": // SC1.1.16 SetAgentProfileDownConditionSet 下線獨立戶口設置 （下線戶口設定)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:1966:                                    case "SET_AG_HOLD_CHIP_TRAN": // SC1.1.17 SetAgentProfileHoldChipTran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:2006:                                    case "SET_AG_CANCEL_HOLD_CHIP_TRAN": // SC1.1.18 SetAgentProfileCancelHoldChipTran 凍結下線存款  (取消)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:2046:                                    case "SET_AG_ENABLE_APPS_SETTING":// SC1.1.19 SetAgentProfileSetEnableAppsSetting 股東是否可在APP進行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:2086:                                    case "SET_AG_CREDIT_SET":// SC1.1.20 SetAgentProfileCreditSet 下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:2226:                                // 如果 sys_function = SET_AGENT_AUTH / SET_AUTH_ACCESS, 會用番 SUN logic
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:2694:        // 2.1 Get Service Counter (CRM) 服務櫃台
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3002:        // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3076:        // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3159:        /// 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3251:        /// 3.2 Set Complaint And Follow (CRM) 投訴及跟進記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3348:        /// 3.3 狀元排名
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3423:        /// 3.4 各館 - 業績概要
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3535:        /// 4.1 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:3632:        /// 4.1 Sync Expense SUNTrip / SunTravel 用佣金 / 積分去扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4060:                    //    pRt.pAgentCName = "陳大文";
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4074:                        //改為用PRINTER 出HEADER LOGO
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4082:                            //左邊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4084:                            //置中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4090:                            //左邊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4092:                            //置中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4097:                        //左邊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V2/APISCController.cs:4101:                        //置中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:101:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:110:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:191:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:206:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:226:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:243:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:305:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:330:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:370:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:372:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:373:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:388:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:395:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:407:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:440:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:442:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:443:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:445:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:446:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:794:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/AcsUtils.cs:1002:                        //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:280:        //// 1.1 直接授信信用額
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1010:        //2019-06-17 個人化 (OP#30231, 股東下線管理 API)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1013:        /// SC1.1.7 SetAgentProfileOverdueMarkerSet 下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1031:        /// SC1.1.8 SetAgentProfileConditionSet 下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1049:        /// SC1.1.9  SetAgentProfileCommSet 佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1066:        /// SC1.1.10  SetAgentProfileCommSetLocation 佣金設定-地区 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1084:        /// SC1.1.11 SetAgentProfileCommSetComp 佣金設定-公司 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1102:        /// SC1.1.12  SetAgentProfileCommSetCurrCode  佣金設定-貨幣 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1120:        /// SC1.1.13  SetAgentProfileBPlayRatio B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1138:        /// SC1.1.14 SetAgentProfileBPlayRatioComp B仔佔成-地區
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1156:        /// SC1.1.15 SetAgentProfileSelfConditionSet 下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1174:        /// SC1.1.16 SetAgentProfileDownConditionSet 下線獨立戶口設置 （下線戶口設定)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1192:        /// SC1.1.17 SetAgentProfileHoldChipTran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1211:        /// SC1.1.18 SetAgentProfileCancelHoldChipTran 凍結下線存款 (取消)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1228:        /// SC1.1.19 SetAgentProfileSetEnableAppsSetting 股東是否可在APP進行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Service/WebApiInfo.cs:1246:        /// SC1.1.20 SetAgentProfileCreditSet 下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:79:    // 2.1 Get Service Counter(CRM) 服務櫃台
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:187:    // 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:221:    // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:262:    // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:310:    // 3.2 Set Complaint And Follow (CRM) 投訴及跟進記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:478:    // 1.1   Agent Profile - 概況
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:528:    // 1.1   Agent Profile - 架構
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:556:    // 1.1   Agent Profile - 轉碼數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/ApiSCModels.cs:589:    // 1.1   Agent Profile - 輸贏數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:428:                    //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1560:                                    case "SET_AG_OVERDUE_MARKER_SET": // SC1.1.7 SetAgentProfileOverdueMarkerSet 下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1601:                                    case "SET_AG_CONDITION_SET":  // SC1.1.8  SetAgentProfileConditionSet 下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1642:                                    case "SET_AG_COMMSET":  // SC1.1.9  SetAgentProfileCommSet 佣金設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1682:                                    case "SET_AG_COMMSET_LOCATION": // SC1.1.10  SetAgentProfileCommSetLocation 佣金設定-地区 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1722:                                    case "SET_AG_COMMSET_COMP":   // SC1.1.11   SetAgentProfileCommSetComp 佣金設定-公司 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1763:                                    case "SET_AG_COMMSET_CURRCODE": //SC1.1.12  SetAgentProfileCommSetCurrCode  佣金設定-貨幣 Set
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1803:                                    case "SET_AG_BPLAYRATIO":  // SC1.1.13  SetAgentProfileBPlayRatio B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1844:                                    case "SET_AG_BPLAYRATIO_COMP":  // SC1.1.14 SetAgentProfileBPlayRatioComp B仔佔成-地區
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1884:                                    case "SET_AG_SELF_CONDITIONSET": // SC1.1.15 SetAgentProfileSelfConditionSet 下線獨立戶口設置 （本戶口設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1924:                                    case "SET_AG_DOWN_CONDITIONSET": // SC1.1.16 SetAgentProfileDownConditionSet 下線獨立戶口設置 （下線戶口設定)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:1964:                                    case "SET_AG_HOLD_CHIP_TRAN": // SC1.1.17 SetAgentProfileHoldChipTran 凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:2004:                                    case "SET_AG_CANCEL_HOLD_CHIP_TRAN": // SC1.1.18 SetAgentProfileCancelHoldChipTran 凍結下線存款  (取消)
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:2044:                                    case "SET_AG_ENABLE_APPS_SETTING":// SC1.1.19 SetAgentProfileSetEnableAppsSetting 股東是否可在APP進行修改
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:2084:                                    case "SET_AG_CREDIT_SET":// SC1.1.20 SetAgentProfileCreditSet 下線獨立戶口設置 （批額設定）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:2224:                                // 如果 sys_function = SET_AGENT_AUTH / SET_AUTH_ACCESS, 會用番 SUN logic
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:2771:        // 2.1 Get Service Counter (CRM) 服務櫃台
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3079:        // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3153:        // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3236:        /// 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3328:        /// 3.2 Set Complaint And Follow (CRM) 投訴及跟進記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3425:        /// 3.3 狀元排名
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3500:        /// 3.4 各館 - 業績概要
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3612:        /// 4.1 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:3709:        /// 4.1 Sync Expense SUNTrip / SunTravel 用佣金 / 積分去扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4129:                    //    pRt.pAgentCName = "陳大文";
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4143:                        //改為用PRINTER 出HEADER LOGO
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4151:                            //左邊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4153:                            //置中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4159:                            //左邊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4161:                            //置中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4166:                        //左邊
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4170:                        //置中
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4388:                        //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4393:                        //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4395:                        //    _rtn.wOutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4398:                            _rtn.wOutstandingShoping = _rtn.wOutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4421:        /// OP#39743,SUNPOS API,參考 GetAgentInfoByQR
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4496:        /// OP#39743,SUNPOS API,參考 CheckExpense
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4554:        /// OP#39743,SUNPOS API,參考 CheckAgentPoint 
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4610:                            //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4615:                            //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4617:                            //    _rtn.wOutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Controllers/V1/ApiSCController.cs:4620:                                _rtn.wOutstandingShoping = _rtn.wOutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/RequestModel/BaseListRt.cs:17:        /// 排序方式
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/RequestModel/BaseListRt.cs:23:        /// 分頁的頁碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/RequestModel/BaseListRt.cs:31:        /// 分頁中一頁的行數
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SC/Models/RequestModel/SC_SetGrpAdviceAndReqRt.cs:9:        //R#43680 OP#16335 API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分

@@ -1,0 +1,165 @@
+catalog	db	schema	name	kind	status	present	db_status	path	note
+CRM	CRM	spa	SetHotelChangeCheckIn	procedure	missing	0	exists	DB-Source Control/CrmDB/Stored Procedures/spa.SetHotelChangeCheckIn.sql	
+RollexAcct	RollexAcct	rollex	mCompany	procedure	missing	0	exists	RollsMary/RollexAcct.Db/rollex/Synonyms/mCompany.sql	
+RollexAcct	RollexAcct	dbo	Sheet1_	table	missing	0	exists	RollsMary/RollexAcct.Db/dbo/Tables/Sheet1_.sql	
+RollsMary	RollsMary	test	fnGetLevelListWithFilter01	function	missing	0	exists	RollsMary/Rollex.Db/test/Functions/fnGetLevelListWithFilter01.sql	
+RollsMary	RollsMary	CRMspq	GetAgentFollowUp	procedure	missing	0	exists	RollsMary/Rollex.Db/CRMspq/Stored Procedures/GetAgentFollowUp.sql	
+RollsMary	RollsMary	apiGet	Finance_GetAgentInHouseSummary	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetAgentInHouseSummary.sql	
+RollsMary	RollsMary	apiGet	Finance_GetAgentSMSByTelWithFilter	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetAgentSMSByTelWithFilter.sql	
+RollsMary	RollsMary	apiGet	Finance_GetSubAgentInfoByType	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetSubAgentInfoByType.sql	
+RollsMary	RollsMary	apiGet	Finance_GetSubAgentMarker	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetSubAgentMarker.sql	
+RollsMary	RollsMary	apiGet	Finance_GetSubAgentRolling	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Finance_GetSubAgentRolling.sql	
+RollsMary	RollsMary	apiGet	OPDB_GetValue_SetPlaceQuitRollTran	procedure	missing	0	exists	RollsMary/Rollex.Db/apiGet/Stored Procedures/OPDB_GetValue_SetPlaceQuitRollTran.sql	
+RollsMary	RollsMary	apiGet	POKER_GetTeam	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.POKER_GetTeam.sql	
+RollsMary	RollsMary	apiGet	POKER_GetTeamAgentList	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.POKER_GetTeamAgentList.sql	
+RollsMary	RollsMary	apiGet	SUNCRM_GetAgentListForSMS	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUNCRM_GetAgentListForSMS.sql	
+RollsMary	RollsMary	cel	GetGroupExpenseSummaryByDateAndRegion	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/cel.GetGroupExpenseSummaryByDateAndRegion.sql	
+RollsMary	RollsMary	dbo	spqGetRollPotentialAgentCheck	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetRollPotentialAgentCheck.sql	
+RollsMary	RollsMary	dbo	spqGetRptRove	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetRptRove.sql	
+RollsMary	RollsMary	spa	MergeRoveTran	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spa.MergeRoveTran.sql	
+RollsMary	RollsMary	spa	SetAgentInsert	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql	
+RollsMary	RollsMary	spa	SetOperateTranSection	procedure	missing	0	exists	RollsMary/Rollex.Db/spa/Stored Procedures/SetOperateTranSection.sql	
+RollsMary	RollsMary	spa	SetProcessRollingCentre	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessRollingCentre.sql	
+RollsMary	RollsMary	spa	SetSettleInstant_OP	procedure	missing	0	exists	RollsMary/Rollex.Db/spa/Stored Procedures/SetSettleInstant_OP.sql	
+RollsMary	RollsMary	spq	GetAgentCard	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCard.sql	
+RollsMary	RollsMary	spq	GetAgentCard_ByRowID	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCard_ByRowID.sql	
+RollsMary	RollsMary	spq	GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode.sql	
+RollsMary	RollsMary	spq	GetAgentSummaryCredit_UpLvl_Dtl_V2	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V2.sql	
+RollsMary	RollsMary	spq	GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm.sql	
+RollsMary	RollsMary	spq	GetIOUTran_ByRowID	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTran_ByRowID.sql	
+RollsMary	RollsMary	spq	GetOpSettlePeriod_ByYearMth	procedure	missing	0	exists	RollsMary/Rollex.Db/spq/Stored Procedures/GetOpSettlePeriod_ByYearMth.sql	
+RollsMary	RollsMary	spq	GetOpValue_SMSOperateShareTel_ByKeyList	procedure	missing	0	exists	RollsMary/Rollex.Db/spq/Stored Procedures/GetOpValue_SMSOperateShareTel_ByKeyList.sql	
+RollsMary	RollsMary	spq	GetRollingCenterLst	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCenterLst.sql	
+RollsMary	RollsMary	spq	GetRollingCentreInfo	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCentreInfo.sql	
+RollsMary	RollsMary	spq	GetRoveTranList	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveTranList.sql	
+RollsMary	RollsMary	spq	GetRoveTran_ByRowID	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveTran_ByRowID.sql	
+RollsMary	RollsMary	spq	GetRptMarkerList	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMarkerList.sql	
+RollsMary	RollsMary	spq	GetRptRove	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRove.sql	
+RollsMary	RollsMary	spq	GetSMSOperateCustStatus	procedure	missing	0	exists	RollsMary/Rollex.Db/spq/Stored Procedures/GetSMSOperateCustStatus.sql	
+RollsMary	RollsMary	spq	GetSMSOperateShareTelLst	procedure	missing	0	exists	RollsMary/Rollex.Db/spq/Stored Procedures/GetSMSOperateShareTelLst.sql	
+RollsMary	RollsMary	spq	GetStoreChipByCodeIn	procedure	missing	0	exists	RollsMary/Rollex.Db/spq/Stored Procedures/GetStoreChipByCodeIn.sql	
+RollsMary	RollsMary	spq	GetUsrCheck_ADAccount	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrCheck_ADAccount.sql	
+RollsMary	RollsMary	spq	GetUsr_ByRowID	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsr_ByRowID.sql	
+RollsMary	RollsMary	test	DailyExpenseRollingSMS_Thomas	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/DailyExpenseRollingSMS_Thomas.sql	
+RollsMary	RollsMary	test	GetCreditControlAgentList_Lego	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/GetCreditControlAgentList_Lego.sql	
+RollsMary	RollsMary	test	GetRollEnq_Grp_Carey	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/GetRollEnq_Grp_Carey.sql	
+RollsMary	RollsMary	test	GetRptCreditControlV3	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/GetRptCreditControlV3.sql	
+RollsMary	RollsMary	test	SP_BeginTran01	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SP_BeginTran01.sql	
+RollsMary	RollsMary	test	SP_BeginTran02	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SP_BeginTran02.sql	
+RollsMary	RollsMary	test	SetBPlayExchange_LMF	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetBPlayExchange_LMF.sql	
+RollsMary	RollsMary	test	SetIOUTran_LMF	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetIOUTran_LMF.sql	
+RollsMary	RollsMary	test	SetMthEndInfo_Jay	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Jay.sql	
+RollsMary	RollsMary	test	SetMthEndInfo_LMF	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_LMF.sql	
+RollsMary	RollsMary	test	SetMthEndInfo_LMF2	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_LMF2.sql	
+RollsMary	RollsMary	test	SetMthEndInfo_Mark	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_Mark.sql	
+RollsMary	RollsMary	test	SetMthEndInfo_Nick	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetMthEndInfo_Nick.sql	
+RollsMary	RollsMary	test	SetProcessMonthlyInterest_Bak	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetProcessMonthlyInterest_Bak.sql	
+RollsMary	RollsMary	test	SetSettleInstant_Lego_20160721	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetSettleInstant_Lego_20160721.sql	
+RollsMary	RollsMary	test	SetSettleInstant_Old	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetSettleInstant_Old.sql	
+RollsMary	RollsMary	test	SetTransferCentre_LMF	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetTransferCentre_LMF.sql	
+RollsMary	RollsMary	test	SetXACT_Test	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetXACT_Test.sql	
+RollsMary	RollsMary	test	SetXACT_Test_Call	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/SetXACT_Test_Call.sql	
+RollsMary	RollsMary	test	TestRollBackSP1	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/TestRollBackSP1.sql	
+RollsMary	RollsMary	test	TestRollBackSP2	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/TestRollBackSP2.sql	
+RollsMary	RollsMary	test	UO_GetFreezeMarkerDtl_Old	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/UO_GetFreezeMarkerDtl_Old.sql	
+RollsMary	RollsMary	test	UpdateTelbStatus_LMF	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/UpdateTelbStatus_LMF.sql	
+RollsMary	RollsMary	test	eRollTranRecordInsertXML_Test	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/eRollTranRecordInsertXML_Test.sql	
+RollsMary	RollsMary	test	eRollTranRecordInsertXML_caga	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/eRollTranRecordInsertXML_caga.sql	
+RollsMary	RollsMary	test	spaDailyExpenseRollingSMS	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spaDailyExpenseRollingSMS.sql	
+RollsMary	RollsMary	test	spaDailyExpenseRollingSMS2	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spaDailyExpenseRollingSMS2.sql	
+RollsMary	RollsMary	test	spaOperateSettleProcess	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spaOperateSettleProcess.sql	
+RollsMary	RollsMary	test	spqCounterBalV2_RL	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqCounterBalV2_RL.sql	
+RollsMary	RollsMary	test	spqGetAgentSummary_AmountByCageCurrCode	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetAgentSummary_AmountByCageCurrCode.sql	
+RollsMary	RollsMary	test	spqGetCRM30Report_Lego	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetCRM30Report_Lego.sql	
+RollsMary	RollsMary	test	spqGetCRM30Report_v1	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetCRM30Report_v1.sql	
+RollsMary	RollsMary	test	spqGetMarkerListTran2_Test	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetMarkerListTran2_Test.sql	
+RollsMary	RollsMary	test	spqGetMarkerListTran2_Test2	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetMarkerListTran2_Test2.sql	
+RollsMary	RollsMary	test	spqGetMarkerListTranTest	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetMarkerListTranTest.sql	
+RollsMary	RollsMary	test	spqGetMarkerReport_Bk	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetMarkerReport_Bk.sql	
+RollsMary	RollsMary	test	spqGetMarkerTran2Test	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetMarkerTran2Test.sql	
+RollsMary	RollsMary	test	spqGetMthEndRpt_V2_RL	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetMthEndRpt_V2_RL.sql	
+RollsMary	RollsMary	test	spqGetOperateAppCompanyWinLossLst	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetOperateAppCompanyWinLossLst.sql	
+RollsMary	RollsMary	test	spqGetOperateAppDataLst	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetOperateAppDataLst.sql	
+RollsMary	RollsMary	test	spqGetOperateAppIntroducer	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetOperateAppIntroducer.sql	
+RollsMary	RollsMary	test	spqGetOperateRollTran	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetOperateRollTran.sql	
+RollsMary	RollsMary	test	spqGetRollPotentialAgentCheck_Thomas	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetRollPotentialAgentCheck_Thomas.sql	
+RollsMary	RollsMary	test	spqGetRollPotentialAgent_Thomas	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetRollPotentialAgent_Thomas.sql	
+RollsMary	RollsMary	test	spqGetRollingAgentForMonthlyAdjust_TT	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetRollingAgentForMonthlyAdjust_TT.sql	
+RollsMary	RollsMary	test	spqGetRptCounterBalV2_RL	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetRptCounterBalV2_RL.sql	
+RollsMary	RollsMary	test	spqGetRptOperateCapitalByMonthly2	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetRptOperateCapitalByMonthly2.sql	
+RollsMary	RollsMary	test	spqGetSettleInstantInfo_Test	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettleInstantInfo_Test.sql	
+RollsMary	RollsMary	test	spqGetSettleInstantSetManilaTest	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettleInstantSetManilaTest.sql	
+RollsMary	RollsMary	test	spqGetSettleItemSet_7LV	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettleItemSet_7LV.sql	
+RollsMary	RollsMary	test	spqGetSettlementCurrListAll	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spqGetSettlementCurrListAll.sql	
+RollsMary	RollsMary	test	spzUpdateChipTranBBalance	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/spzUpdateChipTranBBalance.sql	
+RollsMary	RollsMary	test	testLevListSummary	procedure	missing	0	exists	RollsMary/Rollex.Db/test/Stored Procedures/testLevListSummary.sql	
+RollsMary	RollsMary	util	spzCheckMthEndCommBal_Step01	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/util.spzCheckMthEndCommBal_Step01.sql	
+RollsMary	RollsMary	util	spzCheckMthEndCommBal_Step02	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/util.spzCheckMthEndCommBal_Step02.sql	
+RollsMary	RollsMary	util	spzCustomerFix	procedure	missing	0	exists	DB-Source Control/RollsmaryDB/Stored Procedures/util.spzCustomerFix.sql	
+RollsMary	RollsMary	SUNCITY-GROUP_kris	kou.acs.krisinsert	table	missing	0	exists	DB-Source Control/RollsmaryDB/Tables/SUNCITY-GROUP_kris.kou.acs.krisinsert.sql	
+RollsMary	RollsMary	dbo	'20170310_'	table	missing	0	exists	RollsMary/Rollex.Db/dbo/Tables/'20170310_'.sql	
+RollsMary	RollsMary	dbo	mCRMHabit	table	missing	0	exists	RollsMary/Rollex.Db/dbo/Tables/mCRMHabit.sql	
+RollsMary	RollsMary	dbo	mCRMPassportIssuedCountry_old	table	missing	0	exists	RollsMary/Rollex.Db/dbo/Tables/mCRMPassportIssuedCountry_old.sql	
+RollsMary	RollsMary	test	LMF	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/LMF.sql	
+RollsMary	RollsMary	test	TestCase	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/TestCase.sql	
+RollsMary	RollsMary	test	eCapitalTranFreezeDtl_BK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eCapitalTranFreezeDtl_BK.sql	
+RollsMary	RollsMary	test	eExpTran_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eExpTran_caga.sql	
+RollsMary	RollsMary	test	eIOUTran_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eIOUTran_caga.sql	
+RollsMary	RollsMary	test	eRecordLog	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eRecordLog.sql	
+RollsMary	RollsMary	test	eRollTranDtlRatio_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eRollTranDtlRatio_caga.sql	
+RollsMary	RollsMary	test	eRollTranDtl_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eRollTranDtl_caga.sql	
+RollsMary	RollsMary	test	eRollTran_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eRollTran_caga.sql	
+RollsMary	RollsMary	test	eShareInfo	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/eShareInfo.sql	
+RollsMary	RollsMary	test	mAgentPhoto_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mAgentPhoto_caga.sql	
+RollsMary	RollsMary	test	mAgentRemarkHis_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mAgentRemarkHis_caga.sql	
+RollsMary	RollsMary	test	mAgent_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mAgent_caga.sql	
+RollsMary	RollsMary	test	mCurrencyPeriod_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mCurrencyPeriod_caga.sql	
+RollsMary	RollsMary	test	mSMSLanguage_BK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLanguage_BK.sql	
+RollsMary	RollsMary	test	mSMSLexL1_BK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL1_BK.sql	
+RollsMary	RollsMary	test	mSMSLexL1_CareyBK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL1_CareyBK.sql	
+RollsMary	RollsMary	test	mSMSLexL1_Org	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL1_Org.sql	
+RollsMary	RollsMary	test	mSMSLexL1_UTF	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL1_UTF.sql	
+RollsMary	RollsMary	test	mSMSLexL2_BK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL2_BK.sql	
+RollsMary	RollsMary	test	mSMSLexL2_CareyBK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL2_CareyBK.sql	
+RollsMary	RollsMary	test	mSMSLexL2_Org	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL2_Org.sql	
+RollsMary	RollsMary	test	mSMSLexL2_UTF	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL2_UTF.sql	
+RollsMary	RollsMary	test	mSMSLexL3_BK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL3_BK.sql	
+RollsMary	RollsMary	test	mSMSLexL3_CareyBK	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL3_CareyBK.sql	
+RollsMary	RollsMary	test	mSMSLexL3_Org	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL3_Org.sql	
+RollsMary	RollsMary	test	mSMSLexL3_UTF	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSMSLexL3_UTF.sql	
+RollsMary	RollsMary	test	mSettlePeriod_caga	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/mSettlePeriod_caga.sql	
+RollsMary	RollsMary	test	rtdData	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/rtdData.sql	
+RollsMary	RollsMary	test	testSMS	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/testSMS.sql	
+RollsMary	RollsMary	test	tmpAgent_VLine_Convert	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/tmpAgent_VLine_Convert.sql	
+RollsMary	RollsMary	test	tmpChipTran	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/tmpChipTran.sql	
+RollsMary	RollsMary	test	tmpDecShareAmt	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/tmpDecShareAmt.sql	
+RollsMary	RollsMary	test	tmpDecShareAmt_Fix	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/tmpDecShareAmt_Fix.sql	
+RollsMary	RollsMary	test	tmpRollTran	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/tmpRollTran.sql	
+RollsMary	RollsMary	test	tmpShareInfo	table	missing	0	exists	RollsMary/Rollex.Db/test/Tables/tmpShareInfo.sql	
+RollsMary	RollsMary	mdRpt	vwAgentProfile_MD	view	missing	0	exists	DB-Source Control/RollsmaryDB/Views/mdRpt.vwAgentProfile_MD.sql	
+RollsMary	RollsMary	scvfin	vwAgentExt	view	missing	0	exists	DB-Source Control/RollsmaryDB/Views/scvfin.vwAgentExt.sql	
+RollsMary	RollsMary	scvit	vwAgentExt	view	missing	0	exists	DB-Source Control/RollsmaryDB/Views/scvit.vwAgentExt.sql	
+RollsMary	RollsMary	scvmd	vwAgentExt	view	missing	0	exists	DB-Source Control/RollsmaryDB/Views/scvmd.vwAgentExt.sql	
+RollsMary	RollsMary	scvvip	vwAgentExt	view	missing	0	exists	DB-Source Control/RollsmaryDB/Views/scvvip.vwAgentExt.sql	
+RollsMary	RollsMary	test	vwAgentWithCreditInfo	view	missing	0	exists	RollsMary/Rollex.Db/test/Views/vwAgentWithCreditInfo.sql	
+RollsMary	RollsMary	vipRpt	vwAgentProfile_VIP	view	missing	0	exists	DB-Source Control/RollsmaryDB/Views/vipRpt.vwAgentProfile_VIP.sql	
+SUNERP	SUNERP	dbo	fnGetAgentApplicationTypeMapping	function	missing	0	exists	DB-Source Control/SunERPDB/Functions/dbo.fnGetAgentApplicationTypeMapping.sql	
+SUNERP	SUNERP	apiGet	Finance_GetAgentSMSByCompNo	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetAgentSMSByCompNo.sql	
+SUNERP	SUNERP	apiGet	Finance_GetGiftDetail	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetGiftDetail.sql	
+SUNERP	SUNERP	apiGet	Finance_GetSubAgentRolling	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetSubAgentRolling.sql	
+SUNERP	SUNERP	apiSet	Finance_SetLivePitRequest	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetLivePitRequest.sql	
+SUNERP	SUNERP	apiSet	Finance_UnlockIVR	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_UnlockIVR.sql	
+SUNERP	SUNERP	spa	SetFinanceAppLivePitRequest	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppLivePitRequest.sql	
+SUNERP	SUNERP	spa	SetGiftTranActivation	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spa.SetGiftTranActivation.sql	
+SUNERP	SUNERP	spa	SetProcessAgentActivity	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessAgentActivity.sql	
+SUNERP	SUNERP	spa	SetProcessFinanceAppLivePitRequest	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinanceAppLivePitRequest.sql	
+SUNERP	SUNERP	spa	SetProcessProgramCentreSettle	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessProgramCentreSettle.sql	
+SUNERP	SUNERP	spq	GetCreditControlNotice_ByNoticeGrp	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetCreditControlNotice_ByNoticeGrp.sql	
+SUNERP	SUNERP	spq	GetGiftSummaryDetails	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetGiftSummaryDetails.sql	
+SUNERP	SUNERP	spq	GetPokerInsuranceTranDtl	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerInsuranceTranDtl.sql	
+SUNERP	SUNERP	spq	GetPokerProvisionalAgentByRowID	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerProvisionalAgentByRowID.sql	
+SUNERP	SUNERP	spq	GetPokerSettlementTran	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetPokerSettlementTran.sql	
+SUNERP	SUNERP	spq	GetSMS10MLossPlayerBooking	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetSMS10MLossPlayerBooking.sql	
+SUNERP	SUNERP	spq	GetSpecificCommissionApplicationAgentAndAgentFollowDetail	procedure	missing	0	exists	DB-Source Control/SunERPDB/Stored Procedures/spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail.sql	
+SUNERP	SUNERP	dbo	FinanceAppLivePitRequest	table	missing	0	exists	DB-Source Control/SunERPDB/Tables/dbo.FinanceAppLivePitRequest.sql	
+SUNERP	SUNERP	dbo	GiftSummary	table	missing	0	exists	DB-Source Control/SunERPDB/Tables/dbo.GiftSummary.sql	

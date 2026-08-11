@@ -1,0 +1,16 @@
+# DB-Source Control 规模
+# 生成: 2026-07-26T12:38:15+02:00
+
+CrmDB	tables=151	procs=836	funcs=22	views=40
+RollsmaryDB	tables=551	procs=4109	funcs=129	views=463
+RollsMary_OperateDB	tables=41	procs=174	funcs=16	views=0
+RollsMary_Rollsmary_ArchiveDB	tables=6	procs=0	funcs=0	views=0
+SunERPDB	tables=297	procs=1702	funcs=35	views=34
+
+## 登录相关对象是否存在
+OK  RollsmaryDB/Tables/dbo.mUsr.sql
+OK  RollsmaryDB/Tables/dbo.mCompany.sql
+OK  RollsmaryDB/Tables/dbo.mCage.sql
+OK  RollsmaryDB/Tables/dbo.mCompanyLineGrp.sql
+OK  RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql
+OK  RollsmaryDB/Stored Procedures/spq.GetLoginInfo.sql

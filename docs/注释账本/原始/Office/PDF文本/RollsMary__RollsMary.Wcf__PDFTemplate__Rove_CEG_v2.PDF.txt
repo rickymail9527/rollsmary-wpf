@@ -1,0 +1,425 @@
+                                                           ROVE Transaction Report of Great Value 巨額交易報告書
+                           1 Transaction Date                    (DD/MM/YYYY)   2 Property 所屬娛樂 場          3 Promoter Room Name 貴賓 廳
+                              交易 日期                              （日／月／年）           Galaxy Macau                 Suncity VIP Club 太陽城貴賓會
+                           4 Location                MGF Cage                   Jinmen Cage                     VIP Cage
+                              地點                     銀河 管帳房                     銀河 貴賓會 管帳房                      貴賓 會管帳 房
+
+   Part Ia                 Individual / Person(s) on Whose Behalf Conducting The Transaction(s) 個人交易 ／代表交易的人
+10
+ 5 Collaborator Name 合作 人姓名                                                                       6 Collaborator ID No 合作人身份証明文件號碼
+
+ 7 Family Name 姓氏                                8 Given Names 名字                                          9 Chinese Name 中文 姓名 10 Date of Birth              (DD/ MM/YYYY)
+                                                                                                                                                 出生 日期        （日／月／年）
+
+11 Gender 性別                12 Place of Birth 出生地 點                                                      13 Nationality 國籍
+       - Select -                --Please select--                                                              --Please select--
+14 Identification 身份 証明文 件                                  15 Identification No. 身份証明文件號 碼              16 Identification Issued In 身份証明文件 發出 地點
+       --Please select--                                                                                        --Please select--
+17 Occupation (Please define business nature)                                                            18 GEG Membership No 會員 編號 (If applicable 如適 用)
+       職業 (請說明業務性 質)
+
+19 Address (PO Box and Hotel Address are not acceptable)                     Country/Location                       City, Street, Building, Floor & Flat
+       住址 (並不 接納提 供郵箱 及酒店 住址)                                                國家／地區                                  城市，街名，大廈 名稱，樓數 及座號
+                                            --Please select--
+
+20 Source Of Fund                 Personal Income          Business Profit         Marker/IOU         Savings           Other (Please Specify)
+       資金 來源                      薪金                       企業 盈利                   借貸                 儲蓄                其他 (請註 明)
+
+   Part Ib                 Beneficial Owner 實際收益人
+
+       Family Name 姓氏                            Given Names 名字                                          Chinese Name 中文 姓名               Date of Birth      (DD/ MM/YYYY)
+                                                                                                                                          出生 日期              （日／月／年）
+
+       Gender 性別             Place of Birth 出生 地點                                                        Nationality 國籍
+       - Select -            --Please select--                                                           --Please select--
+       Identification 身份 証明 文件                            Identification No. 身份 証明 文件號 碼                 Identification Issued In 身份 証明 文件發 出地 點
+1B-1
+
+
+
+
+       --Please select--                                                                                 --Please select--
+       Occupation 職業                             Role 交易中的角色                                                         Description of Party Disclosed 此角 色人 物在交 易中 的描述
+                                                  --Please select--                                                  A/C by which rolling is compiled
+
+
+       Company 公司                                                                        Address 住址
+
+
+       Family Name 姓氏                            Given Names 名字                                          Chinese Name 中文 姓名               Date of Birth      (DD/ MM/YYYY)
+                                                                                                                                          出生 日期              （日／月／年）
+
+       Gender 性別             Place of Birth 出生 地點                                                        Nationality 國籍
+       - Select -            --Please select--                                                           --Please select--
+       Identification 身份 証明 文件                            Identification No. 身份 証明 文件號 碼                 Identification Issued In 身份 証明 文件發 出地 點
+1B-2
+
+
+
+
+       --Please select--                                                                                 --Please select--
+
+       Occupation 職業                             Role 交易中的角色                                                         Description of Party Disclosed 此角 色人 物在交 易中 的描述
+                                                  --Please select--
+
+       Company 公司                                                                        Address 住址
+
+
+       Family Name 姓氏                            Given Names 名字                                          Chinese Name 中文 姓名               Date of Birth      (DD/ MM/YYYY)
+                                                                                                                                          出生 日期              （日／月／年）
+
+       Gender 性別             Place of Birth 出生 地點                                                        Nationality 國籍
+       - Select -            --Please select--                                                           --Please select--
+       Identification 身份 証明 文件                            Identification No. 身份 証明 文件號 碼                 Identification Issued In 身份 証明 文件發 出地 點
+1B-3
+
+
+
+
+       --Please select--                                                                                 --Please select--
+       Occupation 職業                             Role 交易中的角色                                                         Description of Party Disclosed 此角 色人 物在交 易中 的描述
+                                                  --Please select--
+
+       Company 公司                                                                        Address 住址
+
+
+
+
+ ROVE Form V0.6 - Junket                                                                                                                                           Page 1
+     Part II                   Type And Amount Of Transaction(s) 交易類別及金額
+
+11        Transaction Code 交易碼                --Please select--
+      A                                                                           B                                                C
+        Payment Methods 資金 種類                                                         Reference # 票據 號碼                            Amount 金額 (HKD)
+      D                                                                           E
+        Bank/Concessionaires 銀行 名稱／其他館之籌碼                                             Name of Payer/ Recipient/Remitter 付款 人／收款 人／匯款 人姓名
+      F                G                                                                       H                   I             J
+        XBR 跨境 交易        Orig. Country 原國 家                                                      Orig. Ccy 原幣 別      Rate 匯率       Orig. Amt 原金 額
+      K
+        Trans. Remarks 交易 備註
+      A                                                                           B                                                C
+          --Please select--
+      D --Please select--                                                         E
+      F                       G                                                               H                 I                  J
+          No                       --Please select--                                              HKD
+1.1
+
+
+
+
+      K
+
+
+
+      A                                                                           B                                                C
+          --Please select--
+      D
+          --Please select--                                                       E
+      F                       G                                                               H                 I                  J
+          No                       --Please select--                                              HKD
+1.2
+
+
+
+
+      K
+
+
+
+      A --Please select--                                                         B                                                C
+
+      D    --Please select--                                                      E
+      F                       G                                                               H                 I                  J
+           No                      --Please select--                                              HKD
+1.3
+
+
+
+
+      K
+
+
+
+
+12        Transaction Code 交易碼                --Please select--
+      A                                                                           B                                                C
+        Payment Methods 資金 種類                                                         Reference # 票據 號碼                            Amount 金額 (HKD)
+      D                                                                           E
+        Bank/Concessionaires 銀行 名稱／其他館之籌碼                                             Name of Payer/ Recipient/Remitter 付款 人／收款 人／匯款 人姓名
+      F                G                                                                       H                   I             J
+        XBR 跨境 交易        Orig. Country 原國 家                                                      Orig. Ccy 原幣 別      Rate 匯率       Orig. Amt 原金 額
+      K
+        Trans. Remarks 交易 備註
+      A --Please select--                                                         B                                                C
+
+      D --Please select--                                                         E
+      F                       G                                                               H                 I                  J
+          No                       --Please select--                                              HKD
+2.1
+
+
+
+
+      K
+
+
+
+      A --Please select--                                                         B                                                C
+
+      D --Please select--                                                         E
+      F   No                  G --Please select--                                             H   HKD           I                  J
+2.2
+
+
+
+
+      K
+
+
+
+      A                                                                           B                                                C
+          --Please select--
+      D
+          --Please select--                                                       E
+      F                        G                                                              H                 I                  J
+                                                                                                  HKD
+2.3
+
+
+
+
+          No                       --Please select--
+      K
+
+
+
+
+ Part III      To be completed by Promoter s Personnel or Galaxy Casino Personnel
+22 Comments 註解                                       23 This report is prepared by 報告 書製作 人員姓 名                     24 Staff ID 職員 號碼
+
+                                                                  25 Signature of Promoter s Personnel / Galaxy Casino Personnel 博彩 中介人 職員／銀河 娛樂場 職員簽 名
+
+
+
+
+ ROVE Form V0.6 - Junket
+                                                                                                                                                     Page 2
+     Part IV                  Supplementary Transactions
+33        Transaction Code 交易碼               --Please select--
+      A                                                          B                                             C
+          Payment Methods 資金 種類                                      Reference # 票據 號碼                            Amount 金額 (HKD)
+      D                                                          E
+        Bank/Concessionaires 銀行 名稱／其他館之籌碼                            Name of Payer/ Recipient/Remitter 付款 人／收款 人／匯款 人姓名
+      F                G                                                      H                   I             J
+        XBR 跨境 交易        Orig. Country 原國 家                                     Orig. Ccy 原幣 別      Rate 匯率       Orig. Amt 原金 額
+      K
+        Trans. Remarks 交易 備註
+      A                                                          B                                             C
+          --Please select--
+      D                                                          E
+          --Please select--
+      F                       G                                              H                 I               J
+3.1
+
+
+
+
+          No                      --Please select--                              HKD
+      K
+
+
+
+      A                                                                                                        C
+          --Please select--                                      B
+      D
+          --Please select--                                      E
+      F                       G                                              H                 I               J
+          No                      --Please select--                              HKD
+3.2
+
+
+
+
+      K
+
+
+
+      A
+          --Please select--                                      B                                             C
+
+      D --Please select--                                        E
+      F                       G                                              H                 I               J
+          No                      --Please select--                              HKD
+3.3
+
+
+
+
+      K
+
+
+
+
+14        Transaction Code 交易碼               --Please select--
+      A                                                          B                                             C
+        Payment Methods 資金 種類                                        Reference # 票據 號碼                            Amount 金額 (HKD)
+      D                                                          E
+        Bank/Concessionaires 銀行 名稱／其他館之籌碼                            Name of Payer/ Recipient/Remitter 付款 人／收款 人／匯款 人姓名
+      F                G                                                      H                   I             J
+        XBR 跨境 交易        Orig. Country 原國 家                                     Orig. Ccy 原幣 別      Rate 匯率       Orig. Amt 原金 額
+      K
+        Trans. Remarks 交易 備註
+      A --Please select--                                        B                                             C
+
+      D --Please select--                                        E
+      F No                    G --Please select--                            H HKD             I               J
+4.1
+
+
+
+
+      K
+
+
+
+      A                                                          B                                             C
+          --Please select--
+      D --Please select--                                        E
+      F                   G                                                  H                 I               J
+          No                      --Please select--                              HKD
+4.2
+
+
+
+
+      K
+
+
+
+      A
+          --Please select--                                      B                                             C
+
+      D --Please select--                                        E
+      F                       G                                              H                 I               J
+          No                      --Please select--                              HKD
+4.3
+
+
+
+
+      K
+
+
+
+
+ ROVE Form V0.6 - Junket
+                                                                                                                                Page S1
+     Part IV                  Supplementary Transactions – (Continue)
+35        Transaction Code 交易碼               --Please select--
+      A                                                                 B                                             C
+        Payment Methods 資金 種類                                               Reference # 票據 號碼                            Amount 金額 (HKD)
+      D                                                                 E
+        Bank/Concessionaires 銀行 名稱／其他館之籌碼                                   Name of Payer/ Recipient/Remitter 付款 人／收款 人／匯款 人姓名
+      F                G                                                             H                   I             J
+        XBR 跨境 交易        Orig. Country 原國 家                                            Orig. Ccy 原幣 別      Rate 匯率       Orig. Amt 原金 額
+      K
+        Trans. Remarks 交易 備註
+      A                                                                 B                                             C
+          --Please select--
+      D --Please select--                                               E
+      F                       G                                                     H                 I               J
+          No                      --Please select--                                     HKD
+5.1
+
+
+
+
+      K
+
+
+
+      A                                                                 B                                             C
+          --Please select--
+      D
+          --Please select--                                             E
+      F                       G                                                     H                 I               J
+          No                      --Please select--                                     HKD
+5.2
+
+
+
+
+      K
+
+
+
+      A                                                                 B                                             C
+          --Please select--
+      D --Please select--                                               E
+      F                       G                                                     H                 I               J
+          No                      --Please select--                                     HKD
+5.3
+
+
+
+
+      K
+
+
+
+
+6         Transaction Code 交易碼                --Please select--
+      A                                                                 B                                             C
+          Payment Methods 資金 種類                                             Reference # 票據 號碼                            Amount 金額 (HKD)
+      D                                                                 E
+        Bank/Concessionaires 銀行 名稱／其他館之籌碼                                   Name of Payer/ Recipient/Remitter 付款 人／收款 人／匯款 人姓名
+      F                G                                                             H                   I             J
+        XBR 跨境 交易        Orig. Country 原國 家                                            Orig. Ccy 原幣 別      Rate 匯率       Orig. Amt 原金 額
+      K
+        Trans. Remarks 交易 備註
+      A                                                                 B                                             C
+          --Please select--
+      D                                                                 E
+          --Please select--
+      F                       G                                                     H                 I               J
+          No                      --Please select--                                     HKD
+6.1
+
+
+
+
+      K
+
+
+
+      A                                                                 B                                             C
+          --Please select--
+      D --Please select--                                               E
+      F                       G                                                     H                                 J
+          No                      --Please select--                                     HKD
+6.2
+
+
+
+
+      K
+
+
+
+      A                                                                 B                                             C
+          --Please select--
+      D --Please select--                                               E
+      F                       G                                                     H                 I               J
+          No                      --Please select--                                     HKD
+6.3
+
+
+
+
+      K
+
+
+
+
+ ROVE Form V0.6 - Junket                                                                                                               Page S2
+

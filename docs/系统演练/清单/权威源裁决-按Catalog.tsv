@@ -1,0 +1,7 @@
+catalog_key	tier	role	authority_path	object_count	live_names
+RollsMary	A_structure	主库结构权威（RedGate）	DB-Source Control/RollsmaryDB	5286	RollsMary,Rollsmary
+SUNERP	A_structure	场面/电投结构权威	DB-Source Control/SunERPDB	2084	SUNERP
+CRM	A_structure	CRM 结构权威	DB-Source Control/CrmDB	1064	CRM
+RollsMary_Operate	A_structure	营运库结构权威	DB-Source Control/RollsMary_OperateDB	239	RollsMary_Operate,Rollex_Operate
+RollsMary_Archive	A_structure	归档表结构权威	DB-Source Control/RollsMary_Rollsmary_ArchiveDB	6	RollsMary_Archive
+RollexAcct	B_ssdt_like	会计库唯一结构源（无 DB-Source Control）	RollsMary/RollexAcct.Db	107	RollexAcct,Rollex_Acct

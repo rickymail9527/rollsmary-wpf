@@ -1,0 +1,7506 @@
+Information Technology
+Suncity Group Ltd.
+Information Technology
+Suncity Group Ltd.
+     
+     
+SUNERP 
+Agent Application
+System API Reference
+SUNERP 
+Agent Application
+System API Reference
+Contents
+VERSION HISTORY
+2
+API REFERENCE
+3
+1.
+General
+3
+2.
+AgentMD
+6
+3.
+AgentApplication
+15
+4.
+AccountApplication
+17
+5.
+CreditApplication
+22
+6.
+PenaltyApplication
+29
+7.
+ShareApplication
+34
+8.
+PointApplication
+40
+9.
+SpecificCommissionApplication
+45
+10.
+ReturnedCommissionApplication
+51
+11.
+Agent
+57
+12.
+CreditControl
+61
+Error! Hyperlink reference not valid.
+Error! Hyperlink reference not valid.
+Error! Hyperlink reference not valid.
+Error! Hyperlink reference not valid.
+Error! Hyperlink reference not valid.
+Error! Hyperlink reference not valid.
+VERSION HISTORY
+Version #
+Revision Date
+Author
+Reason
+1.0
+2019-08-01
+Edwin C.
+Initial design definition draft
+2.0
+2020-04-22
+Edwin C.
+Add AgentMDTel, AgentOtherContacts and AgentMDComp’s document APIs.
+3.0
+2020-05-19
+Edwin C.
+Remove AgentMDTel, update AgentMDComp for AgentMD
+Tel list, add CreditControl.
+4.0
+2020-07-07
+Ed
+win C.
+Add Agent Application part
+API REFERENCE
+General
+API #
+1.
+0
+ 
+GetOptionListBy
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiGeneral
+/V1/
+GetOptionListBy
+Method
+POST
+ 
+Format
+json
+Parameter(s)
+keys
+string[] 
+AgentMD: 
+MDCOMP(
+貴賓廳
+)
+, 
+EMPLOYSTATUS
+(
+就業情況
+)
+, ENTERPRISETYPE
+(
+業務背景
+: 
+類型
+)
+, JOBCATEGORY
+(
+行業分類
+)
+, JOBTYPE
+(
+業務背景
+: 
+類別
+)
+, NATIONALITY(
+國藉
+), PROVINCE(
+省
+), CITY(
+市
+), COUNTY(
+縣
+)
+, ISLISTED(
+是否上市公司
+), COMPSCALE(
+規模
+), 
+HASPROOFASSETS
+(
+資產證明
+), COUNTRYDIAL(
+公司電話
+), TURNOVER(
+財務狀況
+)
+Agen
+t: 
+AGENT_OTHER_CONTACT_RELATION
+(
+其他連絡人
+)
+General: 
+CURRCODE
+(
+貨幣
+)
+Document: DOC_TYPE_AGENTMD (Agent
+’
+s
+文件類型
+)
+, 
+CREDIT_DOC_TYPE
+(
+合同
+類型
+)
+CreditControl: 
+CREDIT_ASSET_TYPE
+(
+資產內容
+)
+AgentApplication:
+AGENT_APPLICATION_SUB_REC_TYPE
+(
+申請項目
+)
+AccountApplication:
+ ACCOUNT_APP_MAIN_TYPE
+(
+類型
+)
+, 
+ACCOUNT_APP_SUB_TYPE
+(
+副類型
+)
+CreditApplic
+ation:
+ CREDIT_APP_LONG_MAIN_TYPE
+(
+類型
+)
+, CREDIT_APP_TEMP_MAIN_TYPE
+(
+類型
+)
+, CREDIT_APP_LONG_SUB_TYPE
+(
+副類型
+)
+PenaltyApplication:
+ PENALTY_APP_MAIN_TYPE
+(
+類型
+)
+ShareApplication:
+ SHARE_APP_MAIN_TYPE
+(
+類型
+)
+Po
+intApplication
+:
+ POINT_APP_MAIN_TYPE
+(
+類型
+)
+, POINT_APP_SUB_TYPE
+(
+副類型
+)
+Sp
+ecificCommissionApplication:
+ SPECIFIC_COMM_MAIN_TYPE
+(
+類型
+)
+ReturnedCommissionApplication:
+Return
+baseRp
+{
+        "recordCount": 
+int
+,
+        "totalCount": 
+int
+,
+        "errCode": 
+int
+,
+        "errmsg": 
+string
+    }
+R
+esult
+{
+ 
+  
+“recordCount” : int
+  
+“records” :
+{
+       [Parameter
+’
+s key] :
+ {
+           “optionList” : [
+    
+       
+{
+              
+"
+rowID
+": string,
+        
+      
+"
+k
+ey": string,
+        
+      
+"
+t
+itle": string
+,
+              
+"
+refRID
+": 
+long?
+,
+             
+"
+level
+": 
+int
+    
+      }
+  
+    
+]
+   }
+}
+}
+API #
+1.
+1
+ 
+GetOptionListBy
+AgentCodeIn
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiGeneral
+/V1/
+GetOptionListByAgentCodeIn
+Method
+POST 
+Format
+json
+Parameter(s)
+k
+ey
+s
+string[]
+AgentMD: 
+LOYALITYRATING(
+評級編輯
+: 
+定義
+/
+條件
+)
+a
+gentCode
+I
+n
+string
+Return
+baseRp
+{
+        "recordCount": 
+int
+,
+        "totalCount": 
+int
+,
+        "errCode": 
+int
+,
+        "errmsg": 
+string
+    }
+R
+esult
+{ 
+  
+“records” :
+{
+       [Parameter
+’
+s key] :
+ {
+           “optionList” : [
+    
+       
+{
+              
+"
+rowID
+": string,
+        
+      
+"
+k
+ey": string,
+        
+      
+"
+t
+itle": string
+,
+              
+"
+refRID
+": 
+long?
+,
+             
+"
+level
+": 
+int
+          }
+      
+]
+   }
+}
+}
+API #
+1.2 DownloadDocument
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/Api
+General
+/V1/
+DownloadDocument
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+refR
+ID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+DocName
+” : 
+string
+  
+“
+FileData
+” 
+: base64 string
+}
+AgentMD
+API #
+2
+.
+0
+ Get
+EAgentMD
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/GetEAgentMD
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+        "
+r
+owID": long,
+        "
+a
+gentCodeIn": string,
+        "
+u
+pdBy": long,
+        "
+id
+No": string
+}
+Example
+API #
+2.1
+ Get
+EAgentMD
+Info
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/GetEAgentMD
+Info
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+l
+ong
+agentCodeIn
+string
+isNew
+[“Y”, “N”]
+(
+“
+Y
+”
+ : 
+T
+here is no Agent
+MD
+ record
+ for the agent
+ i.e. the refRID is 
+“
+0
+”
+; otherwise, it should be always 
+“
+N
+”
+)
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+{
+        "
+r
+owID": long,
+        "
+l
+oyaltyRating": string
+}
+Example
+API #
+2.2
+ Get
+EAgentMD
+CompInfo
+List
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/GetEAgentMDCompInfoList
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : [
+    {
+        "rowID": long,
+        "workInfo": string,
+        "position": string,
+        "compName": string,
+        "isListed": string,
+        "listedNo": string,
+        "compNationality": string,
+        “nationalityName” : string,
+         "compScale": string,
+        "establishment": string,
+        "compType": string,
+        "business": string,
+        "compAsset": string,
+        "hasAssetCert": char,
+        "nationality": string,
+        
+"nationalityName": string,
+        "provinceCode": string,
+        “provinceCName” : string,
+        "cityCode": string,
+        “cityName” : string,
+        "countyCode": string,
+        “countyCName” : string,
+        "streetCode": string,
+        "house": string,
+        "building": string,
+        "floor": string,
+        "block": string,
+        "postCode": string,
+        "businessType": string,
+        "businessCategory": string,
+        "updBy": long,
+        "updDt": Datetime,
+        "c
+ountry
+DialCode": string,
+        "tel": string,
+        "status": string,
+        “remark”: string,
+        “registeredFund”: decimal,
+        “updByCName”: string,
+        “updByNickName”: string
+,
+        
+"eAgentMDTelList"
+: [
+                {
+                    
+"rowID"
+: 
+long
+,
+                    
+"countryCode"
+: 
+string
+,
+                    
+"tel"
+: 
+string
+,
+                    
+"seq"
+: 
+int
+,
+                    
+"relation"
+: 
+string
+,
+                    
+"crtBy"
+: 
+long
+,
+                    
+"crtByName"
+: 
+string
+,
+                    
+"crtDt"
+: 
+Datetime
+,
+                    
+"updBy"
+: 
+long
+,
+                    
+"updByName"
+: 
+string
+,
+                    
+"updDt"
+: 
+Datetime
+                }
+        ]
+}
+ 
+]
+}
+Example
+API #
+2.3
+ 
+S
+et
+EAgentMD
+CompInfo
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/
+S
+etEAgentMDCompInfo
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+updBy
+Long
+eAgentMDCompInfoList
+“eAgentMDCompInfoList”
+ : 
+[
+{
+"rowID" : 
+long
+,
+"
+w
+orkInfo" : 
+string
+,
+"
+p
+osition ": 
+string
+,
+"
+c
+ompName" : 
+string
+,
+"isListed" : 
+char
+,
+"listedNo" : 
+string
+,
+"compNationality" : 
+string
+,
+"compScale" : 
+string
+,
+"establishment" : 
+string
+,
+"compType" : 
+string
+,
+"business" : 
+string
+,
+"compAsset" : 
+string
+,
+"has
+Asset
+Cert" : 
+char
+,
+"nationality" : 
+string
+,
+"provinceCode" : 
+string
+,
+"cityCode" : 
+string
+,
+"countyCode" : 
+string
+,
+"streetCode" : 
+string
+,
+"house" : 
+string
+,
+"building" : 
+string
+,
+"floor" : 
+string
+,
+"block" : 
+string
+,
+"postCode" : 
+string
+,
+"businessType" : 
+string
+,
+"businessCategory" : 
+string
+,
+"
+contryD
+ialCode" : 
+string
+,
+"tel" : 
+string
+,
+                                           
+“
+remark
+”
+: string,
+                                           
+“
+registeredFund
+”
+: decimal,
+                                           eAgentMDTelList":[
+{
+"rowID" : long,
+"countryCode" : string,
+"tel" : string,
+"seq": int,
+            
+                               
+"relation": 
+string
+,
+"recordStatus" : 
+string (
+I
+NSERT
+/U
+PDATE
+/D
+ELETE
+)
+}
+]
+,
+"recordStatus" : 
+string (
+I
+NSERT
+/U
+PDATE
+/D
+ELETE
+)
+}
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+2.4
+ 
+S
+et
+EAgentMDLoyaltyRating
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/
+S
+etEAgentMD
+LoyaltyRating
+Method
+POST 
+Format
+json
+Parameter(s)
+refRID
+long[AgentMD
+’
+s RowID]
+agentCodeIn
+string
+loyaltyRating
+string
+updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+2.5
+ 
+S
+et
+EAgentMDFundSource
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/
+S
+etEAgentMD
+FundSource
+Method
+POST 
+Format
+json
+Parameter(s)
+refRID
+long[AgentMD
+:
+ RowID]
+fundSourceRemark
+string
+updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+2.6
+ Get
+EAgentMDOther
+InfoList
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/GetEAgentMD
+Other
+InfoList
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : [
+    {
+        "RowID": long,
+        "wCategory": string,
+        "wSeq": int,
+        "wFromYear
+": 
+int
+,
+        "wFromMonth": int,
+        
+"wToYear": int,
+        "wToMonth": int,
+        "wOtherComp": string,
+        "wOperateTopAmt": decimal,
+        "wOperateAvgAmt": decimal,
+        "wCurrCode": string,
+        
+"wCurrCName": string,
+        "wRollingYearAmt": decimal,
+        "wDetailRemark": string,
+        "wDetailValue": string,
+        "wCreditAmt": decimal,
+        "wOutstandingAmt": decimal,
+        "wCreditDate": Datetime,
+        "wOtherCasino": string,
+    "wCapitalAmt": decimal
+,
+        
+“remark”: string,
+        “updByCName”: string,
+        “updByNickName”: string
+}
+ 
+]
+}
+Example
+API #
+2.7
+ 
+S
+et
+EAgentMDOther
+Info
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgentMD/V1
+/
+S
+etEAgentMD
+Other
+Info
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+updBy
+Long
+eAgentMDOtherInfo
+“
+eAgentMDOtherInfo
+”
+ : 
+[
+{
+"rowID" : 
+long
+,
+ 
+“seq” : int,
+“fromYear” :  int,
+ 
+                             “fromMonth” :  int,
+“toYear” :  int, 
+                             “toMonth” :  int,
+“otherComp” :  string,
+ 
+“operateTopAmt” :  decimal,
+ 
+“operateAvgAmt” : decimal,
+ 
+“currCode” : string,
+ 
+“rollingYearAmt” : decimal,
+ 
+“detailRemark” : string,
+ 
+“detailValue” : bool,
+ 
+“creditAmt” : decimal,
+ 
+“outstandingAmt” : decimal,
+ 
+“creditDate” datetime,
+ 
+“otherCasino string,
+ 
+“capitalAmt” decimal,
+                             
+“
+remark
+”
+: string,
+"recordStatus" : string 
+(
+I
+NSERT
+/U
+PDATE
+/D
+ELETE
+)
+}
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+4.4 
+Set
+Comp
+Documents
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiAgentMD
+/V1/
+Set
+Comp
+Documents
+Method
+POST 
+Format
+json
+Parameter(s)
+updBy
+long
+refRID
+l
+ong
+(AgentMDCompInfo’s rowID)
+fileInfoList
+[]{
+“
+rowID
+”
+ : long, 
+//for insert, pass 0.
+“
+file
+”
+: base64 string 
+//only for insert. For other record 
+statuses, pass null or empty.
+“filename”
+: string 
+//include extension
+“
+type
+”
+: 
+MD_
+COMP
+“
+desc
+”
+: string,
+“
+recordStatus
+”
+: INSERT/DELETE
+}
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: 
+[record rowIDs]
+API #
+4.5 
+Get
+Comp
+DocumentList
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiAgentMD
+/V1/
+Get
+Comp
+DocumentList
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long
+refRID
+l
+ong
+(AgentMDCompInfo’s rowID)
+typeList
+string[]:  
+MD_
+COMP
+page
+int
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: 
+[
+{
+    
+“
+rowID
+”
+: long,
+    
+“
+docName
+”
+: string,
+    
+“
+type
+”
+: string,
+    
+“
+desc
+”
+: string,
+    
+“
+status
+”
+: char,
+    
+“
+updBy
+”
+: long,
+    
+“
+updDt
+”
+: Datetime,
+    
+“
+updByCName
+”
+: string
+}
+]
+recordCount
+int
+Agent
+Application
+API #
+3
+.
+0
+ 
+GetTotal
+Agent
+Applications
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Agent
+Application
+/V1/
+GetTotal
+Agent
+Applications
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long[login user id]
+subRec
+Type
+s
+tring[
+1.0 GetOptionListBy[
+AGENT_APPLICATION_SUB_REC_TYPE
+]
+]
+keywords
+s
+tring[keywords of agent code, agent c
+hinese
+ name, agent nick name or credit application
+’
+s ref no.]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” :
+ [
+{
+        "
+k
+ey": 
+[PENDING, APPROVED, REJECTED, CANCELLED
+, DEPTFELLOW, DEPTCANCEL, DEPTCOMPLETE
+]
+,
+        "
+total
+": 
+int
+}
+]
+}
+Example
+API #
+3
+.1 
+Get
+Agent
+ApplicationList
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Agent
+Application
+/V1/
+Get
+Agent
+ApplicationList
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long[login user id]
+subRec
+Type
+string[
+1.0 GetOptionListBy[
+AGENT_APPLICATION_SUB_REC_TYPE]
+]
+recStatusKeys
+string[]
+[PENDING, APPROVED, REJECTED, CANCELLED
+, DEPTFELLOW, DEPTCANCEL, DEPTCOMPLETE
+]
+keywords
+string[keywords of agent code, agent c
+hinese
+ name, agent nick name or credit application
+’
+s ref no.]
+page
+int
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : 
+[
+        {
+              “subRecType”: string,
+“rowID” : long,
+              
+“
+refNo
+”
+ : string,
+              “applicationGrp”: string,
+“createdBy” : string,
+              
+“createdByName” : string,
+“recStatus” : 
+string
+,
+“crtTimestamp” : DateTime,
+“agentCodeIn” : string,
+“agentCode_Display” : string,
+“agentCName” : string,
+“agentEName” : string,
+“agentNickName” : string,
+“agentAccountType” : string,
+              
+“agentAccountTypeLabel” : [
+{
+“title” : string,
+“fontColor” : string,
+“backgroundColor” : string
+}
+],
+“agentType”
+ :
+ string,
+“agentTypeLabel” : [
+{
+“title” : string,
+“fontColor” : string,
+“backgroundColor” : string
+}
+]
+     
+}
+  
+  ]
+}
+Example
+Account
+Application
+API #
+4.0 
+Get
+AgenLatestAccount
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1/
+Get
+AgentLatestAccount
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string
+                   }
+              ]
+}
+Example
+API #
+4.
+1
+ 
+Get
+Account
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1/
+Get
+Account
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string
+                   }
+              ]
+}
+Example
+API #
+4
+.
+2
+ 
+Create
+Account
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1
+/
+Create
+Account
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+appliedR
+eason
+string
+dtl
+[
+  {
+      “mainType”: string, [1.0 GetOptionListBy[
+ACCOUNT
+_APP
+ 
+_MAIN_TYPE]
+      “subtype”: string [
+1.0 GetOptionListBy [
+ACCOUNT
+_APP_
+ 
+SUB_TYPE]]
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+4
+.
+3
+ Set
+Account
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1
+/Set
+Account
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+ACCOUNT
+_APP_LONG_MAIN_TYPE]
+ //
+required
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [
+ACCOUNT
+_APP_
+ 
+SUB_TYPE]
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+4
+.
+4
+ 
+Examine
+Account
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1
+/
+Examine
+Account
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+ACCOUNT
+_APP_LONG_MAIN_TYPE
+] //
+required
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [
+ACCOUNT
+_APP
+ 
+_SUB_TYPE]]
+ 
+//
+if not update, please pass null(best) or the 
+oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ // 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+4
+.
+5
+ 
+Resubmit
+Account
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1
+/
+Resubmit
+Account
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+ACCOUNT_APP_LONG_MAIN_TYPE]
+ //
+required
+      “subtype”: string, [
+1.0 GetOptionListBy [ACCOUNT_APP_ SUB_TYPE]
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmittedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+4
+.
+6
+ 
+ Cancel
+Account
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Account
+Application
+/V1
+/
+Cancel
+Account
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+CreditApplication
+API #
+5
+.0 
+Get
+Credit
+Application
+PreloadData
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Cre
+dit
+Application
+/V1/
+Get
+Credit
+Application
+PreloadData
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+subRecType
+s
+tring
+ 
+[CREDIT_LONG_APP, CREDIT_TEMP_APP]
+subtype
+string [
+1.0 GetOptionListBy [CREDIT_APP_LONG_SUB_TYPE], null, “”]
+currCode
+string [
+1.0 GetOptionListBy [CURRCODE]]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+“
+creditAmt
+”
+ :
+ 
+decimal
+}
+Example
+API #
+5.
+1
+ 
+Get
+AgentLatest
+CreditApplication
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+CreditApplication
+/V1/
+Get
+AgentLatest
+CreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+subRecType
+s
+tring[CREDIT_LONG_APP, CREDIT_TEMP_
+APP
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+c
+reditTranID”
+ :
+ long,
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+creditExpiryDate
+”
+ : date,
+“
+a
+ppliedAmt”
+:
+ 
+decimal
+,
+“
+c
+urrCode”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string
+                   }
+              ]
+}
+Example
+API #
+5
+.
+2
+ 
+GetCreditApplication
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+CreditApplication
+/V1/
+GetCreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBe
+Approved
+”
+ : bool, 
+“
+c
+reditTranID”
+ :
+ long,
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ 
+string
+,
+“
+creditExpiryDate
+”
+ : date,
+“
+a
+ppliedAmt”
+:
+ 
+decimal
+,
+“
+c
+urrCode”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ :
+ string,
+“
+crtTimestamp
+”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+ 
+                      “mainType”: string,
+                       “subType”: 
+string
+                   }
+              ]
+,
+              subRecType: string
+}
+Example
+API #
+5
+.
+3
+ 
+CreateCreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCreditApplication
+/V1
+/
+CreateCreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+subRecType
+string[
+CREDIT_LONG_APP, CREDIT_TEMP_APP
+]
+creditExpiryDate
+Date
+ //
+required for 
+CREDIT_TEMP_APP but null for CREDIT_LONG_APP main type
+a
+ppliedAmt
+decimal
+c
+urrCode
+S
+tring[
+1.
+0
+ 
+GetOptionListBy
+[CURRCODE]]
+appliedR
+eason
+string
+d
+tl
+[
+  {
+      “mainType”: string, [1.0 GetOptionListBy[
+CREDIT_APP_LONG_MAIN_TYPE], 1.0 GetOptionListBy[CREDIT_APP_
+TEMP_MAIN
+_TYPE]
+]
+      “subtype”: string [
+1.0 GetOptionListBy [CREDIT_APP_LONG_SUB_TYPE], “”], //cannot pass null
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+5
+.
+4
+ 
+Set
+CreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCreditApplication
+/V1
+/
+Set
+CreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+subRecType
+string[
+CREDIT_LONG_APP, CREDIT_TEMP_APP
+]
+creditExpiryDate
+Date
+ //
+if not update, please pass null(best) or the oginial value
+a
+ppliedAmt
+d
+ecimal
+ //
+if not update, please pass null(best) or the oginial value
+c
+urrCode
+S
+tring[
+1.
+0
+ 
+GetOptionListBy
+[CURRCODE]]
+ //
+if not update, please pass null(best) or the oginial value
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+CREDIT_APP_LONG_MAIN_TYPE], 1.0 GetOptionListBy[CREDIT_APP_
+TEMP
+_
+MAIN
+_TYPE]
+]
+ //
+required
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [CREDIT_APP_LONG_SUB_TYPE], “”]
+ 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE]
+ 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+5
+.
+5
+ 
+ExamineCreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCreditApplication
+/V1
+/
+ExamineCreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ 
+recStatus
+string[APPROVED, REJECTED]
+subRecType
+string[
+CREDIT_LONG_APP, CREDIT_TEMP_APP
+]
+creditExpiryDate
+Date
+ //
+if not update, please pass null(best) or the oginial value
+a
+ppliedAmt
+D
+ecimal
+ //
+if not update, please pass null(best) or the oginial value
+c
+urrCode
+s
+tring[
+1.
+0
+ 
+GetOptionListBy
+[CURRCODE]]
+ //
+if not update, please pass null(best) or the oginial value
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+CREDIT_APP_LONG_MAIN_TYPE], 1.0 GetOptionListBy[CREDIT_APP_
+TEMP
+_
+MAIN
+_TYPE]
+] //
+required
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [CREDIT_APP_LONG_SUB_TYPE], “”]
+ 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ 
+// 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+5
+.
+6
+ Resubmit
+CreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCreditApplication
+/V1
+/
+Resubmit
+CreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+subRecType
+string[
+CREDIT_LONG_APP, CREDIT_TEMP_APP
+]
+creditExpiryDate
+Date
+ //
+if not update, please pass null(best) or the oginial value
+a
+ppliedAmt
+d
+ecimal
+ //
+if not update, please pass null(best) or the oginial value
+c
+urrCode
+S
+tring[
+1.
+0
+ 
+GetOptionListBy
+[CURRCODE]]
+ //
+if not update, please pass null(best) or the oginial value
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+CREDIT_APP_LONG_MAIN_TYPE], 1.0 GetOptionListBy[CREDIT_APP_
+TEMP_MAIN
+_TYPE]
+] //
+required
+      “subtype”: string, [
+1.0 GetOptionListBy [CREDIT_APP_LONG_SUB_TYPE], “”]
+ 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmittedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+5
+.
+7
+ 
+ CancelCreditApplication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCreditApplication
+/V1
+/
+CancelCreditApplication
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ 
+updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+Penalty
+Application
+API #
+6
+.0 
+Get
+Penalty
+Application
+PreloadData
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1/
+Get
+Penalty
+Application
+PreloadData
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“totalAmt”
+ :
+ decimal,
+               
+“currCodeName”
+ : 
+string
+, 
+“totalCounts”
+ :
+ int
+}
+Example
+API #
+6.
+1
+ 
+Get
+AgentLatest
+Penalty
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1/
+Get
+AgentLatest
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “appliedAmt”: decimal,
+                       “currCode”: string
+                   }
+              ]
+}
+Example
+API #
+6
+.
+2
+ 
+Get
+P
+enalty
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1/
+Get
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “
+appliedAmt
+”: 
+decimal,
+                       “currCode”:
+ string
+                   }
+              ]
+}
+Example
+API #
+6
+.
+3
+ 
+Create
+Penalty
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/
+Create
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+appliedR
+eason
+string
+dtl
+[
+  {
+      “mainType”: string, [1.0 GetOptionListBy[
+PENALTY
+_APP_
+ 
+MAIN_TYPE]
+]
+       “appliedAmt”: decimal
+,
+      “
+currCode
+”: string [
+1.0 GetOptionListBy [
+CURRCODE
+]
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+6
+.
+4
+ Set
+Penalty
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/Set
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+PENALTY
+_APP_
+ 
+MAIN_TYPE]
+] //
+required
+      “appliedAmt”: decimal
+,
+ //if not updat
+e, please pass null(best) or the original value
+      “
+currCode
+”: string
+,
+ [
+1.0 GetOptionListBy [
+CURRCODE
+]]
+ 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+6
+.
+5
+ 
+Examine
+Penalty
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/
+Examine
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+PENALTY
+_APP_
+ 
+MAIN_TYPE]
+] //
+required
+      “appliedAmt”: decima
+l
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “
+currCode
+”: string [
+1.0 GetOptionListBy [
+CURRCODE
+], “”],
+ 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ // 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+6
+.
+6
+ ResubmitPenalty
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/ResubmitPenalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+PENALTY_APP_ MAIN_TYPE]
+] //
+required
+      “appliedAmt”: decimal, //if not update, please pass null(best) or the original value
+      “currCode”: string, [
+1.0 GetOptionListBy [CURRCODE]] 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmittedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+6
+.
+7
+ 
+ Cancel
+Penalty
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/
+Cancel
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+Share
+Application
+API #
+7.0 
+Get
+Share
+Application
+PreloadData
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1/
+Get
+Share
+Application
+PreloadData
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+currCode
+s
+tring
+ [
+1.0 GetOptionListBy [CURRCODE]]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+“
+totalCurrentShares
+”
+ :
+ int
+}
+Example
+API #
+7
+.
+1
+ 
+Get
+AgentLatest
+Share
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1/
+Get
+AgentLatest
+Share
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “
+quantity
+”: 
+int
+                   }
+              ]
+}
+Example
+API #
+7.
+2
+ 
+Get
+Share
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1/
+Get
+Share
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “mainType”: string,
+                       “quantity”: int
+                   }
+              ]
+}
+Example
+API #
+7
+.
+3
+ 
+Create
+Share
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1
+/
+Create
+Share
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+appliedR
+eason
+string
+dtl
+[
+  {
+      “mainType”: string, [1.0 GetOptionListBy[
+SHARE
+_APP_ MAIN_TYPE]]
+       “
+quantity
+”: 
+int
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+7
+.
+4
+ Set
+Share
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1
+/Set
+Share
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+SHARE
+_APP_ MAIN_TYPE]
+] //
+required
+      “
+quantity
+”: 
+int
+, //if not update, please pass null(best) or the original value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+7
+.
+5
+ 
+Examine
+Share
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1
+/
+Examine
+Share
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+SHARE
+_APP_ MAIN_TYPE]
+] //
+required
+      “
+quantity
+”: 
+int
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ // 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+7
+.
+6
+ ResubmitShare
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Share
+Application
+/V1
+/ResubmitShare
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+SHARE_APP_ MAIN_TYPE]
+] //
+required
+      “quantity”: int, //if not update, please pass null(best) or the original value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmittedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+7
+.
+7
+ 
+ Cancel
+Share
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/
+Cancel
+Penalty
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+Point
+Application
+API #
+8.0 
+Get
+AgentLatestPoint
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1/
+Get
+AgentLatestPoint
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                       “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string,
+                       “period”: string //yyyyMM
+                   }
+              ]
+}
+Example
+API #
+8
+.
+1
+ 
+Get
+Point
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1/
+Get
+Point
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                       “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string
+,
+                       “perio
+d”: string //yyyyMM
+                   }
+              ]
+}
+Example
+API #
+8
+.
+2
+ 
+Create
+Point
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1
+/
+Create
+Point
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+appliedR
+eason
+string
+dtl
+[
+  {
+      “mainType”: string, [1.0 GetOptionListBy[
+POINT
+_APP_MAIN_TYPE]
+]
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [
+POINT
+_APP_
+ 
+SUB_TYPE]]
+      “period”: string //yyyyMM
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+8
+.
+3
+ Set
+Point
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1
+/Set
+Point
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+POINT
+_APP_
+ 
+MAIN_TYPE]
+] //
+required
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [
+POINT
+_APP_
+ 
+SUB_TYPE]]
+ 
+//
+if not update, please pass null(best) or the oginial value
+       
+“period”: string
+,
+ 
+//
+yyyyMM; 
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+8
+.
+4
+ 
+Examine
+Point
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1
+/
+Examine
+Point
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+POINT_APP_ MAIN_TYPE]
+] //
+required
+      “subtype”: string
+,
+ [
+1.0 GetOptionListBy [POINT_APP_ SUB_TYPE]]
+ 
+//
+if not update, please pass null(best) or the oginial value
+       
+“period”: string
+, 
+//yyyyMM; 
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ // 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+8
+.
+5
+ 
+Resubmit
+Point
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1
+/
+Resubmit
+Point
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+POINT_APP_ MAIN_TYPE]
+] //
+required
+      “subtype”: string, [
+1.0 GetOptionListBy [POINT_APP_ SUB_TYPE]] 
+//
+if not update, please pass null(best) or the 
+oginial value
+       
+“period”: string
+, 
+//yyyyMM; 
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmittedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+8
+.
+6
+ 
+ Cancel
+Point
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+Point
+Application
+/V1
+/
+Cancel
+Point
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+SpecificCommission
+Application
+API #
+9.0 
+Get
+AgentLatestSpecificCommission
+Application
+Service
+ACS
+API
+{
+host}/
+RollsMary.WebAPI.SUN/Api
+SpecificCommission
+Application/V1/
+GetAgentLatest
+SpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                       “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string,
+                       “appliedAmt”: decimal,
+                       “currCode”: string,
+                       “extraPoint”: decimal
+                   }
+              ]
+}
+Example
+API #
+9
+.
+1
+ 
+Get
+SpecificCommission
+Application
+Service
+ACS
+API
+{
+host}/
+RollsMary.WebAPI.SUN/Api
+SpecificCommission
+Application/V1/
+Get
+SpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                       “rowID”: long,
+                       “mainType”: string,
+                       “subType”: string,
+                       “
+appliedAmt
+”: 
+decimal,
+                       “currCode”: string,
+                       “extraPoint”: decimal
+                   }
+              ]
+}
+Example
+API #
+9
+.
+2
+ 
+Creat
+e
+SpecificCommission
+App
+lication
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+SpecificCommission
+Application
+/V1
+/
+Create
+SpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+appliedR
+eason
+string
+dtl
+[
+  {
+      “mainType”: string, [1.0 GetOptionListBy[
+PENALTY_APP_ MAIN_TYPE]]
+       “appliedAmt”: decimal
+, //
+required for 
+[
+POINT_TO_COMM
+] main type
+, null for the others
+      “currCode”: string
+,
+ [
+1.0 GetOptionListBy [CURRCODE]
+ 
+//required for [
+POINT_TO_COMM
+] main type
+, null for the others
+     
+“extraPoint”: decimal
+ 
+//required for [CASH_COND, SHARE_COND] main types
+, null for the others
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+9
+.
+3
+ 
+Set
+SpecificCommission
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+SpecificCommission
+Application
+/V1
+/Set
+SpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+SPECIFIC_COMM_
+MAIN_TYPE]
+] //
+required
+       “appliedAmt”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “
+curr
+Code
+”: string
+,
+ [
+1.0 GetOptionListBy [
+CURRCODE
+]]
+ 
+//
+if not update, please pass null(best) or the oginial value
+       
+“extraPoint”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+9
+.
+4
+ 
+Examine
+SpecificCommission
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+SpecificCommission
+Application
+/V1
+/
+Examine
+SpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+SPECIFIC_COMM_MAIN_TYPE]
+] //
+required
+       “appliedAmt”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “currCode”: string
+,
+ [
+1.0 GetOptionListBy [CURRCODE]]
+ 
+//
+if not update, please pass null(best) or the oginial value
+       
+“extraPoint”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ // 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+9
+.
+5
+ 
+Resubmit
+SpecificCommission
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+SpecificCommission
+Application
+/V1
+/ResubmitSpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “mainType”: string, [1.0 GetOptionListBy[
+SPECIFIC_COMM_MAIN_TYPE]
+] //
+required
+       “appliedAmt”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “currCode”: string, [
+1.0 GetOptionListBy [CURRCODE]] 
+//
+if not update, please pass null(best) or the oginial value
+       
+“extraPoint”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmi
+ttedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+9
+.
+6
+ 
+ 
+Cancel
+SpecificCommission
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+Api
+SpecificCommission
+Application
+/V1
+/
+Cancel
+SpecificCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+Ret
+urnedCommission
+Application
+API #
+10.0 
+Get
+ReturnedCommission
+Application
+PreloadData
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+ReturnedCommission
+Application
+/V1/
+Get
+ReturnedCommission
+Application
+PreloadData
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+totalAmt
+”
+ :
+ 
+decimal
+,
+               
+“
+currCodeName
+”
+ : 
+string
+, 
+“
+totalCounts
+”
+ :
+ 
+int
+}
+Example
+API #
+10
+.
+1
+ 
+Get
+AgentLatest
+ReturnedCommission
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/Api
+ReturnedCommission
+Application/V1/
+Get
+AgentLatest
+ReturnedCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “appliedAmt”: decimal,
+                       “currCode”: string
+                   }
+              ]
+}
+Example
+API #
+10.
+2
+ 
+Get
+ReturnedCommission
+Application
+Service
+ACS
+API
+{host}/
+RollsMary.
+WebAPI.SUN/Api
+ReturnedCommission
+Application/V1/
+Get
+ReturnedCommis
+sion
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+userID
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  
+            
+“
+r
+owID”
+ :
+ long,
+               
+“
+canBeApproved
+”
+ : bool, 
+“
+r
+efNo”
+ :
+ string,
+“
+c
+reatedBy
+”
+ :
+ 
+long
+,
+“
+createdByName
+”
+ : string,
+“
+a
+gentCodeIn”
+ :
+ string,
+“
+agentCode_Display
+”
+ : string,
+“
+agentCName
+”
+ : string,
+“
+agentEName
+”
+ : string,
+“
+agentNickName
+”
+ : string,
+“
+recS
+tatus”
+ :
+ string,
+“
+appliedR
+eason”
+ :
+ string,
+“
+e
+xaminedReason”
+ :
+ string,
+“
+e
+xaminedDt” 
+: 
+DateTime,
+“
+e
+xaminedBy” 
+: 
+long,
+“
+examinerName
+”
+ : string,
+“crtTimestamp”
+ :
+ DateTime,
+“
+u
+pdDt”
+ :
+ DateTime,
+“
+u
+pdBy”
+ :
+ long
+,
+              
+“
+updByName
+”
+ : string
+,
+              
+“dtl”
+ :
+ [
+                  {
+                        “rowID”: long,
+                       “appliedAmt”: decimal,
+                       “currCode”: string
+                   }
+              ]
+}
+Example
+API #
+10
+.
+3
+ 
+Create
+ReturnedCommission
+Application
+Service
+ACS
+API
+{host}
+/RollsMary
+.WebAPI.SUN/Api
+ReturnedCommission
+Application/V1
+/Create
+ReturnedCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+createdBy
+long[login user id]
+ 
+agentCodeIn
+string
+appliedR
+eason
+string
+dtl
+[
+  {
+       “appliedAmt”: decimal
+      “currCode”: string [
+1.0 GetOptionListBy [CURRCODE]
+  }
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+10
+.
+4
+ Set
+ReturnedCommission
+Application
+Service
+ACS
+API
+{
+host}
+/RollsMary.WebAPI.SUN/ApiPenaltyApplication/V1
+/Set
+ReturnedCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[
+REVIEWING
+, 
+PENDING
+]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “appliedAmt”: decimal, //if not update, please pass null(best) or the original value
+      “currCode”: string
+,
+ [
+1.0 GetOptionListBy [CURRCODE]]
+ 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+upd
+By
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+10
+.
+5
+ 
+Examine
+ReturnedCommission
+Application
+Service
+ACS
+API
+{
+host}
+/RollsMary.WebAPI.SUN/Api
+ReturnedCommission
+Application/V1
+/Examine
+ReturnedCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ recStatus
+string[APPROVED, REJECTED]
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “appliedAmt”: decimal
+, 
+//
+if not update, please pass null(best) or the oginial value
+      “currCode”: string
+,
+ [
+1.0 GetOptionListBy [CURRCODE]] 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+examinedReason
+s
+tring
+ // 
+required
+examinedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+10
+.
+6
+ ResubmitReturnedCommission
+Application
+Service
+ACS
+API
+{
+host}
+/RollsMary.WebAPI.SUN/
+Api
+Penalty
+Application
+/V1
+/
+Resubmit
+ReturnedCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+appliedR
+eason
+s
+tring
+ //
+if not update, please pass null(best) or the oginial value
+dtl
+[
+  {
+      “rowID”: long, //for INSERT, please pass 0
+      “appliedAmt”: decimal, //if not update, please pass null(best) or the original value
+      “currCode”: string, [
+1.0 GetOptionListBy [CURRCODE]] 
+//
+if not update, please pass null(best) or the oginial value
+      “recordState”: string [INSERT/UPDATE/DELETE] 
+  }
+]
+resubmittedBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+API #
+10
+.
+7
+ 
+ Cancel
+ReturnedCommission
+Application
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/Api
+ReturnedCommission
+Application/V1
+/Cancel
+ReturnedCommission
+Application
+Method
+POST 
+Format
+json
+Parameter(s)
+rowID
+long
+ updBy
+long
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example
+Agent
+API #
+11
+.
+0
+ 
+Get
+AgentAchievementSummary
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiAgent
+/V1/
+GetAgentAchievementSummary
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “createdDate” : Date,
+  
+“totalCreatedDays”: int,
+  “latest3MonthsTotalRollings” : decimal,
+  “latest3MonthsTotalWinLosses” : decimal
+}
+API #
+11
+.
+1
+ 
+Get
+AgentCreditSummary
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiAgent
+/V1/
+GetAgentCreditSummary
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “directCreditAmt” : decimal,
+  
+“
+TempCreditAmt
+”: decimal,
+  “
+TotalCreditDebitAmt
+” : decimal,
+  “T
+otalOverdueAmt
+”: decimal,
+  “loyalityRating” : string
+}
+API #
+11
+.
+2
+ 
+SetDocuments
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiAgent
+/V1/
+SetDocuments
+Method
+POST 
+Format
+json
+Parameter(s)
+updBy
+long
+agentRowID
+long
+fileInfoList
+[]{
+“
+rowID
+”
+ : long, 
+//for insert, pass 0.
+“
+file
+”
+: base64 string 
+//only for insert. For other record statuses, pass null or empty.
+“filename”
+: string 
+//include extension
+“
+type
+”
+: 
+MD_CONTRACT
+/
+MD_PROMISSORY
+/
+                  
+MD_PROMISSORY_DOC
+/
+MD_CHEQUE
+/
+                  
+MD_CHEQUE_DOC
+“
+desc
+”
+: string,
+“
+recordStatus
+”
+: INSERT/DELETE
+}
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: 
+[record rowIDs]
+API #
+11
+.
+3
+ 
+GetAgentDocumentList
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiAgent
+/V1/
+GetAgentDocumentList
+Method
+POST 
+Format
+json
+Parameter(s)
+userID
+long
+agentRowID
+long
+typeList
+string
+[]
+:    
+MD_CONTRACT
+/
+MD_PROMISSORY
+/
+                  
+MD_PROMISSORY_DOC
+/
+MD_CHEQUE
+/
+                  
+MD_CHEQUE_DOC
+page
+int
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: 
+[
+{
+    
+“
+rowID
+”
+: long,
+    
+“
+docName
+”
+: string,
+    
+“
+type
+”
+: string,
+    
+“
+desc
+”
+: string,
+    
+“
+status
+”
+: char,
+    
+“
+updBy
+”
+: long,
+    
+“
+updDt
+”
+: Datetime,
+   
+ 
+“
+updByCName
+”
+: string
+}
+]
+recordCount
+int
+API #
+11
+.
+4
+ Get
+Agent
+OtherContactsList
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgent/V1
+/GetAgentOtherContact
+s
+List
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : [
+    {
+        "rowID": long,
+        "
+fullName
+": 
+string
+,
+        "
+dialCode
+": string,
+        "tel": string,
+        "countryCode": string,
+        "relation": string
+}
+ 
+]
+}
+Example
+API #
+11
+.
+5
+ 
+S
+et
+Agent
+OtherContacts
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/ApiAgent/V1
+/
+S
+etAgent
+OtherContacts
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+updBy
+l
+ong
+a
+gent
+OtherContacts
+List
+“
+agentOtherContacts
+List”
+ : 
+[
+{
+"rowID" : 
+long
+, 
+“
+fullName
+” : 
+string,
+ 
+                             “countryCode” :  string,
+“tel” :  string, 
+“relation” :  string
+(
+AGENT_OTHER_CONTACT_RELATION
+)
+, 
+"recordStatus" : string 
+(
+I
+NSERT
+/U
+PDATE
+/D
+ELETE
+)
+}
+]
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+recordCount
+int
+Example
+ 
+CreditControl
+API #
+12
+.
+0
+ 
+GetCreditControl
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Credit
+Control
+/V1/
+GetCreditControl
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+            
+"crtTimestamp"
+: 
+Datetime,
+            
+"crtBy"
+: 
+long
+,
+            
+"remark"
+: 
+string
+,
+            
+"summary"
+: 
+string
+}
+Example
+API #
+12
+.
+1
+ 
+GetCreditControlAssetByAgentCodeIn
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Credit
+Control
+/V1/
+GetCreditControlAssetByAgentCodeIn
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+page
+int
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : 
+[
+        {
+            
+"rowID"
+: 
+long
+,
+            
+"compNo"
+: 
+int
+,
+            
+"cageCodeIn"
+: 
+string
+,
+            
+"crtTimestamp"
+: 
+Datetime
+,
+            
+"assetType"
+: 
+string
+(CREDIT_ASSET_TYPE)
+,
+            
+"content"
+: 
+string
+,
+            
+"contentRemark"
+: 
+string
+,
+            
+"currCode"
+: 
+string
+,
+            
+"estimateAmt"
+: 
+decimal
+,
+            
+"documentRID"
+: 
+long
+,
+            
+"recStatus"
+: 
+char
+[
+“A”, “T”
+]
+,
+            
+"updBy"
+: 
+long
+,
+            
+"updByCName"
+: 
+string
+,
+            
+"updDT"
+: 
+Datetime
+,
+            
+"sumEstimateAmtHKD"
+: 
+decimal
+     
+}
+  
+  ]
+}
+Example
+API #
+12
+.
+2 
+GetAgentCreditHistory
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Credit
+Control
+/V1/
+GetAgentCreditHistory
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+yearMth
+s
+tring(“yyyy/MM”) 
+(please pass empty)
+page
+int
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : 
+[
+        {
+            
+"CreditTranType"
+: 
+string
+(
+CREDITTYPE
+)
+,
+            
+"totalAmtHKD"
+: 
+decimal
+,
+            
+"totalAmtDiffHKD"
+: 
+decimal
+,
+            
+"creditAmtHKD"
+: 
+decimal
+,
+            
+"creditCapitalAmtHKD"
+: 
+decimal
+,
+            
+"capitalAmtHKD"
+: 
+decimal
+,
+            
+"foreignCapitalAmtHKD"
+: 
+decimal
+,
+            
+"masterCasinoCreditAmtHKD"
+: 
+decimal
+,
+            
+"mthInterestAmtHKD"
+: 
+decimal
+,
+            
+"creditCapitalPresetAmtHKD"
+: 
+decimal
+,
+            
+"currCode"
+: 
+string
+,
+            
+"currCName"
+: 
+string
+,
+            
+"createDate"
+: 
+Datetime
+,
+            
+"curDateTime"
+: 
+Datetime
+,
+            
+"uRemark"
+: 
+string
+,
+            
+"creditStartDate"
+: 
+Datetime
+,
+            
+"creditEndDate"
+: 
+Datetime
+,
+            
+"period_Mth"
+: 
+int
+,
+            
+"creditIncreaseCnt"
+: 
+int
+,
+            
+"creditDecreaseCnt"
+: 
+int
+,
+            
+"creditPresetCnt"
+: 
+int
+,
+            
+"stopMCnt"
+: 
+int
+,
+            
+"isFirst"
+: 
+char
+,
+            
+"agentCreateDT"
+: 
+Datetime
+,
+            
+"appointmentContent"
+: 
+string
+     
+}
+  
+  ]
+}
+Example
+API #
+12
+.
+3
+ 
+GetCreditControlContactPastSolution
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Credit
+Control/V1/
+GetCreditControlContactPastSolution
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+isShowAll
+boolean
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : 
+[
+        {
+            
+"rowNum"
+: 
+int
+,
+            
+"solutionDate"
+: 
+Datetime
+,
+            
+"solution"
+: 
+string
+,
+            
+"solutionStatus"
+: 
+string
+,
+            
+"targetRtnAmt"
+: 
+decimal
+,
+            
+"targetPenaltyRtnAmt"
+: 
+decimal
+,
+            
+"overdueAmt"
+: 
+decimal
+,
+            
+"realRtnAmt"
+: 
+decimal
+,
+            
+"realPenaltyRtnAmt"
+: 
+decimal
+,
+            
+"startDate"
+: 
+Datetime
+,
+            
+"endDate"
+: 
+Datetime
+,
+            
+"postpone"
+: 
+int
+,
+            
+"solutionStatusTitle"
+: 
+string
+     
+}
+  
+  ]
+}
+Example
+API #
+12
+.
+4
+ 
+GetCreditControlContactPastResponse
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/
+Api
+Credit
+Control/V1/
+GetCreditControlContactPastResponse
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+isShowAll
+boolean
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “recordCount” : int
+  
+“records” : 
+[
+        {
+            
+"rowNum"
+: 
+int
+,
+            
+"responseDate"
+: 
+Datetime
+,
+            
+"response"
+: 
+string
+     
+}
+  
+  ]
+}
+Example
+API #
+12
+.
+5
+ 
+SetDocuments
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/ApiCreditControl
+/V1/
+SetDocuments
+Method
+POST 
+Format
+json
+Parameter(s)
+updBy
+long
+refRID
+long
+fileInfoList
+[]{
+“
+rowID
+”
+ : long, 
+//for insert, pass 0.
+“
+file
+”
+: base64 string 
+//only for insert. For other record statuses, pass null or empty.
+“filename”
+: string 
+//include extension
+“
+type
+”
+: 
+(CREDIT_DOC_TYPE)
+“
+desc
+”
+: string,
+“
+recordStatus
+”
+: INSERT/DELETE
+}
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: 
+[record rowIDs]
+API #
+12
+.
+6
+ 
+GetCreditControlAgentDocument
+Service
+ACS
+API
+{host}/
+RollsMary.WebAPI.SUN/Api
+CreditControl
+/V1/
+ GetCreditControlAgentDocument
+Method
+POST 
+Format
+json
+Parameter(s)
+agentCodeIn
+string
+includeSubsidiary
+boolean
+status
+char[“A”, “T”]
+sizeType
+Char[“O”: origin, “M”:medium, “S”: small]
+page
+int
+pageSize
+int
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: 
+[
+{
+    
+“
+rowID
+”
+: long,
+    
+“
+docName
+”
+: string,
+    
+“
+type
+”
+: string,
+    
+“
+desc
+”
+: string,
+    
+“
+status
+”
+: char,
+    
+“
+updBy
+”
+: long,
+    
+“
+updDt
+”
+: Datetime,
+    
+“
+updByCName
+”
+: string
+,
+   “sizeType”: char
+}
+]
+recordCount
+int
+API #
+12
+.
+7
+ 
+SetCreditControlAsset
+Service
+ACS
+API
+{host}
+/RollsMary.WebAPI.SUN/
+ApiCredit
+Control
+/V1
+/
+SetCreditControlAsset
+Method
+POST 
+Format
+json
+Parameter(s)
+updBy
+long
+ 
+creditControlAssetList
+[]{
+    “rowID”: long,
+    “compNo”: int, 
+    
+“cageCodeIn”:
+ string,
+    “agentCodeIn:” string,
+    “assetType”: string(
+CREDIT_ASSET_TYPE
+)
+,
+    “content”: string,
+    “contentRemark”: string,
+    “currCode”: string,
+    
+“estimateAmt”: decimal,
+    “documentRID”: long,
+    “recStatus”: char
+[“A”, “T”]
+,
+    “recordState”:[INSERT, UPDATE, DELETE]
+}
+Return
+wMsgNo
+int
+wSuccess
+bool
+wMsg
+string
+result
+“result”
+ 
+: { 
+  “
+rowID
+”
+ : long
+}
+Example

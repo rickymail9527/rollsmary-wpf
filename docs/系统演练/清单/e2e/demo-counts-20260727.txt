@@ -1,0 +1,16 @@
+t n
+- -
+eCap_Freeze 1
+eCap_Hold 1
+eChip_B 1
+eChip_I 1
+eCreditTran_O 1
+eIOUTran 1
+eRollingCentre 1
+eRollingCentreDtl 2
+eRollTran 1
+eRollTranDtl 1
+eRollTranDtlRatio 1
+mAgent 48
+mCompany 45
+mUsr 5

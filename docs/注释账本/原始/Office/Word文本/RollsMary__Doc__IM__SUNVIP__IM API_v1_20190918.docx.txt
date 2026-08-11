@@ -1,0 +1,84 @@
+1.3   
+se
+nd
+GroupMessage
+ 
+ 
+I
+M
+发消息
+(
+图片
+)
+sendGroupMessage
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ ApiSUNVIP /v1/
+se
+ndGroupMessage
+Parameter(s)
+requestNo
+(required)
+T00013642
+deptCd_CRM
+(required)
+CS
+userId
+(required)
+yumin
+userCName
+(required)
+Yumin
+message
+(required
+,but can
+ be
+ empty string
+)
+Test message
+imageData
+(optional)
+{
+I
+mage
+ 
+Base64 string
+}
+imageExt
+(optional)
+jpg
+imageName
+(optional)
+Bj.jpg
+Return
+code
+0
+success
+true
+message
+Return message
+Example
+Param:
+{
+"requestNo":"T00013642",
+"deptCd_CRM":"CS",
+"userId":"yumin",
+"userCName":"Yumin",
+"message":"test message",
+"imageData":"",
+"imageExt":"",
+"imageName":""
+}
+-------------------------------------------------
+Return:
+{
+    "code": 0,
+    "success": true,
+    "message": ""
+}

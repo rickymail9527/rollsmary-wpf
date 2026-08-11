@@ -1,0 +1,99 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/View/PokerNewsDtlView.xaml.cs:5:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/View/PokerDtlV2View.xaml.cs:7:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/View/PokerAgentDtlView.xaml.cs:5:    /// 戶口資料 > 戶口列表 > 戶口管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentLstViewModel.cs:18:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLevelViewModel.cs:10:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollManagementViewModel.cs:55:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollManagementViewModel.cs:63:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollManagementViewModel.cs:80:                    //編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollManagementViewModel.cs:84:                    //相關編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollManagementViewModel.cs:87:                    //狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerApproveLstViewModel.cs:94:            //2019-04-24 確認出碼頁不需要返回按鈕
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/Model/RemarkDataModel.cs:9:        //Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetDtlViewModel.cs:78:        //ListView上面幾個控件的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstV2ViewModel.cs:16:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:19:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:181:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:189:                    //用戶狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:201:                    // 公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:212:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:222:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerLstViewModel.cs:235:                    //賭局狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerNewsLstViewModel.cs:18:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerNewsLstViewModel.cs:112:                    //消息日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerNewsLstViewModel.cs:122:                    //消息狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerNewsLstViewModel.cs:134:                    //消息權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollLstViewModel .cs:63:        private decimal _CommAmt = 0; //佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollLstViewModel .cs:71:        private decimal _FundAmt = 0; //已出本金
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollLstViewModel .cs:87:        //true  買碼 ，false 退碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollLstViewModel .cs:738:            //    //2019-05-16 Fix 現金買碼不能SAVE, PokerTranCentreResponseECHIPResult爲Null問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollLstViewModel .cs:791:            //2019-04-24 確認出碼頁不需要返回按鈕
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerAgentRollLstViewModel .cs:1303:            //Popup確認 在ParamIn傳入實際出碼的數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerCommRateSetViewModel.cs:215:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventViewModel.cs:33:                    // 公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventViewModel.cs:44:                    //貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventViewModel.cs:55:                    //賭局狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:41:        //用於存全部的記錄        
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:84:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:96:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:105:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:112:                    //連下線,單一,介紹人
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:124:                    //中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:132:                    //英文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:140:                    //開戶日期-至
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:151:                    //電話
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:159:                    //主要語言
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:170:                    //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:184:                    //本月有轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:192:                    //佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:200:                    //飲食率
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:258:        //ListView上面幾個控件的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:364:        //控制兩個ListView前三列顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:371:        //控制公司的可見
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:375:        //控制wAgentCode08的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:379:        //控制wSttleCurrCode的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:383:        //控制wDrinkToCashRate
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:745:        //加載兩個ListView
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:951:        //加載cbChipCode的數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:978:        //加載cbCurrCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1002:        //加載lbRollTypeCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1214:        //對應原來代碼的GetPeriodCodeIn
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1271:            //    // 馬尼拉 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1276:            //        // 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1280:            //        // 非 馬尼拉 & 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1286:            //// Setting Base on Rolling System Version -- not Common case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1295:            //// Roll Type 現金 case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1803:            //先將原來的copy到__SettleItemSetTot，用于以后對數據是否修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1812:            //Load新頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1823:                //替換法后續的頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerSettleItemSetLstViewModel.cs:1831:                //最後一頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:28:        // 日曆顯示的年
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:35:        // 日曆顯示的月
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:42:        // 日曆揀中的日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:53:        // 日曆行程安排
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:54:        // Calendar_ItemsChanged事件中修改，ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:193:        // Loaded Event會觸發一次ItemsChanged
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerEventCalendarViewModel.cs:199:            // 獲取每個月的1號，計算日曆年、月
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerQueueLstManagementViewModel.cs:136:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerQueueLstManagementViewModel.cs:144:                    // 公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerQueueLstManagementViewModel.cs:154:                    //遊戲類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerQueueLstManagementViewModel.cs:165:                    //賭局狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PopupPokerSendSMSViewModel.cs:236:                            //var abc = "[{\"RowID\":0,\"AgentCName\":\"jacky1\",\"AgentCode\":\"001組 9811\",\"AgentCodeIn\":\"1000048718\",\"AgentEName\":\"Agent Eng NameAA9811\",\"TelNo\":\"+216-9999, \\r\\n+853-999888, \\r\\n+86-00000, \\r\\n+86-12333333, \\r\\n+86-123456, \\r\\n+86-1234889\",\"ExtraTelNo\":null,\"Message\":\"星際撲克王\\r\\n(AA) 001組 9811 jacky1\\r\\n本金: 23萬\\r\\n離檯: 25萬\\r\\n上下數: 上2萬\\r\\n跟單員工: SYSTEM\\r\\n入數時間: 2019-07-04 09:50 UTC+8\\r\\n(如有任何查詢，請致電聯絡我們，查詢電話: +853-88911668,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669)\",\"CurDateTime\":\"0001-01-01T00:00:00\",\"Lang\":null,\"AgentCode_Display\":null},{\"RowID\":0,\"AgentCName\":\"戶口姓名AA1\",\"AgentCode\":\"001組 1\",\"AgentCodeIn\":\"1000010180\",\"AgentEName\":\"Agent Eng NameAA1\",\"TelNo\":\"+853-622700661111, \\r\\n+86-324234353, \\r\\n+86-23232325555, \\r\\n+86-300000000\",\"ExtraTelNo\":null,\"Message\":\"星際撲克王\\r\\n您的下線(AA) 001組 9811 jacky1\\r\\n本金: 23萬\\r\\n離檯: 25萬\\r\\n上下數: 上2萬\\r\\n跟單員工: SYSTEM\\r\\n入數時間: 2019-07-04 09:50 UTC+8\\r\\n(如有任何查詢，請致電聯絡我們，查詢電話: +853-88911668,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669)\",\"CurDateTime\":\"0001-01-01T00:00:00\",\"Lang\":null,\"AgentCode_Display\":null},{\"RowID\":0,\"AgentCName\":\"戶口姓名A\",\"AgentCode\":\"A\",\"AgentCodeIn\":\"1000010016\",\"AgentEName\":\"Agent Eng NameA\",\"TelNo\":\"+853-62290222, \\r\\n+853-63007733, \\r\\n+853-66663300\",\"ExtraTelNo\":null,\"Message\":\"星際撲克王\\r\\n您的下線(AA) 001組 1 戶口姓名AA1 9811 jacky1\\r\\n本金: 23萬\\r\\n離檯: 25萬\\r\\n上下數: 上2萬\\r\\n跟單員工: SYSTEM\\r\\n入數時間: 2019-07-04 09:50 UTC+8\\r\\n(如有任何查詢，請致電聯絡我們，查詢電話: +853-88911668,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669)\",\"CurDateTime\":\"0001-01-01T00:00:00\",\"Lang\":null,\"AgentCode_Display\":null}]";
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PopupPokerSendSMSViewModel.cs:283:                    //var abc = "[{\"RowID\":0,\"AgentCName\":\"jacky1\",\"AgentCode\":\"001組 9811\",\"AgentCodeIn\":\"1000048718\",\"AgentEName\":\"Agent Eng NameAA9811\",\"TelNo\":\"+216-9999, \\r\\n+853-999888, \\r\\n+86-00000, \\r\\n+86-12333333, \\r\\n+86-123456, \\r\\n+86-1234889\",\"ExtraTelNo\":null,\"Message\":\"星際撲克王\\r\\n(AA) 001組 9811 jacky1\\r\\n本金: 23萬\\r\\n離檯: 25萬\\r\\n上下數: 上2萬\\r\\n跟單員工: SYSTEM\\r\\n入數時間: 2019-07-04 09:50 UTC+8\\r\\n(如有任何查詢，請致電聯絡我們，查詢電話: +853-88911668,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669)\",\"CurDateTime\":\"0001-01-01T00:00:00\",\"Lang\":null,\"AgentCode_Display\":null},{\"RowID\":0,\"AgentCName\":\"戶口姓名AA1\",\"AgentCode\":\"001組 1\",\"AgentCodeIn\":\"1000010180\",\"AgentEName\":\"Agent Eng NameAA1\",\"TelNo\":\"+853-622700661111, \\r\\n+86-324234353, \\r\\n+86-23232325555, \\r\\n+86-300000000\",\"ExtraTelNo\":null,\"Message\":\"星際撲克王\\r\\n您的下線(AA) 001組 9811 jacky1\\r\\n本金: 23萬\\r\\n離檯: 25萬\\r\\n上下數: 上2萬\\r\\n跟單員工: SYSTEM\\r\\n入數時間: 2019-07-04 09:50 UTC+8\\r\\n(如有任何查詢，請致電聯絡我們，查詢電話: +853-88911668,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669)\",\"CurDateTime\":\"0001-01-01T00:00:00\",\"Lang\":null,\"AgentCode_Display\":null},{\"RowID\":0,\"AgentCName\":\"戶口姓名A\",\"AgentCode\":\"A\",\"AgentCodeIn\":\"1000010016\",\"AgentEName\":\"Agent Eng NameA\",\"TelNo\":\"+853-62290222, \\r\\n+853-63007733, \\r\\n+853-66663300\",\"ExtraTelNo\":null,\"Message\":\"星際撲克王\\r\\n您的下線(AA) 001組 1 戶口姓名AA1 9811 jacky1\\r\\n本金: 23萬\\r\\n離檯: 25萬\\r\\n上下數: 上2萬\\r\\n跟單員工: SYSTEM\\r\\n入數時間: 2019-07-04 09:50 UTC+8\\r\\n(如有任何查詢，請致電聯絡我們，查詢電話: +853-88911668,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+853-63903366,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669,+63-9178266669)\",\"CurDateTime\":\"0001-01-01T00:00:00\",\"Lang\":null,\"AgentCode_Display\":null}]";
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerQueueDtlViewModel.cs:15:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerCentreDtlViewModel.cs:41:            //PokerTranCentreRequestResult = ((GetPokerTranCentreRequestResult)ParamIn.bData).CastWithPropertyNames<GetPokerTranCentreRequestResult>();  //2019-04-24 改為縱GetPokerTranCentreRequestByRowID獲取
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerCentreDtlViewModel.cs:61:                //2019-05-16 Fix 現金買碼不能SAVE, PokerTranCentreResponseECHIPResult爲Null問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerCentreDtlViewModel.cs:122:        //true  買碼 ，false 退碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerCentreDtlViewModel.cs:392:                            FactChipAmt = _FactChipAmt;  //保留改過的數
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerCentreDtlViewModel.cs:439:            //Popup確認 在ParamIn傳入實際出碼的數字
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerDtlV2ViewModel.cs:22:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/PokerDtlViewModel.cs:22:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PopupPokerTranViewModel.cs:12:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PopupPokerEventDtlViewModel.cs:16:    /// 戶口資料 > 戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:233:            //OP#24352, 現場客不需要選擇得到, 只有電投使用, 但有DISPLAY 需要
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:362:             //        case "R": //贖
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:366:         //        case "D": //存
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:370:         //        case "T": //袋
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:374:         //        case "K": //取現
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:378:         //        case "TIP": //小費
+/root/rollsmary-wpf/RollsMary/RollsMary.Poker/ViewModel/Popup/PokerRemarkViewModel.cs:480:        /// Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註

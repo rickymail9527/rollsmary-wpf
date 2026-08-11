@@ -1,0 +1,87 @@
+# WCF / 客户端端点扫描
+# 2026-07-26T03:07:28+02:00
+
+## AppSettings EndPoint*
+19:    <add key="EndPointAddress" value="http://localhost/RollsMary.Wcf/Services/" />
+20:    <add key="CRM_EndPointAddress" value="http://localhost/CRM.Wcf/Services/" />
+21:    <add key="OP_EndPointAddress" value="http://localhost/RollsMary.Wcf/Services/" />
+22:    <add key="IM_EndPointAddress" value="http://localhost/IM.WebAPI/WebServices/" />
+272:      <endpoint address="http://localhost/RollsMary.Wcf/Services/AccountingService.svc"
+275:      <endpoint address="http://localhost/RollsMary.Wcf/Services/BaseService.svc"
+278:      <endpoint address="http://localhost/RollsMary.Wcf/Services/ReportService.svc"
+281:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CreditControlService.svc"
+284:      <endpoint address="http://localhost/RollsMary.Wcf/Services/ExpenseService.svc"
+287:      <endpoint address="http://localhost/RollsMary.Wcf/Services/MarkerService.svc"
+290:      <endpoint address="http://localhost/RollsMary.Wcf/Services/MasterService.svc"
+293:      <endpoint address="http://localhost/RollsMary.Wcf/Services/RollingService.svc"
+296:      <endpoint address="http://localhost/RollsMary.Wcf/Services/StoreService.svc"
+299:      <endpoint address="http://localhost/RollsMary.Wcf/Services/PlaceService.svc"
+302:      <endpoint address="http://localhost/RollsMary.Wcf/Services/OthersService.svc"
+305:      <endpoint address="http://localhost/RollsMary.Wcf/Services/IVRService.svc"
+308:      <endpoint address="http://localhost/RollsMary.Wcf/Services/EnquiryService.svc"
+311:      <endpoint address="http://localhost/RollsMary.Wcf/Services/SettlementService.svc"
+314:      <endpoint address="http://localhost/RollsMary.Wcf/Services/BPlayService.svc"
+317:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CoreService.svc"
+320:      <endpoint address="http://127.0.0.1/RollsMary.Wcf/Services/CoreService.svc"
+323:      <endpoint address="http://127.0.0.1/RollsMary.Wcf/Services/CoreService.svc"
+326:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CoreService.svc"
+
+## CoreService endpoints
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/App.config:317:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CoreService.svc"
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/App.config:320:      <endpoint address="http://127.0.0.1/RollsMary.Wcf/Services/CoreService.svc"
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/App.config:323:      <endpoint address="http://127.0.0.1/RollsMary.Wcf/Services/CoreService.svc"
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/App.config:326:      <endpoint address="http://localhost/RollsMary.Wcf/Services/CoreService.svc"
+
+## Wcf service names (Web.config)
+67:			<service name="RollsMary.Wcf.Services.AccountingService">
+70:			<service name="RollsMary.Wcf.Services.AgentService">
+73:			<service name="RollsMary.Wcf.Services.BaseService">
+76:			<service name="RollsMary.Wcf.Services.IVRService">
+79:			<service name="RollsMary.Wcf.Services.CoreService">
+82:			<service name="RollsMary.Wcf.Services.PlaceService">
+85:			<service name="RollsMary.Wcf.Services.CreditControlService">
+88:			<service name="RollsMary.Wcf.Services.ExpenseService">
+91:			<service name="RollsMary.Wcf.Services.MarkerService">
+94:			<service name="RollsMary.Wcf.Services.MasterService">
+97:			<service name="RollsMary.Wcf.Services.OperateService">
+100:			<service name="RollsMary.Wcf.Services.OperateDbService">
+103:			<service name="RollsMary.Wcf.Services.ReportService">
+106:			<service name="RollsMary.Wcf.Services.RollingService">
+109:			<service name="RollsMary.Wcf.Services.SettlementService">
+112:			<service name="RollsMary.Wcf.Services.StoreService">
+115:			<service name="RollsMary.Wcf.Services.OthersService">
+118:			<service name="RollsMary.Wcf.Services.SMSOperateDbService">
+121:			<service name="RollsMary.Wcf.Services.SMSService">
+124:			<service name="RollsMary.Wcf.Services.EnquiryService">
+127:			<service name="RollsMary.Wcf.Services.BPlayService">
+130:			<service name="RollsMary.Wcf.Services.PokerService">
+133:			<service name="RollsMary.Wcf.Services.ForeignService">
+136:			<service name="RollsMary.Wcf.Services.TelebetService">
+139:			<service name="RollsMary.Wcf.Services.EMIService">
+142:			<service name="RollsMary.Wcf.Services.MarketingService">
+145:			<service name="RollsMary.Wcf.Services.VIPService">
+148:			<service name="RollsMary.Wcf.Services.CRMService">
+151:			<service name="RollsMary.Wcf.Services.CRMBarService">
+154:			<service name="RollsMary.Wcf.Services.UpdateClientService">
+157:			<service name="RollsMary.Wcf.Services.PlaceService_NotePad">
+
+## Wcf connection configSource
+219:	<connectionStrings configSource="DbConfigForAll.config" />
+220:	<!--<connectionStrings configSource="DBConfigForAllLocalReadOnly.config"/>-->
+221:	<!--<connectionStrings configSource="DbConfigForAllLAB.config"/>-->
+222:	<!--<connectionStrings configSource="DbConfigForAllUAT.config"/>-->
+223:	<!--<connectionStrings configSource="DbConfigForAllUAT0630.config"/>-->
+224:	<!--<connectionStrings configSource="DbConfigForAllLive.config"/>-->
+225:	<!--<connectionStrings configSource="DBConfigForAll_QAT.config"/>-->
+
+## DBConfig files in Wcf folder
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAll.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllLive.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config
+/root/rollsmary-wpf/RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config

@@ -1,0 +1,43 @@
+IVR ACTION VERIFICATION PROCESS
+
+
+
+                                      Select
+                                                   YES                    NO
+                     Call Start     [Actions]                Retry?                                                    End
+                                     (REF‐A)
+ Rollsmary (RM)
+
+
+
+
+                                                                                                         YES
+
+
+                                       Call                 Prompt                    Prompt         Customer     NO    IVR
+                                  SetPlayActions           customer                  customer      has IVR AUTH        AUTH
+                                    VS API 1.1              denied                   confirmed        before?
+ Voice System (VS)
+
+
+
+
+                                   Play selected              Call                      Call
+                                     [Actions]            ActionVerify              ActionVerify
+                                  soundtracks to           RM API 1.2                RM API 1.2
+                                     customer              w/ NO (0)                 w/ YES (1)
+
+
+
+
+                                                                NO (0)
+ Customer
+
+
+
+
+                                                           Customer
+                                                                          YES (1)
+                                                         confirm Yes/No
+                                                              (1/0)
+

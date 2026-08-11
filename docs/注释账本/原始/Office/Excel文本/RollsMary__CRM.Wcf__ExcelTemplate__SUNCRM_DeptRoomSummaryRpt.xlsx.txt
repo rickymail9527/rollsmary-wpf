@@ -1,0 +1,48 @@
+## xl/worksheets/sheet2.xml
+A1	酒店名稱
+B1	yyyy-MM-dd 星期日
+G1	yyyy-MM-dd 星期一
+L1	yyyy-MM-dd 星期二
+Q1	yyyy-MM-dd 星期三
+V1	yyyy-MM-dd 星期四
+AA1	yyyy-MM-dd 星期五
+AF1	yyyy-MM-dd 星期六
+B2	總額
+C2	已訂
+D2	餘額
+E2	待覆
+F2	需求數
+G2	總額
+H2	已訂
+I2	餘額
+J2	待覆
+K2	需求數
+L2	總額
+M2	已訂
+N2	餘額
+O2	待覆
+P2	需求數
+Q2	總額
+R2	已訂
+S2	餘額
+T2	待覆
+U2	需求數
+V2	總額
+W2	已訂
+X2	餘額
+Y2	待覆
+Z2	需求數
+AA2	總額
+AB2	已訂
+AC2	餘額
+AD2	待覆
+AE2	需求數
+AF2	總額
+AG2	已訂
+AH2	餘額
+AI2	待覆
+AJ2	需求數
+A27	總數量
+## xl/worksheets/sheet3.xml
+A1	沒有相關數據
+## xl/worksheets/sheet1.xml

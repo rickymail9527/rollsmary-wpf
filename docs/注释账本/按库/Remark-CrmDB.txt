@@ -1,0 +1,2 @@
+/root/rollsmary-wpf/DB-Source Control/CrmDB/Stored Procedures/spq.GetBookingAirTicketLst.sql:303:            LEFT JOIN #vFirstAirRouteDtl dptAP ON dptAP.wTypeRid = bat.RowID -- 第一程（注意：行程會影響sp性能，需要先保存到臨時表）
+/root/rollsmary-wpf/DB-Source Control/CrmDB/Stored Procedures/spq.GetCountUpdatedCashTransferRefund.sql:7:		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字

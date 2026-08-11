@@ -1,0 +1,11 @@
+OP#17630 
+加新
+dataset:dating_dataset
+ 20180330 
+branch
+: 
+UAT_MDV2
+http://localhost/RollsMary.WebAPI.SUN/apisuncrm/V1/
+GetAgentComment
+?token&user_id&agent_codein=1000010180&type=R
+效果如下：

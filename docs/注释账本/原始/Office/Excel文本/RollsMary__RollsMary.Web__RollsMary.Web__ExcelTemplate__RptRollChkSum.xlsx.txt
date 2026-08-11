@@ -1,0 +1,10 @@
+## xl/worksheets/sheet1.xml
+A1	轉碼數總計報表
+A2	戶口:
+E2	列印日期:
+A3	公司
+B3	總轉碼(萬)
+C3	現金(萬)
+D3	股本(萬)
+E3	IOU(萬)
+F3	公司IOU(萬)

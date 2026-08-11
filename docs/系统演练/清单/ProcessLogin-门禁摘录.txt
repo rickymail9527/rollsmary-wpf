@@ -1,0 +1,38 @@
+# 自动摘录 2026-07-26T12:38:16+02:00
+# source: /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql
+
+## 用户过滤 / FailCnt / LineGrp / 密码 / ReadOnly
+33:			wLineGrp nvarchar(10),
+39:			wSuccess char(1)
+49:			wLineGrp nvarchar(10),
+55:			wSuccess char(1)
+62:		DECLARE @sSuccess char(1)
+64:		DECLARE @sUserLineGrp nvarchar(10)
+67:		SET @sSuccess = 'N'
+76:			AND mu.wStatus = 'ACTIVE' 
+77:			AND ISNULL(mu.wTerminationDate, '2099-12-31') >= dbo.fnUTC8Now() 
+78:			AND mu.wFailCnt < 99
+80:		SELECT TOP 1 @sPwd = wPass, @sDomain = wDomain, @sUserLineGrp = wLineGrp FROM #tmpLoginUser tlu ORDER BY CASE WHEN tlu.wDomain = @pDomain THEN 1 ELSE 0 END DESC
+83:		IF (@sUserLineGrp != '') BEGIN
+84:			-- wHaveCounter ([1]- Have Counter, [-1]- No Counter but need to login and check agent info, [0]- No Counter And no need to login [use to copy 佣金設定Setting], [-2] - No Counter but belong to other line group)
+85:			IF (SELECT COUNT(*) FROM mCompanyLineGrp g
+86:					WHERE g.wLineGrp = @sUserLineGrp AND g.wCompNo = @pCompNo AND g.wExpireYearMth = '' AND g.wHaveCounter IN (1, -1)) = 0 BEGIN
+87:				TRUNCATE TABLE #tmpLoginUser
+103:				SET @sSuccess = 'N'
+106:				IF CURRENT_USER NOT IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') BEGIN
+109:						wFailCnt = wFailCnt + 1,
+114:						wStatus = 'ACTIVE';
+118:				SELECT '','','','',0,'','','','','','',@sSuccess
+121:				SET @sSuccess = 'Y'
+125:				IF CURRENT_USER NOT IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') BEGIN
+128:						wFailCnt = 0,
+133:						wStatus = 'ACTIVE' 
+143:				    wLineGrp,
+149:				    wSuccess
+151:				SELECT TOP 1 RowID,wRoleCd,wCName,wTitle,wCompNo,wLineGrp,wCageCodeIn,'',wDept,wSysLang,wStaffSMS,@sSuccess FROM #tmpLoginUser tlu ORDER BY CASE WHEN tlu.wDomain = @pDomain THEN 1 ELSE 0 END DESC
+196:			wLineGrp,
+202:			wSuccess,
+203:            wIsReadOnly = CASE WHEN CURRENT_USER IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') THEN 'Y' ELSE 'N' END
+
+## 文件行数
+209 /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql

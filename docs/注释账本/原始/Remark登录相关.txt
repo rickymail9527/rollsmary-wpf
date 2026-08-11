@@ -1,0 +1,42 @@
+55:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserPrivateLoginPassword.sql:9:    版面: 
+73:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.Finance_GetLoginTelAgentList.sql:8:	Remark: OP#36912,Finance API, 獲取登錄電話相關戶口的信息，因為密碼是單向加密，所以需要去Server判斷
+94:/root/rollsmary-wpf/DB-Source Control/RollsMary_OperateDB/Stored Procedures/apiGet.OPDB_GetValue_GetOperateRollingForCounter.sql:8:	Remark: 初始化數據時用於讀取RollsMary 的Table: mAgent, mUsr
+173:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.SCM_SetCustomerLoginPw.sql:8:	版面: API
+258:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetProcessAppsLoginInfoDtl.sql:9:		版面: SFAPPS API, Log住不同形式登入的內容
+313:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinAppLoginStatus.sql:9:		Remark:OP#36912, UE APPS API, 登錄賬號的狀態
+316:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetLoginUserByCompNo.sql:7:	版面:
+317:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetLoginUserByCompNo.sql:8:	Remark:根據 @pCompNo 獲取當天登錄的用戶  Task #35629 RollsMary auto refresh 
+347:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetEnquiryTranLog.sql:8:	Remark: 初始化數據時用於讀於RollsMary_Operate 的Table: mAgent, mUsr, mTranLogTable, mCompany
+408:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_SetUserLoginPassword.sql:9:    版面: 
+439:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentPrivateLoginPassword.sql:9:    版面: 
+444:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_AgentFollowLogin.sql:7:	版面: API
+511:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateRollingForCounter.sql:8:	Remark: 初始化數據時用於讀取RollsMary的Table: mAgent, mUsr
+566:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginUserByCompNo.sql:7:	版面:
+567:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginUserByCompNo.sql:8:	Remark:根據 @pCompNo 獲取當天登錄的用戶  Task #35629 RollsMary auto refresh 
+658:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinAppLoginInfo.sql:9:		Remark:密碼登入
+690:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionUpLvlCustLogin.sql:7:	版面: API
+829:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginActive.sql:9:    版面: 
+874:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateTranDtl_PLACE_ForPlace.sql:8:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCompany @ function
+888:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMUser_ByDept.sql:9:	Remark:  用於查詢mUsr		@LoadMUser_ByDeptList   function
+912:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionCustLogin.sql:7:	版面: API
+960:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateCompDtl.sql:9:	Remark: 初始化數據時用於讀於RollsMary_Operate 的Table: mAgent, mUsr, @GetOperateCompDtl function
+971:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.FinApp_AgentFollowLogin.sql:7:	版面: API
+981:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.FinApp_GetLoginTelUser.sql:8:	Remark: OP#36912,Finance API, 獲取登錄電話相關戶口的信息，因為密碼是單向加密，所以需要去Server判斷
+1020:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetOperateTranDtl_PLACE.sql:11:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCompany @ function
+1044:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spq.GetOperateTranDtl_PLACE_ForPlace.sql:10:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCompany @ function
+1051:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_ActionCageLogin.sql:7:	版面: API
+1057:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOperate.sql:8:	Remark: 初始化數據及SaveData時用於讀於RollsMary_Operate 的Table: mAgent, mUsrfunction
+1127:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateTranDtl.sql:8:	Remark: 初始化數據及SaveData時用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCustomer,mCurrency,mCompany, @GetOperateTranDtl,@ActionOperate function
+1166:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetProcessAppsLoginInfoDtl.sql:9:		版面: SFAPPS API, Log住不同形式登入的內容
+1293:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinAppsLoginInfo.sql:10:		Remark:密碼登入
+1309:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionAgentLogin.sql:7:	版面: API
+1355:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.POKER_AgentLogin.sql:7:	版面: API
+1364:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsLoginInfo.sql:9:		Remark:密碼登入
+1371:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.SCM_ActionCageLogin.sql:7:	版面: API
+1374:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetFinanceAppsLoginStatus.sql:9:		Remark:OP#36912, UE APPS API, 登錄賬號的狀態
+1390:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiGet.POKER_ActionCageLogin.sql:7:	版面: API
+1426:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/apiSet.Finance_SetAgentLoginPassword.sql:9:    版面: 
+1438:/root/rollsmary-wpf/DB-Source Control/SunERPDB/Stored Procedures/spa.SetProcessFinanceAppsLoginInfo.sql:10:		Remark:密碼登入
+1456:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetSMSOperateTableHis.sql:8:	Remark: 初始化數據用於讀於RollsMary的Table: mAgent, mUsr, mCurrency, mCompany, mFollow
+1480:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAppointmentNotice.sql:7:		版面: 信貸通報機制 login Popup
+1490:/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetSMS.sql:8:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr, @GetSMS function

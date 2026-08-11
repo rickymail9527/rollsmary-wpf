@@ -1,0 +1,130 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Service/ReportRepository.cs:33:                    //因爲Report 會Timeout， 要RUN 10多Min， 所以加上這個
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:7:        /// 單選橫排的  listbox
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:16:        /// 公司組件 多選   UcCompanyView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:20:        /// 公司組件 單選  UcCompanyView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:24:        /// 只顯示地區內容 UcCompanyView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:28:        /// agent 組件    UcAgentView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:32:        /// agent 組件 即出咭   UcAgentView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:36:        ///  sub agent levelset 選擇組件  UcLevelSetView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:40:        ///  agent 組件  UcAgentView.xaml  wAgentCodeIn_CompRelate
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:44:        /// 週期控件  UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:48:        /// date period 包含更數  UcDateTimePeriodView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:52:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:56:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:60:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:64:        /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:68:        /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:72:        /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..(不顯示時間)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:76:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:80:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:84:        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:88:        /// 搜尋類型, 月息單 UcDepositSearchView.xaml 帶有月息日的輸入
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:92:        /// 搜尋類型，用 UcDateShiftView.xaml 來進行搜尋
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:96:        /// 搜尋類型, 當類型為 M,H,I 時有 text box 用於輸入單編號 UcDepositSearchView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:100:        /// 搜尋類型, UcIntRangeView
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:104:        /// 客人組件, UcCustomerIDView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:108:        /// 匯率, UcMthEndFxRateView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:112:        /// 查數易上面的Credit Label, UcAgentSummaryLabelListView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:116:        /// 查數易上面的Label, UcAgentSummaryLabelListView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:122:        /// MD部門專用
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/Enums.cs:126:        /// 滿意度問卷, UcQuestionnaireView.xaml
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:11:                Options.Add(new Option() { Key = "", Title = Lang.txtAll }); //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:12:                Options.Add(new Option() { Key = "G01", Title = Lang.AgentAccountType_G01 }); //新星
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:13:                Options.Add(new Option() { Key = "G02", Title = Lang.AgentAccountType_G02 }); //明星
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:14:                Options.Add(new Option() { Key = "G03", Title = Lang.AgentAccountType_G03 }); //明星+
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:15:                Options.Add(new Option() { Key = "G04", Title = Lang.AgentAccountType_G04 }); //星級
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:16:                Options.Add(new Option() { Key = "G05", Title = Lang.AgentAccountType_G05 }); //星級+
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/AgentAccSpecialIdentityLst.cs:17:                Options.Add(new Option() { Key = "G06", Title = Lang.AgentAccountType_G06 }); //王者
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/StoreTypeTranOptLst.cs:13:                Options.Add(new Option() { Key = "C_TO_W", Title = Lang.txtC_TO_W }); //存C轉WINC
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/StoreTypeTranOptLst.cs:14:                Options.Add(new Option() { Key = "W_TO_C", Title = Lang.txtW_TO_C }); //WINC轉存C
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/ShowSettleLst.cs:15:                //-- 功能與報表分開.. 2015-04-13
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/ShowPenaltyOptLst.cs:11:                //ALL(累計罰息記錄)/BFMTH(前欠罰息記錄)/CURMTH(本月罰息記錄)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/SpecialMarkSearchTypeLst.cs:11:                //如果用ENUM, KEY會變成空白, 用string頂住先
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/MemberShipCardLst.cs:12:                Options.Add(new Option() { Key = "", Title = Lang.txtAll }); //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/RemittanceTransType.cs:11:    /// 匯款類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/LogGroupTypeLst.cs:10:                Options.Add(new Option() { Key = "", Title = Lang.txtAll }); //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/LogGroupTypeLst.cs:11:                Options.Add(new Option() { Key = "OVERDUE_MARKER_SET", Title = Lang.txtRptByOverdueMarkerSet });  //下線過期出碼通知
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/LogGroupTypeLst.cs:12:                Options.Add(new Option() { Key = "COND_SET", Title = Lang.txtRptByCondSet });    //下線戶口條件設定
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/LogGroupTypeLst.cs:13:                Options.Add(new Option() { Key = "BPLAY_RATIO_SET", Title = Lang.txtRptByBPlayRatio });  //B仔佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/LogGroupTypeLst.cs:14:                Options.Add(new Option() { Key = "HOLD_CHIPTRAN", Title = Lang.txtRptByHoldChipTran });  //凍結下線存款
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/LogGroupTypeLst.cs:15:                Options.Add(new Option() { Key = "SET_ENABLE_APPS_SETTING", Title = Lang.txtRptBySetEnableAppsSetting });  //股東下線設定權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/GroupMarkerRptTypeLst.cs:9:    /// 團M報表類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/HighDepositLst.cs:10:                Options.Add(new Option() { Key = "", Title = Lang.txtAll }); //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/HighDepositLst.cs:11:                Options.Add(new Option() { Key = "1000", Title = Lang.txtHighDeposit1000 });  //大額1000
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/HighDepositLst.cs:12:                Options.Add(new Option() { Key = "3000", Title = Lang.txtHighDeposit3000 });    //大額3000
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/HighDepositLst.cs:13:                Options.Add(new Option() { Key = "5000", Title = Lang.txtHighDeposit5000 });    //大額5000
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/UpDownLevelLst.cs:10:                Options.Add(new Option() { Key = "", Title = Lang.txtAll }); //全部
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/UpDownLevelLst.cs:11:                Options.Add(new Option() { Key = "Up", Title = Lang.txtUpLevel });  //將升級
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/UpDownLevelLst.cs:12:                Options.Add(new Option() { Key = "Down", Title = Lang.txtDownLevel });    //將降級
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/Helpers/RptOptionLst/TelbWalletTranRatioOptLst.cs:15:                // --2018 - 08 - 02 好E投 代理佣金(18年8月1日起) CNY 從88--> 85,   HKD 從86--> 80,
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/Operate/CustWinLossReportViewModel.cs:103:                //pCompMainNo=10&pReport=rOperateCustWLReport&pCompNo=0&pAgentCodeIn=&pFDate=2014-09-30 00:00:00&pTDate=2014-10-30 23:59:59&pShowCompWinLoss=N&pShowType=O&pIntroduceMode=0&pOperateCompRID=0&pIncludeInfo=所有
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/Operate/OperateCustWinLossReportViewModel.cs:97:                //pCompMainNo=10&pReport=rOperateCustWLReport&pCompNo=0&pAgentCodeIn=&pFDate=2014-09-30 00:00:00&pTDate=2014-10-30 23:59:59&pShowCompWinLoss=N&pShowType=O&pIntroduceMode=0&pOperateCompRID=0&pIncludeInfo=所有
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:198:                    //UserId(臨時僅用于特別用戶Demo)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:209:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:854:                //左邊菜單選擇的functionCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:859:                //async 從db取得Data & 將Data加載頁面參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:862:                //用了幾個ListBox，將其它系統的Listbox Un Select(不同系統：轉碼系統，會計系統)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:865:                //剛打開Report，還沒選擇報表時，右邊清空.
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:876:        ///用了幾個ListBox，將其它系統的Listbox Un Select(不同系統：轉碼系統，會計系統)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1020:                                } else if (_sys.wFunctionCd == "OPERATE_SYSRPT") {//營運公司上\下數報表的 公司列表需要從RollsMary_Operate獲取數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1032:                        //剛打開報表時，默認不選中某個報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1034:                        // 默认展开第一项
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1105:        /// async 從db取得Data & 將Data加載頁面參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1107:        /// <param name="pFunctionCd">需要Load的functionCode</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1111:                //async 從db取得數據   
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1113:                //Fix Click多次的數據與選擇不一致的問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1114:                //FunctionCd =左邊選擇的，pFunctionCd=Get的數據,  一致才加載頁面&初始Report code, Title
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1116:                    //__crtFunCd為Report匯出引用的Code
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1118:                    // 加Title  
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1121:                    //清空右邊的頁面
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1124:                    //真正加載頁面參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1131:                            if (__paramList.Count(x => x.wLabelName.Equals("txtWithHiddenPlay")) > 0) {//OP#44929,保密玩
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1167:                                        // VIP飯局/約會/應酬報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1186:                                        //2019-07-19 TELB = TRUE時, 不顯示[所有, 非海外團, 海外團]
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1187:                                        //包括1.轉碼總數表  2.轉碼細數表, 3.轉碼細數列表  4.轉碼日報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1223:                                        // VIP飯局/約會/應酬報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1331:                                        ///2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制 -- Add"RAGENTLEVELLSTRPT"
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1391:                                                //IsShowTime= false會去掉日期時間，加上這一句，再初始化日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1642:                                pPenaltyType = "IOU";//2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1654:                        //2019-08-15 11:50:34 UE系統去掉pPenaltyType, pPenaltyType會爲NULL, 導致出不是rIOUPenaltyPreview
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1810:                                } else if (__crtFunCd != "RSPECIALMARKERRPT") {//報表-->營運借貸報表單獨處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1822:                                if (__crtFunCd != "RSPECIALMARKERRPT") {//報表-->營運借貸報表單獨處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1851:                                    if (__crtFunCd != "AGENTCREDITPRESET" && __crtFunCd != "ROPERATERPT") { //營運報表,代理臨時批額報表 日期不加1
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:1859:                                 *第二次取值時為NULL,Fix 2016-10-27
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:2008:                    //2019-08-15 12:11:55 UE系統去掉pPenaltyType, pPenaltyType改爲IOU,否則報表出來會顯示營運的類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:2019:                        //2019-08-02 19:45 Fix 頁面有些控件沒顯示出來, 取參數時有Bug
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:2023:                //報表-->營運借貸表 這個比較特殊，選擇下線的時候必須填戶口，這個單獨處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/ReportSummaryViewModel.cs:2187:        /// 處理UE時不顯示某些條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:320:        /// async 從db取得Data & 將Data加載頁面參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:322:        /// <param name="pFunctionCd">需要Load的functionCode</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:326:                //async 從db取得數據   
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:328:                //Fix Click多次的數據與選擇不一致的問題
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:329:                //FunctionCd =左邊選擇的，pFunctionCd=Get的數據,  一致才加載頁面&初始Report code, Title
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:331:                    //__crtFunCd為Report匯出引用的Code
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:333:                    // 加Title  
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:335:                    //清空右邊的頁面
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:338:                    //真正加載頁面參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:360:        //解析參數類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:428:                            //要求櫃檯全選
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:429:                            //建議在mParam表添加一個字段：wSelectAll（是否全部選中）
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:432:                            else if (list.wTextBlock == Lang.txtBookingType)//全選預訂類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:479:                            //2021-02-26, OP#42671, 戶口卡消費及部門功能解除不活躍限制 -- Add "CHECKBOOKINGEXPENSERPT"
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:539:                                    //IsShowTime= false會去掉日期時間，加上這一句，再初始化日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:724:        //是否顯示篩選參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:731:        //是否顯示“戶口”篩選條件
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:744:        //日期範圍
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:751:        //是否顯示多選列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:758:        //是否顯示下拉列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:765:        //是否顯示關聯下拉列表
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:772:        // 是否顯示AutoCompleteTextBox
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:781:        //報表類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:788:        //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:801:        //日期範圍
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:810:        //當前選中報表命名
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1096:                //左邊菜單選擇的functionCode
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1101:                //async 從db取得Data & 將Data加載頁面參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1104:                //用了幾個ListBox，將其它系統的Listbox Un Select(不同系統：轉碼系統，會計系統)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1107:                //剛打開Report，還沒選擇報表時，右邊清空.
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1118:        ///用了幾個ListBox，將其它系統的Listbox Un Select(不同系統：轉碼系統，會計系統)
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1379:                                if (__crtFunCd != "RSPECIALMARKERRPT") {//報表-->營運借貸報表單獨處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Report/ViewModel/CRMReportSummaryViewModel.cs:1488:                //報表-->營運借貸表 這個比較特殊，選擇下線的時候必須填戶口，這個單獨處理

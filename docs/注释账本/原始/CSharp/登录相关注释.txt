@@ -1,0 +1,148 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:691:        ///CH個人借貸不顯示，一般貸款，僅LoginInfo.wIsEnabledElite才顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1684:            // ***此段代碼未加上，因UcAgent沒有CanReadSCard, ucAgent.CanReadSCard = AcsUtils.GetLoginInfoCtrlParam("IS_SHOW_AGENT_CARD") == "Y";
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:33:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUN/IMService/XMPPChatService.cs:81:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:49:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/CRM.IM/Service/XMPPChatService.cs:82:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Service References/WS_OpApp/Reference.cs:1134:        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/StaffLogin", ReplyAction="*")]
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Service References/WS_OpApp/Reference.cs:1137:        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/StaffLogin", ReplyAction="*")]
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Service References/WS_OpApp/Reference.cs:1197:        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ValidateLoginToken", ReplyAction="*")]
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Service References/WS_OpApp/Reference.cs:1200:        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ValidateLoginToken", ReplyAction="*")]
+/root/rollsmary-wpf/RollsMary/CRM.Inventory/ViewModel/WarehouseLstViewModel.cs:416:                /*CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingHeliLstResult), "", 0, (sender as Option).Key);
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Controllers/V1/FinanceController.cs:931:        /// 15.9 Get Agent Tel Login Device List [BO] 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:894:        /// 1.1 Get Login Tel Status 獲取登錄電話的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:964:        /// 1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1088:        /// 1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:1204:        /// 1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3867:        /// 1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:3868:        /// Login flow get JWT token and user permission
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4268:        /// 1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4670:        /// 1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:4731:        /// 1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9232:        /// 15.7 Get Tel Login Device List [BO] 獲取電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9313:        /// 15.9 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9543:        /// 15.14 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:9706:        /// 15.18 Cage Login with encrypted password [BO] 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11209:        /// 20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV2.cs:11271:        /// 20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:898:        /// 1.1 Get Login Tel Status 獲取登錄電話的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:968:        /// 1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1092:        /// 1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:1208:        /// 1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3874:        /// 1.15 User Tel Login 登入拿取Token及權限
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:3875:        /// Login flow get JWT token and user permission
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4275:        /// 1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4671:        /// 1.26 Set Login App Settings 設置戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:4732:        /// 1.27 Get Login App Settings 獲取戶口登錄設定
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9320:        /// 15.7 Get Tel Login Device List [BO] 獲取電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9401:        /// 15.9 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9631:        /// 15.14 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:9794:        /// 15.18 Cage Login with encrypted password [BO] 帳房登入密碼加密版
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11297:        /// 20.3 [Sunpeople] Agent Follow Chat Login 客服-跟進人登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObjectV4.cs:11359:        /// 20.4 Agent Chat Login 客服-戶口登入
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:757:        /// 1.1 Get Login Tel Status 獲取登錄電話的狀態
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:824:        /// 1.2 Tel Login 有密碼電話的登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:966:        /// 1.3 Set Agent Login Password 設置密碼
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:1219:        /// 1.5 GetLoginTelAgentList 獲取登錄電話戶口列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:4865:        /// 1.15 Login flow get JWT token and user permission
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5197:        /// 1.20 Get Latest Login Info  獲取最新登錄的最新資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:5236:        /// 1.21 One Time Login By QRCode 二維碼一次性登錄
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8283:        /// 15.3 Set Login Need Special OTP 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8344:        /// 15.4 Get Login Need Special OTP Setting  獲取戶口登錄兩步驗證設置
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8545:        /// 15.9 Get Agent Tel Login Device List [BO] 獲取戶口的電話登入設備列表
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8626:        /// 15.11 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.Finance/Info/DataAccessObject.cs:8856:        /// 15.16 Cage Login [BO] 帳房登入
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/UsrChipTranDtlViewModel.cs:523:            ////if (LoginInfo.wCompGroupID != "SUNCITY" ) {
+/root/rollsmary-wpf/RollsMary/RollsMary.EMI/ViewModel/UsrCapitalTranDtlViewModel.cs:972:            ////if (LoginInfo.wCompGroupID != "SUNCITY") {
+/root/rollsmary-wpf/RollsMary/QueryBuilder/DBLogin.aspx.designer.cs:34:        /// LoginControl control.
+/root/rollsmary-wpf/RollsMary/QueryBuilder/Default.aspx.designer.cs:34:        /// HLDBLogin control.
+/root/rollsmary-wpf/RollsMary/QueryBuilder/Default.aspx.designer.cs:43:        /// HLWinLogin control.
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:37:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/IM.WebAPI/IMService/XMPPChatService.cs:85:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/Login.xaml.cs:9:    /// Description for Login.
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/Login.xaml.cs:14:        /// Initializes a new instance of the Login class.
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/ChangeCompViewModel.cs:158:            SelectedComp = _convertList.Where(q => /*q.wCageCName == LoginInfo.wCageCName &&*/ q.wCompNo == LoginInfo.wCompNo).FirstOrDefault();
+/root/rollsmary-wpf/RollsMary/RollsMary.Core/ViewModel/MainViewModel.cs:2188:        /// 返回上一次打開的頁面，用于進入頁面沒有權限后的返回. e.g.LoginInfo.wNotForRolling == "Y"
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:93:        /// 是否登录成功
+/root/rollsmary-wpf/RollsMary/RollsMary.Share.IM/Service/XMPPChatService.cs:148:        /// 登录XMPP service
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/OperateDb/OperateDbInfo.cs:1084:                        ////mUsr
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Base/BaseInfo.cs:2047:                _directorySearch.Filter = "(&(objectClass=user)(SAMAccountName=" + pUserWindowLoginId + "*))";
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Core/CoreInfo.cs:385:                    _rtnList = _dc.ProcessLogin(pRt.pUser, AcsUtils.SHA1(pRt.pPassword), pRt.pCompNo, pRt.pDomain, /*pRt.pDomainGuid,*/ ref _rtn, ref pMsg).ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/Core/CoreInfo.cs:1362:                _directorySearch.Filter = "(&(objectClass=user)(SAMAccountName=" + pUserWindowLoginId + "*))";
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/SysInfo.cs:646:            string[] _manilaLocationGrp = /*LoginInfo.wManilaLocationGrp*/"".Split(',').ToArray();
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/WebApi/WebApiInfo.cs:5762:                    _rtnList = _dc.IPAD_ProcessLogin(pRt.pUser, AcsUtils.SHA1(pRt.pPassword), pRt.pCompNo, pRt.pDomain, /*pRt.pDomainGuid,*/ ref _rtn, ref pMsg).ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Data/Infos/WebApi/WebApiInfo.cs:5783:                _directorySearch.Filter = "(&(objectClass=user)(SAMAccountName=" + pUserWindowLoginId + "*))";
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/CapitalTranDtlViewModel.cs:1163:            ////if (LoginInfo.wCompGroupID != "SUNCITY") {
+/root/rollsmary-wpf/RollsMary/RollsMary.Store/ViewModel/ChipTranDtlViewModel.cs:711:            ////if (LoginInfo.wCompGroupID != "SUNCITY" ) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBal_DICJViewModel.cs:140:        /* OldCode: cbChipCode.SelectedValue = AcsShared.LoginInfo.wCurrCode;
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Constants/Enum.cs:1428:        /// mUsr u  on eOperateTranDtl.wUpdBy = u.RowID
+/root/rollsmary-wpf/RollsMary/RollsMary.Share/Global/Constants/Enum.cs:1433:        /// mUsr u  on eOperateTranDtl.wFollowStaff = u.RowID
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:528:        //////public void AgentLoginTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:529:        //////    if (__testCaseList.Any(x => x.wFunctionName == "AgentLogin")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:530:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AgentLogin").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:538:        //////            AgentLoginRp _result = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:539:        //////            List<AgentLoginRp> _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:542:        //////                    _result = __info.AgentLogin(JsonConvert.DeserializeObject<AgentLoginRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:544:        //////                        _rtnList = new List<AgentLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:547:        //////                        _result = new AgentLoginRp();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:548:        //////                        _rtnList = new List<AgentLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:553:        //////                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentLoginRp), __testresultlist);
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:580:        //////public void CageLoginTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:581:        //////    if (__testCaseList.Any(x => x.wFunctionName == "CageLogin")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:582:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CageLogin").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:590:        //////            CageLoginRp _result = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:591:        //////            List<CageLoginRp> _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:594:        //////                    _result = __info.CageLogin(JsonConvert.DeserializeObject<CageLoginRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:596:        //////                        _rtnList = new List<CageLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:599:        //////                        _result = new CageLoginRp();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:600:        //////                        _rtnList = new List<CageLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:605:        //////                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CageLoginRp), __testresultlist);
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:632:        //////public void UpLvlCustLoginTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:633:        //////    if (__testCaseList.Any(x => x.wFunctionName == "UpLvlCustLogin")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:634:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UpLvlCustLogin").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:642:        //////            UpLvlCustLoginRp _result = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:643:        //////            List<UpLvlCustLoginRp> _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:646:        //////                    _result = __info.UpLvlCustLogin(JsonConvert.DeserializeObject<UpLvlCustLoginRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:648:        //////                        _rtnList = new List<UpLvlCustLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:651:        //////                        _result = new UpLvlCustLoginRp();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:652:        //////                        _rtnList = new List<UpLvlCustLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:657:        //////                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(UpLvlCustLoginRp), __testresultlist);
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:893:        //////public void CheckAgentSiteLoginTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:894:        //////    if (__testCaseList.Any(x => x.wFunctionName == "CheckAgentSiteLogin")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:895:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckAgentSiteLogin").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:903:        //////            CheckAgentSiteLoginRp _result = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:904:        //////            List<CheckAgentSiteLoginRp> _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:907:        //////                    _result = __info.CheckAgentSiteLogin(JsonConvert.DeserializeObject<CheckAgentSiteLoginRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:909:        //////                        _rtnList = new List<CheckAgentSiteLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:912:        //////                        _result = new CheckAgentSiteLoginRp();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:913:        //////                        _rtnList = new List<CheckAgentSiteLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:918:        //////                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(CheckAgentSiteLoginRp), __testresultlist);
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1000:        //////public void SetAgentLoginPwTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1001:        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetAgentLoginPw")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1002:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgentLoginPw").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1013:        //////            SetAgentLoginPwRp _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1017:        //////                        _rtnList = __info.SetAgentLoginPw(JsonConvert.DeserializeObject<SetAgentLoginPwRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1424:        //////public void GameOperatorLoginTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1425:        //////    if (__testCaseList.Any(x => x.wFunctionName == "GameOperatorLogin")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1426:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GameOperatorLogin").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1437:        //////            GameOperatorLoginRp _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1441:        //////                        _rtnList = __info.GameOperatorLogin(JsonConvert.DeserializeObject<GameOperatorLoginRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1476:        //////public void SetCustomerLoginPwTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1477:        //////    if (__testCaseList.Any(x => x.wFunctionName == "SetCustomerLoginPw")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1478:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomerLoginPw").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1489:        //////            SetCustomerLoginPwRp _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1493:        //////                        _rtnList = __info.SetCustomerLoginPw(JsonConvert.DeserializeObject<SetCustomerLoginPwRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1788:        //////public void TelebetCustLoginTest() {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1789:        //////    if (__testCaseList.Any(x => x.wFunctionName == "TelebetCustLogin")) {
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1790:        //////        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "TelebetCustLogin").ToList();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1798:        //////            TelebetCustLoginRp _result = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1799:        //////            List<TelebetCustLoginRp> _rtnList = null;
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1802:        //////                    _result = __info.TelebetCustLogin(JsonConvert.DeserializeObject<TelebetCustLoginRt>(_t.wInputJson));
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1803:        //////                    _rtnList = new List<TelebetCustLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1805:        //////                        _rtnList = new List<TelebetCustLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1808:        //////                        _result = new TelebetCustLoginRp();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1809:        //////                        _rtnList = new List<TelebetCustLoginRp>();
+/root/rollsmary-wpf/RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/Info/SCMv3Tests.cs:1814:        //////                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(TelebetCustLoginRp), __testresultlist);
+/root/rollsmary-wpf/RollsMary/RollsMary.Rolling/ViewModel/CounterBalViewModel.cs:141:        /* OldCode: cbChipCode.SelectedValue = AcsShared.LoginInfo.wCurrCode;
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:78:        /// CheckAgentSiteLogin
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SCM/Info/DataAccessObject.cs:296:        /// CheckAgentSiteLogin

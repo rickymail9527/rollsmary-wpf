@@ -1,0 +1,14 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+C1	存碼細數表
+B3	金額
+C3	戶號
+D3	戶名
+E3	房號及單號
+F3	類型
+G3	IN   OUT
+H3	備註
+I3	定時間 / 去時間
+J3	經手人
+K3	人客簽名

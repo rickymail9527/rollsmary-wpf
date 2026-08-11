@@ -1,0 +1,97 @@
+1.
+1
+   
+Get
+OpsCustBlackListInfo
+GetOpsCustBlackListInfo
+Comment
+根據
+AgentCodeIn(or AgentCode) & CustName,
+查找客人出來
+, 
+如果客人是黑名單
+, 
+則從客人的圖片
+,
+找相似圖片的客人
+.
+取得相似客人的相關的列表
+, 
+投注信息
+.
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetOpsCustBlackListInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+AgentCodeIn
+戶口
+AgentCode
+"AgentCode" or "AgentCodeIn"...
+兩個都有入就用
+"AgentCodeIn"
+CustName
+客人名稱
+/
+別名
+Return
+Data
+Photo
+Byte[]
+整張圖
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+GetOpsCustBlackListInfo
+/
+Param:
+{
+  
+    "
+AgentCodeIn
+": "
+1000049452
+",
+"
+CustName
+": "
+test_1_new_10
+"
+}
+-------------------------------------------------
+Return:
+{
+   
+"Photo": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDg
+ 
+…
+. 
+…
+..
+ "
+,
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}

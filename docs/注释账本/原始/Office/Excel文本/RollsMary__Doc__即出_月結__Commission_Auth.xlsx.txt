@@ -1,0 +1,79 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	Last Month End Period : 201407
+E2	(普+營+海+包海外廳)除現金M外
+A3	Action
+B3	Period
+C3	AgentCode
+D3	Action
+E3	Marker OverDue
+F3	Commision
+G3	經手人/授權./IVR
+J3	SMS
+A4	Normal 帳房
+A5	Preview (3個月內)
+C5	must input
+D5	出糧
+E5	>10萬 (Warning)
+F5	<0
+J5	簡單版只係顯示佣金同出佣人
+F6	0-49萬 (HKD)
+G6	帳房經手人
+H6	客人IVR
+J6	簡單版只係顯示佣金同出佣人
+F7	>50萬 (HKD)
+G7	帳房經手人
+H7	客人IVR
+I7	經理2次授權
+J7	簡單版只係顯示佣金同出佣人
+A10	Preview (< 3個月)
+C10	must input
+D10	出糧  (cannot)
+D12	取消出糧  (cannot)
+A14	中央帳房 (check login dept)
+A15	Preview (3個月內)
+C15	must input
+D15	出糧
+E15	>10萬 (Warning)
+F15	<0
+J15	簡單版只係顯示佣金同出佣人
+F16	0-49萬 (HKD)
+G16	帳房經手人
+H16	客人IVR
+J16	簡單版只係顯示佣金同出佣人
+F17	>50萬 (HKD)
+G17	帳房經手人
+H17	客人IVR
+I17	經理2次授權
+J17	簡單版只係顯示佣金同出佣人
+D18	取消出糧
+G18	帳房經手人
+I18	經理2次授權
+J18	簡單版只係顯示佣金同出佣人
+A20	Preview (4-6個月內)
+C20	must input
+D20	出糧
+E20	>10萬 (Warning)
+F20	<0
+J20	簡單版只係顯示佣金同出佣人
+F21	>0萬 (HKD)
+G21	中央信貸部經手人
+check dept
+H21	客人
+I21	中央帳房經手人
+check dept
+J21	簡單版只係顯示佣金同出佣人
+D22	取消出糧  (cannot)
+A24	Preview (< 6個月)
+C24	must input
+D24	出糧  (cannot)
+D26	取消出糧  (cannot)
+A32	Remark:
+A33	1-3 月 (Normal 帳房)
+B33	帳房 Count 打電話,  帳房經手人 > 客人IVR >   帳房2經理
+A34	< 3月 (中央帳房)
+B34	客人request 出糧, 帳房叫佢打比中央帳房
+B35	中央帳房 接客人電話, 再IVR 一次, 之後同佢查數, 查完果客話要出 , 中央帳房會叫中央信貸打電話比客人
+B36	中央信貸打電話比客人 > select 糧單 (如出多將, 是旦一張) > 客人IVR , then 中央信貸入經手人 and select 其他糧單, 完成後通知中央帳房同事
+B37	中央帳房係糧單管理見到 中央信貸confirm, 客人 confirm flag on, then input 經手人出糧

@@ -1,0 +1,839 @@
+path	DataSource	Catalog	UserId	config_kind
+RollsMary/RollsMary.WebAPI.SMS/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.SMS/DBConfigForAPISMS.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForAPISMS.config
+RollsMary/RollsMary.WebAPI.SMS/DBConfigForAPISMS.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForAPISMS.config
+RollsMary/RollsMary.WebAPI.SMS/DBConfigForAPISMS.config	ACS-SQL17-Svr01	Rollsmary	RollsmaryUser	DBConfigForAPISMS.config
+RollsMary/RollsMary.WebAPI.SMS/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/QueryBuilder/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/QueryBuilder/Web.config	ACS-SQL17-Svr01	SunCRM	{0}	Web.config
+RollsMary/QueryBuilder/Web.config	ACS-SQL17-Svr01	SunCRM	SunCRMSA	Web.config
+RollsMary/QueryBuilder/Web.config	ACS-SQL17-Svr01	SunCRM	SunCRMSA	Web.config
+RollsMary/QueryBuilder/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.BNU/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.BNU/Web.config	v2-db01	RollsMary	sa	Web.config
+RollsMary/RollsMary.WebAPI.BNU/Web.config	V2-DB01	RollsMary		Web.config
+RollsMary/RollsMary.WebAPI.BNU/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.CRM/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.CRM/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	gz-sql08r2\SQL2012	RollsMary	debug	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	gz-sql08r2\SQL2012	RollsMary	debug	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary_Doc	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config	v2-db01	RollsMary	sa	DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.Queue/App.config	gz-sql08r2\SQL2012	RollsMary_Sync	csharp	App.config
+RollsMary/RollsMary.Queue/App.config	gz-sql08r2\SQL2012	RollsMary	csharp	App.config
+RollsMary/RollsMary.Queue/App.config	win7-outsource	RollsMary_Sync	crmSA	App.config
+RollsMary/RollsMary.Queue/App.config	win7-outsource	RollsMary	crmSA	App.config
+RollsMary/RollsMary.Queue/App.config	win7-outsource	CRM	crmSA	App.config
+RollsMary/RollsMary.Queue/App.config	v2-db01	RollsMary	sa	App.config
+RollsMary/RollsMary.Queue/App.config	V2-db01	RollsMary_Operate	sa	App.config
+RollsMary/RollsMary.Queue/App.config	192.168.1.22	RollsMary_Sync	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	192.168.1.22	RollsMary	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	192.168.1.22	CRM	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	192.168.1.22	RollsMary_Operate	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	192.168.1.22	SUNERP	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	ACS-SQL17-Svr01	SUNERP		App.config
+RollsMary/RollsMary.Queue/App.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	App.config
+RollsMary/RollsMary.Queue/App.config	192.201.200.20,53942	RollsMary_Sync	acssupport	App.config
+RollsMary/RollsMary.Queue/App.config	192.201.200.20,53942	RollsMary	acssupport	App.config
+RollsMary/RollsMary.Queue/App.config	192.201.200.20,53942	RollsMary_Sync	acssupport	App.config
+RollsMary/RollsMary.Queue/App.config	192.201.200.20,53942	RollsMary	acssupport	App.config
+RollsMary/RollsMary.Queue/App.config	192.201.200.20,53942	RollsMary	acssupport	App.config
+RollsMary/RollsMary.Queue/App.config	192.201.200.20,53942	CRM	acssupport	App.config
+RollsMary/RollsMary.Queue/DBConfigForAllQueue.config	gz-sql08r2\SQL2012	RollsMary_Sync	csharp	DBConfigForAllQueue.config
+RollsMary/RollsMary.Queue/DBConfigForAllQueue.config	gz-sql08r2\SQL2012	RollsMary	csharp	DBConfigForAllQueue.config
+RollsMary/RollsMary.Queue/DBConfigForAllQueue.config	192.168.0.114	RollsMary_Sync	sa	DBConfigForAllQueue.config
+RollsMary/RollsMary.Queue/DBConfigForAllQueue.config	192.168.0.114	RollsMary	sa	DBConfigForAllQueue.config
+RollsMary/Rollsmary.WebAPI.Lyncson/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/Rollsmary.WebAPI.Lyncson/Web.config	v2-db01	RollsMary	sa	Web.config
+RollsMary/Rollsmary.WebAPI.Lyncson/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/SPTest/App.config	192.201.200.20,49530	WcfLog	acssupport	App.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	10.200.200.10	Rollex_Operate	RollexUser	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	192.201.200.20,49530	Rollsmary	acssupport	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	192.201.200.20,49530	RollsMary_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	192.201.200.20,49530	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	192.201.200.20,49530	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	192.201.200.20,49530	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllUAT.config	192.201.200.20,49530	CRM_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/CRM.Wcf/DBConfigForAllLive.config	192.201.200.87	RollsMary	RollexUser	DBConfigForAllLive.config
+RollsMary/CRM.Wcf/DBConfigForAllLive.config	192.201.200.83	RollsMary	RollexUser	DBConfigForAllLive.config
+RollsMary/CRM.Wcf/DBConfigForAllLive.config	192.201.200.87	CRM	RollexUser	DBConfigForAllLive.config
+RollsMary/CRM.Wcf/DBConfigForAllLive.config	192.201.200.87	CRM_Doc	RollexUser	DBConfigForAllLive.config
+RollsMary/CRM.Wcf/DBConfigForAllLive.config	192.201.200.83	CRM	RollexUser	DBConfigForAllLive.config
+RollsMary/CRM.Wcf/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/CRM.Wcf/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/CRM.Wcf/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/CRM.Wcf/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/CRM.Wcf/DBConfigForAll.config	ACS-SQL17-SVR01	CRM_Doc	RollsmaryUser	DBConfigForAll.config
+RollsMary/CRM.Wcf/DBConfigForAll.config	ACS-SQL17-SVR01	IM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.WebAPI.OpWS/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.OpWS/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.SysRetryProcess/App.config	192.168.0.114	RollsMary	sa	App.config
+RollsMary/RollsMary.SysRetryProcess/App.config	192.168.0.114	RollsMary_Operate	sa	App.config
+RollsMary/RollsMary.SysRetryProcess/App.config	192.168.0.114	RollsMary	sa	App.config
+RollsMary/RollsMary.WebAPI.TG/DBConfigForAPITG.config	v2-db01	RollsMary	sa	DBConfigForAPITG.config
+RollsMary/RollsMary.WebAPI.TG/DBConfigForAPITG.config	v2-db01	RollsMary	sa	DBConfigForAPITG.config
+RollsMary/RollsMary.WebAPI.TG/DBConfigForAPITG.config	v2-db01	RollsMary	sa	DBConfigForAPITG.config
+RollsMary/RollsMary.WebAPI.TG/DBConfigForAPITG.config	v2-db01	RollsMary	sa	DBConfigForAPITG.config
+RollsMary/RollsMary.WebAPI.TG/DBConfigForAPITG.config	v2-db01	RollsMary_Doc	sa	DBConfigForAPITG.config
+RollsMary/RollsMary.WebAPI.TG/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.TG/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.CRMDB/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.CRMDB/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	v2-db01	RollsMary	sa	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	v2-db01	RollsMary	sa	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	v2-db01	RollsMary	sa	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	v2-db01	RollsMary	sa	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	v2-db01	RollsMary	sa	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	v2-db01	RollsMary	sa	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/DBConfigForAPICRMDB.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAPICRMDB.config
+RollsMary/RollsMary.WebAPI.CRMDB/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/IM.WebAPI/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/IM.WebAPI/DBConfigForAllUAT.config	192.201.200.20,49530	CRM_IM	acssupport	DBConfigForAllUAT.config
+RollsMary/IM.WebAPI/DBConfigForAllUAT.config	192.201.200.20,49530	CRM_IM_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/IM.WebAPI/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/IM.WebAPI/DBConfigForAll.config	GZ-PWA\SQL2016	CRM_IM	crmSA	DBConfigForAll.config
+RollsMary/IM.WebAPI/DBConfigForAll.config	GZ-PWA\SQL2016	CRM_IM_Doc	crmSA	DBConfigForAll.config
+RollsMary/RollsMary.WebAPI.OP/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.OP/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	ACS-SQL17-SVR01,53942	SUNERP	RollsmaryUser	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	ACS-SQL17-SVR01,53942	SUNERP	RollsmaryUser	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	192.201.200.20,53942	CRM	acssupport	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	192.201.200.20,53942	SUNERP	acssupport	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.OP/DBConfigForApiOP.config	192.201.200.20,53942	SUNERP	acssupport	DBConfigForApiOP.config
+RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.SUNKitchen/DBConfigForApiSUNKitchen.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUNKitchen.config
+RollsMary/RollsMary.WebAPI.SUNKitchen/DBConfigForApiSUNKitchen.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUNKitchen.config
+RollsMary/RollsMary.WebAPI.SUNKitchen/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.OPDB/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.OPDB/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.Store/App.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	App.config
+RollsMary/RollsMary.WebAPI.RoliPad/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.RoliPad/DBConfigForAPIRoliPad.config	v2-db01	RollsMary	sa	DBConfigForAPIRoliPad.config
+RollsMary/RollsMary.WebAPI.RoliPad/DBConfigForAPIRoliPad.config	v2-db01	RollsMary	sa	DBConfigForAPIRoliPad.config
+RollsMary/RollsMary.WebAPI.RoliPad/DBConfigForAPIRoliPad.config	v2-db01	RollsMary	sa	DBConfigForAPIRoliPad.config
+RollsMary/RollsMary.WebAPI.RoliPad/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.Data/DBConfigForAllUAT.config	10.200.200.10	Rollex_Operate	RollexUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Data/DBConfigForAllUAT.config	10.200.200.10	RollsMary	RollexUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Data/DBConfigForAllUAT.config	10.200.200.10	RollsMary	RollexUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Data/DBConfigForAllUAT.config	10.200.200.10	RollexAcct	RollexUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	gz-sql08r2\SQL2012	Rollex_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	gz-sql08r2\SQL2012	RollsMary	csharp	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	gz-sql08r2\SQL2012	RollsMary	csharp	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	gz-sql08r2\SQL2012	RollexAcct	csharp	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	Rollex_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	RollexAcct	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP_Warehouse	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Data/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP_Warehouse	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.WebAPI.YEALINK/DBConfigForAPIYEALINK.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPIYEALINK.config
+RollsMary/RollsMary.WebAPI.YEALINK/DBConfigForAPIYEALINK.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPIYEALINK.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	Rollex_Operate	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	RollexAcct	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	RollsMary_Operate	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	CRM	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	CRM	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	SUNERP	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	SUNERP	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	SUNERP_Warehouse	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllQAT.config	192.168.1.111	SUNERP_Warehouse	RollsMaryUser	DBConfigForAllQAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	Rollex_Operate	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	RollexAcct	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	RollsMary_Operate	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	CRM	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	CRM	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	RollsMary	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	SUNERP	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	SUNERP	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	SUNERP_Warehouse	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAll_QAT.config	192.168.1.111	SUNERP_Warehouse	RollsMaryUser	DBConfigForAll_QAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	ACS-SQL17-SVR01	Rollex_Operate	RollsmaryUser	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	RollsMary	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T01	RollsMary	RollsmaryUser	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	RollsMary	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	RollexAcct	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	RollsMary_Operate	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	CRM	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	CRM	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	RollsMary	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	SUNERP	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	SUNERP	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	SUNERP_Warehouse	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	SQL17-W19-T11	SUNERP_Warehouse	RollsMaryUserReadOnly	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	gz-sql08r2\SQL2012	RollsMary	sa	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	Rollex_Acct	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	RollsMary_Operate	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	RollsMary_Doc	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	CRM	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	CRM	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLocalReadOnly.config	192.201.200.20,53942	SUNERP	acssupport	DBConfigForAllLocalReadOnly.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	192.201.200.10	Rollex_Operate	sa	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	Rollsmary	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	RollsMary_Doc	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	Rollsmary	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	Rollex_Acct	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	CRM	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	CRM	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	CRM	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	SUNERP	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	SUNERP	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive_SCM.config	10.128.4.11	RollsMary	telebet_user	DBConfigForAllLive_SCM.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.200.200.10	Rollex_Operate	RollexUser	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	RollsMary_Doc	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	Rollex_Acct	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT15.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT15.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.200.200.10	Rollex_Operate	RollexUser	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	RollsMary_Doc	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	Rollex_Acct	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT_New.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT_New.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.200.200.10	Rollex_Operate	RollexUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	Rollex_Acct	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	SUNERP_Warehouse	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	SUNERP_Warehouse	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive.config	192.200.200.85	Rollex_Operate	RollexUser	DBConfigForAllLive.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive.config	192.200.200.85	RollsMary	RollexUser	DBConfigForAllLive.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive.config	192.200.200.83	RollsMary	RollexUser	DBConfigForAllLive.config
+RollsMary/RollsMary.Wcf/DBConfigForAllLive.config	192.200.200.85	RollexAcct	RollexUser	DBConfigForAllLive.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	RollsMary	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	RollsMary	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	RollexAcct	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	RollsMary_Operate	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	CRM	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	CRM	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	RollsMary	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	SUNERP	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAllUAT16.config	192.201.200.20,49530	SUNERP	acssupport	DBConfigForAllUAT16.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	Rollex_Operate	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	RollexAcct	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	RollsMary_Operate	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	CRM	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	CRM	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	SUNERP	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	SUNERP	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	SUNERP_Warehouse	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	SUNERP_Warehouse	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	ACS-SQL17-Svr01	SUNERP_Warehouse	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	gz-sql08r2\SQL2012	RollsMary	sa	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	RollsMary	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	Rollex_Acct	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	10.201.2.11	cisco_ivr	acs	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	RollsMary_Operate	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	RollsMary_Doc	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	CRM	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	CRM	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Wcf/DBConfigForAll.config	192.201.200.20,53942	SUNERP	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.WebAPI.SC/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	CRM	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	Rollsmary_Sync	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	Rollsmary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	Rollsmary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	RollsMary_Doc	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	Rollsmary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	CRM	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	Rollsmary_Sync	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	SUNERP		DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/DBConfigForAPISC.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPISC.config
+RollsMary/RollsMary.WebAPI.SC/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.SC/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.LIMO/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.LIMO/DBConfigForAPILIMO.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPILIMO.config
+RollsMary/RollsMary.WebAPI.LIMO/DBConfigForAPILIMO.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPILIMO.config
+RollsMary/RollsMary.WebAPI.LIMO/DBConfigForAPILIMO.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPILIMO.config
+RollsMary/RollsMary.WebAPI.LIMO/DBConfigForAPILIMO.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPILIMO.config
+RollsMary/RollsMary.WebAPI.LIMO/DBConfigForAPILIMO.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAPILIMO.config
+RollsMary/RollsMary.WebAPI.LIMO/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.LIMO/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/Rollsmary.WebAPI.Route/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/Rollsmary.WebAPI.Route/DBConfigForApiRoute.config	gz-sql2017	SUNERP	crmSA	DBConfigForApiRoute.config
+RollsMary/Rollsmary.WebAPI.Route/DBConfigForApiRoute.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForApiRoute.config
+RollsMary/Rollsmary.WebAPI.Route/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.UO/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.UO/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.UO/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.UO/DBConfigForApiUO.config	v2-db01	RollsMary	sa	DBConfigForApiUO.config
+RollsMary/RollsMary.WebAPI.UO/DBConfigForApiUO.config	v2-db01	RollsMary	sa	DBConfigForApiUO.config
+RollsMary/RollsMary.WebAPI.UO/DBConfigForApiUO.config	v2-db01	RollsMary_Doc	sa	DBConfigForApiUO.config
+RollsMary/RollsMary.WebAPI.UO/DBConfigForApiUO.config	v2-db01	RollsMary_Doc	sa	DBConfigForApiUO.config
+RollsMary/SupportTools/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/SupportTools/Web.config	(LocalDb)\v11.0	aspnet-RollexSupportTools-20141210120645		Web.config
+RollsMary/SupportTools/Web.config	V2-DB01	Rollex_Cali	sa	Web.config
+RollsMary/SupportTools/Web.config	V2-DB01	Rollex_Internal	sa	Web.config
+RollsMary/SupportTools/Web.config	V2-DB01	RollsMary	sa	Web.config
+RollsMary/SupportTools/Web.config	192.201.200.10	RollsMary	acssupport	Web.config
+RollsMary/SupportTools/Web.config	192.201.200.10	RollsMary	acssupport	Web.config
+RollsMary/SupportTools/Web.config	192.201.200.10	Rollex_Internal	acssupport	Web.config
+RollsMary/SupportTools/Web.config	192.201.200.10	RollsMary	acssupport	Web.config
+RollsMary/SupportTools/Web.config	192.201.200.10	RollsMary	acssupport	Web.config
+RollsMary/SupportTools/Web.config	192.201.200.10	Rollex_Internal	RollexSupport	Web.config
+RollsMary/SupportTools/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.OpAPI/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.OpAPI/DBConfigForAPIOpAPI.config	gz-sql08r2\SQL2012	RollsMary	csharp	DBConfigForAPIOpAPI.config
+RollsMary/RollsMary.WebAPI.OpAPI/DBConfigForAPIOpAPI.config	gz-sql08r2\SQL2012	RollsMary	csharp	DBConfigForAPIOpAPI.config
+RollsMary/RollsMary.WebAPI.OpAPI/DBConfigForAPIOpAPI.config	gz-sql08r2\SQL2012	RollsMary	csharp	DBConfigForAPIOpAPI.config
+RollsMary/RollsMary.WebAPI.OpAPI/DBConfigForAPIOpAPI.config	v2-db01	RollsMary_Doc	sa	DBConfigForAPIOpAPI.config
+RollsMary/RollsMary.WebAPI.OpAPI/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.OpAPI/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.Finance/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_Local.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance_Local.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	SUNERP	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	SUNERP	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_QAT.config	192.168.1.111	RollsMary	RollsmaryUser	DBConfigForApiFinance_QAT.config
+RollsMary/RollsMary.WebAPI.Finance/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	RollsMary_Doc	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance_UAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForApiFinance_UAT.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.Finance/DBConfigForApiFinance.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiFinance.config
+RollsMary/RollsMary.WebAPI.CER/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.CER/DBConfigForApiCER.config	v2-db01	RollsMary	sa	DBConfigForApiCER.config
+RollsMary/RollsMary.WebAPI.CER/DBConfigForApiCER.config	v2-db01	RollsMary	sa	DBConfigForApiCER.config
+RollsMary/RollsMary.WebAPI.CER/DBConfigForApiCER.config	v2-db01	RollsMary	sa	DBConfigForApiCER.config
+RollsMary/RollsMary.WebAPI.CER/DBConfigForApiCER.config	v2-db01	RollsMary	sa	DBConfigForApiCER.config
+RollsMary/RollsMary.WebAPI.CER/DBConfigForApiCER.config	v2-db01	RollsMary	sa	DBConfigForApiCER.config
+RollsMary/RollsMary.WebAPI.CER/DBConfigForApiCER.config	v2-db01	RollsMary	sa	DBConfigForApiCER.config
+RollsMary/RollsMary.WebAPI.CER/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/TrimFile/App.config	V2-DB01	RollsMary_Doc	sa	App.config
+RollsMary/RollsMary.WebAPI.IPAD/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.IPAD/DBConfigForAPIIPAD.config	gz-sql08r2\SQL2012	RollsMary	debug	DBConfigForAPIIPAD.config
+RollsMary/RollsMary.WebAPI.IPAD/DBConfigForAPIIPAD.config	gz-sql08r2\SQL2012	RollsMary	debug	DBConfigForAPIIPAD.config
+RollsMary/RollsMary.WebAPI.IPAD/DBConfigForAPIIPAD.config	v2-db01	RollsMary_Doc	sa	DBConfigForAPIIPAD.config
+RollsMary/RollsMary.WebAPI.IPAD/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.SCM/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.SCM/Web.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	Web.config
+RollsMary/RollsMary.WebAPI.SCM/Web.config	v2-db01	RollsMary	sa	Web.config
+RollsMary/RollsMary.WebAPI.SCM/Web.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	Web.config
+RollsMary/RollsMary.WebAPI.SCM/Web.config	10.1.201.101	SUNERP	sa	Web.config
+RollsMary/RollsMary.WebAPI.SCM/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.OpCentralBid/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.SignalR/DbConfigForAll.config	v2-db01	Rollex_Operate	sa	DbConfigForAll.config
+RollsMary/RollsMary.SignalR/DbConfigForAll.config	v2-db01	RollsMary	sa	DbConfigForAll.config
+RollsMary/RollsMary.SignalR/DbConfigForAll.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForAll.config
+RollsMary/RollsMary.SignalR/DbConfigForAll.config	ACS-SQL17-SVR01	SUNERP		DbConfigForAll.config
+RollsMary/RollsMary.WebAPI.EMI/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.EMI/Web.config	(LocalDb)\MSSQLLocalDB	aspnet-RollsMary.WebAPI.SC-20150907093308		Web.config
+RollsMary/RollsMary.WebAPI.EMI/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.EMI/DBConfigForAPIEMI.config	v2-db01	RollsMary	sa	DBConfigForAPIEMI.config
+RollsMary/RollsMary.WebAPI.EMI/DBConfigForAPIEMI.config	v2-db01	RollsMary	sa	DBConfigForAPIEMI.config
+RollsMary/RollsMary.WebAPI.EMI/DBConfigForAPIEMI.config	v2-db01	RollsMary	sa	DBConfigForAPIEMI.config
+RollsMary/RollsMary.WebAPI.EMI/DBConfigForAPIEMI.config	v2-db01	RollsMary	sa	DBConfigForAPIEMI.config
+RollsMary/RollsMary.WebAPI.EMI/DBConfigForAPIEMI.config	v2-db01	RollsMary	sa	DBConfigForAPIEMI.config
+RollsMary/RollsMary.WebAPI.EMI/DBConfigForAPIEMI.config	v2-db01	RollsMary	sa	DBConfigForAPIEMI.config
+RollsMary/RollsMary.WebAPI.POKER/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/DBConfigForAPIPOKER.config	192.201.200.20,53942	SUNERP	acssupport	DBConfigForAPIPOKER.config
+RollsMary/RollsMary.WebAPI.POKER/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.BTM/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.BTM/DbConfigForAPIBTM.config	v2-db01	RollsMary	sa	DbConfigForAPIBTM.config
+RollsMary/RollsMary.WebAPI.BTM/DbConfigForAPIBTM.config	v2-db01	RollsMary	sa	DbConfigForAPIBTM.config
+RollsMary/RollsMary.WebAPI.BTM/DbConfigForAPIBTM.config	v2-db01	RollsMary	sa	DbConfigForAPIBTM.config
+RollsMary/RollsMary.WebAPI.BTM/DbConfigForAPIBTM.config	v2-db01	RollsMary	sa	DbConfigForAPIBTM.config
+RollsMary/RollsMary.WebAPI.BTM/DbConfigForAPIBTM.config	v2-db01	RollsMary	sa	DbConfigForAPIBTM.config
+RollsMary/RollsMary.WebAPI.BTM/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.UE/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.UE/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.WebAPI.UE/DBConfigForAPIUE.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForAPIUE.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO_UAT.config	192.201.200.20,53942	Rollsmary	acssupport	DBConfigForAPICISCO_UAT.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO_UAT.config	192.201.200.20,53942	Rollsmary	acssupport	DBConfigForAPICISCO_UAT.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO_UAT.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAPICISCO_UAT.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO_UAT.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForAPICISCO_UAT.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config	ACS-SQL17-Svr01	Rollsmary	RollsmaryUser	DBConfigForAPICISCO.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config	ACS-SQL17-Svr01	Rollsmary	RollsmaryUser	DBConfigForAPICISCO.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPICISCO.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForAPICISCO.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAPICISCO.config
+RollsMary/RollsMary.WebAPI.CISCO/DBConfigForAPICISCO.config	192.168.1.22	SUNERP	RollsmaryUser	DBConfigForAPICISCO.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary_Doc	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary_Doc	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary_Doc	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	IM	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.168.1.22	RollsMary		DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-Svr01	SUNERP		DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	V2-DB01	RollsMary		DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-Svr01	RollsMary_Doc	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.201.200.20,53942	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.201.200.20,53942	SUNERP	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	192.201.200.20,53942	IM	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	v2-db01	RollsMary	sa	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	Rollsmary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	Rollsmary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	RollsMary_Doc	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	Rollsmary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	RollsMary	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	SUNERP	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	IM	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	SUNERP	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	SUNERP	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	SUNERP	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/DBConfigForApiSUN.config	10.0.9.15	RollsMary_Doc	acssupport	DBConfigForApiSUN.config
+RollsMary/RollsMary.WebAPI.SUN/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary_Doc	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary_Doc	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	IM	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.168.1.22	RollsMary		DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	V2-DB01	RollsMary		DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-Svr01	RollsMary	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-Svr01	SUNERP	RollsmaryUser	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	ACS-SQL17-Svr01	SUNERP		DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.201.200.20,53942	RollsMary	acssupport	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.201.200.20,53942	RollsMary	acssupport	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.201.200.20,53942	RollsMary	acssupport	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.201.200.20,53942	RollsMary	acssupport	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.201.200.20,53942	SUNERP	acssupport	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	192.201.200.20,53942	IM	acssupport	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/DbConfigForApiSUN - Copy.config	v2-db01	RollsMary	sa	DbConfigForApiSUN - Copy.config
+RollsMary/RollsMary.WebAPI.SUN/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/FaceProcess/FaceProcess.WebAPI/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	Rollex_Operate	sa	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	RollsMary	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	RollsMary	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	Rollex_Acct	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	CRM	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	RollsMary_Operate	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	RollsMary_Operate	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	SUNERP	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	UnitTest	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	RollsMary	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT_UE.config	10.128.7.21	SUNERP	acssupport	DBConfigForAllUAT_UE.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	Rollex_Operate	sa	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	Rollex_Acct	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Operate	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Operate	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	UnitTest	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	Rollex_Operate	sa	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Sync	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollexAcct	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	10.201.2.11	cisco_ivr	acs	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	192.201.200.10	Rollex_Operate	sa	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	Rollex_Acct	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Operate	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Operate	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.201.2.11	cisco_ivr	acs	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP_Warehouse	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP_Warehouse	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAllUAT.config	10.0.9.15	Rollsmary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	Rollex_Operate	sa	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollexAcct	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	10.201.2.11	cisco_ivr	acs	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP_Warehouse	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP_Warehouse	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UE.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Route.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	Rollex_Operate	sa	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	Rollex_Acct	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Operate	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary_Operate	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	CRM_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	UnitTest	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	Rollex_Operate	sa	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollexAcct	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary_Operate	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM_Doc	acssupport	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.FlowTests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OP.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	SunErp	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	CRM_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	IM_Doc	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	10.0.9.15	IM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	SunErp	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM_Doc	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	IM_Doc	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	IM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/CRM.DataTests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.UO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAllUAT.config	10.0.9.15	IM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	IM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	SUNERP	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.CER.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config	10.0.9.15	CRM	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	CRM	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.SC.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.TG.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAllUAT.config	10.0.9.15	SUNERP	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	RollsmaryUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAllUAT.config	10.0.9.15	RollsMary	acssupport	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAllUAT.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAllUAT.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	qaUser	DBConfigForAll.config
+RollsMary/RollsMary.Tests/Tools/Tools.SearchMissingUnitTest/DBConfigForAll.config	ACS-SQL17-SVR01	UnitTest	RollsMaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Web/RollsMary.Web/Web.Debug.config	ReleaseSQLServer	MyReleaseDB		Web.Debug.config
+RollsMary/RollsMary.Web/RollsMary.Web/Web.config	.\SQLEXPRESS	aspnet-RollsMary.Web-20150608063257		Web.config
+RollsMary/RollsMary.Web/RollsMary.Web/Web.Release.config	ReleaseSQLServer	MyReleaseDB		Web.Release.config
+RollsMary/RollsMary.Web/RollsMary.Web/DBConfigForAll.config	gz-sql08r2\SQL2012	Rollex_Operate	sa	DBConfigForAll.config
+RollsMary/RollsMary.Web/RollsMary.Web/DBConfigForAll.config	ACS-SQL17-SVR01	RollsMary	RollsmaryUser	DBConfigForAll.config
+RollsMary/RollsMary.Web/RollsMary.Web/DBConfigForAll.config	ACS-SQL17-SVR01	RollexAcct	RollsmaryUser	DBConfigForAll.config

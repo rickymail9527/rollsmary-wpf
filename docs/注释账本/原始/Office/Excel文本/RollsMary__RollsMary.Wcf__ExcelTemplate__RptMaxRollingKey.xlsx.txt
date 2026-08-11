@@ -1,0 +1,16 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	最高本金開場報表
+D2	列印地點:
+G2	列印日期:
+A4	戶口號
+B4	戶口名
+C4	身份
+D4	級別
+E4	星級
+F4	入場時間
+G4	賬房開工本金(萬)HKD
+H4	開工場館
+I4	地區
+J4	原跟進人

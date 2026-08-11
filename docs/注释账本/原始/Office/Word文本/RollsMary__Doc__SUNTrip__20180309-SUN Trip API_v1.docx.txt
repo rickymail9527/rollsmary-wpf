@@ -1,0 +1,255 @@
+SUN Trip
+Rollex Web Service API
+ Specification
+L
+ast update: 
+9
+ 
+Mar
+ 
+201
+8
+V
+ersion: 
+1
+Get
+ 
+Point
+ 
+Balance
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip
+/
+{version_id}
+/
+GetPointBalance
+Parameter(s)
+wAgentCodeIn
+Agent 
+Code In
+Currency
+HKD,AUD
+…
+Return
+Point
+Total 
+Point
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/GetPointBalance 
+Param:
+{
+   "wAgentCodeIn":"1000010180",
+   "
+Currency":"HKD
+"
+}
+ 
+Return:
+{
+    "Points": -43726,
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}
+Sync Expense
+GetAgent
+Bal
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSunTrip
+/
+{version_id}
+/
+SyncExpense
+Parameter(s)
+acsRowId
+Rollsmary
+ 
+相關記錄的惟一碼
+0, 
+視為新增記錄
+非
+0, 
+視為修改記
+錄
+dataSource
+資料來源
+ SUNTRIP/SUNTRAVEL
+compNo
+消費場
+館
+agentCodeIn
+戶口內部編
+號
+customerName
+消費客人姓
+名
+debitDate
+扣數日
+期
+expenseDatetime
+消費日
+期
+type
+消費類型
+, 
+只能是以下其一
+LIMO
+HOTEL
+PLANE
+HELICOPTER
+PRIVATE PLANE
+SHOW
+RESTAURANT
+FERRY
+YACHT
+LEADING
+PICKUP
+TOUR GUIDE
+VISA
+unit
+數
+量
+unitPrice
+單
+價
+referenceNo
+參照編號
+, 
+用於兩個系統對
+數
+debitAmount
+需要扣除戶口的金
+額
+expenseAmount
+消費金
+額
+remark
+備
+註
+expCategory
+消費分類
+, 
+只能是以下其一
+DINE
+ENTERTAINMENT
+OTHER
+SHOPPING
+STAY
+TRAVEL
+Return
+wAcsRowId
+Rollsmary
+ 
+相關記錄的惟一
+碼
+Example
+Request URI:
+http://{api_domain}/ApiSunTrip/{version_id}/
+ 
+SyncExpense
+Param:
+{
+"
+acsRowId
+": 0,
+"
+dataSource
+": "SUNTRIP",
+"
+compNo
+": 10,
+"
+agentCodeIn
+": "123456789",
+"
+customerName
+": "Chen Siu 
+Siu
+",
+"
+debitDate
+": "2018-03-01",
+"
+expenseDatetime
+": "2018-03-01 12:34:56",
+"type": "HELICOPTER",
+"unit": 2,
+"
+unitPrice
+": 1000,
+"
+referenceNo
+": "
+suntripOrderNo
+ 
+eg.
+ 10000000123",
+"
+debitAmount
+": 2000,
+"
+expenseAmount
+": 2000,
+"remark": "[
+確認
+] 2018-03-01 
+直昇機票由澳門港澳碼頭
+ > 
+香港上環碼頭
+ 2
+張
+, 
+客人
+ :
+ 
+陳小小
+, 
+陳小明
+",
+"
+expCategory
+": "TRAVEL" 
+}
+ 
+Return:
+{
+    "
+ 
+wAcsRowId
+ ": 
+16564621687
+,
+    "
+wMsgNo
+": 0,
+    "
+wSuccess
+": true,
+    "
+wMsg
+": ""
+}

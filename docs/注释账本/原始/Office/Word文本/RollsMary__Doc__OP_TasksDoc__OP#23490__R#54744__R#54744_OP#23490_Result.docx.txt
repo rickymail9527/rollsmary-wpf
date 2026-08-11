@@ -1,0 +1,11 @@
+R#54744,
+OP#
+23490
+, 好E投錢包至電投賬戶（E城）
+B
+ranch: 
+[
+SCM_V3
+]
+效果如下：
+Call api: telebetFundInFromEasyBet

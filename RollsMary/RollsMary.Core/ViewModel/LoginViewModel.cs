@@ -132,6 +132,72 @@ namespace RollsMary.Core.ViewModel {
             if (AllowLogin && !SysInfo.IsCloseAndReLogin && (DomainName.ToLower() == "suncity-group" || DomainName.ToLower() == "acs")) {
                 OnLoginCommand();
             }
+
+            // Drill / demo: App.config DrillAutoLogin=true 时跳过手输登录
+            TryDrillAutoLogin();
+        }
+
+        /// <summary>
+        /// 演练自动登录：读取 App.config
+        /// DrillAutoLogin / DrillUser / DrillPassword / DrillCompNo / DrillCageCodeIn
+        /// </summary>
+        private void TryDrillAutoLogin() {
+            try {
+                string _on = (App.GetWebConfigValue("DrillAutoLogin") ?? "").Trim();
+                if (!string.Equals(_on, "true", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(_on, "Y", StringComparison.OrdinalIgnoreCase)
+                    && _on != "1") {
+                    return;
+                }
+                if (SysInfo.IsCloseAndReLogin) {
+                    return;
+                }
+
+                string _user = App.GetWebConfigValue("DrillUser");
+                string _pass = App.GetWebConfigValue("DrillPassword");
+                string _compStr = App.GetWebConfigValue("DrillCompNo");
+                string _cage = App.GetWebConfigValue("DrillCageCodeIn");
+
+                if (string.IsNullOrWhiteSpace(_user) || string.IsNullOrWhiteSpace(_pass)) {
+                    return;
+                }
+
+                int _comp = 10;
+                int.TryParse(_compStr, out _comp);
+                if (_comp <= 0) {
+                    _comp = 10;
+                }
+
+                // 未注册 Cage 时也允许登录
+                AllowLogin = true;
+                DomainName = "";
+                DomainID = "";
+                wUserID = _user.Trim();
+                wPass = _pass;
+                isVisUserID = Visibility.Visible;
+                isVisUserIDTips = Visibility.Collapsed;
+                isVisPassword = Visibility.Visible;
+                isVisPasswordTips = Visibility.Collapsed;
+
+                if (!string.IsNullOrWhiteSpace(_cage)) {
+                    wCageCodeIn = _cage.Trim();
+                } else if (SysInfo.UcCompany != null && SysInfo.UcCompany.Count > 0) {
+                    var _row = SysInfo.UcCompany.FirstOrDefault(c => c.wCompNo == _comp)
+                        ?? SysInfo.UcCompany.FirstOrDefault();
+                    if (_row != null && !string.IsNullOrEmpty(_row.wCageCodeIn)) {
+                        wCageCodeIn = _row.wCageCodeIn;
+                    }
+                }
+                if (wCompNo <= 0) {
+                    wCompNo = _comp;
+                }
+
+                OnLoginCommand();
+            } catch (Exception ex) {
+                AllowLogin = true;
+                txtErrMsg = "DrillAutoLogin failed: " + ex.Message;
+                VisErrLogin = Visibility.Visible;
+            }
         }
 
         private void OnReconnectCommand() {

@@ -1,0 +1,1005 @@
+Suncity Internal Host Apps
+Agent Profile
+Simple agent profile and last three months figures
+ (no detail figure is needed)
+ 
+     
+   
+-GetAgentInfo   -GetAgentLevel
+     
+-GetAgentRollingByMonths 
+–
+GetAgentWinLossByMonths
+1.1   Agent Profile - 
+概況
+get_
+floor
+_
+plans
+Method
+JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/
+GetAgentInfo
+?pData={"AgentCodeIn":"","AgentCode":"AA1"}
+Parameter(s)
+AgentCodeIn
+AgentCode 
+或
+ AgentCode
+其中一個必要
+;
+AgentCode
+如
+AgentCodeIn
+為
+””
+而
+AgentCode
+有內容
+,
+則以
+AgentCode
+做搜尋
+Return
+AgentCodeIn
+戶口
+CodeIn
+AgentCode
+戶口號碼
+AgentCName
+戶口中文姓名
+AccountType
+戶口級別
+1:
+太陽客戶
+, 2:
+金太陽
+, 3:
+卓越
+, 4:
+非凡
+, 5:
+奇蹟
+, 6:
+傳奇
+, 7:
+至尊
+IsShare
+是否股東
+IsHighDepoisit
+是否大額
+IsMthInterest
+是否月息
+IsNewAcct
+是否新開戶
+IsDirectCreditAcc
+是否直接信貸
+IsExpTerminate
+是否停止消費
+IsIOUTerminate
+是否停
+M
+IsCommTerminate
+是否停佣
+FollowGroup
+跟進組別
+place
+場面狀況
+, 
+包括以下
+DATA
+CompNo
+CompCName
+auth
+授權人
+,
+包括以下
+DATA
+AgentCName
+授權人中文姓名
+ 
+NickName
+授權人別名
+AuthIdentity
+AUTH: 
+授權人
+, BOSS: 
+幕後老闆
+, STAFF: 
+伙記
+,
+ASSISTANT: 
+業務發展部助理
+, FAMILY: 
+家人
+,
+PARTNER: 
+拍擋
+ CLIENT: 
+客人
+, OWNER: 
+戶主
+AccountType
+授權人級別
+1:
+太陽客戶
+, 2:
+金太陽
+, 3:
+卓越
+, 4:
+非凡
+, 5:
+奇蹟
+, 6:
+傳奇
+, 7:
+至尊
+TelSMS
+授權人
+SMS
+號碼
+BirthDate
+授權人出生日期
+Sex
+授權人性別
+Address
+授權人地址
+wMsg
+error message (if any)
+Example
+{
+  "AgentCodeIn": "1000031235",
+  "AgentCode": "001
+組
+ 9999",
+  "AgentCName": "
+系統測試
+x",
+  "AccountType": "
+基本
+",
+  "IsShare": "Y",
+  "IsHighDepoisit": "N",
+  "IsMthInterest": "Y",
+  "IsNewAcct": "N",
+  "IsDirectCreditAcc": "Y",
+  "IsExpTerminate": "Y",
+  "IsIOUTerminate": "N",
+  "IsCommTerminate": "",
+  "FollowGroup": "",
+  "place": [
+    {
+      "CompNo": 10,
+      "CompCName": "
+星際
+"
+    },
+    {
+      "CompNo": 16,
+      "CompCName": "MGM"
+    }
+  ],
+  "auth": [
+    {
+      "
+Auth
+CName": "tester2",
+      "NickName": "test",
+      "AuthIdentity": "
+伙記
+",
+      "AccountType": "
+基本
+",
+      "TelSMS": "",
+      "BirthDate": null,
+      "Sex": "
+男
+",
+      "Address": ""
+    },
+    {
+      "
+Auth
+CName": "luis test",
+      "NickName": "",
+      "AuthIdentity": "
+伙記
+",
+      "AccountType": "
+基本
+",
+      "TelSMS": "",
+      "BirthDate": null,
+      "Sex": "
+男
+",
+      "Address": ""
+    }
+  ],
+  "wSuccess": true,
+  "wMsg": ""
+}
+1.1   Agent Profile 
+–
+ 
+架構
+get_
+floor
+_
+plans
+Method
+JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/
+GetAgentLevel
+?pData={"AgentCodeIn":"","AgentCode":"AA1"}
+Parameter(s)
+AgentCodeIn
+AgentCode 
+或
+ AgentCode
+其中一個必要
+;
+AgentCode
+如
+AgentCodeIn
+為
+””
+而
+AgentCode
+有內容
+,
+則以
+AgentCode
+做搜尋
+Return
+AgentCodeIn
+戶口
+CodeIn
+AgentCode
+戶口號碼
+AgentCName
+戶口中文姓名
+AgentLevel
+戶口級別
+1:
+太陽客戶
+, 2:
+金太陽
+, 3:
+卓越
+, 4:
+非凡
+, 5:
+奇蹟
+, 6:
+傳奇
+, 7:
+至尊
+AgentLevel
+1
+為最頂層
+IsShare
+是否股東
+IsHighDepoisit
+是否大額
+IsMthInterest
+是否月息
+wMsg
+error message (if any)
+Example
+{
+  "data": [
+    {
+      "AgentCodeIn": "A",
+      "AgentCode": "1000010016",
+      "AgentCName": "
+周焯華
+",
+      "AgentLevel": 1,
+      "AccountType": "
+至尊
+",
+      "IsShare": "N",
+      "IsHighDepoisit": "N",
+      "IsMthInterest": "N"
+    },
+    {
+      "AgentCodeIn": "001
+組
+",
+      "AgentCode": "1000010053",
+      "AgentCName": "AA",
+      "AgentLevel": 2,
+      "AccountType": "
+至尊
+",
+      "IsShare": "N",
+      "IsHighDepoisit": "N",
+      "IsMthInterest": "N"
+    },
+    {
+      "AgentCodeIn": "001
+組
+ 1",
+      "AgentCode": "1000010180",
+      "AgentCName": "
+周焯華
+",
+      "AgentLevel": 3,
+      "AccountType": "
+至尊
+",
+      "IsShare": "Y",
+      "IsHighDepoisit": "Y",
+      "IsMthInterest": "Y"
+    },
+    {
+      "AgentCodeIn": "001
+組
+ 9999",
+      "AgentCode": "1000031235",
+      "AgentCName": "
+系統測試
+x",
+      "AgentLevel": 4,
+      "AccountType": "
+基本
+",
+      "IsShare": "Y",
+      "IsHighDepoisit": "N",
+      "IsMthInterest": "Y"
+    }
+  ],
+  "wSuccess": true,
+  "wMsg": ""
+}
+1.1   Agent Profile 
+–
+ 
+轉碼數
+get_
+floor
+_
+plans
+Method
+JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/
+GetAgentRollingByMonths
+?pData={"AgentCodeIn":"","AgentCode":"AA1"}
+Parameter(s)
+AgentCodeIn
+AgentCode 
+或
+ AgentCode
+其中一個必要
+;
+AgentCode
+如
+AgentCodeIn
+為
+””
+而
+AgentCode
+有內容
+,
+則以
+AgentCode
+做搜尋
+Return
+AgentCodeIn
+戶口
+CodeIn
+Rolling
+轉
+碼數
+BY
+月份
+, 
+包括以下
+DATA
+Year
+年份
+Month
+月份
+CurrCode
+貸幣碼
+Rolling
+轉碼數
+–
+  
+本戶
+Rolling_DownLv
+轉碼數
+ 
+–
+ 
+下線
+Rolling_GroupTotal
+轉碼數
+ 
+–
+ 
+本戶
++
+下線
+RollingCash
+現金轉
+碼數
+BY
+月份
+, 
+包括以下
+DATA
+Year
+年份
+Month
+月份
+CurrCode
+貸幣碼
+Rolling
+轉碼數
+–
+  
+本戶
+Rolling_DownLv
+轉碼數
+ 
+–
+ 
+下線
+Rolling_GroupTotal
+轉碼數
+ 
+–
+ 
+本戶
++
+下線
+Example
+{
+  "AgentCodeIn": "1000010180"
+  "Rolling": [
+    {
+      "Year": "2015",
+      "Month": "07",
+      "CurrCode": "HKD",
+      "Rolling": 10000000,
+      "Rolling_DownLv": 20000000,
+      "Rolling_GroupTotal": 30000000
+    },
+    {
+      "Year": "2015",
+      "Month": "08",
+      "CurrCode": "HKD",
+      "Rolling": 50000,
+      "Rolling_DownLv": 60000,
+      "Rolling_GroupTotal": 110000
+    },
+    {
+      "Year": "2015",
+      "Month": "09",
+      "CurrCode": "HKD",
+      "Rolling": 300000,
+      "Rolling_DownLv": 2500,
+      "Rolling_GroupTotal": 302500
+    }
+  ],
+  "RollingCash": [
+    {
+      "Year": "2015",
+      "Month": "07",
+      "CurrCode": "HKD",
+      "Rolling": 10000000,
+      "Rolling_DownLv": 20000000,
+      "Rolling_GroupTotal": 30000000
+    },
+    {
+      "Year": "2015",
+      "Month": "08",
+      "CurrCode": "HKD",
+      "Rolling": 50000,
+      "Rolling_DownLv": 60000,
+      "Rolling_GroupTotal": 110000
+    },
+    {
+      "Year": "2015",
+      "Month": "09",
+      "CurrCode": "HKD",
+      "Rolling": 300000,
+      "Rolling_DownLv": 2500,
+      "Rolling_GroupTotal": 302500
+    }
+  ]
+  "wSuccess": true,
+  "wMsg": ""
+}
+1.1   Agent Profile 
+–
+ 
+輸贏數
+get_
+floor
+_
+plans
+Method
+JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/GetAgentW
+inLoss
+ByMonths?pData={"AgentCodeIn":"","AgentCode":"AA1"}
+Parameter(s)
+AgentCodeIn
+AgentCode 
+或
+ AgentCode
+其中一個必要
+;
+AgentCode
+如
+AgentCodeIn
+為
+””
+而
+AgentCode
+有內容
+,
+則以
+AgentCode
+做搜尋
+Return
+AgentCodeIn
+戶口
+CodeIn
+WinLoss
+轉贏數
+, 
+包括以下
+DATA
+Year
+年份
+Month
+月份
+CurrCode
+貸幣碼
+Rolling
+輸贏數
+–
+  
+本戶
+Rolling_DownLv
+輸贏數
+ 
+–
+ 
+下線
+Rolling_GroupTotal
+輸贏數
+ 
+–
+ 
+本戶
++
+下線
+Example
+{
+  "AgentCodeIn": "1000010180"
+  "WinLoss": [
+    {
+      "Year": "2015",
+      "Month": "07",
+      "CurrCode": "HKD",
+      "WinLoss": 10000000,
+      "WinLoss_DownLv": 20000000,
+      "WinLoss_GroupTotal": 30000000
+    },
+    {
+      "Year": "2015",
+      "Month": "08",
+      "CurrCode": "HKD",
+      "WinLoss": 50000,
+      "WinLoss_DownLv": 60000,
+      "WinLoss_GroupTotal": 110000
+    },
+    {
+      "Year": "2015",
+      "Month": "09",
+      "CurrCode": "HKD",
+      "WinLoss": 300000,
+      "WinLoss_DownLv": 2500,
+      "WinLoss_GroupTotal": 302500
+    }
+  ]
+  "wSuccess": true,
+  "wMsg": ""
+}
+Gaming Floor
+Floor plan view for all VIP Clubs
+Click on the circle (player), will prompt the detail; click on the prompt will be able to switch table & seat for player
+ (
+update
+ table & seat @
+RollsMary)
+Another list view for all the VIP clubs with all detai
+ls in list
+Get 
+Company
+get_
+floor
+_
+plans
+Method
+JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/Ge
+tCompany
+Parameter(s)
+沒有
+Return
+CompNo
+公司編號
+Location
+CompanyCName
+CompanyEName
+Example
+{
+  "data": [
+    {
+      "CompNo": 10,
+      "Location": "
+澳門
+",
+      "CompanyCName": "
+星際
+",
+      "CompanyEName": "Star World"
+    },
+    {
+      "CompNo": 40,
+      "Location": "
+澳門
+",
+      "CompanyCName": "
+新葡京
+",
+      "CompanyEName": "NL"
+    }…
+  ],
+  "wSuccess": true,
+  "wMsg": ""
+}
+Get Floor Plans
+get_
+floor
+_
+plans
+Method
+XML / JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/Ge
+t
+FloorPlan
+Parameter(s)
+CompNo
+公司編號
+, 0 
+為顯示所有
+Return
+TableRowID
+unique ID for this Table (Key)
+CompNo
+公司編號
+Type
+Name
+RoomCName
+房間中文名
+RoomEName
+戶間英文名
+TableCName
+台號中文名
+TableEName
+台號英文名
+SeatID
+座位編號
+Left
+Absolute position X
+Top
+Absolute
+ position Y
+Rotation
+正數為順時針方向轉
+Width
+Height
+TableRemark
+備註
+AgentCodeIn
+AgentCode
+戶口號碼
+AgentCName
+戶口姓名
+, 
+中文
+AccountType
+戶口級別
+ (
+太陽客戶
+, 
+至尊
+, 
+非凡
+ETC)
+IsNewAccount
+是否新開戶
+IsStoreLock
+是
+否停
+m
+IsHighDeposit
+是否高額
+IsShare
+是否股東
+IsMonthInterest
+是否月息
+CustName
+客戶姓名
+(
+中文
+)
+WinLoss
+輸贏數
+CurrCode
+貨幣
+BPlayRefNo
+B
+數編號
+PlayType
+投注方式
+-  TEL:
+電投
+; 
+LIVE: 
+現場
+GameInfo
+(
+未
+Implement)
+Example
+{
+  "data": [
+    {
+      "TableRowID": 8,
+      "CompNo": 
+33
+,
+      "Type": "PLACE_TABLE",
+      "Name": "PLACE_TABLE",
+      "RoomCName": "
+貴賓廳
+A
+",
+      "RoomEName": 
+"VIP Room A
+",
+      "TableCName": "SW533",
+      "TableEName": "SW533",
+      "SeatID": 
+1
+,
+      "Left": 694,
+      "Top": 576,
+      "Rotation": -182,
+      "Width": 58,
+      "Height": 84,
+      "TableRemark": "A
+房
+?",
+      "AgentCodeIn": "1000010299",
+      "AgentCode": "(ZZ) 
+公司
+3
+組
+ 11137",
+      "AgentCName": "
+王總
+",
+      "AccountType": "
+基本
+",
+      "IsNewAccount": "
+Y
+",
+      "IsStoreLock": "N",
+      "IsHighDeposit": "N",
+      "IsShare": "N",
+      "IsMonthInterest": "N",
+      "CustName": "
+馬丁
+",
+      "WinLoss": 
+150000
+,
+      "CurrCode": "
+CNY
+",
+      "BPlayRefNo": "
+BTA000245
+",
+      "PlayType": "
+TEL
+",
+      "GameInfo": null
+    
+},
+    {
+      "TableRowID": 
+9
+,
+      "CompNo": 16,…
+    }…
+  ],
+  "wSuccess": true,
+  "wMsg": ""
+}
+Get Floor Plan Image
+get_
+floor
+_
+plan_image
+Method
+XML / JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/get_floor_plan_image
+Parameter(s)
+system_id
+license_key
+location_id
+RollsMary mCompNo
+Return
+location_id
+RollsMary mCompNo
+image
+image in bytes
+Example
+Get Floor Figures
+get_
+floor
+_
+figures
+Method
+XML / JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/get_floor_figures
+Parameter(s)
+system_id
+license_key
+location_id
+RollsMary mCompNo
+Return
+total_in_house
+在場數
+total_left
+離場數
+b_total_in_house
+在場
+B
+數
+b_total_left
+離場
+B
+數
+tel_total_in_house
+在場電投
+tel_total_left
+離場電投
+op_total_in_house
+在場營運
+op_total_left
+離場營運
+Example
+Get Floor Summary
+get_
+floor
+_summary
+Method
+XML / JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/get_floor_summary
+Parameter(s)
+system_id
+license_key
+location_id
+RollsMary mCompNo
+Return
+agent_code
+display sample (AA) 001
+組
+ 1
+agent_name
+agent_level
+display [
+太陽客戶
+] [
+新開戶
+]
+customer_name
+客人
+姓
+名
+is_b_play
+B
+數
+is_b_play_hidden
+B
+數偷食
+is_telebet
+電投
+is_operation
+營運
+is_iPad
+使用路紙機
+table_name
+枱號
+seat
+_no
+坐位
+currency
+貨幣
+b_invoice
+B
+數編號
+b_percentage
+佔成
+capital
+_remarks
+本金備註
+settle_remarks
+離場備註
+remarks
+備註
+customer_remarks
+客人特徵
+start_datetime
+開始時間
+end_datetime
+離枱時間
+Example
+S
+et Agent Table Seat
+ 
+[TBC by Sum]
+get_
+floor
+_
+plan_image
+Method
+XML / JSON
+Request URL (http/https)
+http://{api_domain}/api_for_suncity_internal_apps/set_agent_table_seat
+Parameter(s)
+system_id
+license_key
+Return
+Example
+Admin
+ 
+S
+ite (for 
+Suncity 
+IT)
+For duty mobile number & IMEI mapping; only registered mobile can be used 
+After registering a 
+[
+M
+obile #
+]
+, user need to use the 
+[Passcode]
+ to activate the APP comparing the
+ registered
+ IMEI
+Security Group 
+TBC

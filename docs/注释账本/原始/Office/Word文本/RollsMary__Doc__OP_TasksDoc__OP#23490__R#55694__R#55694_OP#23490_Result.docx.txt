@@ -1,0 +1,11 @@
+R#55694,
+OP#
+23490
+, 好E投戶口日結 SMS (SUNPEOPLE)(聯盟E城)
+ 
+B
+ranch: 
+[
+SCM_V3
+]
+效果如下：

@@ -1,0 +1,9 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Helper/Xml.cs:13:            //序列化对象  
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Models/GetAuthByAgentRt.cs:16:    // 戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Models/GetAuthByAgentRt.cs:77:    // 戶口身份
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Models/GetAuthByAgentRt.cs:102:    // 授權人
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Controllers/V1/ApiSunKitchenController.cs:26:        // 1.1 喜好表Active Option  只需要食的部份, preferenceCd = 02樹
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Controllers/V1/ApiSunKitchenController.cs:59:        // 1.2 獲取設定有值的喜好
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Controllers/V1/ApiSunKitchenController.cs:91:        // 1.3 設定喜好 （只需放入有變動的部份）
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Controllers/V1/ApiSunKitchenController.cs:120:        // 1.4 獲取取得相關戶口的授權人資料
+/root/rollsmary-wpf/RollsMary/RollsMary.WebAPI.SUNKitchen/Controllers/V1/ApiSunKitchenController.cs:174:        // 1.5 獲取相關授權人的照片, 以Base64的方式回傳

@@ -1,0 +1,53 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	產生積分戶口明細報表(更新版)
+A2	週期:
+E2	產生積分戶口明細
+E4	澳門
+K4	菲律賓
+S4	澳洲
+V4	韓國
+X4	越南
+Z4	柬埔寨
+A5	戶口
+D5	姓名
+E5	永利不通用轉碼積分(HKD)
+F5	永利不通用轉碼積分(CNY)
+G5	永利通用轉碼積分(HKD)
+H5	永利通用轉碼積分(CNY)
+I5	通用轉碼積分(HKD)
+J5	通用轉碼積分(CNY)
+K5	通用轉碼積分
+(HKD)
+L5	通用轉碼積分
+(CNY)
+M5	通用轉碼積分
+(PHP)
+N5	通用轉碼積分
+(TWD)
+O5	活動積分
+(HKD)
+P5	活動積分
+(CNY)
+Q5	活動積分
+(PHP)
+R5	活動積分
+(TWD)
+S5	澳洲轉碼積分(AUD)
+T5	澳洲轉碼積分(HKD)
+U5	澳洲轉碼積分(CNY)
+V5	韓國轉碼積分
+(KRW)
+W5	韓國轉碼積分
+(CNY)
+X5	越南轉碼積分
+(HKD)
+Y5	越南轉碼積分
+(CNY)
+Z5	柬埔寨轉碼積分
+(USD)
+AA5	柬埔寨轉碼積分
+(HKD)
+AB5	柬埔寨轉碼積分
+(CNY)

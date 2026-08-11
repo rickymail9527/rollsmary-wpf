@@ -1,0 +1,76 @@
+{
+  "steps": [
+    {
+      "name": "场馆全量",
+      "ok": true,
+      "file": "docs/系统演练/模拟/场馆全量种子.sql"
+    },
+    {
+      "name": "登录脊柱",
+      "ok": true,
+      "file": "docs/系统演练/模拟/登录脊柱种子.sql"
+    },
+    {
+      "name": "码房班次",
+      "ok": true,
+      "file": "docs/系统演练/模拟/码房班次最小种子.sql"
+    },
+    {
+      "name": "币种",
+      "ok": true,
+      "file": "docs/系统演练/模拟/币种最小种子.sql"
+    },
+    {
+      "name": "mAgent户口",
+      "ok": true,
+      "file": "docs/系统演练/模拟/mAgent最小种子.sql"
+    },
+    {
+      "name": "eRoll一笔",
+      "ok": true,
+      "file": "docs/系统演练/模拟/eRoll一笔最小种子.sql"
+    },
+    {
+      "name": "eIOU一笔",
+      "ok": true,
+      "file": "docs/系统演练/模拟/eIOU一笔最小种子.sql"
+    },
+    {
+      "name": "eChip码房",
+      "ok": true,
+      "file": "docs/系统演练/模拟/eChip码房一笔最小种子.sql"
+    },
+    {
+      "name": "eChipB与一条龙",
+      "ok": true,
+      "file": "docs/系统演练/模拟/eChipB与RollingCentre一笔最小种子.sql"
+    },
+    {
+      "name": "eCredit与Freeze",
+      "ok": true,
+      "file": "docs/系统演练/模拟/eCredit与Freeze一笔最小种子.sql"
+    },
+    {
+      "name": "业务扩量",
+      "ok": true,
+      "file": "docs/系统演练/模拟/业务扩量演示种子.sql"
+    }
+  ],
+  "ts": "20260809T071124Z",
+  "counts": {
+    "mCompany": 45,
+    "mCage": 46,
+    "mUsr": 5,
+    "mRole": 3,
+    "mChip": 119,
+    "mSettlePeriod": 45,
+    "eCompShift": 45,
+    "mCurrency": 3,
+    "mAgent": 58,
+    "eSMS": 4712
+  },
+  "process_login_ok": false,
+  "process_login_detail": "0    0       N N | 0",
+  "log": "docs/系统演练/清单/部署日志/演示种子编排-20260809T071124Z.log",
+  "demo_spine_ok": false
+}

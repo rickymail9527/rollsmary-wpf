@@ -1,0 +1,180 @@
+SC
+ API
+ Specification
+L
+ast update: 
+16
+ 
+Nov 
+2016
+V
+ersion: 
+1
+Set 
+and Verify All Passwords
+SetVerifyAllPass
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+SetVerifyAllPass
+ /{data}
+Parameter(s)
+version_id
+v1  (
+current version no.)
+license_key
+IPAD3BO
+   License: 
+f77377fd-e9bc-441c-860a-2cc2ab9de3e7
+wRequestID
+Request ID
+ 
+wIVRPassword
+A
+gent’
+s IVR Code
+ (encrypted)
+wIVRPasswordNew
+New Agent’s IVR Code 
+(encrypted)
+Return
+wMsg
+Return message
+Example
+Request URI:
+http:/
+{
+api_domain
+}
+/
+apiSC
+/v1/
+SetVerifyAllPass
+/?
+pData
+={ 
+ "
+license_key
+":
+"
+ f77377fd-e9bc-441c-860a-2cc2ab9de3e7
+", 
+ "wRequestID":"99000000010014",    
+"wIVRPassword":"KWZSw3MUYInKJATmas7WYKQJqg%3D",
+"wIVRPasswordNew":"KWZSw3MUYInKJATmas7WYKQJqg%3D" 
+}
+ -------------------------------------------------
+Return:
+{
+  "
+wStatus
+": "OK",
+  "
+wStatusMsg
+": "
+ 
+IVR 
+Reseted
+ ",
+  "
+wMsgNo
+": 0,
+  "
+wSuccess
+": true,
+  "
+wMsg
+": "Success",
+  "
+wMachineName
+": "
+xxxxxxx
+"
+} 
+Encrypt
+ion
+publicKey
+ = 
+"
+BgIAAACkAABSU0ExAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpA==
+"
+public
+ 
+string
+ Encrypt(
+string
+ 
+publicKey,
+string
+ 
+plainText
+) {
+            
+CspParameters
+ 
+cspParams
+ = 
+new
+ 
+CspParameters
+ 
+{ 
+ProviderType
+ = 24 };
+            
+RSACryptoServiceProvider
+ 
+rsaProvider
+ = 
+new
+ 
+RSACryptoServiceProvider
+(
+cspParams
+);
+            
+rsaProvider.ImportCspBlob
+(
+Convert
+.FromBase64String(
+publicKey
+));
+            
+byte
+[
+] 
+plainBytes
+ = 
+Encoding
+.UTF8.GetBytes(
+plainText
+);
+            
+byte
+[
+] 
+encryptedBytes
+ = 
+rsaProvider.Encrypt
+(
+plainBytes
+, 
+false
+);
+            
+return
+ 
+Convert
+.ToBase64String(
+encryptedBytes
+);
+}

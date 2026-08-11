@@ -1,0 +1,18 @@
+## xl/worksheets/sheet2.xml
+A1	期間
+B1	[FromDate] 至 [ToDate]
+D2	20190430
+I2	期間轉碼
+L2	期間房數
+A3	扣數戶口
+B3	扣數戶口名稱
+C3	身份/組別
+D3	入住酒店
+E3	房數
+F3	轉碼場館
+G3	貸幣
+H3	轉碼數量(萬)
+I3	期間轉碼(萬)
+J3	期間殺數
+K3	期間總轉碼(萬)
+## xl/worksheets/sheet1.xml

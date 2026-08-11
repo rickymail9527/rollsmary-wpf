@@ -1,0 +1,19 @@
+cs_files: 13463
+chinese_comment_lines: 35568
+xml_doc_tags: 26897
+xml_doc_interesting: 18438
+keyword_slash_comments: 2947
+login_comment_lines: 148
+login_any_lines: 8532
+block_interesting: 609
+generated: 2026-07-26T01:45:36+02:00
+--- by project chinese line counts ---
+chinese-CRM.Agent.txt: 3
+chinese-CRM.Booking.txt: 1767
+chinese-CRM.Marketing.txt: 78
+chinese-CRM.Share.txt: 116
+chinese-RollsMary.Base.txt: 571
+chinese-RollsMary.Data.txt: 6236
+chinese-RollsMary.Share.txt: 13731
+chinese-RollsMary.Wcf.txt: 117
+chinese-SupportTools.txt: 62

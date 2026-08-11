@@ -1,0 +1,1634 @@
+1.1   Sync Expense
+SyncExpense
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/SyncExpense
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+A
+c
+sId
+ACS
+ record Id, if
+ 
+valid
+ 
+AcsId
+ is provided, update will be performed.
+LimoSys
+Id
+Limo record system id.
+CompNo
+Rollsmary
+ 
+CompNo
+.
+AgentId
+Rollsmary
+ Agent Id
+.
+CustName
+Customer Name.
+ExpDatetime
+Expense Date Time
+, 
+扣數日期
+ 
+Invoice
+Datetime
+Invoice 
+Date Time, 
+開單日期
+PaymentMethod
+戶口扣數
+, 
+扣存卡
+, 
+現金
+, 
+信用卡
+, BTM
+結帳
+…
+etc
+Currency
+HKD, RMB, PHP
+…
+RefAmount
+Reference expense amount
+.
+ (
+參考消費額
+)
+Exp
+Amount
+Actual e
+xpense amount
+. (
+實際消費額
+)
+ReferecneNo
+Vouc
+her no.
+CardNo
+BTM00000001
+…
+ExtUpdBy
+Record update 
+owner
+Remark
+備註
+Return
+A
+c
+sId
+A
+CS record Id
+. (for update record using)
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/SyncExpense/
+Param:
+{
+    "AcsId":0,
+    "LimoSysId":"32134221",
+    "CompNo":10,
+    "AgentId":"1000010180",
+    "
+CustName
+":"
+陳大文
+",
+    "ExpDatetime":"2015-10-02 00:00:00",
+    "InvoiceDatetime":"2015-10-01 23:11:23",
+    "
+PaymentMethod
+":"
+戶口扣數
+",
+    "
+Currency":"HKD
+",
+    "RefAmount":1000.00,
+    "ExpAmount":1000.00,
+    "ReferenceNo":"CA00000001",
+    "CardNo":"BTM012321",
+    "ExtUpdBy":"01010001",
+    "Remark":"AA9999 
+陳大文
+ 2016/9/1 08:00 
+星際
+ > 
+關閘
+ 
+…
+"
+}
+-------------------------------------------------
+Return:
+{
+  "
+AcsId
+": "10000000010079",
+  "
+wSuccess
+": true,
+  "
+wMsg
+": "",
+  "
+wMachineName
+": "ACS-PC031"
+}
+1.2   
+Get
+ Customer 
+Profile
+Get
+Customer
+Profile
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/GetCustomerProfile
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+FromDatetime
+開始日期
+ToDatetime
+結束日期
+Return
+Data
+LineGrp
+Sex
+性別
+AgentId
+Rollsmary
+ Agent Id
+AgentName
+Rollsmary
+ Agent Name
+AgentCode
+AgentCodeOld
+AgentCode
+Src
+I
+sShareholder
+AgentLevel
+七層架構
+MarketLevelType
+星級客戶
+StopExp
+是否停止消費
+PhoneNo
+Status
+UpdDatetime
+Record update datetime from 
+Rollsmary
+.
+RemarkHistoryList
+戶口備註記錄
+Id [array]
+DescId
+戶口備註內容
+ [array]
+DescDetail
+戶口備註時間
+ [array]
+DescCreatedOn
+戶口備註經手人
+ [array]
+DescOwner
+戶口備註的狀況
+ [array]
+DescStatus
+Rollsmary
+ Agent Id
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/GetCustomerProfile/
+Param:
+{
+  
+    "
+FromDatetime
+": "2016-09-05 00:00:00",
+"
+ToDatetime
+": "2016-09-05 00:15:00"
+}
+-------------------------------------------------
+Return:
+{
+    "Data": [
+        {
+            
+"
+LineGrp
+": "A",
+ 
+            "
+Sex
+": "
+M
+",
+            "
+AgentId
+": "2100037369",
+            "
+AgentName
+": "
+邱澤坤
+",
+            "
+AgentCode
+": "VVQA201",
+            "
+AgentCodeOld
+": "",
+            "
+AgentCodeSrc
+": "VVQA2011",
+            "
+IsShareholder
+": "N",
+            "
+AgentLevel
+": 4,
+            "
+MarketLevelType
+": "EMPTY",
+            "
+StopExp
+": "N",
+            "
+PhoneNo
+": "63775225",
+            "Status": "T",
+            "
+UpdDatetime
+": "2014-04-12 16:04:49",
+            "
+AccountType
+": "1",
+            "
+IsNewAccount
+": "N",
+            "
+RemarkHistoryList
+": [
+                {
+                    "
+DescId
+": 46053,
+                    "
+DescDetail
+": "-
+另開戶
+:VVQ
+201",
+                    "
+DescCreatedOn
+": "2014-04-12 14:49:39",
+                    "
+DescOwner
+": "
+家豪
+",
+                    "
+DescStatus
+": "ACTIVE"
+                },
+                {
+                    "
+DescId
+": 46055,
+                    "
+DescDetail
+": "
+密碼
+:19850724",
+                    "
+DescCreatedOn
+": "2014-04-12 14:53:18",
+                    "
+DescOwner
+": "
+家豪
+",
+                    "
+DescStatus
+": "ACTIVE"
+                }
+            ]
+        },
+        {
+            
+"
+LineGrp
+": "A",
+            "
+AgentId
+": "2100037370",
+            "
+AgentName
+": "
+沈鴻
+",
+            "
+AgentCode
+": "VVQA2022",
+            "
+AgentCodeOld
+": "",
+            "
+AgentCodeSrc
+": "VVQA2022",
+            "
+IsShareholder
+": "N",
+            "
+AgentLevel
+": 4,
+            "
+MarketLevelType
+": "EMPTY",
+            "
+StopExp
+": "N",
+            "
+PhoneNo
+": "63775225",
+            "Status": "T",
+            "
+UpdDatetime
+": "2014-04-12 16:12:00",
+            "
+AccountType
+": "3",
+            "
+IsNewAccount
+": "Y",
+            "
+RemarkHistoryList
+": [
+                {
+                    "
+DescId
+": 46054,
+                    "
+DescDetail
+": "PIN:19850725",
+                    "
+DescCreatedOn
+": "2014-04-12 15:00:45",
+                    "
+DescOwner
+": "
+淑貞
+",
+                    "
+DescStatus
+": "ACTIVE"
+                }
+            ]
+        }
+    ],
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "",
+    "
+wMachineName
+": "ACS-PC031"
+}
+1.3   
+GetCustomerDailyRolling
+GetCustomerDailyRolling
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/GetCustomerDailyRolling
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+AgentId
+StartDatetime
+開始日期
+Return
+Data
+AgentId
+Rollsmary
+ Agent Id.
+Period
+Rolling period
+RollHeadCount
+當天的場次數
+ (
+依賬房開數
+)
+RollList
+Date
+Rolling Date
+HKDRolling
+A
+數
+ + B
+數的轉碼數
+(
+港幣結算
+)
+UpdDatetime
+Record update datetime from 
+Rollsmary
+.
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/ 
+GetCustomerDailyRolling
+ /
+Param:
+{
+    "
+AgentId
+": "",
+    "
+StartDatetime
+": "2016-09-08 00:00:00"
+}
+ -------------------------------------------------
+Return:
+{
+    "Data": [
+        {
+            "
+AgentId
+": "1000010186",
+            "Period": "201510",
+            "
+RollHeadCount
+": 2,
+            "
+RollList
+": [
+                {
+                    "Date": "2015-10-02",
+                    "
+HKDRolling
+": 1000000,
+                    "
+UpdDatetime
+": "2016-09-12 12:35:04"
+                },
+                {
+                    "Date": "2015-10-03",
+                    "
+HKDRolling
+": 0,
+                    "
+UpdDatetime
+": "2016-09-14 16:34:02"
+                }
+            ]
+        },
+        {
+            "
+AgentId
+": "1000010237",
+            "Period": "201510",
+            "
+RollHeadCount
+": 1,
+            "
+RollList
+": [
+                {
+                    "Date": "2015-10-03",
+                    "
+HKDRolling
+": 330000,
+                    "
+UpdDatetime
+": "2016-09-12 15:28:02"
+                }
+            ]
+        }
+    ],
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "",
+    "
+wMachineName
+": "ACS-PC031"
+}
+1.
+4
+   
+GetCustomerProfileByAgentCodeIn
+Get
+Customer
+Profile
+ByAgentCodeIn
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/GetCustomerProfileByAgentCodeIn
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+agent_codein
+Rollsmary
+ Agent Id
+agent_code
+Return
+Data
+LineGrp
+Sex
+性別
+AgentId
+Rollsmary
+ Agent Id
+AgentName
+Rollsmary
+ Agent Name
+AgentCode
+AgentCodeOld
+AgentCode
+Src
+I
+sShareholder
+AgentLevel
+七層架構
+MarketLevelType
+星級客戶
+StopExp
+是否停止消費
+PhoneNo
+Status
+UpdDatetime
+Record update datetime from 
+Rollsmary
+.
+RemarkHistoryList
+戶口備註記錄
+Id [array]
+DescId
+戶口備註內容
+ [array]
+DescDetail
+戶口備註時間
+ [array]
+DescCreatedOn
+戶口備註經手人
+ [array]
+DescOwner
+戶口備註的狀況
+ [array]
+DescStatus
+Rollsmary
+ Agent Id
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/GetCustomerProfileByAgentCodeIn/
+Param:
+{
+    "
+agent_codein
+": "1000010180",
+    "
+agent_code
+": ""
+}
+ -------------------------------------------------
+Return:
+{
+  "Data": [
+    {
+      "
+LineGrp
+": "A",
+      "
+Sex
+": "
+M
+",
+      "
+AgentId
+": "1000010180",
+      "
+AgentName
+": "
+周焯华
+",
+      "
+AgentCode
+": "(AA) 001
+組
+ 1",
+      "
+AgentCodeOld
+": "AA1",
+      "
+AgentCodeSrc
+": "0011",
+      "
+IsShareholder
+": "Y",
+      "
+AgentLevel
+": 3,
+      "
+MarketLevelType
+": "EMPTY",
+      "
+StopExp
+": "N",
+      "
+PhoneNo
+": "+86-87654321, +853-87654322",
+      "Status": "A",
+      "
+UpdDatetime
+": "2017-05-22 13:31:45",
+      "
+AccountType
+": "1",
+      "
+IsNewAccount
+": "N",
+      "
+AuthType
+": "AGENT",
+      "
+UpLvlAgentId
+": "1000010053",
+      "
+RemarkHistoryList
+": [
+        {
+          "
+DescId
+": 7423,
+          "
+DescDetail
+": "
+華
+1  
+華哥利息咭
+\rAA1D
+咭
+ 
+華哥代回
+m
+咭
+\rAA1C
+咭
+ 
+華哥私人
+crecit
+咭
+\rA1
+凍結咭
+    A
+線凍結咭
+",
+          "
+DescCreatedOn
+": "2013-05-24 10:20:05",
+          "
+DescOwner
+": "
+高婉雪
+",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "
+CAGE,DEVELOP
+,ACCOUNT",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 13973,
+          "
+DescDetail
+": "test",
+          "
+DescCreatedOn
+": "2013-06-02 03:20:54",
+          "
+DescOwner
+": "
+testmem
+",
+          "
+DescStatus
+": "SUSPEND",
+          "Location": "MEMBER",
+          "
+ExpireDatetime
+": "2013-06-01 03:29:58"
+        },
+        {
+          "
+DescId
+": 13974,
+          "
+DescDetail
+": "test",
+          "
+DescCreatedOn
+": "2013-06-02 03:22:14",
+          "
+DescOwner
+": "
+testmem
+",
+          "
+DescStatus
+": "SUSPEND",
+          "Location": "MEMBER",
+          "
+ExpireDatetime
+": "2013-06-01 03:30:13"
+        },
+        {
+          "
+DescId
+": 16028,
+          "
+DescDetail
+": "
+華哥下線徐正倫在新加坡金沙出
+325HK M 
+匯率：
+6.5",
+          "
+DescCreatedOn
+": "2013-07-14 16:15:45",
+          "
+DescOwner
+": "
+李寶玲
+",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "2013-07-16 17:34:54"
+        },
+        {
+          "
+DescId
+": 25365,
+          "
+DescDetail
+": "
+太股股東
+,
+股本
+2000
+萬
+",
+          "
+DescCreatedOn
+": "2013-11-30 20:16:15",
+          "
+DescOwner
+": "
+陳晶晶
+",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "2014-03-01 00:00:00"
+        },
+        {
+          "
+DescId
+": 29775,
+          "
+DescDetail
+": "
+周玉如
+,
+証件號碼
+5132857(3)
+來取錢
+,
+華哥說不認識他及不用理會他
+",
+          "
+DescCreatedOn
+": "2014-01-25 17:43:40",
+          "
+DescOwner
+": "
+環
+",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "CAGE",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 59530,
+          "
+DescDetail
+": "
+華
+1  
+華哥利息咭
+\rAA1D
+咭
+ 
+華哥代回
+m
+咭
+\rAA1C
+咭
+ 
+華哥私人
+crecit
+咭
+\rA1
+凍結咭
+    A
+線凍結咭
+",
+          "
+DescCreatedOn
+": "2014-06-16 10:59:39",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 59531,
+          "
+DescDetail
+": "
+qwrewqqrew
+",
+          "
+DescCreatedOn
+": "2014-06-16 11:00:04",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 59532,
+          "
+DescDetail
+": "
+afdasfad
+",
+          "
+DescCreatedOn
+": "2014-06-16 11:00:41",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 59547,
+          "
+DescDetail
+": "Jay test",
+          "
+DescCreatedOn
+": "2015-05-22 13:25:38",
+          "
+DescOwner
+": null,
+          "
+DescStatus
+": null,
+          "Location": "",
+          "
+ExpireDatetime
+": "2015-06-22 00:00:00"
+        },
+        {
+          "
+DescId
+": 59558,
+          "
+DescDetail
+": "demo",
+          "
+DescCreatedOn
+": "2015-10-29 18:21:03",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "2015-10-31 00:00:00"
+        },
+        {
+          "
+DescId
+": 59559,
+          "
+DescDetail
+": "de",
+          "
+DescCreatedOn
+": "2015-11-11 10:50:10",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "CAGE",
+          "
+ExpireDatetime
+": "2015-11-11 00:00:00"
+        },
+        {
+          "
+DescId
+": 59566,
+          "
+DescDetail
+": "test popup",
+          "
+DescCreatedOn
+": "2016-03-30 10:00:56",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 59594,
+          "
+DescDetail
+": "testing",
+          "
+DescCreatedOn
+": "2016-12-09 15:54:40",
+          "
+DescOwner
+": "Tony Wu",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "2016-12-10 15:54:34"
+        },
+        {
+          "
+DescId
+": 59598,
+          "
+DescDetail
+": "
+fttggg
+",
+          "
+DescCreatedOn
+": "2017-05-22 15:59:52",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        },
+        {
+          "
+DescId
+": 59599,
+          "
+DescDetail
+": "
+test
+"
+,
+          "
+DescCreatedOn
+": "2017-05-22 16:01:08",
+          "
+DescOwner
+": "ACS.IT Admin",
+          "
+DescStatus
+": "ACTIVE",
+          "Location": "",
+          "
+ExpireDatetime
+": "3017-05-22 17:05:07"
+        }
+      ],
+      "
+TelList
+": [
+        {
+          "
+wAgentCodeIn
+": "1000010180",
+          "
+wDialCode
+": "86",
+          "
+wTel
+": "87654321",
+          "
+wSMSGrp
+": "TEL_GRP_TEL",
+          "
+wSeq
+": 0
+        },
+        {
+          "
+wAgentCodeIn
+": "1000010180",
+          "
+wDialCode
+": "853",
+          "
+wTel
+": "87654322",
+          "
+wSMSGrp
+": "TEL_GRP_OTHERS",
+          "
+wSeq
+": 1
+        }
+      ]
+    }
+  ],
+  "
+wSuccess
+": true,
+  "
+wMsg
+": "",
+  "
+wMachineName
+": "ACS-PC096"
+}
+1.
+5
+   
+SetProcessLimoOrder
+GetCustomerDailyRolling
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/
+SetProcessLimoOrder
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+wLimoOrderLst
+wOrderID
+预定单的
+RowID
+wAgentCodeIn
+戶口
+wServiceTime
+預定時間
+wStartDate
+上車時間
+wEndDate
+下車時間
+wPlateNo
+車號
+wDomainCd
+地区
+wPassengerLst
+客人名稱列表（逗號分隔開）
+wNumPassengers
+客人數
+wStatus
+單狀態
+wCreateDateTime
+創建時間
+wUpdDt
+更新時間
+wUpdBy
+經手人
+wMainCompNo
+登錄公司，沒有傳
+0
+wLimoOrderDtlLst
+經站點列表
+                -     
+wOrderID
+预定单的
+RowID
+                -     
+wCheckpointTitle
+經站點
+                -     
+wArrivedSeqNo
+經站點的順序
+Return
+Data
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/
+SetProcessLimoOrder
+/
+Param:
+{
+   "
+wLimoOrderLst
+":[
+{"
+wOrderID
+": 100,
+"
+wAgentCodeIn
+": 1000010180,
+"wServiceTime":"2017-10-
+21  00:00:00
+",
+"wStartDate":"2017-10-
+21  00:00:00
+",
+"wEndDate":"2017-10-
+22  00:00:00
+",
+"wPlateNo":"A-001",
+"
+wDomainCd
+":"MACAU",
+"
+wPassengerLst
+":"
+張三，李四
+",
+"wNumPassengers":3,
+"
+wStatus
+":"O",
+"wCreateDateTime":"2017-10-
+21  00:00:00
+",
+"wUpdDt":"2017-10-
+21  00:00:00
+",
+"wUpdBy":1000000124,
+"wMainCompNo":10,
+"
+wLimoOrderDtlLst
+":[
+   {
+       "wOrderID":100,
+       "
+wCheckpointTitle
+":"
+廣州
+",
+       "wArrivedSeqNo":1
+   }
+]
+},
+{
+"
+wOrderID
+": 102,
+"
+wAgentCodeIn
+": 1000010180,
+"wServiceTime":"2017-10-
+22  00:00:00
+",
+"wStartDate":"2017-10-
+22  00:00:00
+",
+"wEndDate":"2017-10-
+23  00:00:00
+",
+"wPlateNo":"A-002",
+"
+wDomainCd
+":"MACAU",
+"
+wPassengerLst
+":"
+李四
+,
+王五
+",
+"wNumPassengers":2,
+"
+wStatus
+":"O",
+"wCreateDateTime":"2017-10-
+22  00:00:00
+",
+"wUpdDt":"2017-10-
+22  00:00:00
+",
+"wUpdBy":1000000124,
+"wMainCompNo":10,
+"
+wLimoOrderDtlLst
+":[
+   {
+       "wOrderID":102,
+       "
+wCheckpointTitle
+":"
+北京
+",
+       "wArrivedSeqNo":
+2
+   }
+]
+}
+]
+}
+-------------------------------------------------
+Return:
+{
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "",
+    "
+wMachineName
+": "ACS-PC031"
+}
+1.
+6
+   
+Get
+LimoOrderMaxUpdDt
+Get
+LimoOrderMaxUpdDt
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/
+GetLimoOrderMaxUpdDt
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+Return
+Data
+maxUpdDt
+最后更新時間
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/ 
+Get
+LimoOrderMaxUpdDt
+ /
+Param:
+{
+}
+ -------------------------------------------------
+Return:
+{
+    "
+maxUpdDt
+":
+”
+2017-11-02T09:14:08
+”
+    "
+wSuccess
+": true,
+    "
+wMsg
+": "",
+    "
+wMachineName
+": "
+ACS-PC031
+"
+}
+1.
+7
+   
+Get
+CustomerIdentity
+Get
+CustomerIdentity
+Method
+P
+ost
+Parameter/
+return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiLIMO/{version_id}/
+GetCustomerIdentity
+Parameter(s)
+version_id
+v
+1  (
+current version no.)
+LstUpdDt
+最後更新時間
+Return
+Data
+RowID
+AgentId
+戶口編號
+DeptRid
+部門
+ID
+Type
+戶口身份
+Value
+N/Y
+CurDateTime
+創建時間
+UpdBy
+經手人
+UpdDt
+更新時間
+Remark
+備註
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/ApiLIMO/
+v1
+/ 
+Get
+AgentIdentity
+ /
+Param:
+{
+   "LstUpdDt":"2017-01-01 00:00:00"
+}
+ -------------------------------------------------
+Return:
+{
+  "Data": [
+    {
+      "
+RowID
+": 40,
+      "
+AgentId
+": "1000010180",
+      "
+DeptRid
+": 10,
+      "Type": "HIGHLY_VALUED",
+      "Value": "N",
+      "
+CurDateTime
+": "2017-10-16 12:46:25",
+      "
+UpdBy
+": 1000001124,
+      "
+UpdDt
+": "2017-12-26 14:11:36",
+      "Remark": null
+    },
+    {
+      "
+RowID
+": 57,
+      "
+AgentId
+": "3600020021",
+      "
+DeptRid
+": 28,
+      "Type": "HIGHLY_VALUED",
+      "Value": "N",
+      "
+CurDateTime
+": "2017-12-26 14:44:48",
+      "
+UpdBy
+": 1000000124,
+      "
+UpdDt
+": "2017-12-26 14:48:44",
+      "Remark": null
+    },
+    {
+      "
+RowID
+": 59,
+      "
+AgentId
+": "3600020021",
+      "
+DeptRid
+": 22,
+      "Type": "HIGHLY_VALUED",
+      "Value": "Y",
+      "
+CurDateTime
+": "2017-12-26 15:53:28",
+      "
+UpdBy
+": 1000000124,
+      "
+UpdDt
+": "2017-12-26 15:53:28",
+      "Remark": null
+    }
+  ],
+  "
+wSuccess
+": true,
+  "
+wMsgNo
+": 0,
+  "
+wMsg
+": "",
+  "
+wMachineName
+": "
+ACS-PC031
+"
+}

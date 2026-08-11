@@ -1,0 +1,12 @@
+## xl/worksheets/sheet2.xml
+## xl/worksheets/sheet3.xml
+## xl/worksheets/sheet1.xml
+A1	存碼細數表
+A2	類別(團):
+F2	列印日期:
+A3	日期:
+F3	列印地點:
+A4	公司:
+A6	代理號碼
+B6	代理名稱
+C6	日期

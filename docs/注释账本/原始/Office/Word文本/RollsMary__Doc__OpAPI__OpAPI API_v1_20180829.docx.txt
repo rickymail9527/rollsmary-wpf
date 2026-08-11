@@ -1,0 +1,522 @@
+1.
+1
+Get
+OpsCustBlackListInfo
+GetOpsCustBlackListInfo
+Comment
+根據
+AgentCodeIn(or AgentCode) & CustName,
+查找客人出來
+, 
+如果客人是黑名單
+, 
+則從客人的圖片
+,
+找相似圖片的客人
+.
+取得相似客人的相關的列表
+, 
+投注信息
+.
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetOpsCustBlackListInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+AgentCodeIn
+戶口
+AgentCode
+"AgentCode" or "AgentCodeIn"...
+兩個都有入就用
+"AgentCodeIn"
+CustName
+客人名稱
+/
+別名
+Return
+Data
+CustName
+別名
+NickName
+Photo
+Byte[]
+整張圖
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+GetOpsCustBlackListInfo
+/
+Param:
+{
+    "
+AgentCodeIn
+": "
+1000049452
+",
+"
+CustName
+": "
+BEND
+"
+}
+-------------------------------------------------
+Return:
+{
+"
+CustName
+": "
+老
+BEND",
+"Photo": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDg…
+. 
+…
+..
+ "
+,
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}
+1.
+2
+GetInvoiceInfo
+GetInvoiceInfo
+Comment
+根據
+RefNo
+取得訂單信息
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetInvoiceInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+RefNo
+單號
+Return
+Data
+RefNo
+單號
+CustName
+客人名稱
+CustNo
+客人
+RowID
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+ GetInvoiceInfo
+/
+Param:
+{
+    "
+ RefNo
+": "
+YTA
+0
+000
+1
+"
+}
+-------------------------------------------------
+Return:
+{
+"
+RefNo
+": 
+"
+YTA
+00001
+"
+,
+“
+Cust
+Name
+”
+:
+"
+陳總
+"
+,
+“
+Cust
+No
+”
+:
+ "
+1
+001001010001
+",
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}
+1.3   
+SetCustImage
+SetCustImage
+Comment
+上載
+客人
+圖片
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL 
+(http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+SetCustImage
+Parameter(s)
+version_id
+v1  (current version no.)
+RefNo
+單號
+ImageBytes
+jpg in byte[] 
+圖片
+CustNo
+客人編號
+Return
+Data
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+SetCustImage
+/
+Param:
+{
+"
+ RefNo
+ ": "
+YTA
+1000020
+"
+,
+"
+ImageBytes
+ ": "
+"/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDg…
+. 
+…
+..
+ "
+,
+"
+CustNo
+ ": "
+1
+001001010001
+"
+,
+}
+-------------------------------------------------
+Return:
+{
+     "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}
+1.
+4
+ 
+OPAPI_GetOperateTableHisList
+GetInvoiceInfo
+Comment
+根據
+pOperateTranRID
+取得
+營運單
+ 
+报数
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/ 
+OPAPI_GetOperateTableHisList
+Parameter(s)
+version_id
+v1  (current version no.)
+o
+perate
+_t
+ran
+_rid
+單號
+Return
+Data
+報數記錄
+row_id
+R
+ow id
+operate_tran_rid
+單號
+cur_datetime
+時間
+table_name
+檯號
+table_limit
+檯紅
+table_amt
+檯面數
+winloss
+上下數
+rolling
+轉碼數
+update_by
+修改人
+update_datetime
+修改時間
+status
+狀態
+update_by_cname
+修改人中文名
+wM
+agNo
+M
+agNo
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+ 
+OPAPI_GetOperateTableHisList 
+/
+Param:
+{
+          "
+o
+perate
+_t
+ran
+_rid
+":
+”
+230306
+”
+ }
+-------------------------------------------------
+Return:
+{
+    "data": [
+        {
+            "row_id": 10000001,
+            "operate_tran_rid": 230306,
+            "cur_datetime": "2018-06-04T15:03:00",
+            "table_name": "T20003 T3009",
+            "table_limit": "1-300(
+限紅
+350)",
+            "table_amt": "300(
+洗
+)",
+            "winloss": 200,
+            "rolling": 500,
+            "update_by": 1,
+            "update_datetime": "2018-08-15T11:20:55.3625859",
+            "status": "A",
+            "update_by_cname": null
+        },
+        {
+            "row_id": 10000002,
+            "operate_tran_rid": 230306,
+            "cur_datetime": "2018-06-04T19:19:58.602108",
+            "table_name": "2222",
+            "table_limit": "222fb",
+            "table_amt": "222b",
+            "winloss": 10020,
+            "rolling": 30000,
+            "update_by": 10000000019733,
+            "update_datetime": "2018-06-05T10:41:44.6362813",
+            "status": "A",
+            "update_by_cname": null
+        }
+    ],
+    "wSuccess": true,
+    "wMsgNo": 0,
+    "wMsg": "OK",
+    "wMachineName": "ACS-DENGGANG"
+}
+1.
+5
+ 
+OPAPI_SetOperateTableHis
+GetOpsCustBlackListInfo
+Comment
+營運單
+ 
+报数
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/ 
+OPAPI_SetOperateTableHis
+Parameter(s)
+version_id
+v1  (current version no.)
+operate_table_his_lst
+报数
+記錄
+row_id
+RowID
+operate_tran_rid
+單號
+cur_datetime
+時間
+table_name
+檯號
+table_limit
+檯紅
+T
+able
+_a
+mt
+檯面數
+w
+in
+l
+oss
+上下數
+r
+olling
+轉碼數
+status
+狀態
+update_by
+修改人
+update_datetime
+修改時間
+r
+ecordState
+記錄狀態
+Return
+Data
+wM
+agNo
+M
+agNo
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/ 
+OPAPI_SetOperateTableHis 
+/
+Param:
+{
+"operate_table_his_lst":[{
+"row_id":"10000001",
+"operate_tran_rid":"230306",
+"cur_datetime":"2018-08-29 15:03:00.0000000",
+"table_name":"T20003 T3009",
+"table_limit":"1-300(
+限紅
+350)",
+"status":"A",
+"table_amt":"300(
+洗
+)",
+"winloss":"200",
+"rolling":"500",
+"update_by":"1",
+"update_datetime":"2017-8-28 11:00",
+"record_state":"U"
+}]
+} 
+-------------------------------------------------
+Return:
+{
+    "wSuccess": true,
+    "wMsgNo": 0,
+    "wMsg": "OK",
+    "wMachineName": "ACS-DENGGANG"
+}

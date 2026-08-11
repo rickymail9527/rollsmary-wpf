@@ -1,0 +1,660 @@
+{
+  "sln_project_count": 121,
+  "solution_folders": [
+    "RollsMary.Service",
+    "RollsMary",
+    "Tools",
+    "Share",
+    "SMS",
+    "UpdateClient",
+    "RollsMary.WebAPI",
+    "RollsMary.Web",
+    "Security",
+    "Monitor",
+    "CRM.Service",
+    "CRM",
+    "Support",
+    "MouseKeyHook",
+    "Tools.XDMessaging",
+    "RollsMary.Data",
+    "CRM.Data",
+    "SPTest",
+    "Tools.TrimFile",
+    "FaceProcess",
+    "RollsMary.Tests",
+    "Tools",
+    "Utils",
+    "RollsMary.WebAPI.Tests",
+    "EntrustCardPrinter"
+  ],
+  "categories": {
+    "WPF/UI": [
+      "RollsMary.Master",
+      "RollsMary.Report",
+      "RollsMary.Agent",
+      "RollsMary.Expense",
+      "RollsMary.CreditControl",
+      "RollsMary.Store",
+      "RollsMary.Settlement",
+      "RollsMary.Marker",
+      "RollsMary.Rolling",
+      "RollsMary.Operate",
+      "RollsMary.Foreign",
+      "RollsMary.BPlay",
+      "RollsMary.Accounting",
+      "RollsMary.Place",
+      "RollsMary.Others",
+      "SMSEngine",
+      "RollsMary.Enquiry",
+      "RollsMary.SMS",
+      "RollsMary.Web",
+      "RollsMary.TeleBet",
+      "RollsMary.Queue",
+      "RollsMary.Monitor",
+      "RollsMary.EMI",
+      "RollsMary.Marketing",
+      "RollsMary.VIP",
+      "RollsMary.Poker"
+    ],
+    "WCF": [
+      "RollsMary.Wcf",
+      "SwaggerWcf"
+    ],
+    "WebAPI": [
+      "RollsMary.WebAPI.UO",
+      "RollsMary.WebAPI.SC",
+      "RollsMary.WebAPI.CRM",
+      "RollsMary.WebAPI.LIMO",
+      "RollsMary.WebAPI.OP",
+      "RollsMary.WebAPI.OpCentralBid",
+      "RollsMary.WebAPI.OPDB",
+      "RollsMary.WebAPI.OpWS",
+      "RollsMary.WebAPI.TG",
+      "RollsMary.WebAPI.CRMDB",
+      "RollsMary.WebAPI.CER",
+      "RollsMary.WebAPI.CISCO",
+      "RollsMary.WebAPI.BNU",
+      "RollsMary.WebAPI.SUN",
+      "RollsMary.WebAPI.EMI",
+      "RollsMary.WebAPI.SCM",
+      "RollsMary.WebAPI.RoliPad",
+      "RollsMary.WebAPI.YEALINK",
+      "RollsMary.WebAPI.OpAPI",
+      "RollsMary.WebApi.OpAPIPage",
+      "RollsMary.WebAPI.Lyncson",
+      "IM.WebAPI",
+      "RollsMary.WebAPI.BTM",
+      "RollsMary.Share.WebAPI",
+      "Rollsmary.WebAPI.Route",
+      "RollsMary.WebAPI.SUNKitchen",
+      "RollsMary.WebAPI.POKER",
+      "FaceProcess.WebAPI",
+      "RollsMary.WebAPI.SCM.Tests",
+      "RollsMary.WebAPI.CISCO.Tests",
+      "RollsMary.WebAPI.CRM.Tests",
+      "RollsMary.WebAPI.CRMDB.Tests",
+      "RollsMary.WebAPI.EMI.Tests",
+      "RollsMary.WebAPI.LIMO.Tests",
+      "RollsMary.WebAPI.OPAPI.Tests",
+      "RollsMary.WebAPI.RoliPad.Tests",
+      "RollsMary.WebAPI.SC.Tests",
+      "RollsMary.WebAPI.SUN.Tests",
+      "RollsMary.WebAPI.TG.Tests",
+      "RollsMary.WebAPI.UO.Tests",
+      "RollsMary.WebAPI.YEALINK.Tests",
+      "RollsMary.WebAPI.BNU.Tests",
+      "RollsMary.WebAPI.BTM.Tests",
+      "RollsMary.WebAPI.CER.Tests",
+      "RollsMary.WebAPI.Lyncson.Tests",
+      "RollsMary.WebAPI.OP.Tests",
+      "RollsMary.WebAPI.OPDB.Tests",
+      "RollsMary.WebAPI.POKER.Tests",
+      "RollsMary.WebAPI.Route.Tests",
+      "RollsMary.WebAPI.SUNKitchen.Tests",
+      "RollsMary.WebAPI.UE",
+      "RollsMary.WebAPI.UE.Tests",
+      "RollsMary.WebAPI.SMS",
+      "RollsMary.WebAPI.Finance"
+    ],
+    "CRM": [
+      "CRM.Data",
+      "CRM.Wcf",
+      "CRM.Master",
+      "CRM.Booking",
+      "CRM.Other",
+      "CRM.Marketing",
+      "CRM.Agent",
+      "CRM.Inventory",
+      "CRM.Share",
+      "CRM.Data.Tests",
+      "CRM.FlowTests"
+    ],
+    "Share/Base": [
+      "RollsMary.Share",
+      "RollsMary.Base",
+      "RollsMary.Core",
+      "FaceProcess.Share",
+      "RollsMary.Share.IM"
+    ],
+    "Data": [
+      "AcsFabric.Data",
+      "RollsMary.Data",
+      "Acs.Gz.ServiceModel",
+      "RollsMary.Data.Tests"
+    ],
+    "DB-Source": [],
+    "SignalR/IM": [
+      "RollsMary.SignalR",
+      "RollsMary.SignalR_PitPad"
+    ],
+    "Tools": [
+      "ToolsBox",
+      "ToolsBox.SMS",
+      "UpdateRollsClient",
+      "RollexSupportTools",
+      "TrimFile",
+      "QueryBuilder",
+      "ExportImage",
+      "FaceProcess.Utils",
+      "EntrustCardPrinter"
+    ],
+    "Test": [
+      "SPTest",
+      "MissingUnitTestCases",
+      "RollsMary.UnitTest",
+      "RollsMary.FlowTests",
+      "Nunit-GroupAssert"
+    ],
+    "Other": [
+      "RollsMary.SysRetryProcess",
+      "MouseKeyHook",
+      "XDMessaging"
+    ]
+  },
+  "projects": [
+    {
+      "name": "AcsFabric.Data",
+      "path": "AcsFabric.Data/AcsFabric.Data.csproj"
+    },
+    {
+      "name": "RollsMary.Wcf",
+      "path": "RollsMary.Wcf/RollsMary.Wcf.csproj"
+    },
+    {
+      "name": "RollsMary.Share",
+      "path": "RollsMary.Share/RollsMary.Share.csproj"
+    },
+    {
+      "name": "RollsMary.Base",
+      "path": "RollsMary.Base/RollsMary.Base.csproj"
+    },
+    {
+      "name": "RollsMary.Core",
+      "path": "RollsMary.Core/RollsMary.Core.csproj"
+    },
+    {
+      "name": "RollsMary.Master",
+      "path": "RollsMary.Master/RollsMary.Master.csproj"
+    },
+    {
+      "name": "RollsMary.Report",
+      "path": "RollsMary.Report/RollsMary.Report.csproj"
+    },
+    {
+      "name": "RollsMary.Data",
+      "path": "RollsMary.Data/RollsMary.Data.csproj"
+    },
+    {
+      "name": "RollsMary.Agent",
+      "path": "RollsMary.Agent/RollsMary.Agent.csproj"
+    },
+    {
+      "name": "RollsMary.SignalR",
+      "path": "RollsMary.SignalR/RollsMary.SignalR.csproj"
+    },
+    {
+      "name": "RollsMary.Expense",
+      "path": "RollsMary.Expense/RollsMary.Expense.csproj"
+    },
+    {
+      "name": "RollsMary.CreditControl",
+      "path": "RollsMary.CreditControl/RollsMary.CreditControl.csproj"
+    },
+    {
+      "name": "RollsMary.Store",
+      "path": "RollsMary.Store/RollsMary.Store.csproj"
+    },
+    {
+      "name": "RollsMary.Settlement",
+      "path": "RollsMary.Settlement/RollsMary.Settlement.csproj"
+    },
+    {
+      "name": "RollsMary.Marker",
+      "path": "RollsMary.Marker/RollsMary.Marker.csproj"
+    },
+    {
+      "name": "RollsMary.Rolling",
+      "path": "RollsMary.Rolling/RollsMary.Rolling.csproj"
+    },
+    {
+      "name": "RollsMary.Operate",
+      "path": "RollsMary.Operate/RollsMary.Operate.csproj"
+    },
+    {
+      "name": "RollsMary.Foreign",
+      "path": "RollsMary.Foreign/RollsMary.Foreign.csproj"
+    },
+    {
+      "name": "RollsMary.BPlay",
+      "path": "RollsMary.BPlay/RollsMary.BPlay.csproj"
+    },
+    {
+      "name": "RollsMary.Accounting",
+      "path": "RollsMary.Accounting/RollsMary.Accounting.csproj"
+    },
+    {
+      "name": "RollsMary.Place",
+      "path": "RollsMary.Place/RollsMary.Place.csproj"
+    },
+    {
+      "name": "RollsMary.Others",
+      "path": "RollsMary.Others/RollsMary.Others.csproj"
+    },
+    {
+      "name": "ToolsBox",
+      "path": "ToolsBox/ToolsBox.csproj"
+    },
+    {
+      "name": "ToolsBox.SMS",
+      "path": "ToolsBox.SMS/ToolsBox.SMS.csproj"
+    },
+    {
+      "name": "SMSEngine",
+      "path": "ToolsBox.SMS/SMSEngine/SMSEngine.csproj"
+    },
+    {
+      "name": "RollsMary.Enquiry",
+      "path": "RollsMary.Enquiry/RollsMary.Enquiry.csproj"
+    },
+    {
+      "name": "UpdateRollsClient",
+      "path": "Tools.UpdateRollsClient/UpdateRollsClient.csproj"
+    },
+    {
+      "name": "RollsMary.SMS",
+      "path": "RollsMary.SMS/RollsMary.SMS.csproj"
+    },
+    {
+      "name": "Acs.Gz.ServiceModel",
+      "path": "Acs.Gz.ServiceModel/Acs.Gz.ServiceModel.csproj"
+    },
+    {
+      "name": "RollsMary.Web",
+      "path": "RollsMary.Web/RollsMary.Web/RollsMary.Web.csproj"
+    },
+    {
+      "name": "RollsMary.TeleBet",
+      "path": "RollsMary.TeleBet/RollsMary.TeleBet.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.UO",
+      "path": "RollsMary.WebAPI.UO/RollsMary.WebAPI.UO.csproj"
+    },
+    {
+      "name": "RollsMary.Queue",
+      "path": "RollsMary.Queue/RollsMary.Queue.csproj"
+    },
+    {
+      "name": "RollsMary.Monitor",
+      "path": "RollsMary.Monitor/RollsMary.Monitor.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SC",
+      "path": "RollsMary.WebAPI.SC/RollsMary.WebAPI.SC.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CRM",
+      "path": "RollsMary.WebAPI.CRM/RollsMary.WebAPI.CRM.csproj"
+    },
+    {
+      "name": "CRM.Data",
+      "path": "CRM.Data/CRM.Data.csproj"
+    },
+    {
+      "name": "CRM.Wcf",
+      "path": "CRM.Wcf/CRM.Wcf.csproj"
+    },
+    {
+      "name": "CRM.Master",
+      "path": "CRM.Master/CRM.Master.csproj"
+    },
+    {
+      "name": "CRM.Booking",
+      "path": "CRM.Booking/CRM.Booking.csproj"
+    },
+    {
+      "name": "CRM.Other",
+      "path": "CRM.Other/CRM.Other.csproj"
+    },
+    {
+      "name": "CRM.Marketing",
+      "path": "CRM.Marketing/CRM.Marketing.csproj"
+    },
+    {
+      "name": "RollexSupportTools",
+      "path": "SupportTools/RollexSupportTools.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.LIMO",
+      "path": "RollsMary.WebAPI.LIMO/RollsMary.WebAPI.LIMO.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OP",
+      "path": "RollsMary.WebAPI.OP/RollsMary.WebAPI.OP.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OpCentralBid",
+      "path": "RollsMary.WebAPI.OpCentralBid/RollsMary.WebAPI.OpCentralBid.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OPDB",
+      "path": "RollsMary.WebAPI.OPDB/RollsMary.WebAPI.OPDB.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OpWS",
+      "path": "RollsMary.WebAPI.OpWS/RollsMary.WebAPI.OpWS.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.TG",
+      "path": "RollsMary.WebAPI.TG/RollsMary.WebAPI.TG.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CRMDB",
+      "path": "RollsMary.WebAPI.CRMDB/RollsMary.WebAPI.CRMDB.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CER",
+      "path": "RollsMary.WebAPI.CER/RollsMary.WebAPI.CER.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CISCO",
+      "path": "RollsMary.WebAPI.CISCO/RollsMary.WebAPI.CISCO.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.BNU",
+      "path": "RollsMary.WebAPI.BNU/RollsMary.WebAPI.BNU.csproj"
+    },
+    {
+      "name": "RollsMary.EMI",
+      "path": "RollsMary.EMI/RollsMary.EMI.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SUN",
+      "path": "RollsMary.WebAPI.SUN/RollsMary.WebAPI.SUN.csproj"
+    },
+    {
+      "name": "RollsMary.SysRetryProcess",
+      "path": "RollsMary.SysRetryProcess/RollsMary.SysRetryProcess.csproj"
+    },
+    {
+      "name": "FaceProcess.Share",
+      "path": "FaceProcess/FaceProcess.Share/FaceProcess.Share.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.EMI",
+      "path": "RollsMary.WebAPI.EMI/RollsMary.WebAPI.EMI.csproj"
+    },
+    {
+      "name": "RollsMary.Marketing",
+      "path": "RollsMary.Marketing/RollsMary.Marketing.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SCM",
+      "path": "RollsMary.WebAPI.SCM/RollsMary.WebAPI.SCM.csproj"
+    },
+    {
+      "name": "MouseKeyHook",
+      "path": "Tools.MouseKeyHook/MouseKeyHook.csproj"
+    },
+    {
+      "name": "XDMessaging",
+      "path": "Tools.XDMessaging/XDMessaging.csproj"
+    },
+    {
+      "name": "CRM.Agent",
+      "path": "CRM.Agent/CRM.Agent.csproj"
+    },
+    {
+      "name": "CRM.Inventory",
+      "path": "CRM.Inventory/CRM.Inventory.csproj"
+    },
+    {
+      "name": "CRM.Share",
+      "path": "CRM.Share/CRM.Share.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.RoliPad",
+      "path": "RollsMary.WebAPI.RoliPad/RollsMary.WebAPI.RoliPad.csproj"
+    },
+    {
+      "name": "SPTest",
+      "path": "SPTest/SPTest.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.YEALINK",
+      "path": "RollsMary.WebAPI.YEALINK/RollsMary.WebAPI.YEALINK.csproj"
+    },
+    {
+      "name": "TrimFile",
+      "path": "TrimFile/TrimFile.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OpAPI",
+      "path": "RollsMary.WebAPI.OpAPI/RollsMary.WebAPI.OpAPI.csproj"
+    },
+    {
+      "name": "RollsMary.WebApi.OpAPIPage",
+      "path": "RollsMary.WebApi.OpAPIPage/RollsMary.WebApi.OpAPIPage.csproj"
+    },
+    {
+      "name": "RollsMary.Share.IM",
+      "path": "RollsMary.Share.IM/RollsMary.Share.IM.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.Lyncson",
+      "path": "Rollsmary.WebAPI.Lyncson/RollsMary.WebAPI.Lyncson.csproj"
+    },
+    {
+      "name": "RollsMary.VIP",
+      "path": "RollsMary.VIP/RollsMary.VIP.csproj"
+    },
+    {
+      "name": "IM.WebAPI",
+      "path": "IM.WebAPI/IM.WebAPI.csproj"
+    },
+    {
+      "name": "QueryBuilder",
+      "path": "QueryBuilder/QueryBuilder.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.BTM",
+      "path": "RollsMary.WebAPI.BTM/RollsMary.WebAPI.BTM.csproj"
+    },
+    {
+      "name": "RollsMary.Share.WebAPI",
+      "path": "RollsMary.Share.WebAPI/RollsMary.Share.WebAPI.csproj"
+    },
+    {
+      "name": "SwaggerWcf",
+      "path": "SwaggerWcf/SwaggerWcf.csproj"
+    },
+    {
+      "name": "Rollsmary.WebAPI.Route",
+      "path": "Rollsmary.WebAPI.Route/Rollsmary.WebAPI.Route.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SUNKitchen",
+      "path": "RollsMary.WebAPI.SUNKitchen/RollsMary.WebAPI.SUNKitchen.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.POKER",
+      "path": "RollsMary.WebAPI.POKER/RollsMary.WebAPI.POKER.csproj"
+    },
+    {
+      "name": "RollsMary.Poker",
+      "path": "RollsMary.Poker/RollsMary.Poker.csproj"
+    },
+    {
+      "name": "ExportImage",
+      "path": "ExportImage/ExportImage.csproj"
+    },
+    {
+      "name": "FaceProcess.WebAPI",
+      "path": "FaceProcess/FaceProcess.WebAPI/FaceProcess.WebAPI.csproj"
+    },
+    {
+      "name": "FaceProcess.Utils",
+      "path": "FaceProcess/FaceProcess.Utils/FaceProcess.Utils.csproj"
+    },
+    {
+      "name": "RollsMary.SignalR_PitPad",
+      "path": "RollsMary.SignalR_PitPad/RollsMary.SignalR_PitPad.csproj"
+    },
+    {
+      "name": "MissingUnitTestCases",
+      "path": "RollsMary.Tests/Tools/Tools.SearchMissingUnitTest/MissingUnitTestCases.csproj"
+    },
+    {
+      "name": "RollsMary.UnitTest",
+      "path": "RollsMary.Tests/Utils/RollsMary.UnitTest/RollsMary.UnitTest.csproj"
+    },
+    {
+      "name": "RollsMary.Data.Tests",
+      "path": "RollsMary.Tests/RollsMary.DataTests/RollsMary.Data.Tests.csproj"
+    },
+    {
+      "name": "CRM.Data.Tests",
+      "path": "RollsMary.Tests/CRM.DataTests/CRM.Data.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SCM.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.SCM.Tests/RollsMary.WebAPI.SCM.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.FlowTests",
+      "path": "RollsMary.Tests/RollsMary.FlowTests/RollsMary.FlowTests.csproj"
+    },
+    {
+      "name": "CRM.FlowTests",
+      "path": "RollsMary.Tests/CRM.FlowTests/CRM.FlowTests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CISCO.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.CISCO.Tests/RollsMary.WebAPI.CISCO.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CRM.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.CRM.Tests/RollsMary.WebAPI.CRM.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CRMDB.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.CRMDB.Tests/RollsMary.WebAPI.CRMDB.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.EMI.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.EMI.Tests/RollsMary.WebAPI.EMI.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.LIMO.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.LIMO.Tests/RollsMary.WebAPI.LIMO.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OPAPI.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.OPAPI.Tests/RollsMary.WebAPI.OPAPI.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.RoliPad.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.RoliPad.Tests/RollsMary.WebAPI.RoliPad.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SC.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.SC.Tests/RollsMary.WebAPI.SC.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SUN.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.SUN.Tests/RollsMary.WebAPI.SUN.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.TG.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.TG.Tests/RollsMary.WebAPI.TG.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.UO.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.UO.Tests/RollsMary.WebAPI.UO.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.YEALINK.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.YEALINK.Tests/RollsMary.WebAPI.YEALINK.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.BNU.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.BNU.Tests/RollsMary.WebAPI.BNU.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.BTM.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.BTM.Tests/RollsMary.WebAPI.BTM.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.CER.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.CER.Tests/RollsMary.WebAPI.CER.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.Lyncson.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.Lyncson.Tests/RollsMary.WebAPI.Lyncson.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OP.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.OP.Tests/RollsMary.WebAPI.OP.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.OPDB.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.OPDB.Tests/RollsMary.WebAPI.OPDB.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.POKER.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.POKER.Tests/RollsMary.WebAPI.POKER.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.Route.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.Route.Tests/RollsMary.WebAPI.Route.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SUNKitchen.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.SUNKitchen.Tests/RollsMary.WebAPI.SUNKitchen.Tests.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.UE",
+      "path": "RollsMary.WebAPI.UE/RollsMary.WebAPI.UE.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.UE.Tests",
+      "path": "RollsMary.Tests/RollsMary.WebAPI.UE.Tests/RollsMary.WebAPI.UE.Tests.csproj"
+    },
+    {
+      "name": "Nunit-GroupAssert",
+      "path": "RollsMary.Tests/Utils/RollsMary.AssertGroup/Nunit-GroupAssert.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.SMS",
+      "path": "RollsMary.WebAPI.SMS/RollsMary.WebAPI.SMS.csproj"
+    },
+    {
+      "name": "RollsMary.WebAPI.Finance",
+      "path": "RollsMary.WebAPI.Finance/RollsMary.WebAPI.Finance.csproj"
+    },
+    {
+      "name": "EntrustCardPrinter",
+      "path": "EntrustCardPrinter/EntrustCardPrinter.csproj"
+    }
+  ]
+}

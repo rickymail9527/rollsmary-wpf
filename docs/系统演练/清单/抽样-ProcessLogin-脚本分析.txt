@@ -1,0 +1,35 @@
+==========================================
+ 恢复 SQL 分析报告（只读）
+ 目标: /root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql
+ 文件数: 1
+ 时间: 2026-07-26T12:38:35+02:00
+==========================================
+
+---- 分文件统计（CREATE TABLE / INSERT / 行数）----
+CREATE_T   INSERT    LINES     判定  文件
+--------   ------    -----       ----  ----
+       1        2      209 结构+数据  ...B-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessLogin.sql
+
+---- 合计 ----
+CREATE TABLE 命中行: 1
+CREATE PROC  命中行: 1
+INSERT INTO  命中行: 2
+UPDATE       命中行: 4
+MERGE        命中行: 0
+总行数:              209
+含 INSERT 的文件数:  1 / 1
+含 CREATE 的文件数:  1 / 1
+
+---- 总判定（启发式，非 100% 解析器）----
+【结论】像 **结构 + 少量/部分数据** — 恢复后务必查 mUsr/mCompany COUNT
+
+---- 登录相关关键字（若出现在脚本中）----
+5:/****71- mUsr ****/
+6:	 CREATE PROCEDURE [spa].[ProcessLogin]
+20:	        @sThisTableName			VARCHAR(50) = 'mUsr', -- For RowID
+74:			FROM dbo.mUsr mu 
+85:			IF (SELECT COUNT(*) FROM mCompanyLineGrp g
+107:					UPDATE dbo.mUsr
+126:					UPDATE dbo.mUsr
+
+完成。本工具不连接数据库、不修改文件。

@@ -1,0 +1,158 @@
+OP#15282 Feature 
+客
+戶
+分類
+ 
+加入
+[
+消費特批
+]
+1.
+版面
+: 
+新舊查數易
+-> 
+客戶分類
+: 
+選擇
+ [
+消費特批
+]
+的選項
+,
+填寫備註
+, 
+點擊保存
+.
+declare
+ @p3 xml
+set @p3=convert(
+xml,N
+'<
+DataSet
+><Record 
+RowID
+="46" 
+wAgentCodeIn
+="1000010180" 
+wDeptRid
+="28" 
+wDept
+="IT" 
+wType
+="EXP_BOSS_SPECIAL" 
+wValue
+="Y" 
+wCurDateTime
+="2017-12-25 11:51:32.957437" 
+wUpdBy
+="1000000124" 
+wUpdByCName
+="ACS.IT Admin" 
+wUpdDt
+="2017-12-25 15:56:30.71
+8179" 
+wRemark
+="
+消費特批
+備
+註
+" 
+RecordState
+="U"/></
+DataSet
+>')
+declare
+ @p6 
+int
+set
+ @p6=0
+declare
+ @p7 
+nvarchar
+(200)
+set
+ @p7=N''
+declare
+ @p8 
+int
+set
+ @p8=0
+exec
+ 
+sp_executesql
+ N'EXEC @RETURN_VALUE = [spa].[
+SetAgentIdentity
+] @
+pXML
+ = @p0, @
+pMainCompNo
+ = @p1, @
+pNonceToken
+ = @p2, @
+pErrCode
+ = @p3 OUTPUT, @
+pErrMsg
+ = @p4 OUTPUT',N'@p0 xml,@p1 int,@p2 varchar(8000),@p3 
+int
+ output,@p4 
+nvarchar
+(200) 
+output,@RETURN_VALUE
+ 
+int
+ output',@p0=@p3,@p1=10,@p2=NULL,@p3=@p6 output,@p4=@p7 
+output,@RETURN_VALUE
+=@p8 output
+select
+ @p6, @p7, @p8
+E
+xec 
+[
+spq
+]
+.
+[
+GetAgentIdentityLst
+]
+  
+'1000010053'
+ 
+,
+28
+2. 
+版面
+:
+新舊查數易
+->
+類型
+, 
+顯示
+[
+消費特批
+]
+的備註
+.
+SELECT
+ 
+*
+ 
+FROM
+ 
+dbo
+.
+mAgentIdentity
+ 
+WHERE
+ 
+wType
+ 
+=
+ 
+'EXP_BOSS_SPECIAL'
+ 
+AND
+  
+wAgentCodeIn
+=
+'1000010180'

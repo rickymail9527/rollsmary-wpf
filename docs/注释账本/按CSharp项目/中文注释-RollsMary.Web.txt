@@ -1,0 +1,203 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_VLine/GetData.aspx.cs:1147:        /// 修改為找不到Key，則返回NULL
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:93:                            List<GetAgentBySmartCardResult> _mAgent = _WebApiInfo.GetAgentBySmartCard(new GetAgentBySmartCardRt() { pCardNo = __cardNo }, ref __errMsg); //--- call [spq].[GetAgentBySmartCard] 獲取 wAgentCode. need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:100:                            //  "UpdateForeignTour" Special Case: CRM pass 入來的agentCode, 其實是AgentCodeIn, 因要解決wAgentCode_old 是Empty String 問題(外線)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:233:                GetLookUpByTypeByActiveResult _data = new GetLookUpByTypeByActiveResult();  // mLookUp 用 [spq].[GetLookUpByTypeByActive] 的返回值的 class 代替.
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:273:            List<GetForeignGameSiteResult> _result = _WebApiInfo.GetForeignGameSite(new GetByRowIdRt() { RowID = 0 }, ref __errMsg);  //[spq].[GetForeignGameSite] @pRowId 傳 null 或者 0 進去.. sp 已經排序好了. need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:295:                // [spq].[GetForeignTranDtl] @pAgentCodeIn = null, @pLocation= null, @pForeignTourNo = __tourNo 數據出來後再用 linq Where(w => w.wForeignTourNo == __tourNo) 一下，在 sp 中是使用 like 查詢 need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:334:                    //pCustExtID = __customerID, 2020-04-22_12:04:18 因爲SP(spq.GetForeignTranDtlInOut)有改， @pCustExtId-->@pRefNo， 而這個API又沒有再用， 所以comment掉這個參數.
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ForeignTran.aspx.cs:409:                //// [spq].[GetForeignTranDtl] @pAgentCodeIn = null, @pLocation= null, @pForeignTourNo = __tourNo 數據出來後再用 linq Where(w => w.wForeignTourNo == __tourNo) 一下，在 sp 中是使用 like 查詢 need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:160:                            case "GetAgentFirstCheckInInfo": //列出某日期之間內開場時累計加彩大於輸入值的戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:163:                            case "GetAgentCheckInList": //列出某日期之間輸入戶口的開場紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:169:                            case "VIPSubstandardRolling": // C1 VIP轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:172:                            case "AgentCheckInRanking": // C2 有批額入場次數排名
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:175:                            case "AgentCheckInRolling": // C3 有批額轉碼排名
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:178:                            case "AgentHasCreditNoRolling": // C4 有額無過期無用名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:181:                            case "AgentRollingToCreditRatio": // C5 借貸戶口轉碼倍數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:184:                            case "AgentHasCreditRolling": // C6 已批玩家戶口名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:187:                            case "AgentHasCreditSummary": // C7 戶口額度變化及數量
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:190:                            case "AgentLikeAccountRolling": // C8 信貸戶口有太陽城內其他戶口批額及簽帳名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:193:                            case "AgentNoCreditSummary": // NC1 無批額戶口入場總表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:196:                            case "AgentNoCreditHasInterestHasRolling": // NC2 月息出碼無批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:199:                            case "AgentNoCreditHighCapital": // NC3 高額入場無批額名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:202:                            case "AgentNoCreditRollingOver10M": // NC4 無批額轉碼過億
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:206:                                GetAgentNoCreditRollingRanking(); // NC5 月新開戶轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:208:                            case "AgentRollingUpDown": // J2 批M首月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:211:                            case "AgentOutstandingIOU": // J3 批M首月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:214:                            case "AgentFirstMarkerRolling": // J8 批M首月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:217:                            case "AgentOperateExternal": // J10 每周私營報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:220:                            case "AgentRollingNewRecord": // J12 累積每月轉碼破紀錄名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:223:                            case "SingleAgentInfo": // J1 跟進中約見名單  J4 批額及跟進事項 J5 建議飯局名單 J6 禮遇名單及金額 J11 發信及致電之名單跟進報告 
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:226:                            case "AgentCreditHistory": // 代理批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:262:                            case "GetSubstandardVIPRollingAgent": //VIP轉碼不達標 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:265:                            case "GetAgentHasRollingNoCredit": //月息出碼無批額 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:268:                            case "GetAgentRolling3Months": //非VIP連續三個月轉碼 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:271:                            case "GetMonthlyActiveAgent": //活躍戶口 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:274:                            case "GetAgentWinLossTop20": //輸贏排名 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:277:                            case "GetAgentHighCapitalNoCredit": //大額入場無批額名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:280:                            case "GetSubstandardAgentCreditOver1M": //有批額超過1個月無買碼入場名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:283:                            case "GetAgentCreditOver100KRollUnder1M": //批額1千不達標 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:286:                            case "GetAgentRollingOver10MNoCredit": //無批額轉碼過億 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:289:                            case "GetNewAgentRollingRanking": //每週新開戶口 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:292:                            case "GetAgentBookingProgressive": //業務進步約見名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:295:                            case "GetAgentBookingRegressive": //業績下跌 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:298:                            case "GetMarkerOutstandingAppointment": //欠M約見名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:301:                            case "GetNoMarkerList": //停M名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:304:                            case "GetLatest30DaysFirstMarkerAccount": //30天內首次批M戶口轉碼情況 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:307:                            case "GetCreditAndRollingList": //已批額玩家戶口及轉碼 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:310:                            case "GetFollowZZSAccount": //員工介紹ZZS戶口跟進 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:313:                            case "GetAgentCreditAmount": //批碼金額及戶口 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:316:                            case "GetNewAgentCreditRolling": // 新批玩家戶口及轉碼 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:319:                            case "GetAgentChipBookMoreThanMarker": // 每月存款大於過期marker
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:322:                            case "GetAgentRemittanceTranPeriod": // 匯款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:325:                            case "GetPlaceAgentCount": // 入場人數
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:328:                            case "UpdateAgentAssistance": // 更新代理負責人
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:693:        //列出某日期之間內開場時累計加彩大於輸入值的戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:722:        //列出某日期之間輸入戶口的開場紀錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1118:                ////營運，並且是用New Db Flow(Operate table 在Rollsmary_Operate)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1130:                //    //不是Db flow(Operate table在Rollsmary)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1455:        //轉碼不達標 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1507:        // 月息出碼無批額 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1553:        // 非VIP連續三個月轉碼 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1598:        // 活躍戶口 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1648:        // 輸贏排名 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1693:        // 大額入場無批額名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1737:        // 有批額超過1個月無買碼入場名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1787:        //批額1千不達標 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1833:        // 無批額轉碼過億 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1882:        // 每週新開戶口 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1925:        // 業務進步約見名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:1981:        // 業績下跌 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2040:        //欠M約見名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2088:        // 停M名單 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2133:        // 30天內首次批M戶口轉碼情況 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2179:        // 已批額玩家戶口及轉碼 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2225:        //員工介紹ZZS戶口跟進 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2266:        // 批碼金額及戶口 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2304:        // 新批玩家戶口及轉碼 (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2342:        // 每月存款大於過期marker (舊)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2459:                //For Cal wOverCredit (The Amount = 唱M 的已超額 只計萛 M數 不會加埋營運,個人及海外)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2483:                //用凍M減M
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2552:                        //用月息減 IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2584:                        //用下線股本減 IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2631:        // C1 VIP轉碼不達標
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2707:        // C2 有批額入場次數排名
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2776:        // C3 有批額轉碼排名
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2842:        // C4 有額無過期無用名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2912:        // C5 借貸戶口轉碼倍數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:2983:        // C6 已批玩家戶口名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3050:        // C7 戶口額度變化及數量
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3121:        // C8 信貸戶口有太陽城內其他戶口批額及簽帳名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3204:        // NC1 無批額戶口入場總表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3280:        // NC2 - 月息出碼無批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3345:        // NC3 高額入場無批額名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3402:        // NC4 無批額轉碼過億
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3478:        // NC5 月新開戶轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3539:        // J2 批M首月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3611:        // J3 批M首月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3672:        // J8 批M首月轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3744:        // J10 每周私營報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3782:        // J12 累積每月轉碼破紀錄名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3929:        //匯款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:3971:        //入場人數
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/AgentNumbersInfo.aspx.cs:4013:        // 更新代理負責人
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Models/ApiChipTran.cs:10:    ///  wType = 'I' 存單, wType = 'B'存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:175:                    //if (__valCollect["zoneCd"] is string) Int32.TryParse(__valCollect["zoneCd"].ToString(), out __compNo); // 當住compNo = 電投既zoneCd 先
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:788:                            //TODO: CALL 電投API 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:791:                            //TODO: SEND 離場SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:2050:                        _newSMSTelByUser.wCountryCode = "";//要傳的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:2087:                            // 成功開戶, 但餘額不足
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/Telebet.aspx.cs:2189:                            _newSMSTelByUser.wCountryCode = "";//要傳的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:191:                            _WebApiInfo.SetExpTran(new SetExpTranRt() { pData = _Lst, bActionType = 'D' }, ref __errCode, ref __errMsg);// _data class 等同於 eExpTran 這個 table 的 class 但我加多了兩個 field.. wLocationGrp 和，wIsMonthEndExist 可以去掉.. need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:295:                        // Check 海外廳 all expense's settle currency (HKD/RMB) is same valid the same period
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:494:                case "7": // 機票
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:499:                case "8": // 私人飛機
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:504:                case "9": // 機場VIP通道
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:509:                case "10": // 遊艇
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:514:                case "12": // 演唱會
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:519:                case "13": // 水舞間
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:524:                case "14": // 高爾夫球場
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:529:                case "15": //銀河電影院戲票
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:534:                case "18": //短期活動門票
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:539:                case "22": //流動登機服務
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ExpTran.aspx.cs:542:                case "23": //房間消費
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Models/ApiCapitalTran.cs:6:    /// wType = 'F' 凍結單, wType = 'M' 月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Models/TransferCentreModel.cs:11:    /// 加這個Class，目前是為了WebApi Call  SetTransferCentre的時候，跟Base Project  Call Wcf一致.
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SyncApi.cs:39:                //未完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SyncApi.cs:335:                        //if (!string.IsNullOrEmpty(pApi.wIsSetPassword) && pApi.wTelbCustomerID == "AA9999-0010") {   // 電投- 系統訪客戶口, 不能修改status //need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SyncApi.cs:561:        //    //未完成 Process_TranLog
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SyncApi.cs:1038:            if (!string.IsNullOrEmpty(row.wTelbCustomerID) && row.wTelbCustomerID == "AA9999-0010") {   // 電投- 系統訪客戶口, 不能修改status
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SyncApi.cs:1317:                //未完成 差simon處理部份
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ReloadAgentPhoto.aspx.cs:48:                    List<GetCRMAgentPhotoByAgentCodeResult> _agentphotolst = new List<GetCRMAgentPhotoByAgentCodeResult>();  //GetCRMAgentPhotoByAgentCodeResult  不帶 wRecordCount
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ReloadAgentPhoto.aspx.cs:49:                    List<GetCRMAgentPhotoResult> _batchAgentPhotoLst = new List<GetCRMAgentPhotoResult>();                   //GetCRMAgentPhotoResult 帶 wRecordCount
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_CRM/ReloadAgentPhoto.aspx.cs:55:                        _batchAgentPhotoLst = _WebApi.GetCRMAgentPhoto(new GetEmptyRt() { bPageNum = 1, bPageSize = _pageSize }, ref __errMsg).ToList();  // call [spq].[GetCRMAgentPhoto] 1, _pageSize, 返回值中有 wRecordCount 然後做接下來的 for 循環.. need to do
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SysUtil.cs:248:                    // 存碼查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SysUtil.cs:251:                    // 卡交易接口, 禮品卡更新區號和手提號碼接口, 代理修改密碼接口, 代理卡號修改接口
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SysUtil.cs:252:                    // 遊澳卡系統記錄 (交易編號)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SysUtil.cs:254:                    // 佣金總數查詢, X線Z線傭金查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Helpers/SysUtil.cs:260:                    // 食額查詢
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:190:                                // 取員工月息存卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:195:                                // 加月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:199:                                // Cancel月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:203:                                // 顯示員工月息派發
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:207:                                // 確認員工月息派發
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:211:                                // 取消員工月息派發
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:218:                        } else if (__apiName == "CheckActionAuthority") {//二次授權是要獲取loginID，不需要判斷pUserID
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:219:                            //二次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:263:                    // 加月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:369:                            // Get New 月息單 record
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:373:                    }//end 加月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:374:                    //Cancel月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:422:                            _fxRate = (decimal)_tran.wFxRate;   // 羅番月息單 的 currency
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:469:                            //存卡 Process (out 月息單, in 存卡 再 out 存卡 [for 記錄, if out from other company, company transfer will process at TransferCentre])                            
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:471:                            // 存卡 In or Transfer
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:497:                            // 存卡 Out
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:560:                                // Get New 月息單 record if partial Settle
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:562:                                // Get 月息單 Settle record if fully settle
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:570:                    }//Cancel月息單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:589:                    // if new 月息單 exist
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:601:                                        new XElement("orgDate", _capitalTran.wAmount == 0 ? DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd") : _capitalTran.wOrgDate.ToString("yyyy-MM-dd")), //要轉為  wOrgDate
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:871:                string[] _statusArray = { "A", "S", "T", "I" };      //A = 尚未派息   S = 已派息	T = 只顯示取消派息 I =只顯示尚未派息及已派息           
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:923:                //A = 尚未派息   S = 已派息	T = 只顯示取消派息 I =只顯示尚未派息及已派息 
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:1041:            //            wAgentCodeIn = __DebutAgentCodeIn,  // Now HardCode星1 SavedRecord.wAgentCodeIn, //AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:1072:            //        //存卡 IN數
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:1116:            //            wAgentCodeIn = __DebutAgentCodeIn,  // Now HardCode星1 SavedRecord.wAgentCodeIn, //AGENT
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:1147:            //        //存卡 IN數
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_SunCity/EmployeeCapitalChipTran.aspx.cs:1187:            //    //--SAVE 存卡及　罰息
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/RefreshAgent.aspx.cs:150:                    ////__wcf.SaveChanges();//这个应该是不用处理
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummary.aspx.cs:165:        /// OP#33757  LIVE ISSUES API Return多了一個 
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummary.aspx.cs:211:                    //2019-09-19 18:22:21  OP#33757 Fix BFDrinkAmount重複問題, 將積分相關的Join CompNo, 加上CageCodeIn(wExpAmount,  wExpAmoutIOU, wBFExpAmount, wBFDrinkAmout)   ***s***
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummary.aspx.cs:615:            //OP#16290 [UO API] 貴賓廳返回地區 2018-02-07
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummary.aspx.cs:673:                                        new XElement("City", _comp.wCity),//OP#16290  [UO API] 貴賓廳返回地區 2018-02-07
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentCard.aspx.cs:60:                    //2019-10-10_11:39:57 加上PostData Log到RollsMary_Sync.dbo.eAPILogDone
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentCard.aspx.cs:133:                        string _xmlResponse = SysUtil.XmlResponse(_result); // 2018-04-11 Fix Api_For_UO/AgentCard.aspx有2組XML OUTPUT 的Bug
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentCard.aspx.cs:136:                        //2019-08-21 18:01:52 加API Log
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentCard.aspx.cs:138:                            //2019-10-10_11:39:57 加上PostData Log到RollsMary_Sync.dbo.eAPILogDone
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummaryApps.aspx.cs:123:                            case "agentSummary": //account_A 總計
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummaryApps.aspx.cs:148:                            case "agentSpIouList_Y":    //營運_1
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummaryApps.aspx.cs:151:                            case "borrowerSpIouRecord_Y":   //營運_2
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummaryApps.aspx.cs:596:            // 營運_1
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/AgentInfo/AgentSummaryApps.aspx.cs:628:            // 營運_2
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:89:                    if (__valCollect["pShowSubLvlType"] is string) __showSubLevel = __valCollect["pShowSubLvlType"].ToString();  // "N" is 個人  "Y"  is 下線
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:102:                            case "chipStore1": //存碼細報表 
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:103:                                               //查詢-->存碼狀況查詢-->tab存碼細/總數表->細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:109:                            // 轉碼報表 (rpt link) //"~/ExcelTemplate/AtRptRolling1Temp.xlsx")
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:113:                            case "rolling2": //轉碼細報表    --ok
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:114:                                             //查詢-->轉碼查詢-->tab轉碼查詢->列印轉碼細數表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:120:                            case "rMarkerReport":   //報表-->借貸表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:121:                                                    //報表-->借貸表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:124:                            // 借貸提存表 (rpt link)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:131:                            // 消費管理->報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:138:                            case "rSalarySummary": //碼佣糧單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:188:        //存碼細報表 
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:196:            if (__valCollect["pSearchType"] is string) __searchType = __valCollect["pSearchType"].ToString(); //B is 存卡 I is 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:222:        //轉碼報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:240:                //  string _showSubLevel = "N"; // "N" is 個人  "Y"  is 下線
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:274:        //轉碼細報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:300:        //借貸現況表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:314:            if (__valCollect["pSearchType"] is string) __searchType = __valCollect["pSearchType"].ToString(); // O is 未歸還  C 已歸還
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:322:                // Y is 全部   N is 過期M
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:325:                        __searchType = "O"; // O is 未歸還  C 已歸還
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:359:        // 借貸提存表 (rpt link)
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:370:            if (__valCollect["pIOUType"] is string) __iouType = __valCollect["pIOUType"].ToString(); // 借貸提存表 (rpt link) ExportRptMarkerTran  A is 全部 S is 股本  I is IOU CI is 公司IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:402:        // 消費管理->報表
+/root/rollsmary-wpf/RollsMary/RollsMary.Web/RollsMary.Web/Api_For_UO/KioskReport.aspx.cs:448:        //碼佣糧單

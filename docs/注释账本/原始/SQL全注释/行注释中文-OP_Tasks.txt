@@ -1,0 +1,319 @@
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:4:--OP#38774 營運SMS - 客上2倍SMS報數
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:55:--OP#36183 [新會籍] 欠前消息系統優化
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:65:--OP#35169  FEATURE 新增黑名單匯入功能
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:91:--OP#38752 借貸提示新增現金M
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11_Update_Data.sql:103:--OP#39021 [新會籍] 接收尊華會訊息韓國分組
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:2:--OP#35022  B數佣金設定按週期設定
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:3:--重要：還要設置DB Job， 在CreateSystemConfig   exec [util].[spaCreateSystemConfig] 'GEN_BPLAYSET'
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:7:--OP#36757 權限修改加二次授權 FEATURE
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:13:--OP#36496 存碼細數表新增內部備註
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:22:--OP#36389 尊悅卡內部條件報表優化(加報表UI加週期)
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:29:--OP#35293 新會籍MD,VIP升級保持身份報表
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:45:--OP#31884 [Mary] J11及J12博彩佣金報表優化(加V2， 原報表保留)
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:68:--OP#35492,[新會籍] 客人入場提示會籍部SMS
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:69:--1.insert data into SUNERP.dbo.SMSFlowSet(要用Compare)
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:1272:--6.insert data into SUNERP.dbo.SMSDisplayType(要用Compare)
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:1303:--OP#35810,[新會籍] 需要對應跟進人組別發送SMS到不同的sunpeople群
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:1305:--1.Insert data into SUNERP.dbo.SMSFlowSet(要用compare)
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:3846:--OP#27923,營運新增及修改問題
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.09.7_Update_Data2020_04_27.sql:3871:--OP#36187,營運代理佣金率及SMS修改
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/UAT20190419/TelebetUpdateSysRemark.sql:2:--2019-04-18E城電投出碼確認更新舊的wSysRemark加上入場編號
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/UAT20190419/TelebetUpdateSysRemark.sql:3:---E城電投出碼確認, 存卡, MARKER, 存入公司戶口, 內部備註 加上入場編號 eg. [入場編號:3123456],將舊DATA 加上REMARK
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/UAT20190419/TelebetUpdateSysRemark.sql:11:   --1.電投 MARKER 
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#26235/UAT20190419/TelebetUpdateSysRemark.sql:33:  --2.電投 存卡
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:126:			--get 本戶連下線		
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:149:--get 轉碼
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:156:			--2018-04-23 OP#18262   Feature MD殺數報表 V2 即出後不影響 轉碼數,
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:157:			-- 即 mAgentBalRollingMonth.XXXXX 改為 mAgentBalRollingMonth.XXXXX_WithoutInstant, mAgentBalRollingDay.XXXXX改為mAgentBalRollingDay.XXXXX_WithoutInstant
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:262:		--Get 輸贏
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#18262/spq.GetRptMDWinLossMthDtl.sql:441:		--OP#15667 wPlaceCnt 需要以賬房出碼來count入場次數 2018-01-08
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37302/Import_DICJ黑名單29-02-2020.sql:2:--OP#37302, 黑名單匯入資料
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37302/Import_DICJ黑名單29-02-2020.sql:34:--設置默認值
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#37302/Import_DICJ黑名單29-02-2020.sql:44:--update 舊DICJ為T
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180809_xiaozhen_update_eSMSLexL2.sql:6:  -- 增加其他消費的狀態
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180809_xiaozhen_update_eSMSLexL2.sql:10:  -- 更新是否顯示“新增手續費總值”
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180828_xiaozhen_Delete_mUsrSMSGroup.sql:1:--不需要發送到AGNET 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:1:-- 所有預訂的溫馨提示刪除戶口
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:5:-- 船票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:9:-- 直升機
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:13:-- 警察開路
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:17:-- 機場服務
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:21:-- 導遊
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:25:-- 流動登機
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:29:-- 簽證（冇）
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:31:-- 旅遊套票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:35:-- 其它消費（冇）
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:37:-- * 私人飛機
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:41:-- 餐廳（冇）
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:43:-- 機票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:50:-- 酒店房間
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180524_shaohui_update_eSMSLexL.sql:57:-- 門票
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11OP#39009_Import_BlackList_DICJ_2020_05_31.sql:5:--OP#38593 [黑名單] DICJ黑名單更新 (5月) 
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11OP#39009_Import_BlackList_DICJ_2020_05_31.sql:39:--設置默認值
+/root/rollsmary-wpf/RollsMary/OP Tasks/TeamB/UAT/V3.11_Update_Data/V3.11OP#39009_Import_BlackList_DICJ_2020_05_31.sql:49:--Remove 舊的DICJ
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:6:-- 餐廳
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:8:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:10:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:12:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:19:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:21:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:23:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:31:-- 船票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:33:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:35:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:37:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:44:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:46:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:48:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:56:-- 直升機
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:58:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:60:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:62:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:69:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:71:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:73:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:80:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:82:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:84:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:91:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:93:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:95:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:102:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:104:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:106:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:113:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:115:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:117:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:124:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:126:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:128:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:135:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:137:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:139:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:148:-- 流動登機
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:150:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:152:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:154:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:161:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:163:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:165:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:173:-- 門票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:175:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:177:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:179:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:186:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:188:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:190:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:197:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:199:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:201:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:209:-- 其他消費
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:211:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:213:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:217:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:219:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:224:-- 酒店房間
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:227:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:229:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:231:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:240:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:242:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:244:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:251:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:253:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:255:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:262:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:264:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:266:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:273:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:275:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:277:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:284:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:286:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:288:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:299:-- 機票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:301:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:303:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:305:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:312:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:314:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:316:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:323:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:325:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:327:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:334:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:336:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:338:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:345:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:347:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:349:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:356:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:358:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:360:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:367:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:369:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:371:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:379:-- 私人飛機
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:381:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:383:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:385:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:392:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:394:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:396:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:403:     -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:405:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:407:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:415:-- 警察開路
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:417:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:419:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:421:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:428:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:430:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:432:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:441:-- 簽證
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:443:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:445:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:447:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:454:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:456:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:458:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:467:-- 機場服務
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:469:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:471:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:473:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:480:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:482:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:484:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:493:-- 旅遊套票
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:495:-- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:497:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:499:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:506:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:508:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:510:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:519:-- 導遊
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:521:-- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:523:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:525:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:532:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:534:    -- 刪除戶口相關
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180525_shaohui_update_eSMSLexL.sql:536:    -- 增加安排人、使用人
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180806_xiaozhen_update_eUpdateFerryAndHeliCost.sql:1:--更新舊數據對應的成本計算方式
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180716_xiaozhen_update_eSMSLexL.sql:5:    -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180716_xiaozhen_update_eSMSLexL.sql:7:  -- 增加房號相關記錄
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180716_xiaozhen_update_eSMSLexL.sql:15:     -- 更新SMS模板
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180716_xiaozhen_update_eSMSLexL.sql:17:  -- 增加房號相關記錄
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#19385/20180803_David_UPDATE_ACCT_AUTHTYPE_BOSS.sql:2:--UPDATE mlu SET mlu.wTitle = N'幕老' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20161003_David_UpdateAgentAccountType_OnHold.sql:1:-- OP#2588 更改戶口身份級別計算方式
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20161003_David_UpdateAgentAccountType_OnHold.sql:26:--UPDATE dbo.mLookUp SET wTitle = N'非凡' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20161003_David_UpdateAgentAccountType_OnHold.sql:30:--UPDATE dbo.mLookUp SET wTitle = N'至尊' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:33:					 --馬尼拉匯出積分至澳門
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:39:				--馬尼拉匯出積分至越南
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:45:				--馬尼拉匯出積分至澳洲
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:51:				--馬尼拉匯出積分至韓國
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:57:				--馬尼拉匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:63:				--澳門匯出積分至馬尼拉
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:67:				--澳門匯出積分至越南
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:71:				--澳門匯出積分至澳洲
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:75:				--澳門匯出積分至韓國
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:79:				--澳門匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:83:				--越南匯出積分至澳門
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:87:				--越南匯出積分至馬尼拉
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:91:				--越南匯出積分至澳洲
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:95:				--越南匯出積分至韓國
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:99:				--越南匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:103:				--澳洲匯出積分至澳門
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:107:				--澳洲匯出積分至馬尼拉
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:111:				--澳洲匯出積分至越南
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:115:				--澳洲匯出積分至韓國
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:119:				--澳洲匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:123:				--柬埔寨匯出積分至澳門			
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:128:				--柬埔寨匯出積分至馬尼拉			
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:133:				--柬埔寨匯出積分至越南			
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:138:				--柬埔寨匯出積分至澳洲			
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:143:				--柬埔寨匯出積分至韓國		
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:241:				--馬尼拉匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:255:				--澳洲匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:274:				--越南匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:290:				--澳洲匯出積分至柬埔寨
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:294:				--柬埔寨匯出積分至澳門			
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:299:				--柬埔寨匯出積分至馬尼拉			
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:304:				--柬埔寨匯出積分至越南	
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:309:				--柬埔寨匯出積分至澳洲		
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#4953/月息調配記錄報表 GetRptPointTransfer.sql:314:				--柬埔寨匯出積分至韓國	
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180220_Ivan_Update_mRptLang_MissingLang.sql:2:--Update rptl Set wValue = N'*カード消費含む'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180220_Ivan_Update_mRptLang_MissingLang.sql:11:--Update rptl Set wValue = N'カード消費'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180808_xiaozhen_update_eSMSLexL2.sql:6:  -- 增加其他消費的狀態
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180808_xiaozhen_update_eSMSLexL2.sql:10:  -- 更新是否顯示“新增手續費總值”
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/OP#17027/apiSet.SUNMD_SetProcessMDContactNotes_2018-04-16.sql:146:					--LEFT JOIN eRollTran AS eRT ON eRT.wTranNo = et.wRollTranNo  --因為eMDContactNotes AS et新增時沒有數據, 再Join mCompanyPublicIP后 WHERE mCPIP.wStatus = 'A' @pXML就沒有數據
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql:5:--Update mlu Set wTitle = N'会社 IOU' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql:14:--Update mlu Set wTitle = N'公司 IOU'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql:17: --Update mlu Set wTitle = N'公司 IOU' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql:23:--Update mlu Set wTitle = N'資本'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql:32:--Update mlu Set wTitle = N'股本'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang.sql:35: --Update mlu Set wTitle = N'股本'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql:338:-- Update mlu Set wTitle = N'韓国ウォーカーヒル ' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql:452:-- Update mlu Set wTitle = N'Wynn 多1 ' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql:455:-- Update mlu Set wTitle = N'Wynn 多1 ' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql:464:-- Update mlu Set wTitle = N'Wynn 多1 ' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql:563:-- Update mlu Set wTitle = N'中央帳場 ' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Cage.sql:593:-- Update mlu Set wTitle = N'フィリピン中央帳場 ' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Comp.sql:65:-- Update mlu Set wTitle = N'スターワールド (運営)' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Comp.sql:200:-- Update mlu Set wTitle = N'韓国ウォーカーヒル' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Comp.sql:263:-- Update mlu Set wTitle = N'仁川' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Comp.sql:362:-- Update mlu Set wTitle = N'中央帳場' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/20180213_Ivan_Update_mReportLang/mLookUpLang_Comp.sql:380:-- Update mlu Set wTitle = N'フィリピン中央帳場' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161001_Marco_MoveCompany.sql:2:-- (96) 菲律賓中央賬房太陽城, 菲律賓太陽城中央賬房 > 馬尼拉財務, 馬尼拉太陽城財務
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160531_Carey_Gen_IOUPenaltyAgentDtlTran.sql:8:--計算凍結agent 的凍結rate
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160531_Carey_Gen_IOUPenaltyAgentDtlTran.sql:82:		--agent 凍結 後的餘數, 歸公司
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39009/OP#39009_Import_BlackList_DICJ_2020_05_31.sql:5:--OP#38593 [黑名單] DICJ黑名單更新 (5月) 
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39009/OP#39009_Import_BlackList_DICJ_2020_05_31.sql:36:--設置默認值
+/root/rollsmary-wpf/RollsMary/OP Tasks/OP#39009/OP#39009_Import_BlackList_DICJ_2020_05_31.sql:46:--Remove 舊的DICJ
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161104_Marco_MoveCompany.sql:21:--「新濠影匯」轉回為「銀河卡利」
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161104_Marco_MoveCompany.sql:43:-- 系統場館：「新濠天地30」→「新濠影匯」
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161104_Marco_MoveCompany.sql:80:		--UPDATE c SET wChipCode=N'HKDCNYB', wCName=N'港/人B', wEName=N'HKD/CNY B Chip', c.wCurrCodeRelate=N'HKD,CNY'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161104_Marco_MoveCompany.sql:83:		--UPDATE c SET wChipCode='HKDCNYB', wCounterChipCode=N'HKDCNYB', wRollCombo='HKDCNYB|CNY', wRollComboCName=N'港/人B賭人民幣', wRollComboEName=N'HKD/CNY B Chip Play RMB' 
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161104_Marco_MoveCompany.sql:85:		--UPDATE c SET wChipCode='HKDCNYB',  wCounterChipCode=N'HKDCNYB', wRollCombo='HKDCNYB|HKD', wRollComboCName=N'港/人B賭港幣', wRollComboEName=N'HKD/CNY B Chip Play Hong Kong Dollar'  
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160405_Carey_Gen_IOUPenaltyAgentDtlTran.sql:8:--計算凍結agent 的凍結rate
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160405_Carey_Gen_IOUPenaltyAgentDtlTran.sql:62:		--agent 凍結 後的餘數, 歸公司
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171101_Lego_CRM_SendComplaintToSunPeopleAPI.sql:3:-- R#38595 客戶在CRM做了投訴，投訴的內容要經 sun people (suncity app) send 出去俾內部自己查閱，因此要做API
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171101_Lego_CRM_SendComplaintToSunPeopleAPI.sql:4:-- 每日 00:00 系統自動行一個schedule job, 去整理投訴記錄
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161118_Carey_UpdateSMSGroup.sql:2:--UPDATE mus SET mus.wDesc = N'綜合SMS',mus.wSeq = 5
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180220_Ivan_Update_mRptLang_MissingLang.sql:2:--Update rptl Set wValue = N'*カード消費含む'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20180220_Ivan_Update_mRptLang_MissingLang.sql:11:--Update rptl Set wValue = N'カード消費'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:2:-- (28) 金沙城, 金沙城太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:20:-- (50) 威尼斯, 威尼斯人太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:35:-- (85) 新濠鋒, 新濠鋒太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:51:-- (40) 新葡京, 新葡京太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:65:-- (60) 永利1, 永利1太陽城 > 永利多1, 永利多1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:96:-- (61) 永利, 永利太陽城 > 永利1, 永利1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:122:-- (70) 永利皇宮, 永利皇宮太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:138:-- (18) 永利3, 永利吉利太陽城 > 永利2, 永利2太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:160:-- (16) MGM, MGM太陽城 > MGM1, MGM1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:200:-- (86) MGM2, MGM金星太陽城 > MGM2, MGM2太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:222:-- (26) 凱旋門1, 凱旋門1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:238:-- (25) 凱旋門2, 凱旋門2勵揚太陽城 > 凱旋門2, 凱旋門2太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:269:-- (80) 巴黎人, 巴黎人太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:285:-- (21) 銀河, 銀河太陽城 > 銀河1, 銀河1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:320:-- (24) 新濠影匯, 新濠影匯太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:336:-- (29) 銀河3, 銀河二期,金星太陽城 > 銀河2, 銀河2太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:371:-- (23) 四季, 四季太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:387:-- (90) 皇冠, 皇冠太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:403:-- (10) 星際, 星際太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:415:-- (31) 墨爾本, 墨爾本皇冠太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:431:-- (35) 韓國華克, 韓國華克太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:447:-- (30) 卡卡灣, 卡卡灣太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:463:-- (33) 晨麗1, 晨麗1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:477:-- (34) 晨麗2, 晨麗2太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:493:-- (36) COD1, COD1太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:505:-- (37) COD2, COD2太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:521:-- (95) 中央賬房, 中央賬房太陽城
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:537:-- (96) 菲律賓中央賬房太陽城, 菲律賓太陽城中央賬房
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:554:-- (38) 晨麗撲克王, 晨麗撲克王
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20160922_Marco_MoveCompany.sql:570:-- (62) 澳門撲克王, 澳門撲克王
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171019_Carey_mLookup_membershipClub.sql:38:--	VALUES('MEMBERSHIP_CLUB','DIAMOND', 8, N'Diamond Club - 鴻利會', N'Diamond Club - 鴻利會', 'Y',0, '2017-09-08',N'', '','Y','Y')
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20171019_Carey_mLookup_membershipClub.sql:43:--	VALUES('MEMBERSHIP_CLUB','CHAIRMAN', 9, N'Chairman Club - 鴻利會', N'Chairman Club - 鴻利會', 'Y',0, '2017-09-08',N'', '','Y','Y')
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161015_Marco_MoveCompany.sql:1:-- 麻煩先把下面SMS枱頭［永利1太陽城］改回［永利太陽城］以及［永利2太陽城］改回［永利吉利太陽城］。
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161015_Marco_MoveCompany.sql:3:--select * from mCompanyLineGrp where wExpireYearMth='' And wLineGrpCompCName In (N'永利1太陽城', N'永利2太陽城')
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161015_Marco_MoveCompany.sql:7:-- update c Set wLineGrpCompCName=N'永利太陽城', wLineGrpCompEName=N'Wynn Suncity'
+/root/rollsmary-wpf/RollsMary/OP Tasks/Archive/Other/Archive/20161015_Marco_MoveCompany.sql:11:-- update c Set wLineGrpCompCName=N'永利吉利太陽城', wLineGrpCompEName=N'Wynn Joli Suncity'

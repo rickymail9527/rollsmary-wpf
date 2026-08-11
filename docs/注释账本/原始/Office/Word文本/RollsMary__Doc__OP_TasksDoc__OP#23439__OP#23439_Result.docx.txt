@@ -1,0 +1,15 @@
+OP#23439
+, 
+OPSMAN 
+的場面訊息
+, 
+增加一個
+"
+座位
+" 
+的數據
+B
+ranch: 
+[GZ-LittleTask]
+效果如下：
+SMS:

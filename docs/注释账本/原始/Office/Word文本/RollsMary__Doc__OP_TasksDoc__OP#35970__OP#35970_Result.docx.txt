@@ -1,0 +1,31 @@
+#35970
+ FEATURE 
+[
+新
+會
+籍
+] 
+更新特批設置到
+limo API 
+內
+1.
+http://192.168.0.117:8903/ApiLIMO/V1/GetCustomerProfile
+2.
+http://192.168.0.117:8903/ApiLIMO/V1/
+ 
+GetCustomerProfileByAgentCodeIn 
+B
+ranch: 
+[
+GZ-
+LittleTasks
+]
+效果如下：
+1.  
+GetCustomerProfile
+http://localhost/RollsMary.WebAPI.LIMO//ApiLIMO/v1/GetCustomerProfile
+2
+. 
+GetCustomerProfileByAgentCodeIn
+http://localhost/RollsMary.WebAPI.LIMO//ApiLIMO/v1/
+GetCustomerProfileByAgentCodeIn

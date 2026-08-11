@@ -1,0 +1,32 @@
+{
+  "ts": "20260727T092129Z",
+  "strict_pass": true,
+  "log_ok_lines": 293,
+  "log_remain": 78,
+  "log_soft_no_obj": 155,
+  "log_fail": 0,
+  "before": {
+    "coverage_pct": 93.07,
+    "present_n": 8423,
+    "missing_n": 627
+  },
+  "after": {
+    "coverage_pct": 98.11,
+    "present_n": 8879,
+    "missing_n": 171,
+    "missing_by_catalog": {
+      "CRM": 1,
+      "RollexAcct": 2,
+      "RollsMary": 148,
+      "SUNERP": 20
+    },
+    "missing_by_kind": {
+      "procedure": 112,
+      "table": 46,
+      "function": 2,
+      "type": 2,
+      "view": 9
+    }
+  },
+  "delta_present": 456
+}

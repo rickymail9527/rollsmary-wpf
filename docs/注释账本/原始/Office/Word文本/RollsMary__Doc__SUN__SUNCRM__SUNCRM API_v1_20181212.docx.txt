@@ -1,0 +1,581 @@
+送禮特批
+1.1
+SetGift
+ 
+添加
+/
+修改送禮
+/
+特批
+SetGift
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNCRM/V1/SetGift
+Parameter(s)
+rowid
+RowID
+有值（大於
+0
+，
+Update
+ record
+）、無值（小於等於
+0
+，
+Insert
+ new record
+）
+deptCode
+部門
+staffRid
+員工
+agentCodeIn
+戶口號碼
+date
+日期
+recipient
+收禮人
+currency
+貨幣
+amount
+金額
+type
+類別
+subType
+副類別
+isReceived
+已接收
+（
+’Y’,   ‘N’
+）
+remark
+備註
+eventRid
+活動代碼
+reasonCode
+送客原因
+debitCounterRid
+服務櫃檯
+cost
+成本
+status
+狀態
+crtDatetime
+創建時間
+crtUsrId
+創建人（經手人）
+updDatetime
+修改時間
+updUsrId
+修改人（經手人）
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+    "rowid": 0,
+    "deptCode": "FRONT",
+    "staffRid": 1000000264,
+    "agentCodeIn": "1000010180",
+    "date": "2018-11-29",
+    "recipient": "
+張三
+",
+    "currency": "HKD",
+    "amount": 2000,
+    "type": "01",
+    "subType": "0101",
+    "isReceived": "Y",
+    "remark": "
+測試送禮
+",
+    "eventRid": 10000000010001,
+    "reasonCode": "01",
+    "debitCounterRid": 10000000001027,
+    "cost": 1234,
+    "status": "A",
+    "crtDatetime": "2018-11-29 09:47:49.9665110",
+    "crtUsrId": 10000000010050,
+    "updDatetime": "2018-11-29 09:47:49.9675250",
+    "updUsrId": 10000000010050,
+    "recordState":"I"
+}
+-------------------------------------------------
+Return:
+{
+  "result": {
+    "rowid": 99000000010018
+  },
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": null
+}
+1.
+2
+Get
+Gift
+ 
+獲取送禮
+/
+特批
+GetGift
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNCRM/v1/GetGift
+Parameter(s)
+agentCodeIn
+戶口號碼
+Return
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+result
+Ref Example
+Example
+Param:
+{
+    "agentCodeIn": "1000010180"
+}
+-------------------------------------------------
+Return:
+{
+    "
+result
+": [
+        {
+            "rowid": 10000000001004,
+            "deptCode": "ROOM",
+            "staffRid": 0,
+            "agentCodeIn": "1000010180",
+            "date": "2017-10-24",
+            "recipient": "
+入戶
+67",
+            "currency": "HKD",
+            "amount": 500,
+            "type": "02",
+            "subType": "0205",
+            "isReceived": "N",
+            "remark": "gjgfj",
+            "eventRid": 0,
+            "reasonCode": "ENTRY_GIFT",
+            "debitCounterRid": 10000000010006,
+            "cost": 0,
+            "status": "A",
+            "crtDatetime": "2017-10-24 10:42:42",
+            "crtUsrId": 10000000010061,
+            "updDatetime": "2017-10-24 10:42:42",
+            "updUsrId": 10000000010061
+        },
+        {
+            "rowid": 10000000001007,
+            "deptCode": "ROOM",
+            "staffRid": 0,
+            "agentCodeIn": "1000010180",
+            "date": "2017-10-31",
+            "recipient": "
+某某
+",
+            "currency": "HKD",
+            "amount": 0,
+            "type": "01",
+            "subType": "0103",
+            "isReceived": "N",
+            "remark": "",
+            "eventRid": 0,
+            "reasonCode": "ENTRY_GIFT",
+            "debitCounterRid": 10000000010006,
+            "cost": 0,
+            "status": "A",
+            "crtDatetime": "2017-10-31 14:32:52",
+            "crtUsrId": 10000000010113,
+            "updDatetime": "2017-10-31 14:32:52",
+            "updUsrId": 10000000010113
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1.
+3
+GetGiftOptionList
+ 
+獲取扣數櫃檯、類別
+/
+副類別、貨幣、送禮原因、部門
+GetGiftOptionList
+Method
+Get/
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNCRM/V1/
+GetGiftOptionList
+Parameter(s)
+No Input parameter needed
+Return
+debitCounter
+List of
+ 
+service counter
+category
+List of 
+category and sub-category
+currency
+List of currency
+reason
+L
+ist of gift reason
+department
+List of 
+department
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+ 
+No Input parameter needed
+ -------------------------------------------------
+--------------------------------------
+Return:
+{
+    "debitCounter": [
+        {
+            "debitCounterRid": 10000000010001,
+            "debitCounterCode": "APP",
+            "debitCounterName": "APP",
+            "sorting": 1
+        },
+        {
+            "debitCounterRid": 10000000010002,
+            "debitCounterCode": "MG",
+            "debitCounterName": "MGM",
+            "sorting": 2
+        },
+        {
+            "debitCounterRid": 10000000010004,
+            "debitCounterCode": "MS",
+            "debitCounterName": "MGM 
+金星
+",
+            "sorting": 3
+        },
+        {
+            "debitCounterRid": 10000000010005,
+            "debitCounterCode": "CL",
+            "debitCounterName": "
+中土
+",
+            "sorting": 4
+        },
+        {
+            "debitCounterRid": 10000000010006,
+            "debitCounterCode": "CR",
+            "debitCounterName": "
+中央客戶訂務部
+",
+            "sorting": 5
+        }
+    ],
+    "category": [
+        {
+            "code": "01",
+            "name": "
+特批
+",
+            "sorting": 1,
+            "subCategory": [
+                {
+                    "code": "0101",
+                    "name": "BD - 
+贈送長房
+",
+                    "sorting": 1
+                },
+                {
+                    "code": "0102",
+                    "name": "BD - 
+贈送積分
+",
+                    "sorting": 2
+                },
+                {
+                    "code": "0103",
+                    "name": "
+其他
+",
+                    "sorting": 3
+                },
+                {
+                    "code": "0104",
+                    "name": "
+股東分紅
+",
+                    "sorting": 4
+                },
+                {
+                    "code": "0105",
+                    "name": "
+積分延期
+",
+                    "sorting": 5
+                }
+            ]
+        },
+        {
+            "code": "02",
+            "name": "
+送禮
+",
+            "sorting": 2,
+            "subCategory": [
+                {
+                    "code": "0201",
+                    "name": "
+升級禮品
+",
+                    "sorting": 1
+                },
+                {
+                    "code": "0202",
+                    "name": "
+充電寶
+",
+                    "sorting": 2
+                },
+                {
+                    "code": "0203",
+                    "name": "
+外團線開卡
+",
+                    "sorting": 3
+                },
+                {
+                    "code": "0204",
+                    "name": "
+生日禮物
+",
+                    "sorting": 4
+                },
+                {
+                    "code": "0205",
+                    "name": "
+私人飛機
+",
+                    "sorting": 5
+                }
+            ]
+        }
+    ],
+    "currency": [
+        {
+            "code": "AUD",
+            "name": "
+澳洲幣
+",
+            "sorting": 1
+        },
+        {
+            "code": "CNY",
+            "name": "
+人民幣
+",
+            "sorting": 2
+        },
+        {
+            "code": "HKD",
+            "name": "
+港幣
+",
+            "sorting": 3
+        },
+        {
+            "code": "KRW",
+            "name": "
+韓幣
+",
+            "sorting": 4
+        },
+        {
+            "code": "MYR",
+            "name": "
+馬幣
+",
+            "sorting": 5
+        }
+    ],
+    "reason": [
+        {
+            "code": "ENTRY_GIFT",
+            "name": "
+入場禮遇
+",
+            "sorting": 1
+        },
+        {
+            "code": "01",
+            "name": "
+開戶禮品
+",
+            "sorting": 2
+        },
+        {
+            "code": "02",
+            "name": "
+貴賓禮遇
+",
+            "sorting": 3
+        },
+        {
+            "code": "03",
+            "name": "
+附屬卡
+",
+            "sorting": 4
+        },
+        {
+            "code": "04",
+            "name": "
+外團線開卡
+",
+            "sorting": 5
+        }
+    ],
+    "department": [
+        {
+            "code": "OPERATE",
+            "crmCode": "",
+            "name": "
+營運
+",
+            "sorting": 1
+        },
+        {
+            "code": "VIPPROJECTDEV",
+            "crmCode": "",
+            "name": "
+海外貴賓市場拓展部
+",
+            "sorting": 2
+        },
+        {
+            "code": "IYA",
+            "crmCode": "",
+            "name": "
+公共及社會關係部
+",
+            "sorting": 3
+        },
+        {
+            "code": "MACCOM",
+            "crmCode": "",
+            "name": "
+市場傳播部
+",
+            "sorting": 4
+        },
+        {
+            "code": "PNR",
+            "crmCode": "",
+            "name": "
+採購及資源部
+",
+            "sorting": 5
+        }
+    ],
+    "wMsgNo": 0,
+    "wSuccess": true,
+    "wMsg": ""
+}
+1.
+4
+GetEvent 
+獲取活動代碼
+GetEvent
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+ApiSUNCRM/v1/GetEvent
+Parameter(s)
+startdate
+F
+ormat:
+ yyyy-MM-dd, allow null
+enddate
+F
+ormat:
+ yyyy-MM-dd, allow null
+Return
+e
+vent
+List of event code
+wMsgNo
+Message No.
+wSuccess
+True/false
+wMsg
+Return message
+Example
+Param:
+{
+    "startdate": "2017-12-05",
+    "enddate": "2018-12-06"
+}
+ 
+-------------------------------------------------
+Return:
+{
+  "event": [
+    {
+      "eventrowid": 10000000001002,
+      "eventCode": "ABC",
+      "eventName": "abc"
+    },
+    {
+      "eventrowid": 10000000010039,
+      "eventCode": "AS17A",
+      "eventName": "
+太陽城十週年活動
+"
+    }
+  ],
+  "wMsgNo": 0,
+  "wSuccess": true,
+  "wMsg": ""
+}

@@ -1,0 +1,417 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/MarkerRepository.cs:188:        //Marker 貸款管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/MarkerRepository.cs:242:        //comment原因：沒有用到，改為Set_TransferCentre
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/MarkerRepository.cs:258:        /// 取得M息,  MarkerDtlViewModel & 	SpecialMarkerDtlViewModel會用到. 舊代碼：Wcf.QuerySP.cs-> GetIOUPenalty_Grp  + lo.Entities.OrderBy(q => q.wCompNo).ThenBy(q => q.wRefNo).FirstOrDefault()
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/MarkerRepository.cs:708:        #region //Marker 月結貸款配置管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/IMarkerRepository.cs:38:        //comment原因：沒有用到，改為Set_TransferCentre
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/IMarkerRepository.cs:41:        ///取得M息,  MarkerDtlViewModel & 	SpecialMarkerDtlViewModel會用到.
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/IMarkerRepository.cs:42:        /// 舊代碼：Wcf.QuerySP.cs-> GetIOUPenalty_Grp  + lo.Entities.OrderBy(q => q.wCompNo).ThenBy(q => q.wRefNo).FirstOrDefault()
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/Service/IMarkerRepository.cs:96:        #region //Marker月結貸款配置管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/View/Popup/PrintPreviewPenaltyRtnReceipt.xaml.cs:21:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/View/Popup/PrintPreviewMarker_GhenLang.xaml.cs:21:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/View/Popup/PrintPreviewMarker.xaml.cs:23:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/View/Popup/PrintPreviewSpecialMarker.xaml.cs:21:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel_DICJ.cs:154:                    //上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel_DICJ.cs:156:                    //日期， 地區，公司，貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel_DICJ.cs:165:                    //單號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel_DICJ.cs:496:                    //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/View/Popup/PrintPreviewMarker_Aust.xaml.cs:21:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:43:        /// 如果保存Marker正常，但保存圖片失敗，並且Marker沒有返回RowID，則下次Save時僅更新Photo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:225:            ////TitleName = Lang.typeMARKERRETURNDTL_Core;//還款
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:313:            if ((_data.wCompNo != LoginInfo.wCompNo || (_data.wSettleCurrCode != LoginInfo.wCurrCode && LoginInfo.wIsMultCurrCode != "Y")) && _data.wType == "C") {                // 現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:340:            if (_data.wType == "Y") {   // 營運
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:356:            } else if (_data.wType == "C") {   // 現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:377:            } else {  // 海外
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:487:            if (_data.wRateType == 'M') {//月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerReturnViewModel.cs:721:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/ViewModelLocator.cs:29:            //Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/ViewModelLocator.cs:56:       *** Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/ViewModelLocator.cs:91:        ***end         Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/ViewModelLocator.cs:209:            //  Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/IOUBonusLstViewModel.cs:23:    /// 月結貸款配置管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/IOUBonusLstViewModel.cs:52:                    //戶口， 單號碼，狀態，類型，顯示天數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/IOUBonusLstViewModel.cs:335:                //保存成功之後需要重新加載一下
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/IOUBonusLstViewModel.cs:356:            //這裡得確定是否需要EDIT權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/IOUBonusLstViewModel.cs:361:            //完成時間是null的話要給最小值1990，完成月份為null的話要給最小值1
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CapitalTranWithdrawViewModel.cs:93:                    //numDayIssueInterest.IsEnabled = false; //Coding #760SUNCITY要求
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewMarker_GhenLangViewModel.cs:18:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewSpecialMarkerViewModel.cs:22:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewSpecialMarkerViewModel.cs:39:        // mAgent 的属性
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewSpecialMarkerViewModel.cs:42:        // message 传来的属性
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewMarker_AustViewModel.cs:24:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:33:        /// 因加經手人後，會Set __isSearch = false，產生Search不了的情況，為了Fix此bug,__isForInitSearch
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:87:                    //上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:90:                    //日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:93:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:96:                    //所有、只顯示尚未未清還、只顯示已輕還
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:103:                    //場地(Y)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:106:                    ////地區(F)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:112:                    //單號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:115:                    //營運編號(Y)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:118:                    //海外團號碼(F)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:121:                    //類型(Y)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:126:                    //類型(F)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:255:            // 因加經手人後，會Set __isSearch = false，產生Search不了的情況，為了Fix此bug,__isForInitSearch
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerLstViewModel.cs:307:            //重置按鈕
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewMarkerViewModel.cs:30:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditDtlViewModel.cs:572:                if (!String.IsNullOrWhiteSpace(UcAgentCodeVM.wAgentCodeIn)) {//update 月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditDtlViewModel.cs:587:            // 不能在澳門中央以外地區修改團M額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditDtlViewModel.cs:998:                    //2018-07-27 OP#20576,會籍開戶條件，需要有條件1的轉碼數才可以取消批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditDtlViewModel.cs:999:                    //澳門: 開戶24小時內 >= HKD 10萬轉碼 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditDtlViewModel.cs:1000:                    //菲律賓: 開戶24小時內 >= PHP 50萬轉碼 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditDtlViewModel.cs:1001:                    //柬埔寨: 開戶24小時內 >= USD 1萬 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/Popup/PrintPreviewPenaltyRtnReceiptViewModel.cs:22:    /// Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerRoveRefNoLstViewModel.cs:137:                    //戶口號碼  OP#15762 巨額交易報告書編號管理加過濾器篩選(Branch: GZ-LittleTasks) 20180122
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerRoveRefNoLstViewModel.cs:145:                    //借款人   OP#15762 巨額交易報告書編號管理加過濾器篩選(Branch: GZ-LittleTasks) 20180122
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerRoveRefNoLstViewModel.cs:148:                    //日期， 地區，公司
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerRoveRefNoLstViewModel.cs:151:                    //單號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CapitalDtlViewModel.cs:23:    //頁面沒有被引用
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:85:        //dtl基本信息
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:91:        //M息記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:95:        //限額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:99:        //還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:242:        //TextBlock文本
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:312:        /// Is__Edit設置的IsReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:353:        //設置文本框的最大值和最小值
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:371:        //匯率類型：月Rate OR 即日Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:377:                if (RateType == 'M') {//月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:379:                } else {//即日Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:583:                //舊版ucCustSearch.setAgentAllCustomerLst(ucAgent.SelectedAgent.wAgentCodeIn);
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:595:                    //舊版 tbBorrower.Text = "";
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:602:                //舊版ucCustSearch.tbCustCNameSearch.IsEnabled = false;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:603:                //舊版 ucCustSearch.lbPreviousBorrowers.IsEnabled = false;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:610:        //控件的初始化
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:788:                    //判斷是否要月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:790:                        RateType = 'M';//月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:792:                        RateType = 'D';//即日Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:797:                    //2016-04-14 帳房要求不能修改金額 OP#1202
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:799:                    //GetSpeicialIOUTran_ByRowId中的wOperateStatus和wOperateStatusDesc涉及到eOperateTran（RollsMary_Operate的db）,但是暫時沒用到這兩個字段，先不做處理
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:813:                        //如果是從單號進來，重新綁定
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:821:                //必須在UcAmountVM1，UcAmountVM2 set value 前，否則會因爲SelectTranTypeItem清零
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:824:                //設置文本框的範圍
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:843:                    RateType = 'D';//如果為空，默認為即日Rate，正常是不會出現這種情況的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1179:            //            //貨幣兌換
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1235:        //文本框可編輯控制
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1240:        //文本框可編輯控制
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1298:        //刪除還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1367:        //刪除記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1454:        //保存并列印
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1460:        //保存Dtl頁面的記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1473:            //IOUTranResult.wAmount = UcAmountVM2.wAmount;--cancel 2015年6月27日16:41:13
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1480:            //IOUTranResult.wPendingAmount = IOUTranResult.wAmount - IOUTranResult.wTotSetAmt ?? 0; --cancel 2015年6月27日16:41:31
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1657:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1666:        //保存图片
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/SpecialMarkerDtlViewModel.cs:1675:        /// 發送SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:81:                    options2.Add(new Option() { Key = "C", Title = Lang.txtShowUCredit });//可簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:82:                    options2.Add(new Option() { Key = "U", Title = Lang.txtShowUCredit_Share });//U可簽額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:83:                    options2.Add(new Option() { Key = "S", Title = Lang.txtShowShareCredit });//股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:84:                    options2.Add(new Option() { Key = "p", Title = Lang.wForeignCapitalAmt });//海外股本
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:85:                    options2.Add(new Option() { Key = "M", Title = Lang.txtShowMthInt });//月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:86:                    options2.Add(new Option() { Key = "L", Title = Lang.txtShowCashLoanInt });//個人借貸額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:87:                    options2.Add(new Option() { Key = "Y", Title = Lang.txtShowYellowCredit });//營運批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/CreditLstViewModel.cs:88:                    options2.Add(new Option() { Key = "F", Title = Lang.txtShowForeignCredit });//海外批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:30:        /// 如果保存Marker正常，但保存圖片失敗，並且Marker沒有返回RowID，則下次Save時僅更新Photo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:51:                    //2019-06-24 OP#30229 獲取個人化設定提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:214:            //在Set_InitObject函数里面
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:215:            if (_data.wCompNo != LoginInfo.wCompNo) {                // 現金
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:237:                //@@ModuleTitle = this.TitleName; //"ePopupMarkerReturn_C Dtl";//舊版本裏面是this.Name
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:250:                wShift = (LoginInfo.wInputShift ?? "").FirstOrDefault(),//這裡記得看一下是否為char
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:251:                wCounter = LoginInfo.wCounter ?? "",//這裡記得看一下是否為char
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:288:            //这里缺少LoadAuth()
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:290:            if (IOUTranData.wRateType == 'M') {//月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:311:            //    //這裡需要看一下是否和UcAmountVM對應
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:317:            //這裡缺少一個sp   GetMSysTableByItemCodeQuery
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:351:            //2019-06-24 OP#30229 提示已電話通知上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:393:            // 记录打印的Remark
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:524:            //OP#25936,Poker 退碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:584:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:617:            //call sp GetCustomerPhoto,這裡跟營運一樣，倒是copy
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerReturnDtlViewModel.cs:748:                        UcAmountVM.wAmount = ParamIn.bType == ViewModelCode.POKERCENTREDTL ? 0 : item.wTTLPendingAmount;   //OP#25936,Poker 退碼,wAmount 默認0
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/UserControls/UcCfIOUBonusDtlViewModel.cs:23:        //外部調用的時候需要給Mode其賦值
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/UserControls/UcCfRelatedIOUViewModel.cs:33:        //外部調用的時候需要給Mode其賦值
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel.cs:155:                    //上線
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel.cs:157:                    //日期， 地區，公司，貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel.cs:166:                    //單號碼
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerLstViewModel.cs:511:                    //AgentInfoLite已经改成Template
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:99:        ///// 如果保存Marker正常，但保存圖片失敗，並且Marker沒有返回RowID，則下次Save時僅更新Photo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:114:        private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:117:        private string _CheckedCustomer = "";//當前已check黑名單客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:119:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:266:                //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:570:                //2019-07-09 R#60046，OP#30229 股東下線設定 附屬功能 --> 出M提示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:572:                //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:841:                //2019-09-11 填寫借款人當存款人為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1020:        //月結M凍結文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1260:        // //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1313:        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1479:        //電投, 好E投要加上系統備註 Format: [入場編號:3123456]
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1619:            //電投要加上系統備註 Format: [入場編號:3123456]
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1688:                    //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1691:                    //一條龍 Flow
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1745:                    //2019-04-09 電投或好E投加入系統備註, Format: [入場編號:3123456]
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1758:                                        wRollingCentrePlayType = "BE";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1777:                                        //OP#18294 直接跳入HOLD卡出M畫面
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1856:                                    wRollingCentrePlayType = "E";//2019-03-28  電投用ShowType:A/B數/M 團 =  E / BE / BG
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:1882:                       //2016-04-14 帳房要求不能修改金額 OP#1202
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2043:                //還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2046:                //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2071:            //OP#28265,2019-05-17,SCMv3出碼兩種來源，check金額相符
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2082:                //2019-09-17 如果沒有check過，這裡check一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2092:            //* 14. ONETIME_ROLLING - 金額必需一樣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2156:            //是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2159:            //及時M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2212:                        //2019-04-09 電投或好E投綜合理財或Marker加入系統備註, Format: [入場編號:3123456]
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2269:                        //2019-04-09 電投或好E投綜合理財或Marker加入系統備註, Format: [入場編號:3123456]
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2279:                //Hold 卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2299:                        //2019-04-09 電投或好E投綜合理財或Marker加入系統備註, Format: [入場編號:3123456]
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2404:                        pTCM.pTME.ActionType = "MARKER";//這個是動作，可以知道好E投錢包這次的操作，表示要update 到TelebetWalletTran的UUIDMarker
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2467:                        //else if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet_V3") {//已經改為在wcf call了，另外，這個時候不需要發SMS，因為錢包的狀態還沒完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2469:                        //    //未完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2480:                //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2506:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2619:                        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2770:                //        //1 股本 Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2780:                //        //2 月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2787:                //        //3 U可簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2797:                //        //4 信貸額 Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2807:                //        //5 娛樂場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:2817:                //        //6 凍結
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3093:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3346:            **批額 > IOU > 公U 只有直接授信可以簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3363:                    //decimal _TtlIOUAmountHKD = Math.Floor(UcAmountVM.wAmountHKD / 10000) * 10000; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3364:                    decimal _TtlIOUAmountHKD = UcAmountVM.wAmountHKD; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3366:                    decimal _tmpTTLIOUAmountHKD = 0; //已扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3368:                    decimal _OutStandingAmountHKD = 0; //餘數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3370:                    decimal _wRealAmount = 0; //實借金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3371:                    decimal _finalAmount = 0; //尾數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3451:                                //    //如果月息負數,要先扣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3494:                                //    //如果股本負數,要先扣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3525:                                //直接授信---------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3577:                                    //如果批額..轉為借上線-----> 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3578:                                    //搵直接授信/ 如果無就第三層
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3587:                                    ////如果批額已經用過..(即下線已用) 需要先扣除, 而BAL 不能 大過 直接授信批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3588:                                    ////批額不能大過上線 總可借批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3641:                                    //可以用批額ge條件係一定要係 直接授信 / 第三層 中左其中一個就係真批額 (其他有批額的要睇上線簽緊咩去顯示)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3670:                                //只去到直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3679:                        //凍卡出M | 凍佣出M | 凍柴出M | 及時M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3696:                        //最後一層 如果乜都冇出公U
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3776:                            //如果股本細過 0 即為爆數, 咁只會用海外額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3784:                                //其他額只加正數, 因為負數會比之後額扣掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3814:                        //最後一層 如果乜都冇出第三層IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3896:            * 下線U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3906:                    decimal _TtlIOUAmountHKD = UcAmountVM.wAmountHKD; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3908:                    decimal _tmpTTLIOUAmountHKD = 0; //已扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3910:                    decimal _OutStandingAmountHKD = 0; //餘數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3912:                    decimal _wRealAmount = 0; //實借金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:3913:                    decimal _finalAmount = 0; //尾數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4046:                                //直接授信---------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4090:                                    //如果批額..轉為借上線-----> 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4091:                                    //搵直接授信/ 如果無就第三層
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4100:                                    ////如果批額已經用過..(即下線已用) 需要先扣除, 而BAL 不能 大過 直接授信批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4101:                                    ////批額不能大過上線 總可借批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4150:                                    //可以用批額ge條件係一定要係 直接授信 / 第三層 中左其中一個就係真批額 (其他有批額的要睇上線簽緊咩去顯示)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4179:                                //只去到直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4188:                        //凍卡出M | 凍佣出M | 凍柴出M | 及時M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4205:                        //最後一層 如果乜都冇出公U
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4281:                            //如果股本細過 0 即為爆數, 咁只會用海外額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4289:                                //其他額只加正數, 因為負數會比之後額扣掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4319:                        //最後一層 如果乜都冇出第三層IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4354:                        //2019-07-22 15:15:29 Fix Options_RollSource_All沒有對應的Record時, 會有Error
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4431:        /// 計算最大可借額, 因唱M 為HKD 需要轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4433:        /// <param name="pTtlIOUAmount">總需要借貸額</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4434:        /// <param name="pTtlIOUAmountHKD">總需要借貸額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4435:        /// <param name="pBal">最大額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4436:        /// <param name="ptmpIOUAmountHKD">最大可扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4437:        /// <param name="ptmpTTLIOUAmountHKD">已扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4438:        /// <param name="oRealAmount">實際借貸額</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4439:        /// <param name="otmpTTLIOUAmountHKD">已扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4440:        /// <param name="oOutStandingAmountHKD">剩餘扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4446:            // 如果有餘額需要+1萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4452:            //如果 剩餘扣數額 > 0 需 CUT 致萬位
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4612:                        //如果直接改30天期最優先
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4613:                        //澳門 人民幣,月息優先
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4614:                        //如果-1 即係搵唔到..要用mCreditDaySet
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4762:        /// OP#17393 好E投錢包管理 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4769:            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wIOUGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4776:                    // r.wStatus = "C";2018-04-12 17:53  要加柴戶口才算完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4790:        /// 2018-11-14 R#52752  SCM V3 未完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4795:        //    //要更新SUNERP.dbo.TelebetWalletTran
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4800:        //            //  r.SysStatus = "C"; 要加柴戶口才算完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4822:        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4896:        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4900:                //記錄有提示的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4943:        /// 記錄現時的戶口或客人是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2ViewModel.cs:4960:        /// Check是否黑名單記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:85:        /// 如果保存Marker正常，但保存圖片失敗，並且Marker沒有返回RowID，則下次Save時僅更新Photo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:98:        private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:127:        //修改寬限天數，息率是否ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:183:        //發SMS
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:264:        //IOUTran記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:267:        //M息記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:330:        //公司 ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:335:        //當查找不到結果時，新增
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:338:        //月結M凍結
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:341:        //月結M凍結文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:346:        //還款記錄數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:350:        ///舊版： spMarker.DataContext as vwIOUTran
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:368:        //還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:374:        //月結M凍結
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:380:        //月結M凍結文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:476:        /// 是否新增
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:485:        //還款記錄數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:528:                        IsMonthRate = false, //MARKER 暫時用月RATE
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:574:        //匯率類型：月Rate OR 即日Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:580:                if (RateType == 'M') {//月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:582:                } else {//即日Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:590:            //OP#1565 澳門和馬尼拉地區封鎖公司匯率出M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:608:        //CH個人貸款時不顯示，其他一般貸款顯示.
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:611:        //M息，根據LoadIOUPenalty，有記錄才顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:620:        //是否顯示轉碼戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:623:        //CH個人借貸不顯示，一般貸款，僅LoginInfo.wIsEnabledElite才顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:626:        //新增時不顯示日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:629:        //結算日期，僅LoginInfo.wCompLocationGrp != "mac01"時顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:632:        //合同編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:635:        //現金合同編號
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:638:        //歸還類,修改時僅wTranType == "SR"/ "IR" / "CIR" 才顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:641:        //凍M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:678:        /// 是否顯示轉碼戶口,CH個人借貸不顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:691:        ///CH個人借貸不顯示，一般貸款，僅LoginInfo.wIsEnabledElite才顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:698:        //新增時不顯示日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:704:        //結算日期
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:710:        //合同編號(一般借貸)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:716:        //Cash合同編號(CH個人借貸)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:722:        //歸還類,修改時僅wTranType == "SR"/ "IR" / "CIR" 才顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:728:        //凍M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:792:        //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:819:        //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1042:            //Run_CloseCommand();//保存和列印 也是要跳到上個case
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1103:                        // 海外廳客人要完團先計Credit Day, 但不可以超過8日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1105:                        wCheckOutDateTime = Utils.Now,       // 統一用開單日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1160:                        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1168:                    //判斷是否要月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1170:                        RateType = 'M';//月Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1172:                        RateType = 'D';//即日Rate
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1175:                    //圖片部分新版有BaseControl spCustomerPhoto.DataContext = __newCustomerPhoto;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1176:                    //***tpTime頁面不顯示，不用處理***tpTime.Value = DateTime.UtcNow.AddHours(8);
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1189:                     ****end 舊版*/
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1192:                    //2016-04-14 帳房要求不能修改金額 OP#1202
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1200:                    //編輯時，借款人不可修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1219:                    // 唔係同一更唔可以改金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1245:                        //***未加 *** ucAmount.numAmount.Maximum = (double)(((IOUTranResult.wPendingAmount ?? 0) + IOUTranResult.wAmount) / Utils.AmtBase());
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1275:                        //**此舊代碼不用，因為下面已經Hidden,btnDelete.IsEnabled = (IOUTranResult.wTotSetAmt ?? 0) == 0;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1288:                        RateType = 'D';//如果為空，默認為即日Rate，正常是不會出現這種情況的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1294:                // Done已經處理，改為前面加上IOUTranResult (舊代碼 spMarker.DataContext = ddsIOUTran.DataView.CurrentItem)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1309:                //**tpTime頁面已經隱藏，不用 tpTime.Value = ((vwIOUTran)ddsIOUTran.DataView.CurrentItem).wDate;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1316:                    //要Check一下這個EnableHKD是什麼 ucAmount.EnableHKD = true;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1325:                //還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1331:                //M息
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1558:                //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1577:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1642:        //IOU/CH不同時，頁面有些部分要隱藏/顯示，舊代碼OnNavigatedTo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1652:            //個人借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1660:                //以上兩個= IsVisHiddenIsCHType
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1671:            } else { //一般借貸
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1684:            // ***此段代碼未加上，因UcAgent沒有CanReadSCard, ucAgent.CanReadSCard = AcsUtils.GetLoginInfoCtrlParam("IS_SHOW_AGENT_CARD") == "Y";
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1719:        //舊版: ddsIOUTranReturn.GetVwIOUTranByCage
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1763:        //取得M息,編輯的時候才Load, Load後於頁面spIOUPenalty顯示出來(公司下一行)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1924:        //舊版對應 ucAgent_SearchCompleted
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1946:                //舊版ucCustSearch.setAgentAllCustomerLst(ucAgent.SelectedAgent.wAgentCodeIn);
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1970:                    //舊版 tbBorrower.Text = "";
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1984:                //舊版ucCustSearch.tbCustCNameSearch.IsEnabled = false;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:1985:                //舊版 ucCustSearch.lbPreviousBorrowers.IsEnabled = false;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2032:                            //wURemark = (_agentCreditTmp.wURemark.Contains("CIOU")) ? "CIOU" : "BLUE",   舊版本也是用BLUE，這個是不正確的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2098:        //修改寬限天數，息率是否ReadOnly
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2163:                //舊代碼 btnSaveAndPrint.IsEnabled = btnSave.IsEnabled = lo.Entities.Count() == 0;
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2167:                    //此句用不了，改爲 Dispatcher.BeginInvoke(() => { tbRefNo.Focus(); });
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2366:                //澳門 人民幣,月息優先
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2367:                //如果-1 即係搵唔到..要用mCreditDaySet
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2409:                ////澳門 人民幣,月息優先
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2580:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2796:                //pLocation = "", --2015年7月28日09:26:53
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2798:                //pCompNo = LoginInfo.wCompNo --2015年7月28日09:28:54
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlViewModel.cs:2937:        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid) 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:99:        ///// 如果保存Marker正常，但保存圖片失敗，並且Marker沒有返回RowID，則下次Save時僅更新Photo
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:114:        private string _CheckedCustomer = "";//當前已check黑名單客戶
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:116:        //用於記錄Hit中的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:235:                //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:520:                //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:954:        //月結M凍結文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1145:        // //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1188:        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1493:                                        //OP#18294 直接跳入HOLD卡出M畫面
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1585:                    //2016-04-14 帳房要求不能修改金額 OP#1202
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1730:                //還款記錄
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1733:                //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1759:                //2019-09-17 如果沒有check過，這裡check一次
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1811:            //是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:1927:                //Hold 卡
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2074:                            //2018-11-14 R#52752  SCM V3  未完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2103:                    //方法裏有close
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2215:                        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2366:                //        //1 股本 Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2376:                //        //2 月息
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2383:                //        //3 U可簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2393:                //        //4 信貸額 Popup
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2403:                //        //5 娛樂場
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2413:                //        //6 凍結
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2626:            //集團
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2879:            **批額 > IOU > 公U 只有直接授信可以簽
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2896:                    //decimal _TtlIOUAmountHKD = Math.Floor(UcAmountVM.wAmountHKD / 10000) * 10000; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2897:                    decimal _TtlIOUAmountHKD = UcAmountVM.wAmountHKD; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2899:                    decimal _tmpTTLIOUAmountHKD = 0; //已扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2901:                    decimal _OutStandingAmountHKD = 0; //餘數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2903:                    decimal _wRealAmount = 0; //實借金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2904:                    decimal _finalAmount = 0; //尾數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2943:                                //    //如果月息負數,要先扣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:2986:                                //    //如果股本負數,要先扣
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3017:                                //直接授信---------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3069:                                    //如果批額..轉為借上線-----> 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3070:                                    //搵直接授信/ 如果無就第三層
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3079:                                    ////如果批額已經用過..(即下線已用) 需要先扣除, 而BAL 不能 大過 直接授信批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3080:                                    ////批額不能大過上線 總可借批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3133:                                    //可以用批額ge條件係一定要係 直接授信 / 第三層 中左其中一個就係真批額 (其他有批額的要睇上線簽緊咩去顯示)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3162:                                //只去到直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3171:                        //凍卡出M | 凍佣出M | 凍柴出M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3188:                        //最後一層 如果乜都冇出公U
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3268:                            //如果股本細過 0 即為爆數, 咁只會用海外額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3276:                                //其他額只加正數, 因為負數會比之後額扣掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3306:                        //最後一層 如果乜都冇出第三層IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3388:            * 下線U額已簽不用對扣 U額, 因為都是上線的
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3398:                    decimal _TtlIOUAmountHKD = UcAmountVM.wAmountHKD; //總數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3400:                    decimal _tmpTTLIOUAmountHKD = 0; //已扣數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3402:                    decimal _OutStandingAmountHKD = 0; //餘數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3404:                    decimal _wRealAmount = 0; //實借金額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3405:                    decimal _finalAmount = 0; //尾數
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3498:                                //直接授信---------------------------------------------------------------------------------------------------------------------------------------
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3542:                                    //如果批額..轉為借上線-----> 直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3543:                                    //搵直接授信/ 如果無就第三層
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3552:                                    ////如果批額已經用過..(即下線已用) 需要先扣除, 而BAL 不能 大過 直接授信批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3553:                                    ////批額不能大過上線 總可借批額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3602:                                    //可以用批額ge條件係一定要係 直接授信 / 第三層 中左其中一個就係真批額 (其他有批額的要睇上線簽緊咩去顯示)
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3631:                                //只去到直接授信
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3640:                        //凍卡出M | 凍佣出M | 凍柴出M
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3657:                        //最後一層 如果乜都冇出公U
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3733:                            //如果股本細過 0 即為爆數, 咁只會用海外額
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3741:                                //其他額只加正數, 因為負數會比之後額扣掉
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3771:                        //最後一層 如果乜都冇出第三層IOU
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3881:        /// 計算最大可借額, 因唱M 為HKD 需要轉換
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3883:        /// <param name="pTtlIOUAmount">總需要借貸額</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3884:        /// <param name="pTtlIOUAmountHKD">總需要借貸額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3885:        /// <param name="pBal">最大額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3886:        /// <param name="ptmpIOUAmountHKD">最大可扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3887:        /// <param name="ptmpTTLIOUAmountHKD">已扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3888:        /// <param name="oRealAmount">實際借貸額</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3889:        /// <param name="otmpTTLIOUAmountHKD">已扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3890:        /// <param name="oOutStandingAmountHKD">剩餘扣數額 HKD</param>
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3896:            // 如果有餘額需要+1萬
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:3902:            //如果 剩餘扣數額 > 0 需 CUT 致萬位
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4062:                        //如果直接改30天期最優先
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4063:                        //澳門 人民幣,月息優先
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4064:                        //如果-1 即係搵唔到..要用mCreditDaySet
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4212:        /// OP#17393 好E投錢包管理 
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4219:            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wIOUGuid
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4226:                    // r.wStatus = "C";2018-04-12 17:53  要加柴戶口才算完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4242:            //未完成
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4261:        //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4265:                //記錄有提示的黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4310:        /// 記錄現時的戶口或客人是否中了黑名單
+/root/rollsmary-wpf/RollsMary/RollsMary.Marker/ViewModel/MarkerDtlV2_DICJViewModel.cs:4327:        /// Check是否黑名單記錄

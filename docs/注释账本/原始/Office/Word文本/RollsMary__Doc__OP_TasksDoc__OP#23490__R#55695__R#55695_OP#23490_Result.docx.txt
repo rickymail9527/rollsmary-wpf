@@ -1,0 +1,12 @@
+R#55695,
+OP#
+23490
+, 轉場的入場/離場SMS(聯盟E城)
+ 
+B
+ranch: 
+[
+SCM_V3
+]
+效果如下：
+Call api changeZone後會發

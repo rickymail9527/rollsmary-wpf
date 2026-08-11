@@ -1,0 +1,142 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/Popup/PrintPreviewConfirmSheetViewModel.cs:38:                //客上數
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/Popup/PrintPreviewConfirmSheetViewModel.cs:45:                //客下數
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/Popup/BPlayExchangeViewModel.cs:185:                        }//存卡, 存單
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/Popup/BPlayExchangeViewModel.cs:191:                                        //BPlay 結算同agent 存取會以一條訊息出 所以Type B不用同TranType
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/Popup/BPlayExchangeViewModel.cs:223:                                _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;//R#54739,OP#23490,電投存卡（代理戶口）（E城）
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:42:        //用於存全部的記錄        
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:84:                    //公司
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:96:                    //週期
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:105:                    //戶口
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:112:                    //連下線,單一,介紹人
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:124:                    //中文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:132:                    //英文姓名
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:140:                    //開戶日期-至
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:151:                    //電話
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:159:                    //主要語言
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:170:                    //類型
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:184:                    //本月有轉碼
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:200:                    //佣金率
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:208:                    //飲食率
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:262:        //ListView上面幾個控件的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:321:        //控制兩個ListView前三列顯示
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:328:        //控制公司的可見
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:332:        //控制wAgentCode08的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:336:        //控制wSttleCurrCode的可見性
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:340:        //控制wDrinkToCashRate
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:597:                    //沒有分頁&排序, 不用加上SearchStr_Org處理
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:618:        //加載兩個ListView
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:818:        //加載cbChipCode的數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:841:        //加載cbCurrCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:872:        //加載lbRollTypeCode數據源
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1054:        //對應原來代碼的GetPeriodCodeIn
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1093:                //0  <-- 籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1094:                //1  <-- 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1095:                //2  <-- 投注方法
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1098:                //13 <-- (股東,代理) 回現金%
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1099:                //15 <-- 澳門結算
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1102:                //1  <-- 籌碼代號
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1103:                //2  <-- 貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1104:                //3  <-- 投注方法
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1106:                //13 <-- 公司
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1107:                //16 <-- 澳門結算
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1115:                //18 <-- 澳門結算  (不顯示)
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1120:                // 馬尼拉 case
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1128:                    // 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1135:                    // 非 馬尼拉 & 澳門 case
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1143:            // Setting Base on Rolling System Version -- not Common case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1154:            // Roll Type 現金 case 出返
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1580:            //先將原來的copy到__SettleItemSetTot，用于以后對數據是否修改
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1589:            //Load新頁
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1600:                //替換法后續的頁
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlaySettleItemSetLstViewModel.cs:1608:                //最後一頁
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:319:                // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:320:                // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:321:                // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:323:                // 不同場管, View MODE
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:346:                        // 加彩                        
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:372:                if (value.wGameSite != LoginInfo.wCompNo) { // && !(IsFlow && ((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") //E城出碼電投部分跨館已經需要在開數場館出現，其他場館入來只能看，不能改
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:379:                //2019-02-20 如果是電投的B單 不能在B數裡按交易（直接在B數Menu->B數管理） wChipCode == "TB"
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:393:                if (IsFlow && FlowCd == "SCMv3_BPlay" && __IsEnabled == BPlayStatusType.NEW) {//如果是E城出碼的確認的B數，DISABLE 凍結柴金額後面的選擇
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:735:                    //LoadBPlayAgentProfileExtData();//2019-07-07 舊版個人化設定停用
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:759:                        //2021 - 02 - 03，OP#40521,[黑名單]新增優化
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:768:        //OP#40521, [黑名單] 黑名單優化 2021-02-03
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1054:                            //電投V2 再存入做B數加彩自動跳
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1055:                            if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1207:                //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1212:                        //B數不需要傳凍結金額
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1229:            //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1299:                        wRatio = ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST" ? 0 : 100, //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1328:                            wRatio = ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST" ? ((BPlayModel)ParamIn).wRatio : 0, //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1351:                // 暫時唔要.....
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1370:                //Update Name 月結
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1499:                //2019-03-10 R#56561 Fix 電投玩法的B數出現 Warn “好E投B數單不能偷食”
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1500:                //電投玩法的B數去掉這個Warn
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1559:                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1731:                        //2017-02-03 偷食拎月結佣金 
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1737:                        //偷食...食津變佣金
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1772:            //Auto Set 偷食
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1814:            // 今場離枱 - (上場離枱 + 今場本金 - 上場本金) 
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1818:            // 原輸嬴數 = 離枱數 - 本金 + 水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1819:            // 更改後輸嬴數 = 離枱數 - 本金 + 水錢 + 取現
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1849:                        // 帳房要求轉至百位..
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1880:                    // 帳房要求轉至百位..
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1981:                // 1 設定中, 2 要求開場, 
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1982:                // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:1983:                // 9 已取消, 10 已離場, 11 己結算
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2155:        NEW,                // 新單
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2156:        EDIT,               // 修改
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2157:        CANCEL,             // 取消        
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2158:        EXIT,               // 離場
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2159:        SETTLE,             // 結算
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2161:        CONTINUE_NEW,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2162:        CONTINUE_EDIT,       // 續場修改
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2203:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2206:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2211:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2216:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2220:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2227:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2235:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2245:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2285:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2288:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2293:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2298:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2302:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2308:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2316:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2326:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2393:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2396:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2401:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2406:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2410:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2417:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2424:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2434:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2472:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2475:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2480:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2485:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2489:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2495:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2502:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2512:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2551:                ,"wChipCode" // 出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2561:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2564:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2569:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2574:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2578:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2585:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2593:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2603:                //離枱
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2637:                ,"wChipCode" // 出碼類
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2647:                //第二貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2650:                //本金貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2655:                //客人貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2660:                //結算貨幣
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2664:                //備註
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2671:                //佔成
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2679:                //水錢
+/root/rollsmary-wpf/RollsMary/RollsMary.BPlay/ViewModel/BPlayDtlViewModel.cs:2689:                //離枱

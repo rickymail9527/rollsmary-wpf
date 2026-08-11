@@ -1,0 +1,4502 @@
+Information Technology
+Suncity Group Ltd.
+Information Technology
+Suncity Group Ltd.
+     
+     
+CRM BAR
+System API Reference
+CRM BAR
+System API Reference
+Table of Content
+0
+CRM BAR
+51
+System API Reference
+0
+Table of Content
+1
+VERSION HISTORY
+3
+API REFERENCE
+4
+1.
+0
+ Get
+Usr
+4
+1.1 GetAgentcodein
+4
+1.2 GetAgentProfile
+5
+1.3 GetAgentImage
+7
+1.4 GetAgentPerformance
+7
+1.5 GetAgentCredit
+8
+1.6 GetAgentCheckin
+9
+1.7 GetAgentGamingProducts
+10
+1.8 GetAgentExpenses
+11
+1.9 GetAgentLastActivity
+12
+1.10 GetAgentCheckinActivities
+13
+1.11 GetAgentFavoriteVIPHotel
+14
+1.12 GetAgentSchedule
+15
+1.13 GetAgentTreeView
+16
+1.14 GetAgentComment
+17
+1.15 GetAgentMeetUp
+18
+1.16 GetAgentPreferenceAndInterest
+19
+1.17 GetAgentShoppingRecord
+21
+1.18 GetAgentPreferenceAndInterestV2
+23
+1.19 GetAgentScheduleByDate
+25
+1.20 GetIsAgentFollow
+27
+1.21 GetAgentCreditHistory
+28
+SunPeople CRM UI Mapping
+35
+1. Agent CRM Profile
+35
+2. Agent Performance
+35
+3. Agent Credit
+36
+4. Agent Checkin
+38
+5. Gaming Products
+38
+6. Agent Expenses
+39
+7. Agent Last Activity
+40
+8. Agent Checkin Activities
+41
+9. Agent Schedule
+42
+10. Agent Complementary & Meet
+44
+11. Agent Comment & Request
+45
+12. Agent Complain
+46
+13. Agent Shopping Records
+47
+14. Agent Preferences & Interests
+48
+15. Agent Favorite VIP & Hotel
+49
+16. Sub Agent Accounts
+50
+APPENDIX
+51
+REF#A Card Image
+51
+VERSION HISTORY
+Version #
+Revision Date
+Author
+Reason
+1.0
+2017-04-
+26
+Luis L.
+Initial design definition draft
+1.01
+2017-05-17
+Terry W.
+a
+m
+e
+nd 
+API : 1.1, 1.2, 1.5, 1.6, 1.8, 1.9
+1.02
+2017-06-01
+T
+erry W.
+A
+mend 
+API 
+:
+ 
+1.12
+1.03
+2017-06-01
+T
+erry W.
+A
+mend 
+API 
+:
+ 
+1.12
+1.04
+2017-06-06
+T
+erry W.
+A
+dd 
+new API : 
+1.17
+ GetAgentShoppingRecord
+1
+.05
+2017-06-08
+Terry W.
+U
+pdate 
+page 32 relate API # to 1.15
+1
+.06
+2017-09-18
+Terry W.
+Update API : 1.2
+, 
+1.14 
+1
+.07
+2
+017-11-07
+Terry W.
+Add new API : 1.18 
+GetAgentPreferenceAndInterest v2
+Update API# 1.15
+1.08
+2017-11-30
+Tinsley L.
+Add new API : 1.0 GetUsr
+1.09
+2017-12-01
+Alfred
+Add new API : 1.20 SUNCRM_GetIsAgentFollow
+1.10
+2017-12-27
+Alfred
+Add new API: 1.22 GetAgentListForSMS
+API REFERENCE
+API #
+1.
+0
+ Get
+Usr
+Service
+ACS
+API
+{host}/apiSUNCRM/V1/GetUsr
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+wActionCode
+檢查這個
+ action code 
+的
+ user account, 
+需要擁有使用查詢
+ - 
+查數易的權限
+wADAccount
+只是單純是
+Sunpeople Device 
+目前挷定的
+ ADAccount, 
+跟
+checking 
+沒有關係
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+result
+result : { "wResult":"true",
+"wUsrId":"01080015",
+"wCName":"Terry Wong"
+}
+ 
+Example
+API #
+1.1 GetAgentcodein
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentcodein/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_query_key
+Rollsmary : 
+wAgentCode
+,
+ wAgentCode_Old
+,
+ wAgentCode_Src
+,
+ wCName
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_list
+Dataset of images in bytes array
+agent_list : { 
+   { 
+      “agent_codein” : “wAgentcodein”,
+      “agent_code” : “wAgentcode_display”,
+      “agent_name” : "wCName” 
+   }, {
+     …
+   }
+}
+NOTE: If input agent level 2, return all the shareholders in level 3 within the same agent line. 
+Example
+API #
+1.2 GetAgentProfile
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentProfile/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_code
+Rollsmary wAgentcode_display format (e.g. (AA) 001
+組
+ 9999)
+agent_codein
+Rollsmary agent unique id
+agent_name
+agent name 
+agent_nick
+nam
+e
+a
+gent 
+nickname
+agent_level
+“1” = 
+太陽客戶
+ 
+(APPENDIX_A - Card_1png)
+“2” = 
+金太陽
+ 
+(APPENDIX_A - Card_2png)
+“3” = 
+卓越
+ 
+(APPENDIX_A - Card_3png)
+“4” = 
+非凡
+ 
+(APPENDIX_A - Card_4png)
+“5” = 
+奇蹟
+ 
+(APPENDIX_A - Card_5png)
+“6” = 
+傳奇
+ 
+(APPENDIX_A - Card_6png)
+“7” = 
+至尊
+ 
+(APPENDIX_A - Card_7png)
+agent_level_name_tag
+agent level display name in words
+agent_level_name_tag : {
+      
+“name”: “
+傳奇
+”,
+      “bg_color”: ”137191117”,
+      “txt_color” 
+:
+ “
+255245245
+”
+}
+agent_identity_tag
+agent identity [
+股東
+]
+ 
+/
+ 
+[
+二線股東
+]
+ 
+/
+ 
+[
+直接授信
+]
+ 
+agent_identity_tag : {
+      
+“name”: “
+股東
+”,
+      “bg_color”: ”137191117”,
+      “txt_color” 
+:
+ “
+255245245
+”
+}
+agent_identity_detail_tag
+AGENT: [
+代理
+] / [
+批額代理
+] / [
+二線代理
+] / [
+二級批額代理
+]
+PLAYER: [
+玩家
+] / [
+批額玩家
+]
+ 
+/
+ 
+[
+二線玩家
+] / [
+二線批額玩家
+]
+agent_identity_detail_tag: {
+      
+“name”: “
+代理
+”,
+      “bg_color”: ”137191117”,
+      “txt_color” 
+:
+ “
+255245245
+”
+}
+agent_type_AP
+“A” = “AGENT”
+“P” = “PLAYER”
+agent_type_tag
+Agent type [
+大額
+]
+ 
+/
+ 
+[
+月息
+] / [
+名人
+]
+ / [
+星級
+]
+ / [
+人頭
+]
+ / [
+活躍
+]
+ 
+/
+ 
+[
+不活躍
+]
+ 
+/
+ 
+[
+停用戶口
+]
+ 
+/
+ 
+[
+失聯戶口
+]
+agent_type_tag : [
+   { 
+     “name” : “
+大額
+”,
+     “
+bg
+_color” : “137191117”,
+     “txt_color” : “255245245”
+   }, {
+     …
+   }
+]
+has_direct_credit
+“Y” = “
+直接授信
+”
+“N” = “
+非直接授信
+”
+gender
+“M” = Male
+“F” = Female
+language
+Language in words (e.g. “
+廣東話
+”
+,
+ “
+英語
+” etc)
+nationality
+agent nationality (show 
+省
+/
+縣
+ if nationality = “CHINA”)
+dob
+agent date of birth
+account_
+registration_date
+agent account registration date 
+is_new_registered
+[today] 
+-
+ {
+account_registration_date} <= 15 days
+related_accounts
+Rollsmary agent related/linked accounts display in (wAgentcode_display format)
+last_HL_checkin_date
+Rollsmary last high limit check-in date (
+上次大額入場日期
+)
+agent_representative_list
+Dataset of representative
+agent_representative_list : {
+    “team” : “
+組別
+”
+,
+    “department” : “
+部門
+”
+    “members” :  { 
+       {
+          “name” : “
+成員名稱
+”
+,
+          “phone” : “
+成員電話
+”,
+           “is_main_in_charge”:”Y”
+           “
+is_md_tran_follow
+”:”Y”
+        }, {
+          …
+        } 
+    }, {
+    …
+}
+uplevel_agent_code
+upper level agent code (wAgentcode_display) 
+uplevel_agent_name
+upper level agent name & nickname
+h
+idden_
+boss_name
+w
+hen
+ 
+agent_type_tag include record = 
+人頭
+,
+ that’s mean this account exist hidden boss
+Example
+API #
+1.3 GetAgentImage
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentImage/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+image_list
+Dataset of images in bytes array
+image_list : { 
+   { 
+      “DocType” : “ID”,
+      “DocName” : “document_name”,
+      “DocExtension” : “document extension”,
+      “ImageBytes” : "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX” 
+   }, {
+     …
+   }
+}
+Example
+API #
+1.4 GetAgentPerformance
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentPerformance/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+agent_type_AP
+“A” = “AGENT”
+“P” = “PLAYER”
+monthly_rolling_list
+monthly_rolling_list : {
+   { 
+      “period” : “
+週期
+”,
+      “rolling_amount_HKD” : 99999
+   }, {
+   …
+   }
+}
+NOTES: return last 12 months; AGENT shows only last 6 months on UI and PLAYER shows last 12 months with only active months (in 10K); including (A / B / 
+電
+ / 
+營
+) and also 
+即出
+highest_rolling_HKD
+highest rolling amount in HKD
+NOTES: AGENT counts only last 6 months and PLAYER counts from last 12 months
+avg_rolling_HKD
+average rolling amount per months
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months 
+credit_rolling_ratio
+{avg_rolling_HKD} / [total credit amount in HKD] x 100 (%)
+active_period_in_days
+average checkin period in days
+winloss_ratio_all
+agent accumulated win loss ratio in %
+winloss_ratio_last_month
+agent current month + last month win loss ratio in %
+is_
+high_deposit_credit
+agent with [high deposit] & [direct credit]
+is_senior_account
+agent account registered with 30-months+
+is_special_approved_credit
+agent with special approved credit
+Example
+API #
+1.
+5
+ GetAgentCredit
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentCredit/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+is_large_deposit
+Rollsmary one of the {agent_type} [
+大額
+]
+“
+Y
+” 
+=
+ 
+YES
+“
+N
+” 
+=
+ 
+NO
+c
+ommission_
+c
+ondition
+_tags
+C
+ommission 
+condition type :
+[
+股東佣金條件
+]/ 
+[
+代
+理
+佣金條件
+] / 
+[
+特別佣金條件
+]
+c
+ommission_
+c
+ondition
+_tags : {
+      
+“name”: “
+股東佣金條件
+”,
+      “bg_color”: ”137191117”,
+      “txt_color” 
+:
+ “
+255245245
+”
+}
+credit_amount_HKD
+total credit amount in HKD
+expired_credit_amount_HKD
+total expired credit amount in HKD
+non_expired_credit_amount_HKD
+total non-expired credit amount in HKD
+已簽額
+(
+萬
+) - 
+過期
+(
+萬
+)
+credit_tags
+credit rating tags
+credit_tags : [
+   { 
+     “name” : “
+欠
+M
+有轉碼
+30
+天無回數
+”,
+     “
+bg
+_color” : “137191117”,
+     “txt_color” : “255245245”
+   }, {
+     …
+   }
+]
+Example
+API #
+1.
+6
+ GetAgentCheckin
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentCheckin/
+Method
+POST 
+Format
+Json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+active_period_in_days
+average checkin period in days
+avg_checkin_stay_in_days
+average checkin stay in days
+avg_checkin_amount_HKD
+average checkin capital amount in HKD
+total_checkin_times
+total checkin times
+checkin_status_tags
+checkin_status_tags : [
+   {
+     “name” : “
+本月入場
+N
+次
+”,
+     “
+bg
+_color” : “137191117”,
+     “txt_color” : “255245245”   
+}, {
+     …
+   }
+]
+Example
+API #
+1.
+7
+ GetAgentGaming
+Products
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentGaming
+Products
+/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+p
+roduct
+_dataset
+l
+ocation 
+: Australia/Foreign/Korea/Macau/Manila/Vietnam
+has_location, has_
+CNY
+, 
+has_APlay
+, 
+has_BPlay, has_Operate,  has_Telebet  : “
+Y
+” 
+or 
+“N”
+“p
+roduct
+_dataset”:[
+{
+“location”:”australia”, 
+“has_location” : “Y”, 
+“has_
+CNY
+” 
+:
+ ”
+Y
+”
+,
+“
+has_APlay
+” : “Y”,
+“has_BPlay” : “N”,
+“has_Operate”:”N”,
+“has_Telebet”:”N”
+}
+, 
+…
+]
+p
+roduct_
+detail_dataset
+l
+ocation
+ :  ALL/Australia/Foreign/Korea/Macau/Manila/Vietnam
+curr_code : ALL/CNY
+type : A, B, T, Y
+winloss_ratio :  agent accumulated win loss ratio in %
+winloss_ratio_last_mth :  agent current month + last month win loss ratio in %
+“p
+roduct_
+detail_dataset”: [
+{
+“location”:”ALL”,
+“curr_code”:”ALL”,
+“type”:”A”
+“winloss_ratio”: 0.123
+“winloss_ratio_last_mth”:0.221
+},
+{
+“location”:”ALL”,
+“curr_code”:”ALL”,
+“type”:”B”
+“winloss_ratio”: 0.123
+“winloss_ratio_last_mth”:0.123
+}, …
+]
+*the dataset structure as below :
+Example
+API #
+1.
+8
+ GetAgentExpenses
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentExpenses/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+avg_expense_HKD
+average account expenses amount in HKD
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months
+eat_amount_HKD
+average EAT type expenses amount in HKD
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months
+stay_amount_HKD
+average STAY type expenses amount in HKD
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months
+transport_amount_HKD
+average TRANSPORT type expenses amount in HKD
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months
+shop_amount_HKD
+average SHOP type expenses amount in HKD
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months
+entertain_amount_HKD
+average ENTERTAIN type expenses amount in HKD
+NOTES: AGENT divides by 6 months and PLAYER divides by number of active months from last 12 months
+suggest_comp_amount_HKD
+Reference to OP#9188
+this_month_suggest_comp_amount_HKD
+Reference to
+ 
+OP#17549
+Example
+API #
+1.
+9
+ GetAgentLastActivity
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentLastActivity/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+last_transaction_datetime
+Rollsmary last transaction datetime
+last_transaction_action_tag
+Rollsmary last transaction action
+[
+入場
+] / [
+存
+/
+取款
+] / [
+消費
+] / [
+出
+M] 
+last_transaction_action_tag : {
+      
+“name”: “
+入場
+”,
+      “bg_color”: ”137191117”,
+      “txt_color” 
+:
+ “
+255245245
+”
+}
+last
+_checkin_datetime
+Rollsmary last checkin datetime
+last_checkin_days
+Rollsmary [today] - {
+last
+_checkin_datetime} show in days
+last_checkin_amount_HKD
+Rollsmary last checkin capital amount in HKD
+last_checkin_winloss_HKD
+Rollsmary last checkin win loss amount in HKD
+last_checkin_rolling_HKD
+Rollsmary last checkin rolling amount in HKD
+comp_times
+CRM complementary times
+comp_amount_HKD
+CRM complementary amounts in HKD
+deposit_withdraw_times_last_year
+Rollsmary deposit and withdraw times last 12 months 
+checkin_times_last_year
+Rollsmary checkin times last 12 months
+checkin_times_all
+Rollsmary accumulated checkin times 
+rolling_amount_HKD_last_year
+Rollsmary rolling amount in HKD last 12 months
+rolling_amount_HKD_all
+Rollsmary accumulated rolling amount in HKD
+winloss_amount_HKD_last_year
+Rollsmary win loss amount in HKD last 12 months
+winloss_amount_HKD_all
+Rollsmary accumulated win loss amount in HKD
+Example
+API #
+1.
+10
+ GetAgentCheckinActivities
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentCheckinActivities/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+activities
+activities : [
+{
+   “company_no” : 10,
+   “company_name” : “
+星際
+”,
+   “
+agent_code
+”: “(AA) 001
+組
+ 9999”,
+   “agent_codein” : 0108042454,
+  “agent_name” : “
+陳大文
+”
+,
+  “customer_name” : “
+周大富
+”,
+  “currency_code” : “HKD”,
+  “currency_name” : “
+港幣
+”,
+  “
+t
+ype_AP” : “P”,
+  “rolling_amount” : 9999999,
+  “winloss” : 99999,
+  “capital_amount” : 100, 
+  “checkin_datetime” : 2017-04-22 12:00:00,
+  “checkout_datetime” : 2017-04-23 23:00:00,
+  “is_BPlay” : “N”,
+  “is_Telebet” : “N”,
+  “is_Operation”: “N”,
+  “customer_count” : 1,
+  “capital_remark” : [
+    {
+        “date” : 2017-04-22,
+        “time” : 12:00,
+        “io” : “I
+N
+”
+        “remark” : “
+10
+卡
+C
+”
+    }
+,
+ 
+{
+        “date” : 2017-04-22,
+        “time” : 12:00,
+        “io” : “
+OUT
+”
+        “remark” : “
+存
+10
+現
+”
+    
+}
+  ]
+} , {
+  …
+}
+]
+NOTES: all value amount display in 10K; AGENT shows last 48hours checkin(s) including over 48hours active checkin activities; PLAYER shows last 3 records including active checkin
+Type_AP:
+“A” = AGENT
+“P” = PLAYER
+Example
+API #
+1.
+11
+ GetAgentFavoriteVIPHotel
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentFavoriteVIPHotel/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+VIP_rank1_name
+top most checkin VIP room name
+VIP_rank1_times
+top most checkin VIP room times
+VIP_rank2_name
+second most checkin VIP room name
+VIP_rank2_times
+second most checkin VIP room times
+VIP_rank3_name
+third most checkin VIP room name
+VIP_rank3_times
+third most checkin VIP room times
+VIP_rank4_name
+forth most checkin VIP room name
+VIP_rank4_times
+forth most checkin VIP room times
+VIP_rank5_name
+fifth most checkin VIP room name
+VIP_rank5_times
+fifth most checkin VIP room times
+hotel_rank1_name
+top most used hotel name
+hotel_rank1_times
+top most used hotel times
+hotel_rank2_name
+second most used hotel name
+hotel_rank2_times
+second most used hotel times
+hotel_rank3_name
+third most used hotel name
+hotel_rank3_times
+third most used hotel times
+hotel_rank4_name
+forth most used hotel name
+hotel_rank4_times
+forth most used hotel times
+hotel_rank5_name
+fifth most used hotel name
+hotel_rank5_times
+fifth most used hotel times
+Example
+API #
+1.
+12
+ GetAgentSchedule
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentSchedule/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+task_list
+CRM schedule task list
+task_list : [
+  {
+      
+“
+set
+” : “
+P
+”,
+      “datetime”: “2017-04-24 09:00:00”,
+      
+“
+end_datetime
+”:” 2017-04-24 09:00:00”, 
+      “category_type” : “BOOKING”,
+      “category_name” : “
+餐飲
+”
+,
+      “location_name” : “
+四季
+”, 
+      “remark” : “
+嗚詩餐廳
+(
+2
+位包房
+)”
+      “status” : “ACCEPT”
+  }, {
+     …
+  }
+]
+NOTES: records show + / - 24hours and also up-coming invited events.
+s
+et 
+:
+P =
+ 
+之前最近十個
+行程
+  
+C =
+ 
+今日參與的行程
+F =
+ 
+將會參與的行程
+status:
+“PENDING” = “
+考慮中
+”
+“ACCEPT” = “
+參與
+”
+“
+REJECT
+” 
+=
+ 
+拒絕
+“COMPLETED” = 
+完成
+Example
+API #
+1.
+13
+ GetAgentTreeView
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentTreeView/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+sub_agent_list
+sub_agent_list : [
+  {
+      “sub_agent_level” : 4,
+      “sub_agent_codein”: 0105424424,
+      “sub_agent_code” : “(AA) 001
+組
+99999”,
+      “sub_agent_name” : “
+周大富
+”
+,
+      “
+sub_agent_type_AP
+” : “A”,
+      “number_of_customers” : 805,
+      “up_agent_codein” : 010542221, 
+      “up_agent_code” : “
+(AA) 001
+組
+ 9999”,
+      “up_agent_name” : “
+李哥
+”
+  }, {
+     …
+  }
+]
+NOTES:
+sub_agent_type_AP:
+“A” = AGENT
+“P” = PLAYER
+Example
+API #
+1.
+14
+ GetAgentComment
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentComment/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+type
+“A” = ALL
+“R” = REQUEST
+“C” = COMPLAIN
+“O” = OPINION
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+comment_list
+comment_list : [
+  {
+      “type” : “R”,
+      
+“
+referNo
+”
+ : 
+“
+R001
+”
+,
+   
+   
+“
+rowId
+” : “99000000010001”,
+      “create_datetime”: 2017-04-20 12:00:00,
+      “create_by” : “
+李大吉
+”,
+      “last_modify_datetime” : 2017-04-20 12:00:00
+,
+      “last_modify_by” : “
+李小吉
+”,
+      “subject” : “
+酒店房需求
+”
+,
+      “comment” : “1/10
+至
+3/10
+需要
+5
+間銀河房
+”, 
+      “status” : “PENDING”
+  }, {
+     …
+  }
+]
+NOTES:
+status:
+“P” = PENDING
+“S” = SETTLED
+“C” = CANCELED
+Example
+API #
+1.
+15
+ GetAgentMeetUp
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentMeetUp/
+Method
+POST 
+Format
+Json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+comment_list
+{
+    "agent_codein": "4000029818",
+    "cold_
+call_
+dataset": [
+        {
+            "
+rowid
+": "123456778990",
+            "
+category
+": "
+客人現況
+",
+            "last_modify_datetime": "2017-09-29T23:34:21",
+            "last_modify_by": "
+陳大文
+",
+            "
+content
+": "
+了解客人有冇咩問
+題
+之類
+…",
+            "
+status
+"
+:
+"
+A
+"
+}
+]
+,
+    "comp
+_
+dataset": [
+        {
+            "
+rowid
+": "123456778
+111
+",
+            "
+category
+": "
+送禮
+",
+            "
+sub_category
+": "
+香煙
+",
+            "last_modify_datetime": "2017-09-29T23:34:21",
+            "last_modify_by": "
+陳大文
+",
+            "
+received
+": "
+Y
+",
+            "
+content
+": "
+煙仔一包
+",
+            "
+status
+"
+:
+"
+A
+"
+}
+    ],
+    "md_contact
+_
+dataset": [
+        {
+            "
+rowid
+": "123456778
+111
+",
+            "
+agentType
+": "
+AGENT
+",
+            "follower
+Remark
+": "
+了解客人現況
+,
+ 
+想約老
+闆
+食飯
+",
+            "
+onsiteRemark
+": "
+同客人打左招
+呼
+",
+            "last_modify_datetime": "2017-09-29T23:34:21",
+            "last_modify_datetime": "2017-09-29T23:34:21",
+            "
+follower
+Updated
+_by": "
+陳大文
+",
+            "onsideUpdated_by": "
+陳大文
+",
+            "
+option_dataset
+": [
+                
+{
+"
+category
+": "MD_IDENTITY",
+"
+optionName
+": "
+未成功交換通訊
+",
+"
+value
+": "
+Y
+"
+}
+,
+                {
+"
+category
+": "MD_SERCOUNTER",
+"
+optionName
+": "
+送贈餐飲
+/
+煙酒果盤
+",
+"
+value
+": "
+Y
+"
+}
+,
+]
+            "
+status
+"
+:
+"
+A
+"
+}
+    ]
+ 
+,
+"dating_dataset": [{
+"title": "test",
+"refNo": "CT0010005",
+"location": "",
+"deptCName": "
+市場傳播部
+",
+"regionName": null,
+"dateFrom": "2018-02-01T20:16:54.297887",
+"dateTo": "2018-02-01T20:16:54.297887",
+"contactStatus": "PENDING",
+"category": [{
+"categoryName": "
+部門約見
+"
+}]
+}, {
+"title": "
+迪士尼
+",
+"refNo": "CT0010001",
+"location": "
+香港
+",
+"deptCName": "
+市場及貴賓部
+",
+"regionName": null,
+"dateFrom": "2017-10-24T09:29:03.310679",
+"dateTo": "2017-10-24T19:29:03",
+"contactStatus": "PENDING",
+"category": [{
+"categoryName": "
+部門約見
+"
+}]
+}]
+,
+    "code": "01",
+    "message": "SUCCESS"
+}
+NOTES:
+TYPE
+:
+"md_contact
+_
+dataset" 
+f
+or
+ [MD
+接觸
+]
+“cold_
+call_
+dataset” = 
+[
+電話推銷
+]
+“comp
+_
+dataset” = 
+[
+禮遇
+]
+Example
+API #
+1.
+16
+ GetAgentPreferenceAndInterest
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentPreferenceAndInterest /
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+"dataset": [{
+"code": "05",
+"expType": "
+食
+",
+"type": "
+飲食喜好
+",
+"typeId": 5,
+"nagative": 0,
+"catgory
+S
+et
+": [{
+"category": "
+蛋白質
+",
+"subcategorySet": [{
+"subcategory": "
+豬
+",
+"subcategoryId": "1212",
+"sorting": 66
+},
+{
+"subcategory": "
+牛
+",
+"subcategoryId": "1212",
+"sorting": 102
+}]
+}, {
+"category": "
+酒類
+",
+"subcategorySet": [{
+"subcategory": "
+啤酒
+",
+"subcategoryId": "1212",
+"sorting": 21
+},
+{
+"subcategory": "
+威士忌
+",
+"subcategoryId": "1223",
+"sorting": 33
+},
+{
+"subcategory": "
+茅台
+",
+"subcategoryId": "3222",
+"sorting": 12
+}]
+}]
+}, {
+"code": "08",
+"expType": "
+住
+",
+"type": "
+住宿喜好
+",
+"typeId": 8,
+"nagative": 0,
+"catgory
+S
+et
+": [{
+"category": "
+房間樓層
+",
+"subcategorySet": [{
+"subcategory": "
+高
+",
+"subcategoryId": "1400",
+"sorting": 3
+},
+{
+"subcategory": "
+中
+",
+"subcategoryId": "1401",
+"sorting": 4
+}]
+}, {
+"category": "
+陽台
+",
+"subcategorySet": [{
+"subcategory": "
+沒所謂
+",
+"subcategoryId": "1642",
+"sorting": 6
+}]
+}]
+}]
+}
+Example
+API #
+1.
+17
+ GetAgentShoppingRecord
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentShopping
+R
+ecord
+/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+"dataset": [{
+   "order_datetime":"2016-09-10 15:00",
+   "p
+u
+rchase_order_no":"100000000123",
+   "warehouse_name":"
+永利
+",
+   "item_list":[{"name":"iPhone6s", "qty":2},{"name":"
+奇華老婆餅
+", "qty":2}],
+   
+"
+last_modify_datetime
+":"
+2016-09-11 14:00
+",
+   
+"last_modify_by":"
+陳小明
+",
+   "status":" PENDING"
+}, …]
+NOTES:
+STATUS
+:
+NPROGRESS
+AVALIABLE
+COMPLETED
+CANCELLED
+Example
+API #
+1.
+18
+ GetAgentPreferenceAndInterestV2
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentPreferenceAndInterestV2/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+{
+    "agent_codein": "1000010180",
+    "dataset": [
+            [{
+            "w
+Layer
+":1
+            "wCode": "02",
+            "
+wName
+": "
+食
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}
+,
+{
+            "w
+Layer
+":2
+            "wCode": "0201",
+            "
+wName
+": "
+食
+物喜好
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}{
+            "w
+Layer
+":3
+            "wCode": "020101",
+            "
+wName
+": "
+菜式
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}{
+            "w
+Layer
+":4
+            "wCode": "02010101",
+            "
+wName
+": "
+中菜
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}
+]
+,
+[{
+            "w
+Layer
+":1
+            "wCode": "02",
+            "
+wName
+": "
+食
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}
+,
+{
+            "w
+Layer
+":2
+            "wCode": "0201",
+            "
+wName
+": "
+食
+物喜好
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "N",
+            "wNagative": "N"}{
+            "w
+Layer
+":3
+            "wCode": "020101",
+            "
+wName
+": "
+菜式
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}{
+            "w
+Layer
+":4
+            "wCode": "02010102",
+            "
+wName
+": "
+日本菜
+",
+            
+"
+wIsOther
+": "
+Y
+",
+            "
+w
+Value": "
+Y
+",
+            "wNagative": "N"}
+]
+    ],
+    "code": "01",
+    "message": "SUCCESS"
+}
+Example
+API #
+1.
+1
+9 GetAgentScheduleByDate
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/GetAgentScheduleByDate/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+from_date
+From date
+to_date
+To date
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agent_codein
+Rollsmary wAgentcodeIn
+is_onfloor
+Rollsmary wIsOnFloor
+"task_list": [
+        {
+            "category_type": "GAMING",
+            "category_detail_type": "",
+            "date": "2017-11-01T00:00:00",
+            "start_datetime": "2017-04-24T11:20:09.41",
+            "end_datetime": null,
+            "category_name": "
+入場
+",
+            "location_name": "",
+            "remark": "
+凱旋門
+1"
+        },
+        {
+            "category_type": "GAMING",
+            "category_detail_type": "",
+            "date": "2017-11-01T00:00:00",
+            "start_datetime": "2017-06-30T15:42:34.08",
+            "end_datetime": null,
+            "category_name": "
+入場
+",
+            "location_name": "",
+            "remark": "
+卡卡灣
+"
+        },
+        {
+            "category_type": "GAMING",
+            "category_detail_type": "",
+            "date": "2017-11-01T00:00:00",
+            "start_datetime": "2017-06-09T18:44:36.94",
+            "end_datetime": null,
+            "category_name": "
+入場
+",
+            "location_name": "",
+            "remark": "
+晨麗
+1"
+        },
+        {
+            "category_type": "GAMING",
+            "category_detail_type": "",
+            "date": "2017-11-01T00:00:00",
+            "start_datetime": "2017-06-09T20:47:49.4",
+            "end_datetime": null,
+            "category_name": "
+入場
+",
+            "location_name": "",
+            "remark": "
+晨麗
+1"
+        }, 
+        {
+            "category_type": "BOOKING",
+            "category_detail_type": "HOTEL",
+            "date": "2017-11-01T00:00:00",
+            "start_datetime": "2017-10-31T16:00:00",
+            "end_datetime": null,
+            "category_name": "
+酒店
+",
+            "location_name": "
+巴黎人酒店
+",
+            "remark": ""
+        }
+    ],
+Example
+API #
+1.20 GetIsAgentFollow
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/GetIsAgentFollow/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+wADAccount
+Rollsmary user account AD Account
+wAgentCodeIn
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+wADAccount
+Rollsmary user account AD Account
+wAgentCodeIn
+Rollsmary wAgentcodeIn
+{
+    "input": {
+        "wADAccount": "alfred.hon",
+        "wAgentCodeIn": "1000010180"
+    },
+    "output": {
+        "wResult": "False",
+        "wIsMainIncharge": "N"
+    },
+    "code": "01",
+    "message": "SUCCESS"
+}
+Example
+API #
+1.21 GetAgentCreditHistory
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/GetAgentCreditHistory/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+wAgentCodeIn
+Rollsmary wAgentcodeIn
+{
+    "wAgentCodeIn": "1000010180",
+    "DataSet_CreditPreset": [
+        {
+            "RowNum": 1,
+            "wCurrCode": "HKD",
+            "wCreditStartDate": "2017-12-06T00:00:00",
+            "wCreditEndDate": "2017-12-28T00:00:00",
+            "wRemark": "U
+可簽額
+",
+            "wCreditCapitalAmt": 0
+        }
+    ],
+    "DataSet_CreditV2": [
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-12-06T11:17:55.152181",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-12-06T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-12-06T11:17:11.873181",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-12-06T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-12-06T11:15:59.968181",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-12-06T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-12-06T11:07:04.857181",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-12-06T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-12-06T11:07:19.720181",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-12-06T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-12-06T11:04:57.440181",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-12-06T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 59900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-11-22T16:30:36.5909619",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-09-25T00:00:00"
+        },
+        {
+            "wCreditAmt": 3110000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 58900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-09-25T11:44:18.472378",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-09-25T00:00:00"
+        },
+        {
+            "wCreditAmt": 3010000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 58900000,
+            "wCreditCapitalAmt": 1720000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-09-15T11:36:22.055211",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-09-15T00:00:00"
+        },
+        {
+            "wCreditAmt": 3010000,
+            "wCashLoanAmt": -1000000,
+            "wCapitalAmt": 58900000,
+            "wCreditCapitalAmt": 1600000,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2017-09-15T11:36:01.24113",
+            "wMasterCasinoCreditAmt": -1000000,
+            "wRemark": "(ADJ)(ADJ)Test
+改到期日
+",
+            "wURemark": "PAUSE",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2017-09-15T00:00:00"
+        },
+        {
+            "wCreditAmt": 581000000,
+            "wCashLoanAmt": 0,
+            "wCapitalAmt": 0,
+            "wCreditCapitalAmt": 0,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2012-07-04T17:58:47.1",
+            "wMasterCasinoCreditAmt": 0,
+            "wRemark": "",
+            "wURemark": "",
+            "wForeignCapitalAmt": 0,
+            "wCurrCode": "HKD",
+            "wSetAmtDate": "2010-07-31T00:00:00"
+        },
+        {
+            "wCreditAmt": 0,
+            "wCashLoanAmt": 0,
+            "wCapitalAmt": 0,
+            "wCreditCapitalAmt": 0,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2015-12-01T18:40:11.9153891",
+            "wMasterCasinoCreditAmt": 0,
+            "wRemark": "",
+            "wURemark": "",
+            "wForeignCapitalAmt": 7230000,
+            "wCurrCode": "CNY",
+            "wSetAmtDate": "2015-12-01T00:00:00"
+        },
+        {
+            "wCreditAmt": 0,
+            "wCashLoanAmt": 0,
+            "wCapitalAmt": 44900000,
+            "wCreditCapitalAmt": 0,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2015-12-01T18:40:11.4913467",
+            "wMasterCasinoCreditAmt": 0,
+            "wRemark": "(ADJ)",
+            "wURemark": "",
+            "wForeignCapitalAmt": 7230000,
+            "wCurrCode": "CNY",
+            "wSetAmtDate": "2015-12-01T00:00:00"
+        },
+        {
+            "wCreditAmt": 0,
+            "wCashLoanAmt": 0,
+            "wCapitalAmt": 0,
+            "wCreditCapitalAmt": 0,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2015-12-01T18:39:05.7647747",
+            "wMasterCasinoCreditAmt": 0,
+            "wRemark": "",
+            "wURemark": "",
+            "wForeignCapitalAmt": 8230000,
+            "wCurrCode": "CNY",
+            "wSetAmtDate": "2015-12-01T00:00:00"
+        },
+        {
+            "wCreditAmt": 0,
+            "wCashLoanAmt": 0,
+            "wCapitalAmt": 44900000,
+            "wCreditCapitalAmt": 0,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2015-12-01T18:39:05.477746",
+            "wMasterCasinoCreditAmt": 0,
+            "wRemark": "(ADJ)",
+            "wURemark": "",
+            "wForeignCapitalAmt": 8230000,
+            "wCurrCode": "CNY",
+            "wSetAmtDate": "2015-12-01T00:00:00"
+        },
+        {
+            "wCreditAmt": 0,
+            "wCashLoanAmt": 0,
+            "wCapitalAmt": 0,
+            "wCreditCapitalAmt": 0,
+            "wMthInterestAmt": 0,
+            "wUpdDt": "2015-12-01T18:37:02.7120852",
+            "wMasterCasinoCreditAmt": 0,
+            "wRemark": "",
+            "wURemark": "",
+            "wForeignCapitalAmt": 5000000,
+            "wCurrCode": "CNY",
+            "wSetAmtDate": "2015-12-01T00:00:00"
+        }
+    ],
+    "code": "01",
+    "message": "SUCCESS"
+}
+Example
+API #
+1.23 GetAgentListForSMS
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/ GetAgentListForSMS/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+searchKeyword
+Rollsmary : wAgentCode, wAgentCode_Old, wAgentCode_Src, wCName
+type
+- "type":"CREDIT"
+- "type":"SAVING"
+- "type":"DETAIL" <-- (
+目前
+API 
+只做了這一種
+, 
+由於不想影響目前
+API
+的運作
+, 
+請把
+ "type":null 
+視為
+ "type":"DETAIL" 
+來處理
+)
+isAllowWildcardSearch
+isAllowWildcardSearch : "Y" /"N"
+這個值是用來判斷這次
+search 
+時
+, 
+是否允使用
+ "*" 
+作為
+ widecard 
+符號來做
+search.
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agentListProfile
+Rollsmary Agent List Profile
+"type":"CREDIT"
+{
+    "agentListProfile": [{
+        "agentCodeIn": "1000010180",
+        "comment": "
+帳戶編號
+:[(AA) 001
+組
+ 1](rollsmary://1000010180)\r\n
+戶口姓名
+:
+周焯华
+(aaSimpel2)\r\n
+直接授信
+:
+否
+\r\n
+信貸額
+:29810.2187 HKD(
+萬
+)\r\n
+已簽額
+:316666.3029 HKD(
+萬
+)\r\n
+信貸餘額
+:-286856.0842 HKD(
+萬
+)\r\n
+過期額
+:297825.9951 HKD(
+萬
+)\r\n
+未結算
+:26559.4432 HKD(
+萬
+)\r\n
+暫存
+/
+未取
+:-1953.36 HKD(
+萬
+)\r\n
+股本已簽
+:99408.0175 HKD(
+萬
+)\r\nU
+已簽
+:84365.2217 HKD(
+萬
+)\r\n
+個人已簽
+:601.8 HKD(
+萬
+)\r\n
+營運已簽
+:105071.7021 HKD(
+萬
+)\r\n
+海外已簽
+:39201.8773 HKD(
+萬
+)"
+    }],
+    "code": "01",
+    "message": "SUCCESS"
+}
+"type":"SAVING"
+{
+    "agentListProfile": [{
+        "agentCodeIn": "1000010180",
+        "comment": "
+帳戶編號
+:[(AA) 001
+組
+ 1](rollsmary://1000010180)\r\n
+戶口姓名
+:
+周焯华
+(aaSimpel2)\r\n
+結餘
+:\r\n9405670 CNY(
+萬
+)\r\n8192936 
+HKD(
+萬
+)\r\n-20000 PHP(
+萬
+)"
+    }],
+    "code": "01",
+    "message": "SUCCESS"
+}
+"type":"DETAIL"
+{
+    "agentListProfile": [
+        {
+            "agentCodeIn": "1000010180",
+            "comment": "
+帳戶編號
+:[(AA) 001
+組
+ 1](rollsmary://1000010180)\r\n
+戶口姓名
+:
+戶口姓名
+AA1(aaa)\r\n
+級別
+:
+太陽客戶
+\r\n
+身份
+:
+股東
+\r\n
+類型
+:[
+直接授信
+][
+大額
+][
+特別戶口
+(
+現金
+)][
+特別戶口
+(M)]\r\n
+性別
+:
+男
+\r\n
+語言
+:
+廣東話
+\r\n
+上線編號
+:[(AA) 001
+組
+](rollsmary://1000010053)\r\n
+上線姓名
+:
+戶口姓名
+AA(Agent Nick NameAA)\r\n
+跟進人員
+/
+組別
+:I.T
+部
+ - Team B\\r\\nI.T
+部
+ - test\\r\\n- Lily (
+主
+)\\r\\n
+會計部
+ - TeamD\\r\\n
+貴賓服務及客戶關係發展部
+ - 
+員工
+\\r\\n
+市場拓展部
+ - P-LEO\\r\\n- 
+梁少雄
+ (
+主
+)\\r\\n
+賬房
+ - Alfred\\r\\n
+市場拓展部
+ - A-
+千
+\\r\\n- 
+陳伊婷
+ (
+主
+)\\r\\n
+市場拓展部
+ - A-
+珊
+\\r\\n
+賬房
+ - T44\\r\\n- carey (
+主
+)\\r\\n
+市場拓展部
+ - Alfred2\\r\\n
+賬房
+ - SIN"
+        }
+    ],
+    "code": "",
+    "message": ""
+}
+Example
+API #
+1.2
+4
+ GetAgentCreditV2
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/ GetAgentCreditV2/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+agentListProfile
+Rollsmary Agent List Profile
+{
+    "agent_codein": "1000010180",
+    "iouContractNo": "0011-LANCM-022",
+    "commission_condition_tags": {
+        "name": "
+股東佣金條件
+",
+        "bg_color": "#58B860",
+        "txt_color": "FFFFFF"
+    },
+    "lastMonthTotalRollingAmountHKD": 0,
+    "lastMonthAvgCheckInAmountHKD": 0,
+    "totalCreditAmountHKD": 840000,
+    "presetCreditAmountHKD": 120000,
+    "masterExpiredMarker": {
+        "markerAmonutHKD": 8773405676.272,
+        "operationMarkerAmountHKD": 4174655.8391,
+        "overseaMarkerAmountHKD": 12763128.5006
+    },
+    "masterNonExpiredMarker": {
+        "markerAmonutHKD": 20000,
+        "operationMarkerAmountHKD": 39007633.4107,
+        "overseaMarkerAmountHKD": 26956117.9599
+    },
+    "subExpiredMarker": {
+        "markerAmonutHKD": 2351841098.5016,
+        "operationMarkerAmountHKD": 1016211730,
+        "overseaMarkerAmountHKD": 162891400
+    },
+    "subNonExpiredMarker": {
+        "markerAmonutHKD": 2376102.0881,
+        "operationMarkerAmountHKD": -11379045.9396,
+        "overseaMarkerAmountHKD": 173384828.3806
+    },
+    "pastSixMonthsCreditDetail": [
+        {
+            "year": "2018",
+            "month": "01",
+            "highestCreditSetAmountHKD": 0,
+            "highestCreditUseAmountHKD": 0,
+            "monthEndCreditAmountHKD": 0,
+            "monthEndExpiredMarkerAmountHKD": 0,
+            "monthEndNonExpiredMarkerAmountHKD": 0,
+            "returnMarkerAmountHKD": 0,
+            "expiredCount": 0,
+            "rollingAndCreditRatio": 0
+        },
+        {
+            "year": "2017",
+            "month": "12",
+            "highestCreditSetAmountHKD": 0,
+            "highestCreditUseAmountHKD": 0,
+            "monthEndCreditAmountHKD": 0,
+            "monthEndExpiredMarkerAmountHKD": 0,
+            "monthEndNonExpiredMarkerAmountHKD": 0,
+            "returnMarkerAmountHKD": 0,
+            "expiredCount": 2,
+            "rollingAndCreditRatio": 0
+        },
+        {
+            "year": "2017",
+            "month": "11",
+            "highestCreditSetAmountHKD": 0,
+            "highestCreditUseAmountHKD": 0,
+            "monthEndCreditAmountHKD": 0,
+            "monthEndExpiredMarkerAmountHKD": 0,
+            "monthEndNonExpiredMarkerAmountHKD": 0,
+            "returnMarkerAmountHKD": 0,
+            "expiredCount": 6,
+            "rollingAndCreditRatio": 0
+        },
+        {
+            "year": "2017",
+            "month": "10",
+            "highestCreditSetAmountHKD": 0,
+            "highestCreditUseAmountHKD": 0,
+            "monthEndCreditAmountHKD": 0,
+            "monthEndExpiredMarkerAmountHKD": 0,
+            "monthEndNonExpiredMarkerAmountHKD": 0,
+            "returnMarkerAmountHKD": 0,
+            "expiredCount": 5,
+            "rollingAndCreditRatio": 0
+        },
+        {
+            "year": "2017",
+            "month": "09",
+            "highestCreditSetAmountHKD": 0,
+            "highestCreditUseAmountHKD": 0,
+            "monthEndCreditAmountHKD": 0,
+            "monthEndExpiredMarkerAmountHKD": 0,
+            "monthEndNonExpiredMarkerAmountHKD": 0,
+            "returnMarkerAmountHKD": 0,
+            "expiredCount": 8,
+            "rollingAndCreditRatio": 0
+        },
+        {
+            "year": "2017",
+            "month": "08",
+            "highestCreditSetAmountHKD": 0,
+            "highestCreditUseAmountHKD": 0,
+            "monthEndCreditAmountHKD": 0,
+            "monthEndExpiredMarkerAmountHKD": 0,
+            "monthEndNonExpiredMarkerAmountHKD": 0,
+            "returnMarkerAmountHKD": 0,
+            "expiredCount": 0,
+            "rollingAndCreditRatio": 0
+        }
+    ],
+    "code": "01",
+    "message": "SUCCESS"
+}
+Example
+API #
+1.25 GetAgentPerformanceV2
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/ GetAgentPerformanceV2/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+{
+    "thisMonthWinLossRatio": 200000,
+    "thisMonthWinLossAmountHKD": 0.0000,
+    "lastMonthWinLossRatio": 0.0000,
+    "lastMonthWinLossAmountHKD": 0.0000,
+    "pastSixMonthsWinLossRatio": -2.2160,
+    "pastSixMonthsWinLossAmountHKD": -1860794112.0301,
+    "pastTwelveMonthsWinLossRatio": -2.5205,
+    "pastTwelveMonthsWinLossAmountHKD": -4028541038.7280,
+    "winLossRatio": -1.7163,
+    "winLossAmountHKD": -3977134744.1152,
+    "avgPastSixMonthsRollingAmountHKD": 0.0000,
+    "avgPastSixMonthsCheckInCount": 0.0000,
+    "avgPastSixMonthsCheckInAmountHKD": 0.0000,
+    "avgPastSixMonthsRollingAndCreditRatio": 0.0000,
+    "hasCredit": "Y",
+    "hasLargeDeposit": "Y",
+    "hasSpecialApprovedCredit": "N",
+    "hasCreditExpired": "Y",
+    "isSeniorAccount": "Y",
+    "activePeriodInDays": 20,
+    "hasMacau": "Y",
+    "hasAustralia": "Y",
+    "hasManila": "N",
+    "hasKorea": "N",
+"hasVietnam": "Y",
+"
+hasCambodia
+": "Y",
+    "hasForeign": "Y",
+    "hasCNY": "Y",
+    "pastSixMonthsRollingDetail": [{
+        "location": "
+macau
+",
+        "year": "2017",
+        "month": "07",
+        "rollingAmountHKD": 0.0000,
+        "checkInCount": 0,
+        "
+c
+heckInAmountHKD": 0.0000,
+        "highestCheckInAmountHKD": 0.0000,
+        "winLossAmountHKD": 0.0000
+    }, {
+        "location": "
+macau
+",
+        "year": "2017",
+        "month": "08",
+        "rollingAmountHKD": 0.0000,
+        "checkInCount": 0,
+        "
+c
+heckInAmountHKD": 0.0000,
+        "highestCheckInAmountHKD": 0.0000,
+        "winLossAmountHKD": 0.0000
+    }, {
+        "location": "
+macau
+",
+        "year": "2017",
+        "month": "09",
+        "rollingAmountHKD": 0.0000,
+        "checkInCount": 0,
+        "
+c
+heckInAmountHKD": 0.0000,
+        "highestCheckInAmountHKD": 0.0000,
+        "winLossAmountHKD": 0.0000
+    }, {
+        "location": "
+macau
+",
+        "year": "2017",
+        "month": "10",
+        "rollingAmountHKD": 0.0000,
+        "checkInCount": 0,
+        "
+c
+heckInAmountHKD": 0.0000,
+        "highestCheckInAmountHKD": 0.0000,
+        "winLossAmountHKD": 0.0000
+    }, {
+        "location": "
+macau
+",
+        "year": "2017",
+        "month": "11",
+        "rollingAmountHKD": 0.0000,
+        "checkInCount": 0,
+        "
+c
+heckInAmountHKD": 0.0000,
+        "highestCheckInAmountHKD": 0.0000,
+        "winLossAmountHKD": 0.0000
+    }],
+    "pastSixMonthsCreditDetail": [{
+        "year": "2017",
+        "month": "07",
+        "monthEndCreditAmount": 0.0000
+    }, {
+        "year": "2017",
+        "month": "08",
+        "monthEndCreditAmount": 0.0000
+    }, {
+        "year": "2017",
+        "month": "09",
+        "monthEndCreditAmount": 0.0000
+    }, {
+        "year": "2017",
+        "month": "10",
+        "monthEndCreditAmount": 0.0000
+    }, {
+        "year": "2017",
+        "month": "11",
+        "monthEndCreditAmount": 0.0000
+    }],
+    "code": "01",
+    "message": "SUCCESS"
+}
+Example
+API #
+1.26 GetAgentGaming
+Products
+V2
+Service
+ACS
+API
+{host}/api_for_CRMBar/GetAgentGaming
+Products
+V2/
+Method
+POST 
+Format
+json
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+hasMacau
+“
+Y
+” 
+or 
+“N”
+hasAustralia
+“
+Y
+” 
+or 
+“N”
+hasManila
+“
+Y
+” 
+or 
+“N”
+hasKorea
+“
+Y
+” 
+or 
+“N”
+hasVietnam
+“
+Y
+” 
+or 
+“N”
+hasCambodia
+“
+Y
+” 
+or 
+“N”
+hasForeign
+“
+Y
+” 
+or 
+“N”
+hasCNY
+“
+Y
+” 
+or 
+“N”
+lastSixMonthsProductDetail
+l
+ocation 
+: Australia/Foreign/Korea/Macau/Manila/Vietnam
+/
+                 Cambodia
+"lastSixMonthsProductDetail": [{
+"location": "australia",
+"year": "2018",
+"month": "02",
+"rollingAHKD": 12345678.12,
+"rollingOperationAHKD": 12345678.12,
+"rollingTelebetAHKD": 12345678.12,
+"rollingBHKD": 12345678.12,
+"rollingOperationBHKD": 12345678.12,
+"rollingTelebetBHKD": 12345678.12,
+"rollingACNY": 12345678.12,
+"rollingOperationACNY": 12345678.12,
+"rollingTelebetACNY": 12345678.12,
+"rollingBCNY": 12345678.12,
+"rollingOperationBCNY": 12345678.12,
+"rollingTelebetBCNY": 12345678.12
+,
+"rollingEasyBetAHKD": 12345678.12,
+      
+                                     
+"rollingEasyBetBHKD": 12345678.12,
+      
+                                     
+"rollingEasyBetACNY": 12345678.12,
+      
+                                     
+"rollingEasyBetBCNY": 12345678.12
+},
+{
+"location": "foreign",
+"year": "2018",
+"month": "02",
+"rollingAHKD": 12345678.12,
+"rollingOperationAHKD": 12345678.12,
+"rollingTelebetAHKD": 12345678.12,
+"rollingBHKD": 12345678.12,
+"rollingOperationBHKD": 12345678.12,
+"rollingTelebetBHKD": 12345678.12,
+"rollingACNY": 12345678.12,
+"rollingOperationACNY": 12345678.12,
+"rollingTelebetACNY": 12345678.12,
+"rollingBCNY": 12345678.12,
+"rollingOperationBCNY": 12345678.12,
+"rollingTelebetBCNY": 12345678.12
+,
+"rollingEasyBetAHKD": 12345678.12,
+                                           "rollingEasyBetBHKD": 12345678.12,
+                                           "rollingEasyBetACNY": 12345678.12,
+                                           "rollingEasyBetBCNY": 12345678.12
+},
+{ ...
+]
+pastProductDetail
+l
+ocation
+ :  ALL/Australia/Foreign/Korea/Macau/Manila/Vietnam
+"pastProductDetail": [{
+"location": "australia",
+"rollingAHKD": 12345678.12,
+"rollingOperationAHKD": 12345678.12,
+"rollingTelebetAHKD": 12345678.12,
+"rollingBHKD": 12345678.12,
+"rollingOperationBHKD": 12345678.12,
+"rollingTelebetBHKD": 12345678.12,
+"rollingACNY": 12345678.12,
+"rollingOperationACNY": 12345678.12,
+"rollingTelebetACNY": 12345678.12,
+"rollingBCNY": 12345678.12,
+"rollingOperationBCNY": 12345678.12,
+"rollingTelebetBCNY": 12345678.12
+,
+"rollingEasyBetAHKD": 12345678.12,
+                                           "rollingEasyBetBHKD": 12345678.12,
+                                           "rollingEasyBetACNY": 12345678.12,
+                                           "rollingEasyBetBCNY": 12345678.12
+},
+{
+"location": "foreign",
+"rollingAHKD": 12345678.12,
+"rollingOperationAHKD": 12345678.12,
+"rollingTelebetAHKD": 12345678.12,
+"rollingBHKD": 12345678.12,
+"rollingOperationBHKD": 12345678.12,
+"rollingTelebetBHKD": 12345678.12,
+"rollingACNY": 12345678.12,
+"rollingOperationACNY": 12345678.12,
+"rollingTelebetACNY": 12345678.12,
+"rollingBCNY": 12345678.12,
+"rollingOperationBCNY": 12345678.12,
+"rollingTelebetBCNY": 12345678.12
+,
+"rollingEasyBetAHKD": 12345678.12,
+                                           "rollingEasyBetBHKD": 12345678.12,
+                                           "rollingEasyBetACNY": 12345678.12,
+                                           "rollingEasyBetBCNY": 12345678.12
+},
+{ ...
+]
+Example
+API #
+1.2
+7
+ GetAgentSavingHistory
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/GetAgentSavingHistory/
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+{
+"agent_codein": "1000049594",
+              "savingAmountHKD": 31226148.1069,
+             "frozenAmountHKD": 705859734.5600,
+"savingDetailRecord": [{
+"rownum": 1,
+"datetime": "2018-01-16T15:28:05.0893437",
+"type": "
+存款
+",
+"currencyCode": "CNY",
+"amount": 20000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": 40000.0000
+}, {
+"currencyCode": "HKD",
+"amount": 30000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 153000.0000
+}]
+}, {
+"rownum": 2,
+"datetime": "2018-01-16T15:28:05.0883437",
+"type": "
+存款
+",
+"currencyCode": "CNY",
+"amount": 20000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": 20000.0000
+}, {
+"currencyCode": "HKD",
+"amount": 30000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 133000.0000
+}]
+}, {
+"rownum": 3,
+"datetime": "2018-01-16T14:29:14.1088984",
+"type": "
+存款
+",
+"currencyCode": "CNY",
+"amount": 10000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "HKD",
+"amount": 30000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 113000.0000
+}]
+}, {
+"rownum": 4,
+"datetime": "2018-01-16T11:30:38.8374609",
+"type": "
+轉賬
+",
+"currencyCode": "HKD",
+"amount": 20000.0000,
+"relateAccount": "(AA) 001
+組
+ 9002",
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -10000.0000
+}, {
+"currencyCode": "HKD",
+"amount": 30000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 103000.0000
+}]
+}, {
+"rownum": 5,
+"datetime": "2018-01-16T11:30:38.8354609",
+"type": "
+轉賬
+",
+"currencyCode": "HKD",
+"amount": 20000.0000,
+"relateAccount": "(AA) 001
+組
+ 9002",
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -10000.0000
+}, {
+"currencyCode": "HKD",
+"amount": 10000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 103000.0000
+}]
+}, {
+"rownum": 6,
+"datetime": "2018-01-16T11:30:38.8324609",
+"type": "
+轉賬
+",
+"currencyCode": "CNY",
+"amount": 17000.0000,
+"relateAccount": "(AA) 001
+組
+ 9002",
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -10000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -10000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 103000.0000
+}]
+}, {
+"rownum": 7,
+"datetime": "2018-01-16T11:06:24.8862187",
+"type": "
+存款
+",
+"currencyCode": "HKD",
+"amount": 10000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -27000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -10000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 86000.0000
+}]
+}, {
+"rownum": 8,
+"datetime": "2018-01-16T11:06:24.8852187",
+"type": "
+存款
+",
+"currencyCode": "HKD",
+"amount": 20000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -27000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -20000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 86000.0000
+}]
+}, {
+"rownum": 9,
+"datetime": "2018-01-15T15:55:35.2836328",
+"type": "
+提款
+",
+"currencyCode": "CNY",
+"amount": 10000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -27000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -40000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 86000.0000
+}]
+}, {
+"rownum": 10,
+"datetime": "2018-01-15T15:31:29.2133203",
+"type": "
+提款
+",
+"currencyCode": "CNY",
+"amount": 10000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -37000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -40000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 76000.0000
+}]
+}, {
+"rownum": 11,
+"datetime": "2018-01-15T14:24:08.5736719",
+"type": "
+提款
+",
+"currencyCode": "CNY",
+"amount": 20000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -47000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -40000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 66000.0000
+}]
+}, {
+"rownum": 12,
+"datetime": "2018-01-15T09:46:27.0668828",
+"type": "
+存款
+",
+"currencyCode": "CNY",
+"amount": 100000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -67000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -40000.0000
+}, {
+"currencyCode": "CNY",
+"amount": 46000.0000
+}]
+}, {
+"rownum": 13,
+"datetime": "2018-01-15T09:46:27.0658828",
+"type": "
+存款
+",
+"currencyCode": "CNY",
+"amount": 100000.0000,
+"relateAccount": null,
+"balanceDetail": [{
+"currencyCode": "CNY",
+"amount": -167000.0000
+}, {
+"currencyCode": "HKD",
+"amount": -40000.0000
+}, {
+"currencyCode": "CNY",
+"amount": -54000.0000
+}]
+}],
+"code": "01",
+"message": "SUCCESS"
+}
+Example
+API #
+1.28 GetAgentComplexSMS
+Service
+ACS
+API
+{host}/apiSUNCRM/v1/
+GetAgentComplexSMS
+ /
+Method
+POST 
+Format
+Json
+Parameter(s)
+Token
+unique token for different source (e.g. Rollsmary / SunPeople)
+user_id
+Rollsmary user account id for audit log purpose
+agent_codein
+Rollsmary wAgentcodeIn
+daterange
+THISMONTH = 
+當月
+(
+如
+1
+月
+1
+號匯出，只得
+1
+日的
+data)
+QUARTER   = 
+三個月
+(
+如匯出報表為
+2
+月
+1
+日，需匯出當月及前兩個月的數據）
+HALFYEAR  = 
+半年
+(
+如匯出表日為
+2
+月
+1
+日，需匯出當月及前
+5
+個月的數據
+)
+ONEYEAR   = 
+一年
+(
+如匯出表日為
+2
+月
+1
+日，需匯出當月及前
+11
+個月的數據
+)
+Return
+Code
+“01” = SUCCESS
+“02” = ERROR
+Message
+Error message when code = “02”
+{
+  "agentListProfile": [
+    {
+      "agentCode": "AA1",
+      "comment": "
+賬戶編號
+: [(AA) 001
+組
+ 1](rollsmary://1000010180)\r\n
+名稱
+:
+戶口姓名
+AA1\r\n
+戶口總上下數
+:1
+萬
+\r\n
+戶口上數總額
+:1
+萬
+\r\n
+戶口下數總額
+:0
+萬
+\r\n
+現戶口存卡
+:0
+萬
+\r\n
+已凍結存卡
+:0
+萬
+\r\n\r\n
+所有存入總和
+:0
+萬
+\r\n
+明細
+:\r\n
+存
+C + 
+存碼
+:0
+萬
+\r\n
+贏錢存入
+:0
+萬
+\r\nB
+數存入
+:0
+萬
+\r\n
+佣金
+ + 
+日息
+ + 
+月息
+:0
+萬
+\r\n\r\n
+所有提取總和
+:0
+萬
+\r\n
+明細
+:\r\n
+取
+C + 
+取碼
+:0
+萬
+\r\n
+回
+M
+回息
+:0
+萬
+\r\nB
+數提取
+:0
+萬
+\r\n
+開工取碼
+:0
+萬
+\r\n\r\n
+綜上分析
+ :\r\n
+存
+C
+與取
+C
+對比
+:0
+萬
+\r\n
+總回
+M:0
+萬
+"
+    }
+  ],
+  "code": "01",
+  "message": "SUCCESS"
+}
+Example
+SunPeople CRM UI Mapping
+1. Agent CRM Profile
+API-#1.3
+圖片
+ = API-#1.3 <= {DocType} = “PHOTO”
+API-#1.2
+戶口編號
+ =
+ 
+{agent_code}
+戶主姓名
+ = {agent_name} + ({agent_nickname}) 
+ 
+if 
+agent_nickname is not blank
+性別
+ = {gender}
+出生日期
+ =
+ 
+{dob}
+ 
+(
+尚餘
+N
+日
+) <- 
+只顯示
+<=30
+日
+常位地區
+ = {nationality}
+語言
+ = {language}
+開戶日期
+ = {account_registration_date} 
+(Y
+年
+N
+月
+) <- shows YEAR & MONTHS
+;
+ if < 30 days then show (D
+日
+)
+身份
+ | 
+層級
+ = {agent_identity_tag} | {
+agent_level_name_tag}
+代理
+ | 
+玩家
+ = {agent_identity_detail_tag}
+類型
+ = {agent_type
+_tag
+}
+跟進組別
+ = {agent_representative_list}
+  
+[MD
+轉介
+]
+ <- {agent_representative_list.department} only MD
+上線戶口
+ = {uplevel_agent_code} {uplevel_agent_name}
+關連戶口
+ = {related_accounts}  
+API-#
+1.14
+ 
+ = number of {status} = “PENDING”
+API-#
+1.12
+  = 
+number of 
+{datetime} between + [now] 24hrs and {status} <> “COMPLETED”
+API-#
+1.11
+ 
+  = number of {status} = “PENDING”
+2. Agent Performance
+API-#1.4
+FIGURE 
+& 
+近
+12
+個月活躍月份
+ 
+=
+ 
+{
+monthly_rolling_list}
+近
+N
+個月最高轉碼數
+ = {highest_rolling_HKD}
+平均轉碼數
+(
+XX)
+ = {avg_rolling_HKD}  
+<- if {agent_type_AP} = “A” then 
+(
+每月
+)
+ else 
+(
+活躍月份
+)
+ 
+批額及轉碼倍數
+ =
+ 
+{credit_rolling_ratio}
+活躍週期
+ = {active_period_in_days}
+殺數率
+ = {winloss_ratio_last_month} | {winloss_ratio_all}
+大額批額
+ = {is_high_deposit_credit}
+資深戶口
+ = {is_senior_account}
+特批戶口
+ = {is_special_approved_credit}
+3. Agent Credit
+API-#
+1.5
+批額金額
+ = {credi
+t
+_amount_HKD} 
+大額
+ = 
+display 
+if {is_large_deposit} = “Y”
+過期
+ / 
+未過期
+ = {expired_credit_amount_HKD} | {nonexpired_credit_amount_HKD}
+佣金條件
+ =
+ 
+{
+c
+ommission_
+c
+ondition}
+信貸狀態評級
+ = {credit_tags}
+4. 
+Agent Checkin
+API-#
+1.
+6
+活躍週期
+ = {active_period_in_days} 
+狀態
+ 
+= {checkin_status_tags}
+平均逗留天數
+ = {avg_checkin_stay_in_days}
+平均入場金額
+ = {avg_checkin_amount_HKD}
+累積入場次數
+ = 
+{total_checkin_times}
+5. Gaming Products
+API-#
+1.
+7
+地區
+ = 
+[
+澳
+]
+ {has_macau} | [
+馬
+]
+ 
+{
+has_manila} 
+|
+ 
+[
+越
+]
+ {
+ha
+s_vietnam
+}
+ | [
+韓
+] {has_
+korea
+}  | [
+墨
+] {has_melbourne} | [
+團
+] {has_trip}
+殺數
+ 
+= [CNY] {has_CNY} | [A] {has_Aplay} | [B] {has_Bplay} | [
+營
+]
+ 
+{
+has_operation} | [
+電
+] {has_telebet}
+上月殺數率
+ = {winloss_ratio_last_month}
+累積殺數率
+ = {winloss_ratio_all}
+*
+SELECTION* [
+地區
+]
+ 
+&
+ 
+[
+殺數
+] condition usage:
+{macau_winloss_detail} / {manila_winloss_detail} / { vietnam_winloss_detail} / { 
+korea
+_winloss_detail} / { melbourne_winloss_detail} / {trip_winloss_detail}
+group by 
+[
+殺數
+]
+ 
+using
+ “currency” & “groups” 
+and sum up 
+{wl_ratio_last_month} & {wl_ratio_all}
+上月殺數率
+ =
+ sum({wl_ratio_last_month})
+累積殺數率
+ =
+ sum({wl_ratio_all})
+6. 
+Agent Expenses
+API-#
+1.
+8
+平均消費額
+ = {avg_expense_HKD}
+食
+ = 
+{eat_amount_HKD}
+住
+ = {stay_amount_HKD}
+行
+ = {transport_amount_HKD}
+購
+ = {shop_amount_HKD}
+樂
+ = {entertain_amount_HKD}
+*BAR display ratio*
+食
+%
+ {eat_amount_HKD} / ({eat_amount_HKD} + {stay_amount_HKD} + {transport_amount_HKD} + {shop_amount_HKD} + {entertain_amount_HKD})
+住
+%
+ {stay_amount_HKD} / ({eat_amount_HKD} + {stay_amount_HKD} + {transport_amount_HKD} + {shop_amount_HKD} + {entertain_amount_HKD})
+行
+%
+ {transport_amount_HKD} / ({eat_amount_HKD} + {stay_amount_HKD} + {transport_amount_HKD} + {shop_amount_HKD} + {entertain_amount_HKD})
+購
+%
+ {shop_amount_HKD} / ({eat_amount_HKD} + {stay_amount_HKD} + {transport_amount_HKD} + {shop_amount_HKD} + {entertain_amount_HKD})
+樂
+%
+ {entertain_amount_HKD} / ({eat_amount_HKD} + {stay_amount_HKD} + {transport_amount_HKD} + {shop_amount_HKD} + {entertain_amount_HKD})
+建議禮物額
+ = {suggest_comp_amount_HKD}
+7. Agent Last Activity
+API-#
+1.
+9
+最近交易
+ = 
+{ last_transaction_datetime}  {last_transaction_action_tag}
+最近入場
+ > 
+日期時間
+ = {
+last
+_checkin_datetime}
+最近入場
+ > 
+離上次入場
+ 
+= {last_checkin_days}
+最近入場
+ > 
+本金
+ 
+= {last_checkin_amount_HKD}
+最近入場
+ > 
+上下數
+ 
+= {last_checkin_winloss_HKD}
+最近入場
+ >
+ 
+轉碼
+ = {last_checkin_rolling_HKD}
+戶口禮遇
+ = {comp_times} 
+次
+ | {comp_amount_HKD} 
+萬
+全年提存轉帳次數
+ = {deposit_withdraw_times_last_year}
+入場次數
+ =
+ 
+{checkin_times_last_year} | {checkin_times_all}
+轉碼
+ = {rolling_amount_HKD_last_year} | {rolling_amount_HKD_all}
+上下數
+ = {winloss_amount_HKD_last_year} | {winloss_amount_HKD_all}
+8.
+ Agent Checkin Activities
+API-#
+1.
+10
+[
+在場
+] / [
+離場
+] = if {checkout_datetime} is empty then fall into [
+在場
+] else [
+離場
+]
+場館
+ = {company_name}
+天數
+ = [today] – {checkin_datetime} in day(s)
+[
+玩家
+]
+ 
+/
+ [
+代理
+] = if {type_AP} = “A” then [
+代
+理
+]
+ else [
+玩家
+]
+客人名稱
+ = {customer_name}
+入
+ = {checkin_datetime}
+離
+ = {checkout_datetime}
+ = {currency_code}
+ / 
+ / 
+ = if {winloss} > 0 then 
+ else if 
+{winloss} = 0 then 
+ else 
+ = {rolling_amount}
+ = {capital_amount}
+TIMELINE > 
+日期
+ = {capital_remark.date}
+TIMELINE > 
+時間
+ = {capital_remark.time}
+TIMELINE > 
+ / 
+ = if {capital_remark.io} = “IN” then 
+ else 
+TIMELINE 
+備註
+ = {remark}
+9.
+ Agent Schedule
+API-#
+1.
+12
+[
+之前最近十個
+行程
+] 
+:
+   
+(
+re
+name  [
+之
+前
+參與的行程
+]
+ to
+[
+之前最近十個
+行程
+])
+{
+status
+}
+ = “completed” 
+and 
+{date
+time
+} <  dateadd(h, -24, curren
+t
+Datetime)  
+*
+get t
+op 10 records 
+ (
+只計算
+ 
+約會
+ &
+ 
+節目
+,
+ 
+all booking
+不作計
+算
+)
+[
+今日參與的行程
+] :
+{
+status
+}
+ = “completed” 
+and
+ {date
+time
+} between dateadd(h, -24, curren
+t
+Datetime) and dateadd(h, +24, curren
+t
+Datetime)
+上公式
+f
+or 
+約會
+ &
+ 
+節目
+ &
+ 
+房間以外的
+Booking
+房間
+booking 
+: 
+要以入住日期
+ &
+ 
+退房日期
+,
+ 
+只要跟
+curren
+t
+Datetime +
+/-
+ 
+24
+ 
+小時
+ 
+有
+overlap
+的
+,
+ 
+就要包
+含
+[
+將會參與的行程
+] : 
+{
+status
+}
+ in (“completed”,”open”) 
+and 
+{date
+time
+} >  dateadd(h, +24, curren
+t
+Datetime)
+上公式
+f
+or 
+約會
+ &
+ 
+節目
+ &
+ 
+房間以外的
+Booking
+F
+or 
+房間
+booking 
+: 
+{
+status
+}
+ in (“completed”,”open”)
+and
+入住日期
+ > 
+dateadd(h, +24, curren
+t
+Datetime)
+日期
+ = {datetime}
+類別
+ | 
+內容
+ | 
+地點
+ |
+ 
+狀態
+ 
+= 
+{
+category_name} | {remark} | {location_name} 
+{
+status}
+狀態
+ = {
+status}
+ = {datetime} between +/- [now] 2hr
+10.
+ Agent Complementary & Meet
+API-#
+1.
+15
+日期
+ = {datetime}
+類別
+ 
+|
+狀態
+ 
+= 
+{
+type} | 
+{
+status}
+主題
+ | 
+內容
+ = {subject} | list of {follow_list.comment} 
+負責人
+ =
+ 
+{
+last_modify_by}
+11.
+ Agent Comment & Request
+API-#
+1.
+14
+*POST* {type} = “R”
+[
+最近的意見
+/
+需求
+] = {status} = “PENDING” 
+[
+過去的意見
+/
+需求
+] = {status} = “SETTLED” or {status} = “CANCELED”
+主題
+ 
+| 
+內容
+ = {
+subject
+} | {comment}
+最後更新
+ = {last_modify_datetime}
+狀態
+ = {
+status}
+經手人
+ = {last_modify_by
+}
+12.
+ Agent Complain
+API-#
+1.
+14
+*POST* {type} = “C”
+[
+最近的意見
+/
+需求
+] = {status} = “PENDING” 
+[
+過去的意見
+/
+需求
+] = {status} = “SETTLED” or {status} = “CANCELED”
+主題
+ 
+| 
+內容
+ = {
+subject
+} | {comment}
+最後更新
+ = {last_modify_datetime}
+狀態
+ = {
+status}
+經手人
+ = {last_modify_by
+}
+13.
+ Agent Shopping Records
+API-#
+1.
+17
+[
+還未領取的消費
+] = {status} = “PENDING” 
+[
+已領取的消費
+] = {status} = “SETTLED” or {status} = “CANCELED”
+項目
+ 
+| 
+數量
+ = {item
+_list.
+name} | {item_list.qty}
+場館
+ =
+ {warehouse_name}
+最後更新
+ = {last_modify_datetime}
+狀態
+ = {
+status}
+經手人
+ = {last_modify_by
+}
+14.
+ Agent Preferences & Interests
+API-#
+1.
+16
+L
+v1 
+=
+ 
+{ type }
+    
+Lv2 = {
+ category
+ }
+ 
+Lv3 = 
+{ subcategory } 
+15. Agent Favorite VIP & Hotel
+API-#
+1.
+17
+常用場館
+ > 1 = {VIP_rank1_name} {VIP_rank1_times}
+常用場館
+ > 2 = {VIP_rank2_name} {VIP_rank2_times}
+常用場館
+ > 3 = {VIP_rank3_name} {VIP_rank3_times}
+常用場館
+ > 4 = {VIP_rank4_name} {VIP_rank4_times}
+常用場館
+ > 5 = {VIP_rank5_name} {VIP_rank5_times}
+喜好酒店
+ > 1 = {hotel_rank1_name} {hotel_rank1_times}
+喜好酒店
+ > 2 = {hotel_rank2_name} {hotel_rank2_times}
+喜好酒店
+ > 3 = {hotel_rank3_name} {hotel_rank3_times}
+喜好酒店
+ > 4 = {hotel_rank4_name} {hotel_rank4_times}
+喜好酒店
+ > 5 = {hotel_rank5_name} {hotel_rank5_times}
+16. Sub Agent Accounts
+API-#
+1.
+18
+[
+層級數字
+] = number of each {sub_agent_level} 
+戶口編號
+ = {sub_agent_code}
+戶口名稱
+ =
+ 
+{
+sub_agent_name}
+[
+玩家
+]
+ 
+/
+ 
+[
+代理
+]
+ = {sub_agent_type_AP} = “A” then [
+代理
+]
+ else [
+玩家
+]
+ 
+下線玩家數
+ 
+= number of {sub_agent_type_AP} = “P” where {up_agent_codein} = this {sub_agent_codein}
+下線代理數
+ = number of {sub_agent_type_AP} = 
+“A” where {up_agent_codein} = this {sub_agent_codein}
+APPENDIX
+REF#A Card Image
+太陽客戶
+ 
+(Card_1.png)
+金太陽
+ 
+(Card_2.png)
+卓越
+ 
+(Card_3.png)
+非凡
+ 
+(Card_4.png)
+奇蹟
+ 
+(Card_5.png)
+傳奇
+ 
+(Card_6.png)
+至尊
+ 
+(Card_7.png)

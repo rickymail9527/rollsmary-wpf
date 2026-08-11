@@ -1,0 +1,393 @@
+電投系統
+(
+Rollex
+)
+SMS 
+部份
+使用多國語言
+新增客人時發送
+SMS 
+到
+ 
+戶口及客人
+客人入場
+,
+加彩
+,
+離場時發送
+SMS
+給客人
+發送
+SMS 
+給戶口及客人
+(
+客人戶口過期時
+)
+重設密碼時發給客人
+所以登入
+, 
+加彩離場都必需記錄
+Date
+Shift
+CurDateTime
+AgentCodeIn
+CustomerID
+SessionID
+RollTranID
+Currency
+Rolling
+ExtNo
+ (
+內線
+ direct to Customer Phone)
+RequestType
+Request
+Status
+ (S-Success, Fail-Fail)
+RequestStatusMessage
+ (if error)
+RollingStatus
+ (
+0-
+未加彩
+, 1-
+入場
+, 2-
+離場
+) 
+*
+*[
+update all record which have same 
+SessionID
+ and 
+RollTranID
+]
+新增電投客人
+於戶口資料
+ -> 
+客人電投管理
+ -> 
+新增客人
+輸入資料
+Customer
+ ID
+:
+ Format AA1-001,AA1-002(Auto gen)
+Customer
+ 
+Password: (Auto gen) 
+可以重設
+,
+重設時
+ 
+Send SMS 
+給客人
+SMS T
+el: 
+可輸入多一個
+ 
+電話
+, 
+用
+ , 
+分隔
+T
+ype: 
+批額類型
+ IOU or CASH
+Currency
+Credit: 
+可借批額
+A
+vailable
+ Cred
+it
+: 
+已使用批額
+ (
+Credit 
+–
+ O/S Marker)
+Expire Date: 
+該客人登入使用期限
+L
+ang: 
+客人訊息語言
+Send SMS to Agent (create what customer)
+Send SMS to Customer (include customer id and password)
+電
+投登入
+ (API)
+Use One Time Key verify 
+(no need now)
+P
+ass 
+Paramet
+er   
+1 .
+ Customer
+ 
+ID 
+2. Password
+R
+eturn Data 
+Status: 
+0
+ 
+- 
+Sucess
+/
+ 1- Fail 
+(
+Message: if fail, return
+ 
+F
+ail Reason (
+密碼錯誤
+,L
+ogin Expire
+)
+Name
+Credit
+Available Credit
+Tel List
+SessionID
+ (not blank if reconnect)
+RollTranID
+ (not blank if first 
+加彩
+existed)
+電投開場或加彩
+(API)
+Pass Parameter 
+SessionID
+ 
+Customer
+ 
+ID
+RollTran
+ID
+  (If Null is 
+開場
+ 
+Not Null is 
+加彩
+)
+Rolling
+ 
+銀碼
+Tel SMS
+R
+eturn Field
+ 
+(
+確認己記錄
+)
+ 
+Status 
+0
+/
+1
+If first time 
+買碼
+ (
+入場
+), 
+need to auto gen a 
+TelExt
+ No and call cisco 
+api
+ to register relate customer Tel No using the 
+TelExt
+ No
+R
+ollex
+ call 
+電投
+API after 
+加彩
+success
+ (
+eg
+. 
+RollingRequest
+)
+Pass Parameter
+ 
+Status 
+0
+/
+1
+SessionID
+RollTran
+ID
+R
+olling
+TelSMS
+R
+eturn Field
+ 
+(
+確認己記錄
+)
+ 
+Status 
+0
+/
+1
+Send notice to 
+場面
+ (
+有電投客人加彩
+)
+電投離場
+(API)
+Pass Parameter 
+SessionID
+Customer
+ ID
+RollTran
+ID
+Tel SMS
+R
+eturn Field
+ 
+(
+確認己記錄
+)
+ 
+Status 
+0
+/
+1
+Get Customer D
+etail
+ 
+API(
+G
+et 
+Agent Customer Info
+)
+Pass Parameter 
+Agent Code
+ (
+eg
+.  AA1, BB1)
+Customer
+ ID
+Return Data
+Agent Code
+Customer
+ ID
+Credit
+Available Credit
+Tel List
+Current 
+SessionID
+Current 
+RollTranID
+*****
+如果
+ 
+Agent Code or Login ID 
+不輸入
+ 
+顯示所有
+電話開場
+,
+加彩
+或離場
+(
+帳房
+)
+Rollex
+ 
+提示版面
+ (
+與
+提示
+三寶
+轉碼
+方式相同
+)
+按下要求
+Record,
+ 
+自動
+ 
+彈出新場
+Marker 
+單
+(
+借貸類型跟客人的
+Credit Type IOU or Cash 
+)
+, Save 
+後
+, 
+自動彈出新增
+ 
+轉碼版面
+, 
+當所有成功
+, 
+需
+Call 
+電投有關
+API 
+更新情況
+ (
+refer to 
+Rollex
+ call 
+電投
+API after 
+加彩
+success)
+ 
+***
+與
+B
+數新增
+Marker 
+方式相似
+電投
+離場
+, 
+Rollex
+ 
+提示相關信息
+還
+Marker , Store 
+存卡
+ 
+由帳房負責
+電話開場
+,
+加彩或離場
+(
+場面
+)
+場面提示版面
+ (
+與提示場面
+營運方式
+相同
+)
+, 
+場面只需確認
+, no return need
+場面離場
+, 
+場面確認時
+ 
+會
+Send SMS 
+給予
+相關
+客人
+(agent 
+離場有無
+ show customer name ?
+ No
+)

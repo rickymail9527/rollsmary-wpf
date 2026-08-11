@@ -1,0 +1,274 @@
+1.
+1
+Get
+OpsCustBlackListInfo
+GetOpsCustBlackListInfo
+Comment
+根據
+AgentCodeIn(or AgentCode) & CustName,
+查找客人出來
+, 
+如果客人是黑名單
+, 
+則從客人的圖片
+,
+找相似圖片的客人
+.
+取得相似客人的相關的列表
+, 
+投注信息
+.
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetOpsCustBlackListInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+AgentCodeIn
+戶口
+AgentCode
+"AgentCode" or "AgentCodeIn"...
+兩個都有入就用
+"AgentCodeIn"
+CustName
+客人名稱
+/
+別名
+Return
+Data
+CustName
+別名
+NickName
+Photo
+Byte[]
+整張圖
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+GetOpsCustBlackListInfo
+/
+Param:
+{
+    "
+AgentCodeIn
+": "
+1000049452
+",
+"
+CustName
+": "
+BEND
+"
+}
+-------------------------------------------------
+Return:
+{
+"
+CustName
+": "
+老
+BEND",
+"Photo": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDg…
+. 
+…
+..
+ "
+,
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}
+1.
+2
+GetInvoiceInfo
+GetInvoiceInfo
+Comment
+根據
+RefNo
+取得訂單信息
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetInvoiceInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+RefNo
+單號
+Return
+Data
+RefNo
+單號
+CustName
+客人名稱
+CustNo
+客人
+RowID
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+ GetInvoiceInfo
+/
+Param:
+{
+    "
+ RefNo
+": "
+YTA
+0
+000
+1
+"
+}
+-------------------------------------------------
+Return:
+{
+"
+RefNo
+": 
+"
+YTA
+00001
+"
+,
+“
+Cust
+Name
+”
+:
+"
+陳總
+"
+,
+“
+Cust
+No
+”
+:
+ "
+1
+001001010001
+",
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}
+1.3   
+SetCustImage
+SetCustImage
+Comment
+上載
+客人
+圖片
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL 
+(http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+SetCustImage
+Parameter(s)
+version_id
+v1  (current version no.)
+RefNo
+單號
+ImageBytes
+jpg in byte[] 
+圖片
+CustNo
+客人編號
+Return
+Data
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+SetCustImage
+/
+Param:
+{
+"
+ RefNo
+ ": "
+YTA
+1000020
+"
+,
+"
+ImageBytes
+ ": "
+"/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDg…
+. 
+…
+..
+ "
+,
+"
+CustNo
+ ": "
+1
+001001010001
+"
+,
+}
+Return:
+{
+     "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}

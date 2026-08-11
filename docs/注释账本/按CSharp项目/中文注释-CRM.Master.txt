@@ -1,0 +1,147 @@
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostDtlViewModel.cs:282:            //酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostDtlViewModel.cs:299:            //房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostDtlViewModel.cs:352:                    // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostDtlViewModel.cs:425:                // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/AirportLstViewModel.cs:186:                    //机场更新 static AirportList 要重新Load 更新 AirportList
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/DepartmentTeamLstViewModel.cs:23:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterContactDtlViewModel.cs:16:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:17:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:356:            //出票場館
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:372:            //廳圍
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:389:                //必需填入出票場館
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:393:                //必需填入消費券種類
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:397:                //必需填入貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:401:                //消費券金額大於0
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:405:                //必須填入首張消費券號
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:409:                //首張消費券號必須大於 0
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:413:                //必須填入最後一張消費券號
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:417:                //最後一張消費券號必須大於 0 
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherDtlViewModel.cs:421:                //最後一張消費券號必須大於首張消費券號
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RelationShipDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingLstViewModel.cs:48:        // 刷新操作是否已執行
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingLstViewModel.cs:198:            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingLstViewModel.cs:221:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingLstViewModel.cs:242:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingLstViewModel.cs:389:                // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLogBookDtlViewModel.cs:292:            // __spvm.wText3 = _u.wRecordCount.ToString() ?? "0";//記錄數随着查出来的記錄數总数改变
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLogBookDtlViewModel.cs:348:            //当天或者比当天大的日期  服务场馆状态不可更改
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLogBookDtlViewModel.cs:355:                //如果save按钮不可用 则没有权限修改服务櫃台状态
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLogBookDtlViewModel.cs:366:            //根据状态  设置为不可编辑
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftHandoverDtlViewModel.cs:343:            //部門
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftHandoverDtlViewModel.cs:359:            //場館
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/CRMLookUpDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/CRMLookUpDtlViewModel.cs:232:            //種類
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelAgencyDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelAgencyDtlViewModel.cs:369:                    //有更新就要清空之前的数据 重新Load
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostLstViewModel.cs:49:        // 刷新操作是否已執行
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostLstViewModel.cs:224:            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostLstViewModel.cs:247:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostLstViewModel.cs:271:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomSellingPriceAndCostLstViewModel.cs:477:                // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliDtlViewModel.cs:224:            //出發地
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliDtlViewModel.cs:240:            //目的地
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliDtlViewModel.cs:308:                    //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonTravelDocDtlViewModel.cs:29:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonTravelDocDtlViewModel.cs:257:            //簽發地
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonTravelDocDtlViewModel.cs:825:        //鼠标点击打开证件
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonTravelDocDtlViewModel.cs:827:            //图片
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/AirportDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/AirportDtlViewModel.cs:195:            //城市
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/AirportDtlViewModel.cs:286:                    //机场更新 static AirportList 要重新Load 更新 AirportList
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/DepartmentTeamDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteHeliLstViewModel.cs:226:                    //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:47:        // 刷新操作是否已執行
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:200:            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:223:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:244:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:364:                // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryLstViewModel.cs:389:                        CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:49:        // 刷新操作是否已執行
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:212:            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:235:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:257:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:417:                // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingLstViewModel.cs:450:                        CRM.Share.Global.OptionLst.HotelLst.Clear();//酒店設定有更改就要清空HotelLst,以便從新Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/EventCodeDtlViewModel.cs:181:            //地區
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:177:            //出發地
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:190:            //目的地
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:230:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:257:                        CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:291:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RouteFerryDtlViewModel.cs:312:                        CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterDtlViewModel.cs:25:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterDtlViewModel.cs:522:            //地區
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterDtlViewModel.cs:538:            //預設酒店編碼
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterDtlViewModel.cs:770:                    //当服務櫃臺有更新，則要重新Load 服務櫃臺
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ComplaintNotificationSettingViewModel.cs:17:    //2019-06-20 [CRM] OP#29506，投訴信息通知層級設定 (sunerp)  投訴訊息通知層級設定 页面
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TaskSheetTypeDtlViewModel.cs:137:                    //排除与副类型相同的类型（一个类型不能同时是母类型和副类型）
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLstViewModel.cs:24:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ServiceCounterLstViewModel.cs:382:                    //当服務櫃臺有更新，則要重新Load 服務櫃臺
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseTypeDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TicketCollectionPointLstViewModel.cs:21:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TicketCollectionPointLstViewModel.cs:194:                    CRM.Share.Global.OptionLst.TicketCollectionPointList.Cleanup();//取票地点有更新，则清空重新Load 取票地点
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PreferenceTypeDtlViewModel.cs:16:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:29:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:157:                    //OP#39426 黑名單增加提示條件
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:171:                    //OP#39426 黑名單增加提示條件
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:288:        // 非授權人
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:464:            //國籍
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:654:            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:759:            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:884:            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:986:            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1000:                    result.wRefRID = long.Parse(DateTime.Now.ToString("yyyyMMddHHmmss"));//新增客戶並且同時上傳多張圖片的時候用到 
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1009:                //点击了保存按钮
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1013:                    //新增旅遊證件的時候 由於旅遊證件的ID=0 所以設定用圖片的wTmpRID=證件的wRefRiD 進行關聯
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1049:                // result.RowID<=0 說明是客戶證件 還沒保存的 此時用圖片的wTmpRID和證件的wRefRID 進行關聯
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1057:            //点击了保存按钮
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1258:                wNationality = SelectedNationality == null ? string.Empty : SelectedNationality.Key,//如果沒選中國籍的話要設置為空
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1366:                    SetAndSaveDocumentDataInformation();//點擊save時 才執行
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1371:            //因爲如果PersonTravelDocLstData有Record， 本身已經Handler了LoadBlackCheck
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1373:                // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  訂務內加入客戶資料時 所選的客人 hit中需要有黑名單提示
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1380:            // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  訂務內加入客戶資料時 所選的客人 hit中需要有黑名單提示 CUST_TRAVEL &  
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1672:                        //tempImage.wRefRID == getPersonTravelDocResult.RowID 說明客戶旅遊證件已經保存過，然後再來添加圖片的
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1673:                        //tempImage.RowID == getPersonTravelDocResult.wRefRID 說明在新增客戶旅遊證件時同時添加了圖片，
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1674:                        //getPersonTravelDocResult.wRefRID是在新增客戶旅遊證件的的時候獲取當前時間是唯一的
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/PersonDtlViewModel.cs:1675:                        if ((tempImage.wRefRID == getPersonTravelDocResult.RowID || tempImage.wTmpRID == getPersonTravelDocResult.wRefRID) && tempImage.RowID == 0) {//只保存新增的图片
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingDtlViewModel.cs:192:            //酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingDtlViewModel.cs:248:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelRoomNameSettingDtlViewModel.cs:331:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TicketCollectionPointDtlViewModel.cs:18:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TicketCollectionPointDtlViewModel.cs:264:                    CRM.Share.Global.OptionLst.TicketCollectionPointList.Cleanup();//取票地点有更新，则清空重新Load 取票地点
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/CasinoCardDtlViewModel.cs:14:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:50:        // 地區
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:57:        // 地區下區域（更具體的地方）
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:293:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:345:                        CRM.Share.Global.OptionLst.HotelLst.Clear(); //酒店設定有更改就要清空HotelLst,以便從新Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:379:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/HotelSettingDtlViewModel.cs:401:                        CRM.Share.Global.OptionLst.HotelLst.Clear(); //酒店設定有更改就要清空HotelLst,以便從新Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseSubTypeLstViewModel.cs:23:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:49:        // 刷新操作是否已執行
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:232:            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:259:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:284:                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:345:            // 只load一次
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityLstViewModel.cs:503:                // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentNameLstViewModel.cs:170:                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentNameLstViewModel.cs:275:                    // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ShiftDtlViewModel.cs:212:            //部門
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/WorkLogLstViewModel.cs:195:        // 报表
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RestaurantSettingDtlViewModel.cs:424:            //地區
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RestaurantSettingDtlViewModel.cs:440:            //酒店
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseTypeLstViewModel.cs:21:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelAgencyLstViewModel.cs:21:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/TravelAgencyLstViewModel.cs:203:                    //有更新就要清空之前的数据 重新Load
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/VoucherLstViewModel.cs:25:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseSubtypeDtlViewModel.cs:19:    /// CRM > 基本管理 > 證件簽發地管理
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/ExpenseSubtypeDtlViewModel.cs:249:            //消費類型
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:171:        //正常日子 - create 後不可以中止/刪除/修改，下面的配額數量只可以新增，但不可以刪除/修改，user入錯時，只可以create 一條新record來覆蓋舊record
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:172:        //特別日子 - create 後不可以修改，但可以刪除，刪除後要用回正常日子的房額
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:319:            //酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:336:            //房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:382:                    // Check經手人，如果沒有，提示經手人錯誤
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:392:                    RoomAllotmentQuantityResult.wEndDt = IsSPeriod ? wEndDate : null; // 正常日子，沒有結束日期
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentQuantityDtlViewModel.cs:427:                    //中止操作，要这样设置 才会T掉eAllotmentHotelDaily表的相关数据，同时也check 是否可用做中止操作
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/RoomAllotmentNameDtlViewModel.cs:205:                    // 如果沒有經手人，拋出異常
+/root/rollsmary-wpf/RollsMary/CRM.Master/ViewModel/SpaSettingsDtlViewModel.cs:230:            //酒店

@@ -1,0 +1,55 @@
+OP#14257 
+查數易加顯示
+Top5
+消費
+新查
+數
+易
+ --> 
+消費總額
+ (
+食
+, 
+住
+, 
+行
+, 
+購
+, 
+樂
+) --> mouse over 
+顯示每種消費
+Top 5
+[
+spq
+]
+.
+[
+GetAgentSummary_ExpTran_ByExpCategory
+]
+ 
+'1000010180'
+,
+N''
+,
+N''
+,
+5
+點數字
+popup
+所有歷史
+[
+spq
+]
+.
+[
+GetAgentSummary_ExpTran_ByExpCategory
+]
+ 
+'1000010180'
+,
+N''
+,
+N'TRAVEL'
+,NULL
+ 

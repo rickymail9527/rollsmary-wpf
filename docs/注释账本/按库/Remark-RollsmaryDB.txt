@@ -1,0 +1,1188 @@
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetTripSMSMsg.sql:8:		版面：用于update eTripSMSTrace表的wMsg
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRollingShare.sql:7:		版面:報表-->轉碼報表-->股東轉碼報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCommRate_Settlement.sql:152:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustExternalRollSettle.sql:7:	版面: 場面管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossStaff.sql:9:	版面：場面平面圖， Ipad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossStaff.sql:10:	Remark:用於 [spq].[GetFloorPlan] Get FollwStaff
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CalAgentAccountTypeUpDownV4_UAT.sql:7:版面:   OP#32175, OP#34846, OP#35589,OP#35026,OP#36675  用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新, 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CalAgentAccountTypeUpDownV4_UAT.sql:50:	版面: 用於計算尊華會升降級  OP#32175, OP#34381,OP#35589
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateTranInOrUp.sql:8:	版面:	運營管理,運營管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateTranInOrUp.sql:9:	Remark: 初始化數據及SaveData時用於讀於RollsMary_Operate 的Table: eIOUTran,eRollTranDtl,mCompany,compNoMain,mSysTable,eCompShift; @GetOperateTranDtl,@ActionOperate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetMonthEndCreditAmountHKD.sql:7:	Remark: 取得去掉臨時額的批額HKD
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_EOperateSettleProcess.sql:8:	版面:	營運管理Dtl->结算
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_EOperateSettleProcess.sql:9:	Remark: 结算, @OperateSettleSave function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenalty_Grp_AgentType.sql:91:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUNewCreditDayUpdateHistory.sql:11:		版面: 直接授信MARKER天期報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentProfileCheckInSMSSet.sql:8:	  版面：sms 獲取下線接收現金開工信息設定
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentProfileCheckInSMSSet.sql:15:	  Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditTranPresetByAgentCodeIn.sql:9:	 版面: 代理臨時批額記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummaryCredit_UpLvl_V3.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetChangeZone.sql:7:版面:  call api: changeZone 後call sp: [SUNERP].[spa].[SetTelebetChangeZone] 後發SMS   
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetChangeZone.sql:8:Remark: R#55695, OP#23490, 轉場的入場/離場SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettlePeriod_ByYearMth_WebApi.sql:7:	版面：Web\Api_For_CRM
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettlePeriod_ByYearMth_WebApi.sql:8:	Remark: spq.GetCRMOperateOrForeignPeriod Join mSettlePeriod部分
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.GetSMSTemplateList.sql:8:		版面: Utility for Search SMS Template
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCapitalTran.sql:7:	版面：代理信貸額記錄Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSpecialIOUTran_Base_PrintData.sql:9:	版面: 綜合理財, 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:10:		/*  版面：	枱號跟單人報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:11:			Remark: 	參考  [spq].[GetCustWinLossTableStaff_ShifCut], [spq].[GetFloorPlan]  ISNULL(@pIsShowCustInTable,0) = 1 獲取台號客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:22:		--@pReject VARCHAR(1)='N',  不批準 不需要了 20170906 Task #35630 日誌log 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:23:		@pStatus	CHAR(1) ,  -- 	加多1個Filter ----> 'A':所有, O在場,C:已離場 20170906 Task #35630 日誌log 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:485:					(@pStatus = 'A' OR  cteWL.wStatus = @pStatus) AND   --Task #35630 日誌log 20170906
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptTableFollower.sql:727:				--AND (@pReject = 'Y' OR cwlog.wTableFollowStatus <> 'R')  --不批准不需要filter了 20170906 Task #35630 日誌log 加多新入場/離場
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetAgentTypeLabelElite.sql:9:	 版面:新查數易- [尊華會]獲取Agent類別Label
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSEasyBetAgentDailyInfo.sql:7:		Remark: R#54663,OP#23490,[SP] 好E投戶口日結 SMS (代理戶口) （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetExpTranCard.sql:10:		版面: 消費管理, 卡消費管理, SUNPOS消費管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaChipMovementCentre.sql:27:-- Remark: 		All chip withdraw action, All data is new record
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.GetRptPointTransfer.sql:8:	版面:		報表:   月息&即出積分調配報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.GetRptPointTransfer.sql:9:	Remark:		OP#4953  月息&即出積分調配報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossTranLogType.sql:8:	版面: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossTranLogType.sql:9:	Remark : Task #35630 日誌log 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossTranLogType.sql:56:		--Task #38494 場面app修改ver3_增加[dbo].[eCustWinLossDtl_Draft]並寫進log
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossTranLogType.sql:146:				--Task #38494 場面app修改ver3_增加[dbo].[eCustWinLossDtl_Draft]並寫進log
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptMDWinLossMthDtl.sql:8:	版面: 報表->MD殺數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptMDWinLossMthDtl.sql:9:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMonthlyInterestWorkPartialPointList.sql:8:		版面: 月息派發管理 (Gen)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMonthlyInterestWorkPartialPointList.sql:10:		Remark: 如YearMth 是 201608, 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoByDate.sql:7:	版面：查數易CRM - >日曆->某天的List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoByDate.sql:8:	Remark:根據查數易的戶口，查日曆的某月
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRemittanceTran_ByRowID.sql:10:		版面：其他-> 匯款管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentContactSituationByAgent.sql:6:		版面: CRM Dashboard -> 客戶接觸/禮遇 概況
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCreditControlAgent.sql:8:			版面: 信貸V2, 信貸V3			
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco.sql:72:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco.sql:76:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossFollowStaff.sql:8:	版面：場面平面圖， Ipad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Functions/dbo.fnGetCustWinLossFollowStaff.sql:9:	Remark:用於 [spq].[GetFloorPlan] Get FollwStaff
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelbExit.sql:7:		版面：R#52774,OP#23490,[API] V1 客人離場SMS"離場(電投戶口)", 用QUEUE 發    （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstantV2_Marco.sql:114:					->	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstantV2_Marco.sql:5363:	--	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptJ11J12.sql:13:	版面: 報表->J11及J12博彩佣金報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetUsrSMSTel.sql:10:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetUsrSMSTel.sql:11:	Remark:  @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFollowByIsComm.sql:9:		版面: MD週期跟進管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.mAgentInsert.sql:2418:		+ '<wRemark:' + fns.ToString(@wRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.mAgentInsert.sql:2419:		+ '<wGroupRemark:' + fns.ToString(@wGroupRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.mAgentInsert.sql:2425:		+ '<wIntroducerRemark:' + fns.ToString(@wIntroducerRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.mAgentInsert.sql:2437:		+ '<wAuOtherRemark:' + fns.ToString(@wAuOtherRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.mAgentInsert.sql:2479:		+ '<wSMS_Remark:' + fns.ToString(@wSMS_Remark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreRtnCurr.sql:21:		版面:一條龍-貨幣還原
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V3.sql:9:		版面:查數易,唱M POPUP
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreRtnLastMthRolling.sql:8:		版面:一條龍- 退上月碼 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCiscoActionHistory_Enquiry.sql:7:	版面：電話記錄查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetLoginUserByCompNo.sql:7:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetLoginUserByCompNo.sql:8:	Remark:根據 @pCompNo 獲取當天登錄的用戶  Task #35629 RollsMary auto refresh 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetVwIOUTran_ByRowIDOutStanding.sql:9:	版面: 綜合理財, 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetBPlayExchange.sql:11:		版面: B數管理,交易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetFloorPlan.sql:7:	版面：場面平面圖， Ipad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleItemSetOther.sql:7:	版面：月結-->月結其他設定記錄Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SCM_GetSysTable_ByItemCode.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SCM_GetSysTable_ByItemCode.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetBFExpense.sql:179:	-- Remark: Need to show the record if the 'C' at @pYearMth (e.wLastSettleDate >= spg.wEndDate)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFExpenseWithCurrCode.sql:204:	-- Remark: Need to show the record if the 'C' at @pYearMth (e.wLastSettleDate >= spg.wEndDate)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgentFollowDtl_ByAgentCodeIn.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_Offline.sql:7:	/*版面:轉碼管理,轉碼管理,即出*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_Offline.sql:19:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_Offline.sql:1570:			注意：1.現金條件暫時不需要了,市場部客人才需要添加,並且wType = 'M'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetBFTran.sql:9:			版面:月結-->積分累數管理,月結-->積分調整管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetBFTran.sql:10:			Remark:這個sp是在SetProcessBFTran和SetProcessBFTranTransfer調用到的,積分調整eBFTran加上了字段wIsTransfer('Y','N')
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_CheckCompanyCompNo.sql:10:	版面:營運場地記錄	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_CheckCompanyCompNo.sql:11:	Remark: 用於檢查mCompany 中是否已綁定場地 		@   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptFollower.sql:11:	版面:	報表->轉碼系統->跟單人報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptFollower.sql:12:	Remark:  		@ExportExcelReport   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCentreAgentIOU.sql:10:		版面:一條龍管理修改->離場
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_RptOpeWinLossComp.sql:11:	版面:	營運系統-->上/下數報表,營運系統-->股東上/下數報表 & 營運系統-->公司上/下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_RptOpeWinLossComp.sql:12:	Remark: 用於讀於RollsMary_Operate 的Table: mLookUp,mAgent,mCustomer,mCurrency, @ExportPDFReport,@ExportExcelReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessAgentStatusChangeSMS.sql:7:	版面:  OP#21575,戶口監控特別處理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessAgentStatusChangeSMS.sql:8:	Remark: 直接Insert到eApiLog,url用sunpeople的url即可
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Achieve.sql:12:		版面:市場系統-->客戶數據分析
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm.sql:9:		版面:查數易,唱M POPUP
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperationCounterBalAudit.sql:8:		版面：轉碼-->營運櫃數表-->大薄+貸款 = 現金+外館碼+現金碼+泥碼+本票+掛數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetAgentCommDrink.sql:583:	-- Remark: @pIncludeBFDrink And @pIncludeExp use for @pAGentCodeIn is not empty 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleItemDrinkSetLst.sql:23:		版面: 股東組食津設定表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetEnquiryTranLog.sql:7:	版面:	查询,资料日志查询(運營)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetEnquiryTranLog.sql:8:	Remark: 初始化數據時用於讀於RollsMary_Operate 的Table: mAgent, mUsr, mTranLogTable, mCompany
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SetCustomer.sql:7:		版面:	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SetCustomer.sql:8:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptBonusGift.sql:8:	版面: 送禮報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranMthCount.sql:7:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustomer_UserControl.sql:7:		版面:查數易,UcCustomer
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetBFTranSettle.sql:9:			版面：月結-->積分累數管理,月結-->積分調整管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_V4.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_OrgVer.sql:68:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ERollTranRecordInsertXML_OP_SysRetryProcess.sql:8:		版面:		轉碼管理->新增轉碼記錄 ;帳房轉碼->保存
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ERollTranRecordInsertXML_OP_SysRetryProcess.sql:9:		Remark:							@ERollTranRecordInsertXML function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetExpTranByAgentCage.sql:8:		版面：查數易-->集團概況-->消費額popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAllShiftUser.sql:7:	版面： 跟單員工List->搜尋
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAllShiftUser.sql:8:	Remark:營運跟單人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTran_ByGuid.sql:7:		版面:月結-->積分調整管理-->積分調整詳情,即右邊Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetExcludeLineGrpAgentAuthList.sql:13:		Remark:R#53140, 外線所有sms都要發給授權人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingIncomeItem.sql:8:		版面: 會計什項
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustomerChipMovementCentre.sql:8:		版面: 電投客人存款及明細
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDAgentFollowMovement.sql:7:	版面:新代理跟進管理 Update
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMthEndInfo_Report.sql:14:		版面: 月結出糧總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetWinLoss_PLACE_Offline_Sync.sql:7:		版面: 場面app
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTran_MDAgentType.sql:8:	版面：IPAD抄錶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTran_MDAgentType.sql:9:	Remark: 抄錶下面的庄、閒等List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMarkerCutPenaltyList.sql:29:		Remark:參考sp:GetRptMarkerList
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMarkerCutPenaltyList.sql:784:		SELECT csal.wAgentCodeIn --股東組的下一層如果是股東就是股東線，否則就是代理線，注意：股東組正常是不會有借貸單的
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_AllIOUTrace_MDD.sql:11:		版面:查數易-借貸追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_AllIOUTrace_MDD.sql:15:      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrSMSTel_ForMAgent.sql:8:		版面:	一熊戶口同步時查找Agent的wDialCode,wTel
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrSMSTel_ForMAgent.sql:9:		Remark:			@ForUpdateMAgent, @ForInsertMAgent function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDWinLossMthDtl.sql:8:	版面: MDWinLossWin
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDWinLossMthDtl.sql:10:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateLocationGrpDtl.sql:8:	版面:運營場地管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateLocationGrpDtl.sql:9:	Remark: 用於查詢場地列表 		@GetOperateLoacationGrpDtl   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetUsrSMSTel_ForManage.sql:9:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetUsrSMSTel_ForManage.sql:10:	Remark:  @SetTransferSMS_Operate function	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingMisc.sql:10:		版面: 會計什項記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentType.sql:8:	版面:報表 戶口資料表 戶口身份判定報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentAccTypeGUpDownLevel.sql:7:    版面: 報表: MD報表->尊悅會升降級報表  OP#31166  
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SetTelebetPremiumAccAssignPoint.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTranAdmissionID.sql:8:		版面：場面管理-->客人入場-->Call Api穫取到入場編號之後更新到eCustWinLossTran
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRoveTranDtl.sql:19:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV4WinLossMthDtl.sql:8:		版面: 客戶報表 V4
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV4WinLossMthDtl.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingIncome.sql:9:		版面: 會計什項記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentPointExp_V2.sql:41:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentPointExp_V2.sql:45:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUN_GetAgentFollower.sql:9:		版面：當Rollsmary 新增/修改/刪除 某一個戶口/戶口資料時, 會直接經下面API射data去一熊後台
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUN_GetAgentFollower.sql:10:		Remark:新版太陽城apps 將取代現有的API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSpecialIOUTran_ByRefNoType.sql:7:		版面：月結-->罰息調整管理（營運/海外）-->Dtl的單號碼
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSpecialIOUTran_ByRefNoType.sql:8:		Remark:這個sp有涉及到eOperateTran表分Operate db
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDWinLossInfoV2_Assets.sql:9:		版面：報表-->MD報表-->MD殺數報表V2 資產分佈部分
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBonusPointsLog.sql:8:		版面:贈送積分批核
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessEAgentMD.sql:7:	版面: 客人轉碼確認, 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRemark_InReading_PLACE.sql:10:	版面：IPad抄錶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRemark_InReading_PLACE.sql:11:	Remark:本金備注有寫入抄錶紙的Remark
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCounterBalAuditV2.sql:9:		版面: 第三更 帳房日結表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptRollingShare.sql:7:		版面:報表-->轉碼報表-->股東轉碼報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleItemSet.sql:8:  版面: 月結->佣金設定表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreCheckOut.sql:20:		版面:一條龍-離場 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.DailyAgentAccountTypeUpDownV4.sql:7:	版面: 每日Job 計算Agent會籍,Logic 看 CalAgentAccountTypeUpDownV4
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTranTransfer_ByRowID.sql:7:		版面：月結-->積分調整管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCalendarInfo.sql:9:		版面：查數易CRM - >日曆->增加行程/修改行程
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFixFloorPlanData.sql:7:   說明：用於場面平面圖修復座位有重複或缺少的數據
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetVIPAgentFollowMovementDtl_Import.sql:9:	版面:新代理跟進管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccTypeWillUpDn.sql:8:		版面：2019-12-25,OP#35293,會員報表-尊華會將升級&維持身份報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTranTransferLst.sql:7:		版面：月結-->積分調整管理Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlCreditSum.sql:10:		版面:信貸-->集團信貸 集團的各種總數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentCardCreditAmt.sql:8:	版面: #消費信用額報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptIOUPenaltySet.sql:9:		版面: 罰息設定管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTargetRolling.sql:8:	--版面：會計報表>會計總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSCustWinLoss_Gamblers_Trip.sql:7:		版面：場面 玩家行程追蹤（OP#15883）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SupportTools_ChangeAgentLine.sql:7:	-- Remark: don't use this directly, use util.spzChangeAgentLine_All instead (more checking before process)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SupportTools_ChangeAgentLine.sql:9:		版面: Agent轉線Util (Detail)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCiscoActionHistoryDtl_Enquiry.sql:7:	版面：電話記錄查詢 -> 詳情
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentContactLst.sql:6:		版面: CRM Dashboard -> 客戶接觸/禮遇 GridView
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_MthEndMstDtlList.sql:7:/*版面: OP#23173 月結Master Dtl  List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetChipTranInterest.sql:8:		版面：月結-->存款回贈-->週期OptLst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordUpdate.sql:18:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordUpdate.sql:693:		+ '<wRemark:' + fns.ToString(@wRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.DailyAgentAccountTypeUpDownV4_Preview.sql:7:	版面: 每日Job 計算Agent會籍,Logic 看 CalAgentAccountTypeUpDownV4
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_BPlayDtlList.sql:8:	版面: OP#23173 Agent 個人化設定Dtl-> Tab B佣
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCodeIn_For_GetRollingLatest3Months.sql:7:	  版面：RollsMary.Web\Api_For_CRM\AgentNumbersInfo.aspx.cs
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCodeIn_For_GetRollingLatest3Months.sql:8:	  Remark:這個sp是為了GetRollingLastest3Months分Operate DB
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetGiftTranRedemptionLst.sql:7:		版面:其他-->禮品換領管理Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustomerAgentCodeIn_MDD.sql:6:	版面: CRM Dashboard -> 客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCreditControlAgentListV2.sql:7:		版面: 信貸監控V2 (左面Main Panel)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV4WinLossMthDtlWithMoreFilters.sql:8:		版面: 客戶報表 V4
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV4WinLossMthDtlWithMoreFilters.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessBFTran.sql:9:	版面: 欠前消費記錄, 積分累數記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoList_ByTripRid.sql:7:	版面：市場部 -> 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoList_ByTripRid.sql:8:	Remark:根據查數易的戶口，查日曆的某月
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleTranAdminMode.sql:20:			版面：出糧管理、綜合出糧管理 Admin mode
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SMSOperateShareTel.sql:10:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SMSOperateShareTel.sql:11:	Remark:  @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetRollTranDtlByOperateTranDtlRID.sql:10:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetRollTranDtlByOperateTranDtlRID.sql:11:	Remark: 用於初始化數據, @NewData function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Top_KPI_V2.sql:10:		版面:市場系統-->客戶數據分析-->TOP KPI
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCustStayInfo.sql:11:	版面:  戶口留擡時間報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentLabelEliteByAgentList.sql:9:   版面:SetAgentAccountTypeTranV4 取得AgentLabelElite List 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTeamMemberList_Marketing.sql:8:		版面: 市場部->新代理跟進編輯
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTeamMemberList_Marketing.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingIncomeLst.sql:10:		版面: 薪金調整表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtl_ByRowID.sql:6:	/*版面:轉碼管理*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQuickTranRequest.sql:100:        --Task #44737 判斷交數接收人和枱跟單員工是否同一個人,避免交數時枱已經改變跟單人 --20180228
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentAccountTypeLabel.sql:7:	 版面: 查數易-積分概況-取得月結按XXX Label
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Expense.sql:8:	版面:報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Expense.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eMonthlyInterestProcess.sql:8:		版面: 月息派發管理 (Save)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollow_TripSMS.sql:8:	版面：OP#15350 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDAgentFollowMovementDtlV2.sql:8:	版面:新代理跟進管理Dtl Update
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Edit.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Edit.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossReading.sql:7:	版面：IPad抄錶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.LIMO_GetLimoOrderMaxUpdDt.sql:9:		版面：获取辅助Sync LIMO的車務信息到RollsMary，用於市場部的客戶追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetAgentWalletTranList.sql:9:		版面: 電投 - > 好易投錢包管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetAgentWalletTranList.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.RecalRollTranDtlIOURatio.sql:10:		Remark:Live發現了eRollTranDtlIOURatio的Ratio和Amount跟eRollTranDtl對不上，是因為wRatio有誤差，fixed的sp修改了sp:[RollsMary].[spa].[SetProcessRollTranDtlIOURatio]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.YEALINK_SetProcessAppSIP.sql:8:		版面：OP#21393，加入網絡撥號功能及APPS狀態， API登記AGENT網絡電話
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOutstandingBFExpListByAgent_Expense.sql:8:		版面: 欠前消費記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo.sql:69:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo.sql:73:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsChipIntTmp.sql:7:		版面: 回贈 (加Queue Process gen回贈)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessCustWinLossTranLog.sql:8:		版面： 場面管理->客人; 場面平面圖->客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ProcessCustWinLossTranLog.sql:9:		備註 : Task #35630 場面客人 日誌log
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetSettlePeriodByYearMth.sql:7:	版面:	股東個人交貨月報表, 股東個人交貨月報表(Summary)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetSettlePeriodByYearMth.sql:8:	Remark:	營運報表從RollsMary取得Data
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreResume.sql:9:		版面:一條龍- 再入場 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetFundInFromEasyBet.sql:7:	版面:  call api: telebetFundInFromEasyBet 後發SMS  
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetFundInFromEasyBet.sql:8:	Remark: R#54744, OP#23490, [API+SP] 好E投錢包至電投賬戶（E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTranLst.sql:8:		版面:月結-->積分調整Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTranLst.sql:9:		Remark:這個是積分調整的時候,獲取可搬積分的數據
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCreditControlV2.sql:9:			版面: 信用監控列表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossReadingInfo.sql:8:		版面:IPad抄錶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossReadingInfo.sql:9:		Remark: 抄錶上面的戶口,佔成,本金等信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCapitalTran_Store.sql:8:			版面: 凍結存款單管理, 月息單管理, 股本管理, 凍結借貸卡管理, B數, 電投
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantCardSetLst_ByAgent.sql:10:		版面:即出V3 - 即出卡Setting
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentList_DataAnalysisDtl.sql:10:		版面:市場系統-->客戶數據分析-->餅狀圖點擊獲取戶口列表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveIdentity_ByRefRID.sql:15:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetCommRate.sql:174:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateTranStaff.sql:9:	/*  版面：營運管理Dtl->跟單員工
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDCashAgentInfo.sql:7:		版面: 其他-->市場部代理管理Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDCashAgentInfo.sql:472:		--不需要分頁 20170905  Task #37040 市場部代理管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.test_DailyAgentAccountTypeUpDownV4.sql:7:	版面: 每日Job 計算Agent會籍,Logic 看 CalAgentAccountTypeUpDownV4
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUN_GetTransferPreview.sql:28:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSunPosExpTran.sql:7:		版面:SUNPOS消費管理-->報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTran_Remain.sql:7:		版面:罰息調整
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:9:		版面:	報表->營運系統-->上/下數報表  報表->營運系統-->股東上/下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateWinLossComp.sql:10:		Remark:  @ExportExcelReport  @ExportPDFReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranPlaceAgentPhoto.sql:9:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_SetProcessSMS.sql:7:		版面：營運Menu模塊下所有有關發送SMS的，相關聯的sp是RollsMary_Opearte-->[spa].[SetProcessSMS]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeWinLossCust.sql:7:	版面:	77. 營運系統-->客人上/下數報表,營運客人上/下數報表.
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeWinLossCust.sql:8:	Remark: 用於讀於RollsMary_Operate 的Table: mLookUp,mAgent,mCustomer,mCurrency, @ExportPDFReport,@ExportExcelReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeWinLossCust.sql:64:    --mCustomer   20170526 Task #32100 營運客人可以都儲存到Rollsmary_operate db
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAccountTypeNearlyDownV2.sql:8:		版面：R#45597,OP#16177 新開戶及新會籍SMS,代理即將降級訊息 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SC_GetAgentIVR.sql:13:		版面：RollsMary.WebAPI.SC > SetRequestID
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateRollingForCounter.sql:7:	版面:	轉碼-->櫃數表-->月息存/取單總數，轉碼-->營運櫃數表-->轉碼總數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateRollingForCounter.sql:8:	Remark: 初始化數據時用於讀取RollsMary的Table: mAgent, mUsr
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLineGrpCompanyName.sql:8:    版面：Queue SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossReading.sql:8:	版面：IPAD抄錶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossReading.sql:9:	Remark: 抄錶下面的庄、閒等List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GetRowID_MutV2.sql:7: Remark:超過一定數量的Record 直接Next 將會很慢, V2改為超過1000的用SESTART
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_PointSetDtlList.sql:8: 版面: OP#23173 Agent 個人化設定Dtl->Tab積分期限
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentStatus.sql:8:		版面: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentWinLossByYears_MDD.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMonthlyInterest.sql:6:	版面:已派月息報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP.sql:8:    /*版面:轉碼管理,轉碼管理,即出 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP.sql:10:		注意：這個ap用於場面管理現金確認,因為現金確認 後面 會改為客戶接觸,但現金確認的sp還要保留,如果這個sp有修改，記得看相關的sp:eRollTranRecordInsertXML是否需要修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP.sql:30:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP.sql:2017:				注意：1.現金條件暫時不需要了,市場部客人才需要添加,並且wType = 'M'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SetSMSTelebetWalletCustFundOut.sql:8:  Remark:  2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCentreInfo.sql:10:		版面:一條龍管理修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_ActionSetPitTran.sql:7:	版面：好E投生成場面記錄，
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossDtl_Draft.sql:7:	版面:		Ipad平面圖-> 圍數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCreditControlStatusList.sql:7:		版面: 授信戶口信貸概況報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spzChangeAgentLine_All.sql:9:		版面: Agent轉線Util (Header)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMemAgentFollowMovementDtl_Import.sql:8:	版面:會籍部-戶口跟進Dtl-導入excel （參考 [spq].[GetMDAgentFollowMovementDtl_ImportV2]）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTableSummary.sql:7:	版面：貴賓房配置管理 ->所有Table
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUWarnListCH.sql:8:   版面：信貸->信貸提示(個人)    （參考[spq].[GetIOUWarnList]）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentSpecialCreate.sql:8:		版面：2018-07-23 OP#20576,會計開戶條件，特批開戶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_AllIOUTrace.sql:8:		版面:查數易-借貸追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_AllIOUTrace.sql:12:      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenalty_Grp_Agent.sql:96:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessWinLoss_MDTravelMeetUp.sql:8:	版面: 場面管理->客戶接觸->客戶旅程
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessWinLoss_MDTravelMeetUp.sql:9:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTeamTargetSet.sql:8:		版面: 組別目標設定
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentSummaryCredit.sql:8:	版面:	報表 -> 信貸額況列表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentSummaryCredit.sql:289:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Marker.sql:9:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Marker.sql:10:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTableStaffLst.sql:8:	版面:  場面->枱號跟單員工管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTableStaffLst.sql:9:	Remark: 因為佢地有時無交數就收工, 所以佢地想人手清空經手人, 再重新assign過  20170919
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetOpUsr_ByKeyList.sql:10:	版面:	營運公司保證金記錄,營運公司保證金記錄Dtl,營運公司管理,營運公司管理Dtl,營運管理Dtl->詳情(POPUPBYOPERATEITEM)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetOpUsr_ByKeyList.sql:11:	Remark: 初始化數據, @GetOperateCompLst,@GetOperateCompCredit function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBPlaySet.sql:7:    版面：B數->B數佣金設定
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetTransferCentre.sql:9:		版面:綜合理財,綜合借貸,月結出佣,B數結算,RollBack,月息派發,即出,場面V3帳房Request
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginUserByCompNo.sql:7:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetLoginUserByCompNo.sql:8:	Remark:根據 @pCompNo 獲取當天登錄的用戶  Task #35629 RollsMary auto refresh 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummary.sql:207:    -- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRollTranDtlByTranNo.sql:11:	/*版面:賬房轉碼*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessRollTranDtl.sql:7:	/*版面:轉碼管理*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlNoticeData.sql:8:        版面: 信貸監控-通報機制			
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl.sql:16:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFollow.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentTypeLog.sql:7:	版面:報表 戶口資料表 戶口身份變動報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetDocumentLstByRefRID.sql:8:		#版面:  市場部->客人跟進及追踪-> 客戶旅程追踪右邊List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetDocumentLstByRefRID.sql:9:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSMSLvl1Template.sql:8:	版面:	營運管理Dtl,  營運每日訊息表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSMSLvl1Template.sql:9:	Remark: ①營運管理Dtl-> Save時Send SMS時找到SMS Template的信息 ②營運每日訊息表->生成提示短訊時 找到SMS Template的信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCategoryLst_ByAgentCodeIn.sql:17:		版面: 特批營運B數戶口設定管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateSMS.sql:9:	版面：營運每日訊息表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSplitIOUPenaltyStatus.sql:10:		Remark:參考sp：spq.GetRptIOUPenaltyStatus
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.Sync_mAgent_To_mAgentAuthAccess.sql:7: Remark: Sync mAgent的數據到mAgentAuthAccess,數據量比較大
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_AmountByCage.sql:8:	   版面:  Api_For_UO/AgentInfo/AgentSummary.aspx  apiName=AgentSummary
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetMonthlyInterestWorkPartialPointList.sql:8:		版面: 月息派發管理 (Gen)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetMonthlyInterestWorkPartialPointList.sql:10:		Remark: 如YearMth 是 201608, 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetIOUPenalty.sql:8:			版面：罰息調整管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetIOUPenalty.sql:9:			Remark:[spa].[SetPenaltyCentre]調用到
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMOperateComp.sql:8:	版面:	報表->營運系統-->上/下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMOperateComp.sql:9:	Remark:  		@ExportExcelReport  @ExportPDFReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Base.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Base.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDWinLossMthDtl_ByYear.sql:8:	版面: 報表->MD殺數報表V3
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDWinLossMthDtl_ByYear.sql:9:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SC_GetQRCodeRequest.sql:14:		版面：RollsMary.WebAPI.SC > SC_GetQRCodeRequest
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCounterBalV3.sql:8:	版面: 櫃數表, 好E投櫃數表, B數櫃數表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrInfo_ByRowID.sql:7:	  版面: R#67042，OP#35687，[新會籍] 新增一熊api, 把狀態返回給apps 後台
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataForTargetAnalysis.sql:11:		版面:市場系統-->客戶數據分析
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenOpTeleBetMonitoringSMS.sql:7:	版面:2018-09-07 OP#21797,營運電投轉枱追蹤訊息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRAuthPerson.sql:7:		Remark:IVR的popup戶口和授權人電話
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_PenaltySetDtlList.sql:8:	版面: OP#23173 Agent 個人化設定Dtl-> Tab 罰息設定
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingMiscLstByGrp.sql:9:		版面: 會計什項管理 (集團數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRate_Instant.sql:174:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SetSMSTelebetWalletAgentAssignPoint.sql:8:  Remark:  2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SupportTools_ChangeAgentLine_All.sql:9:		版面: Agent轉線Util (Header)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CheckAgentIsCreateQualified.sql:7:	Remark:2018-07-23 OP#20576,會計開戶條件，普通開戶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentContactByAgentCodeIn.sql:6:		版面: Layer 2 pop up
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesByRowID.sql:7:	版面:	場面管理->客戶接待確認界面->MD駐場接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesByRowID.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOpeWinLossCust.sql:8:	版面:	77. 營運系統-->客人上/下數報表,營運客人上/下數報表.
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOpeWinLossCust.sql:9:	Remark: 用於讀於RollsMary_Operate 的Table: mLookUp,mAgent,mCustomer,mCurrency, @ExportPDFReport,@ExportExcelReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateLocationGrpLst.sql:8:	版面:運營場地管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateLocationGrpLst.sql:9:	Remark: 用於查詢場地組別列表 		@Preload   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCheckIVR.sql:9:		版面: IVR Double Confirm
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrChipTran.sql:8:	版面:		員工存卡管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrChipTran.sql:282:							@pLineGrp <>  ''  OR	--20170526 Task #32101 EMI Menu 處理  wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingLatest3Months.sql:8:	  版面：RollsMary.Web\Api_For_CRM\AgentNumbersInfo.aspx.cs
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingLatest3Months.sql:9:	  Remark:這個sp是為了GetRollingLastest3Months分Operate DB
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleItemSetV2.sql:9:	版面: 月結->佣金設定表V2--> Save, 參考spa.SetSettleItemSet， 參數改爲Json
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollowMovementDtl_Import.sql:10:	版面:新代理跟進管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCardCreditTran.sql:7:	版面：會員卡管理->會員卡臨時信用額
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentPointExp_V2.sql:38:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentPointExp_V2.sql:42:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Marco_bak.sql:69:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Marco_bak.sql:73:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentContact.sql:7:		版面: 代理聯絡管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUNCRM_GetCRMContact.sql:7:		Remark: OP#17630 加新dataset:dating_dataset 20180330 branch: UAT_MDV2
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSpecialIOUTran_ByRowId.sql:11:	版面: 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessTrip.sql:8:	Remark:用于CRM預計, RollsMary入場等Cal
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetAgentCommDrink.sql:589:	-- Remark: @pIncludeBFDrink And @pIncludeExp use for @pAGentCodeIn is not empty 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingDailyShare.sql:10:		版面:其他-->轉碼按場日結-->分類為股東的Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetProcessTripSMSTrace.sql:8:		版面:RollsMary卡的入場和離場, CRM的開始行程，更新行程，結束行程
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentTripList_MonthSchedule_MDD.sql:8:		版面：市場部-->客戶跟進及追蹤-->客戶旅途追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCounterRolling.sql:8:		版面:帳房轉碼
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUBonusWorkList.sql:7: 版面: 月結貸款配置管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_BPlayMstList.sql:8: 版面: OP#23173 B數條件管理 (master) List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleItemSetV2Generate.sql:8:		版面：佣金設定V2
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControl_ChipTran_Dtl.sql:7:		版面：信貸監控V2-->全球結存-->存卡popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_BPlayMstDtlList.sql:8: 版面: OP#23173 B數條件管理 (master) List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.eRollTranRecordInsertXML_OP.sql:6:    /*版面:轉碼管理,轉碼管理,即出 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.eRollTranRecordInsertXML_OP.sql:8:		注意：這個ap用於場面管理現金確認,因為現金確認 後面 會改為客戶接觸,但現金確認的sp還要保留,如果這個sp有修改，記得看相關的sp:eRollTranRecordInsertXML是否需要修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.eRollTranRecordInsertXML_OP.sql:23:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.eRollTranRecordInsertXML_OP.sql:1529:			注意：1.現金條件暫時不需要了,市場部客人才需要添加,並且wType = 'M'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SC_GetRequest_ReferGuid.sql:13:		版面：RollsMary.WebAPI.CISCO > GetRequest
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUN_SetIVR.sql:16:		版面：RollsMary.WebAPI.SUN > SetIVR
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsMonthlyInt.sql:7:		版面: 月息派發管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetWinLoss_PLACE.sql:7:		版面: 場面app
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMonthlyIntDtlSum.sql:8:	版面:		報表:   月息&即出積分調配報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMonthlyIntDtlSum.sql:9:	Remark:		OP#4953  月息&即出積分調配報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetComplaintLst.sql:7:		版面: CRM Dashboard -> 投訴 Grid
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDAgentFollowMovementDtl.sql:8:版面:新代理跟進管理Export PDF
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetPlaceQuitRollTran.sql:8:	  版面:場面管理-->離場輸贏
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetSMSTelebetWalletAgentAssignPoint.sql:7:版面:  好E投錢包SMS  -> 電投戶口錢包->Queue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetSMSTelebetWalletAgentAssignPoint.sql:8:Remark: 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Top_KPI.sql:12:		版面:市場系統-->客戶數據分析-->TOP KPI
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSMoreThanEightMillionDaily.sql:7:		Remark: R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptForeignWinLossCust.sql:8:		版面: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestDtl_Enquiry.sql:7:	版面：電話記錄查詢 -> 詳情->選中 wType = 'IVR_VERIFY_TO_PLAY_ACTION'  要顯示右邊
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotes.sql:7:		版面:	場面管理->客戶接待確認->MD駐場接觸;MD原跟進接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotes.sql:8:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFollowDtl.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessRollTranDtlUpd.sql:7:	/*版面:轉碼管理*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessRollTranDtlUpd.sql:14:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetExpTranSummaryByAgentCage.sql:8:		版面：查數易-->消費-->會員卡消費額popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_PointSetMstDtlList.sql:8: 版面: OP#23173 積分期限設定管理 (master) Dtl List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsDailyExpenseSMSV3.sql:8:  版面:Job_每日集團消費報表V3
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysRetryProcess.sql:7:		版面:RollsMary.RetryProcess
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSMSType.sql:7:		版面: 戶口SMS類型表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenalty_ByMType.sql:127:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSunPosExpTranDtl.sql:8:		版面：查數易-->SUNPOS消費-->消費額popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSunPosExpTranDtl.sql:10:		Remark: OP#39200,新會機SunPos消費, 參考sp:GetExpTran_Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgent.sql:8:			版面: 信貸V2, 信貸V3			
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgentList.sql:46:	-- 版面：信貸-->信貸監控左邊(左面Main Panel)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetTelebetWalletTranByRowID.sql:9:		版面: 電投 - > 好易投錢包管理v3
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetTelebetWalletTranByRowID.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleItemSetV2_Special.sql:9:		版面： 佣金設定表V2-->新增 Save (參考[spa].[SetSettleItemSet_Special])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessOpTeleBetMonitoringSMS.sql:7:	版面:  2018-09-07 OP#21797,營運電投轉枱追蹤訊息, 參考sp:[spa].[SetProcessOperateTableHisSMS]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessOpTeleBetMonitoringSMS.sql:8:	Remark:  用于eQueue Call,  用于生成SMS到eApiLog
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelbAgentWebPw.sql:7:		版面：代理登入密碼（代理戶口）（UE）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetCompEnquiryTel.sql:8:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetCompEnquiryTel.sql:9:	Remark: 營運Send SMS時找到CompEnquiryTel的信息, @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_V2.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary.sql:214:    -- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetOperateTranDtlPhoto.sql:9:			版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetOperateTranDtlPhoto.sql:10:			Remark: 上傳路址		@SavePhotoFile  function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountingCompSalaryRollingAHKD.sql:16:		版面: 會計各館薪金
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_Dtl_V2.sql:10:		版面:查數易,唱M POPUP
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetGroupMarkerTrade.sql:8:		版面：月結-> 外團結算
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.WriteSysRetryProcess.sql:7:		版面:場面管理-->右邊List離場-->Popup點擊離場， 轉碼管理-->新增轉碼記錄，
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.CheckAgentIsCanCancelCredit.sql:8:		版面：2018-07-23 OP#20576,會計開戶條件，特批開戶需要有條件1轉碼數才可以取消批額
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentTripListByRollInTime.sql:9:	版面:	場面管理->客戶接待確認界面->MD駐場接觸-->客戶旅程列表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentAccountType_G.sql:8:		版面：R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptHighDepositAgentLst.sql:7:	/*版面:大額名單報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranInForPlaceByCage.sql:7:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTableStaff_ShifCut.sql:6:/*  版面：	ipad場面平面圖->交接
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTableStaff_ShifCut.sql:7:	Remark: 	參考 [spq].[GetFloorPlan]  ISNULL(@pIsShowCustInTable,0) = 1 獲取台號客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollTranRecordUpdate.sql:16:		Call from [spa].[SetProcessRollTranDtlUpd], 版面: 轉碼管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollTranRecordUpdate.sql:811:		+ '<wRemark:' + fns.ToString(@wRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControl_FreezeV2.sql:11:		版面: 信貸監控v2 凍M Popup 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountingSharedItem.sql:12:		版面: 各項攤分表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenSMS_AccountTypeUpV2.sql:7:	版面:每天12:00job都會call一次，然後獲取所有的升級插入數據到eQueProcs,再發給對應的戶口和助理（R#45597,OP#16177） 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAdviceByAgent.sql:6:		版面: CRM Dashboard -> 需求 Bar Chart
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptUserEnquiryLog.sql:10:	版面: 用戶監察表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetSettleTran.sql:30:		版面：出糧管理、綜合出糧管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateGameSiteLst.sql:10:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetOperateGameSiteLst.sql:11:	Remark:	用於初始化數據時查找mCompany	 @OP_GetOperateGameSiteLst function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetWalletAgentAssignPoint.sql:7:版面: api: telebetAssignPoint call 完發SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetWalletAgentAssignPoint.sql:8:Remark: R#54742, OP#23490, [API+SP] 電投戶口錢包(好E投買點)， 參考sp:GetSMSTelebetWalletAgentAssignPoint
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CheckAgentIsCreateQualifiedEveryDay.sql:7:	版面:每日08:00都會call一次,判斷 會籍開戶條件是否滿足
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CheckAgentIsCreateQualifiedEveryDay.sql:8:	Remark:2018-07-23 OP#20576,會籍開戶條件
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingMiscItem.sql:8:		版面: 會計什項
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranForCreateLiveGameAdmission.sql:8:		版面：場面管理-->客人入場-->穫取基本信息去Call Api
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesLst.sql:7:	版面:	場面管理->客戶接待確認界面->MD駐場接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesLst.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CalAgentAccountTypeUpDownV4.sql:7:版面:   OP#32175, OP#34846, OP#35589,OP#35026, OP#36096,OP#36675  用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新, 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CalAgentAccountTypeUpDownV4.sql:51:	版面: 用於計算尊華會升降級  OP#32175, OP#34381,OP#35589
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFurtherInfoByAgentCode_UserControl.sql:8:	版面：戶口用戶控件，取得戶口大額信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptMDWinLossMthDtl_2.sql:9:	版面: 報表->MD殺數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptMDWinLossMthDtl_2.sql:10:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFollowMD_ByAgentCodeIn.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.CreateDefaultSettleItemSetV2.sql:7:    --版面: 佣金設定表V2 設置默認SettleItemSetV2 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCommRate_Settlement.sql:188:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.spzChangeAgentLineGrp_WithHistory.sql:7:	-- Remark: Change Agent Group (level 2, include all downline) to other Line with all history (for 外線 only)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenIntroduceFollowStaffSMS.sql:7:		版面：1.市場部-->代理跟進管理 加 主跟進人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenIntroduceFollowStaffSMS.sql:25:		版面:獲取介紹助理插入數據到eQueProcs,再發給對應的戶口（2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.RecalTelebetAgentWalletBal_ByAgentCodeIn.sql:7:	 版面: 重新算TelebetAgentWalletBal
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleTranComplexLst.sql:51:		版面：出糧管理、綜合出糧管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessRollingCentre.sql:7:	版面: 客人轉碼確認, API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDContactNotes.sql:7:		版面:MD戶口接觸報表  --(OP#15849,R#42804)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountRateDiff.sql:11:			版面:		#會計理應匯差表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountRateDiff.sql:12:			Remark: 2019-04-17 會計理應匯差表 加數類Column 分返E, BE, BEX, 報表加了參數: mParam加了wFunctionCd = 'RACCOUNTRATEDIFFREPORT'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:9:		版面:		股東個人交貨月報表,營運客人上下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateWinLossCust.sql:10:		Remark:			@ExportExcelReport @ExportPDFReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleInstantV3.sql:6797:	--	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentByCode.sql:12:		版面：月結-->佣金設定表-->Lst中代理或者股東失去焦點時調用
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql:2290:		+ '<wRemark:' + fns.ToString(@wRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql:2291:		+ '<wGroupRemark:' + fns.ToString(@wGroupRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql:2297:		+ '<wIntroducerRemark:' + fns.ToString(@wIntroducerRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql:2309:		+ '<wAuOtherRemark:' + fns.ToString(@wAuOtherRemark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentInsert.sql:2351:		+ '<wSMS_Remark:' + fns.ToString(@wSMS_Remark) + '>'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgentListV2.sql:7:		版面: 信貸監控V2 (左面Main Panel)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTripList_ByAgent.sql:7:/*取得行程   版面：系統->行程管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByCompV2.sql:8:		版面:場面-->場面管理, 報表-->場面管理 (輸嬴數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByCompV2.sql:9:		Remark: 報表-->場面管理(輸嬴數) 目前界面上還沒有，代碼已經存在
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByCompV2.sql:379:	LEFT JOIN dbo.eCustWinLossDtl_Draft AS draft		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranList_MDD.sql:7:		版面:查數易-->最近輸贏數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCheckActionAuthority.sql:10:		版面: 二次授權Checking (for Client & API)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestDtlByRid_Store.sql:8:        Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranForLiveGameMember.sql:8:		版面：場面管理-->客人入場編號修改-->穫取基本信息去Call Api
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetCommRate.sql:162:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptIOUTran.sql:8:		版面: :IOU細數表,IOU總數表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptIOUTran.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsTelebetExit.sql:7:		版面: 回贈 (加Queue Process gen回贈)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco2.sql:72:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco2.sql:76:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetRptTelebetAgentWalletRemainAmount.sql:7:	 版面:  報表->好E投-> 好e投結餘點報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtlByTranNo_Print.sql:11:	/*版面:賬房轉碼*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUNTrip_GetAgentCardCreditAmt.sql:12:		Remark:OP#33835,[SunTrip API] 加返回信貸額
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMonthlyInterestWorkList.sql:8:		版面: 月息派發管理 (Load)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetShiftUserLst.sql:9:			版面:		Other-> MD當值員工管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummaryCredit_UpLvl_V2_Backup.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtlByTranNo.sql:11:	/*版面:賬房轉碼*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetComplaintByAgent.sql:6:		版面: CRM Dashboard -> 投訴 Bar Chart
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTripDtlLst_ByTripRid.sql:8:	版面：行程管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustExternalRollDtl.sql:8:		版面：主界面-->客人買碼button popup-->客人買碼確認
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCompSummary.sql:8:		版面:轉碼-->營運櫃數表 貨幣OptList
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControl_Freeze.sql:13:		版面: 信貸監控 凍M Popup 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSEasyBetSunPeopleDailyInfo.sql:7:		Remark: R#55694,OP#23490,[SP] 好E投戶口日結 SMS (SUNPEOPLE) （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAgent_ByKey.sql:8:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAgent_ByKey.sql:9:	Remark: ->營運Send SMS 時找到Agent的信息, @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_CheckBeforeSetCustomer.sql:8:		版面:		營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_CheckBeforeSetCustomer.sql:9:		Remark:		OperateDb的[spa].[SetCustomer]的一部分		參考 RollsMary.[spa].[SetCustomer]	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_CheckBeforeSetCustomer.sql:10:					Task #32100 營運客人可以都儲存到Rollsmary_operate db
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSSunPeopleEasyBetAssignPoint.sql:7:版面: api: telebetAssignPoint call 完發SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSSunPeopleEasyBetAssignPoint.sql:8:Remark: R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(買點)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRate_AgentLst.sql:218:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPointTransfer.sql:8:	版面:		報表:   月息&即出積分調配報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPointTransfer.sql:9:	Remark:		OP#4953  月息&即出積分調配報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.spzChangeAgentLine.sql:7:	-- Remark: don't use this directly, use util.spzChangeAgentLine_All instead (more checking before process)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.spzChangeAgentLine.sql:9:		版面: Agent轉線Util (Detail)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCenterLst.sql:9:		版面:一條龍管理 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAccountTypeUpV2.sql:8:		版面：R#45597,OP#16177 新開戶及新會籍SMS,代理升級訊息 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Settlement.sql:8:	版面:月結
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Settlement.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.Sync_eMDContactNotes_To_eMDContactNotesHist.sql:7:	Remark: OP#19742 Sync Data
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Top_Achieve.sql:10:		版面:市場系統-->客戶數據分析-->TOP業績
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaCustomerChipMovementCentre.sql:21:-- Remark: 		All chip withdraw action, All data is new record
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaUpdateAgentExtOtherLineGrpStoreNegative.sql:9: 版面: Rollex舊版->戶口Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRateV2_ByAgentList.sql:23:		Remark:參考sp：spq.GetCommRateV2_Settlement,改為只獲取Agent List的佣金差
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetMthEndCurrList.sql:8:		版面: 查數易 --> 積分概況, [spa].[SetMthEndInfo]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingDailyDynamic.sql:10:		版面:其他-->轉碼按場日結-->分類為戶主的Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff.sql:8:		版面: ipad場面平面圖-->枱號跟單員工 ; 場面->枱號跟單員工管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff.sql:189:		---Task #35630 增加日誌log	----begin	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff.sql:357:		---Task #35630 增加日誌log	----end
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantCommSetLst.sql:10:		版面:即出佣金管理 Get Data
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetIOUPenalty_Dtl.sql:9:		版面: 罰息計算及生成 (普通) Sql Agent Schedule Generate (00:15)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP_Offline.sql:7:    /*版面:轉碼管理,轉碼管理,即出 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP_Offline.sql:9:		注意：這個ap用於場面管理現金確認,因為現金確認 後面 會改為客戶接觸,但現金確認的sp還要保留,如果這個sp有修改，記得看相關的sp:eRollTranRecordInsertXML是否需要修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP_Offline.sql:28:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML_OP_Offline.sql:2257:				注意：1.現金條件暫時不需要了,市場部客人才需要添加,並且wType = 'M'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentAccountTypeTranV2Lst.sql:7:		版面：新查數易-級別升降記錄列表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SC_SetRequestID.sql:25:		版面：RollsMary.WebAPI.SC > SetRequestID
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustomerChipTranByType.sql:7:		版面:  電投客人存款及明細
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustomerChipTranByType.sql:8:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustomerChipTranByType.sql:130:				(@pLineGrp = '' OR cv.wLineGrp = @pLineGrp OR cv.wViewGrp = @pLineGrp) AND --20170526 Task #32102 電投Menu 處理 wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBPlaySettleItemSet.sql:7:	--版面：B數-->新B數佣金設定表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestByRowID.sql:9:			版面: 查數易 --> 認證 --> IVR認證 --> 語音行動認證
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestByRowID.sql:10:			Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleItemSetSummary_ByAgentCodeIn.sql:8:		版面:	月結佣金設定查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleItemSetSummary_ByAgentCodeIn.sql:9:		Remark:賬房需要回答客人之佣金問題，為讓賬房可以查詢各戶口月結佣金，現要求增加[月結佣金設定查詢]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_MthEndMstList.sql:8:		版面: OP#23173 月結master List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentFollowInfo.sql:9:		版面: 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentPointExpCredit.sql:10:	版面:查數易->積分概況  
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Place.sql:8:	版面:場面
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Place.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetSettleTranComplexLst.sql:50:		版面：出糧管理、綜合出糧管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenSMS_AccountTypeNearlyDownV2.sql:7:	版面:每個月15號12:00都會call一次，然後獲取所有的即將降級插入數據到eQueProcs,再發給對應的戶口（R#45597,OP#16177） 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentTripDtlList_Month_MDD.sql:20:		版面：市場部-->客戶跟進及追蹤-->客戶旅途追蹤-->右邊ListView的旅程內容
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCategoryLst.sql:12:		版面: 代理類別管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetCounterBalV3.sql:8:	版面: 櫃數表, 好E投櫃數表, B數櫃數表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentData.sql:7:		版面:		報表-> 客戶數據表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentData.sql:8:		Remark:		-- be called by SUN API GetAgentMDData
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSpecialMarkerCutPenaltyLst.sql:30:		Remark:參考sp:GetRptSpecialMarkerLst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSpecialMarkerCutPenaltyLst.sql:726:		SELECT csal.wAgentCodeIn --股東組的下一層如果是股東就是股東線，否則就是代理線，注意：股東組正常是不會有借貸單的
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRollingAgentForMonthlyAdjust.sql:15:		版面:月結-->轉碼月轉換Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_Thomas.sql:68:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCenterSourceHistory.sql:7:		版面:一條龍管理 --> 一條龍管理修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentRollingAndWinLossRank.sql:10:		版面:市場系統-->客戶數據分析-->轉碼排名
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRollRatioEnq.sql:8:		版面:報表-->轉碼報表-->轉碼細數表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUN_SyncAccountStatus.sql:8:	版面：OP#35685,[新會籍] 一熊API特批會籍解凍狀態sync過mary
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingAgentForMonthlyAdjust.sql:15:		版面:月結-->轉碼月轉換Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustExternalRollLog.sql:8:		版面：主界面-->客人買碼button popup-->客人買碼確認 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtlOperateByTranNo.sql:7:		版面:場面管理-->離場輸贏
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtlOperateByTranNo.sql:8:		Remark:這個sp是RollsMary的SetPlaceQuitRollTran分Operate db的時候加上的
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetAgentWalletBalByAgentCodeIn.sql:9:		版面: 電投 - > 好易投錢包管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetAgentWalletBalByAgentCodeIn.sql:10:		Remark:  OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentProfileCreditSet.sql:7:	版面:  call api: 1.1.16 SetRequestIDV2 for  SET_AG_DOWN_CONDITIONSET 後call sp: [apiSet].[SUN_SetAgentProfileDownConditionSet] 後發SMS,
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentProfileCreditSet.sql:9:	Remark: R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDKPI.sql:7:		版面:市場系統-->MEMBER KPI REPORT
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossForLog.sql:7:	版面：
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossForLog.sql:8:	Remark: 獲取與日誌[dbo].[eCustWinLossTranLog]對應的column
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenalty_Grp.sql:92:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingCondition.sql:10:		版面: 會計-->分紅比例設定表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetFundOutToEasyBet.sql:7:	版面:  聯盟E城好E投出碼確認完成之後發SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetFundOutToEasyBet.sql:8:	Remark: R#54745, OP#23490, [API+SP] 電投賬戶至好E投錢包（E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDBusinessInfo.sql:8:	版面:	報表->MD業績報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDBusinessInfo.sql:9:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetEnquiryTranLog.sql:9:		版面:	查詢->資料日誌查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetEnquiryTranLog.sql:10:		Remark:  用於查詢数据
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleCommisionEnquiry.sql:8:		版面:	月結佣金查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleCommisionEnquiry.sql:9:		Remark:  			@LoadData   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateTranDtl_PLACE_ForPlace.sql:7:	版面:	營運確認
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateTranDtl_PLACE_ForPlace.sql:8:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCompany @ function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTran_ByGuid.sql:10:	版面: 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.CheckCustWinLossSeat.sql:7:		版面: 場面管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo.sql:72:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo.sql:76:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSMSLvl3Template.sql:9:	版面:	營運管理Dtl,  營運每日訊息表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSMSLvl3Template.sql:10:	Remark: ①營運管理Dtl-> Save時Send SMS時找到SMS Template的信息 ②營運每日訊息表->生成提示短訊時 找到SMS Template的信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlMarkerDtl.sql:12:		版面: 信貸監控v2 現碼還M POP up, M還M POP up
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingV2.sql:6:	/*版面:轉碼管理,轉碼管理,即出*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingV2.sql:8:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTran_Base_PrintData.sql:9:	版面: 綜合理財, 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSWELCOME_LVL4TO9.sql:8:		版面：新開戶代理及股東下線（4-9層） 訊息 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentUpLvlAccountTypeByAgentCodeIn.sql:7:   版面：查數易-手動編輯會籍功能- 獲取Agent自身和level3上線信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCheckActionAuthority.sql:10:		版面: 二次授權Checking (for Client & API)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateRollingForCounter.sql:7:	版面:	轉碼-->櫃數表-->月息存/取單總數，轉碼-->營運櫃數表-->轉碼總數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateRollingForCounter.sql:8:	Remark: 這個sp有涉及到Operate分db,
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SetSMSDtl.sql:7:		版面:	SMS查詢(營運)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SetSMSDtl.sql:8:		Remark:  重發,		@OnResendSMS  function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPlaceDtlChange.sql:9:    /*  版面：	場面數修改明細報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPlaceDtlChange.sql:34:    @pStatus	   CHAR(1),	  --加多1個Filter ----> 'A':所有, O在場,C:已離場 20170906 Task #35630 日誌log 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTranSource_ByGuid.sql:10:	版面: 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentRemarkHis.sql:8:		版面:	戶口->戶口備註管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentRemarkHis.sql:9:		Remark:			@LoadData function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptEMIDepositWithdraw.sql:9:		版面:  EMI報表-->員工存取報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptEMIDepositWithdraw.sql:10:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleItemSetV2.sql:9:  版面: 月結->佣金設定表V2  (參考spq.GetSettleItemSet)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotesHist.sql:7:		版面:	場面管理->客戶接待確認->MD駐場接觸;MD原跟進接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotesHist.sql:8:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Marco_OrgVer.sql:68:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTranLog.sql:8:		版面： 場面管理->客人; 場面平面圖->客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTranLog.sql:9:		備註 : Task #35630 場面客人 日誌log
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentPointExpByComp.sql:8:	 版面：AgentSummary API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV4CreditHistory.sql:11:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSBuyChip.sql:7:		版面：買碼（電投戶口）（聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML.sql:6:	/*版面:轉碼管理,轉碼管理,即出*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML.sql:17:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.eRollTranRecordInsertXML.sql:1654:				注意：1.現金條件暫時不需要了,市場部客人才需要添加,並且wType = 'M'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetWallet.sql:8:		版面：好E投錢包SMS _SCMv3
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMUser_ByDept.sql:8:	版面:	系統->當值員工記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMUser_ByDept.sql:9:	Remark:  用於查詢mUsr		@LoadMUser_ByDeptList   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetSpecialIOUPenalty_Dtl.sql:10:		版面: 罰息計算及生成 (營運,海外) Sql Agent Schedule Generate (00:15)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.DailyTryRunMthEnd.sql:8:		版面: Sql Agent Schedule Generate (09:45)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummary_AllIOUTrace.sql:10:		版面:查數易-借貸追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummary_AllIOUTrace.sql:14:      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetTripSMSTrace.sql:8:		版面:RollsMary卡的入場和離場, CRM的開始行程，更新行程，結束行程
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPlaceNotifyTranLst.sql:7:	版面:		場面管理->現金確認
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPlaceNotifyTranLst.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetAgentSummary_AllIOUTrace.sql:7:	-- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.RecalChipTranForInt.sql:7:		Remark: OP#38520,凍結存款現金回贈處理, Recal eChipTranForInt&eChipTranBalForInt
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRate_Settlement.sql:210:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTripList.sql:7:/*取得行程   版面：系統->行程管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRateV2_Settlement.sql:257:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.TG_SetVerifyAllPass.sql:15:		版面：RollsMary.WebAPI.TG > SetVerifyAllPass
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetShiftUser.sql:9:			版面:		系統-> 當值員工管理; 營運->營運當值員工管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetShiftUser.sql:10:			Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetShiftUser_OperateFollow.sql:8:	版面: 跟單員工List- 新增  Get
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetShiftUser_OperateFollow.sql:9:	Remark: @pXML  從  Operate 傳過來[spq].[GetOperateTranStaff_ForGetFollowBy]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingSummaryByTranNo.sql:8:	/*版面:一條龍管理 - 獲取日轉碼數和月轉碼數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlMarkerSummaryDtl.sql:11:		版面: 信貸監控v2 現碼還M POP up, M還M POP up
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreChipI.sql:8:		版面:一條龍- 暫存 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetLineGrpCompanyName.sql:8:    版面：Queue SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.LIMO_SetLimoOrderDtl.sql:9:		版面：Sync LIMO的車務信息到RollsMary，用於市場部的客戶追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCentreAgentInfo.sql:10:		版面:一條龍管理修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTableDtl_ByTableCodeIn.sql:8:   版面：貴賓房配置管理 ->貴賓房配置記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetChipTran.sql:7: 版面： 存單管理，存卡管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleInstantV2.sql:113:					->	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleInstantV2.sql:6432:	--	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRemittanceExchange.sql:10:		版面：其他-> 匯款管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetSMSTelebetWalletCustFundOut.sql:7:版面:  好E投錢包SMS  -> 電投戶口錢包->Queue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetSMSTelebetWalletCustFundOut.sql:8:Remark: 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包(電投戶口至錢包)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFollowDtl_ByAgentCodeIn.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCreditTran_MDD.sql:8:	  版面: CRM Dashboard > 批額紀錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateCompDtl.sql:8:	版面:	營運公司管理,營運公司管理Dtl,營運公司管理Dtl->營運公司股東Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateCompDtl.sql:9:	Remark: 初始化數據時用於讀於RollsMary_Operate 的Table: mAgent, mUsr, @GetOperateCompDtl function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCounterRollingCheckOut_Offline.sql:8:		版面:帳房轉碼-離場 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMarkerCutPenalty_AA77770_ChipTranSum.sql:11:		Remark:參考sp:GetRptChipTranSum, 獲取AA77770包下線的存碼
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMarkerCutPenalty_AA77770_ChipTranSum.sql:176:		SELECT csal.wAgentCodeIn --股東組的下一層如果是股東就是股東線，否則就是代理線，注意：股東組正常是不會有借貸單的
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSMSLvl2Template.sql:8:	版面:	營運管理Dtl,  營運每日訊息表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSMSLvl2Template.sql:9:	Remark: ①營運管理Dtl-> Save時Send SMS時找到SMS Template的信息 ②營運每日訊息表->生成提示短訊時 找到SMS Template的信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_SettleInstantMstList.sql:8:		版面: OP#23173 即出條件管理  (master) List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_SettleInstantDtlList.sql:8: 版面: OP#23173 Agent 個人化設定Dtl->agent 即出
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSpecialMarker.sql:12:	版面:	報表->轉碼系統->營運借貸報表->借貸現況表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSpecialMarker.sql:16:	Remark:  		@ExportExcelReport @ExportPDFReport  function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SupportTools_CheckAgentDownLine.sql:12:  版面： 系統支援工具 -->停用戶口
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetTransferCentre.sql:9:		版面:綜合理財,綜合借貸,月結出佣,B數結算,RollBack,月息派發,即出,場面V3帳房Request
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptBPlayWinLossCust.sql:9:		版面:報表-->上下數報表-->B數上下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetSpecialIOUPenalty_Dtl.sql:10:		版面: 罰息計算及生成 Sql Agent Schedule Generate (03:00)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleTranSummary_Report.sql:7:	版面:糧單->第一部分
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessTripSMSTrace.sql:8:		版面:RollsMary卡的入場和離場, CRM的開始行程，更新行程，結束行程
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRemittanceTran.sql:7:	版面:		匯款報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRemittanceTran.sql:8:	Remark:		exec  [spq].[GetRptRemittanceTran] 0, '2014-05-05','2017-05-05','','','','N'
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSettleItemSet.sql:9:	版面: 月結->佣金設定表 Save
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentList.sql:7:		版面:戶口-->戶口列表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsChipTranForInt.sql:7:		Remark: OP#38520,凍結存款現金回贈處理, Job去gen前有一日的數據到eChipTranForInt等table，為了存款回贈的處理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMthEndSettleBPoint.sql:8:		版面: 月結找B分 回白卡
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SC_SetResetAgentLock.sql:19:		版面：RollsMary.WebAPI.SC > SC_SetResetAgentLock
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_SetOperateLocationGrp.sql:10:	版面:	營運場地組別記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_SetOperateLocationGrp.sql:11:	Remark:  用於SaveData		@SaveData   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetWinLoss_PLACE.sql:9:		版面: 場面app
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV5WinLossInfo.sql:12:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetHighDepositAgentLst.sql:8:   說明：2019-11-07,OP#35030,取得大額以上層級的Agent
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRateV2_Settlement_Turn.sql:256:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenIOUWarnOneDayToOverdueSMS.sql:7:	版面:每天job都會call一次，然後獲取所有的Marker借貸日期“前一天”到插入數據到eQueProcs,再發給所有戶口跟進人（R#43375,OP#15508）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSysTableByType.sql:7:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSysTableByType.sql:8:	Remark:	營運管理Dtl->Save,  @ActionOperate出錯時Send sms取得Email信息
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollowMovementDtl_ImportV2.sql:8:	版面:新代理跟進管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio.sql:11:		版面:市場系統-->管理層-收帳率
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetCustomerIDAmountInfo.sql:8:版面:  Click 客人錢包點數(萬) -->POPUP的頁面(電投登入戶口 &  客人錢包點數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetForeignTourLst.sql:7:		版面:	海外圍管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetForeignTourLst.sql:8:		Remark:			Run_ListViewExportAllCommand;LoadData ;Run_ListViewExportAllCommand		@function 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBPlayComm.sql:8:		版面:B數管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountingIncomeDividendRollingHKD.sql:16:		版面: 業績分紅表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossDtl_Draft.sql:8:		版面: ipad 場面管理->客人管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSUNAPP_Agent_ByRowID_Queue.sql:9:		版面：Queue裡面獲取Agent的信息來用于射data去一熊後台
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAgent_ByKeyLst.sql:8:	版面:	查詢->資料日誌查詢(營運)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAgent_ByKeyLst.sql:9:	Remark:  用於OperateDbInfo中 @PerfectEnquiryTranLog   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesDtlLst.sql:7:	版面:	場面管理->客戶接待確認界面->MD駐場接觸/MD原進場接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesDtlLst.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.DailyAgentAccountTypeUpDownV4_Preview_UAT.sql:7:	版面: 每日Job 計算Agent會籍,Logic 看 CalAgentAccountTypeUpDownV4
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentProfileConditionSetMarkerReturnDay.sql:7:	版面:  call api: 1.1.8 SetRequestIDV2 for  SET_AG_CONDITIONSET 後call sp: [apiSet].[SUN_SetAgentProfileConditionSet] 後發SMS,
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentProfileConditionSetMarkerReturnDay.sql:10:	Remark: R#61423, OP#32467，股東下線設定 - 個人設天期 SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SC_GetCustInfo.sql:7:		版面: 場面app
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_OverdueCnt.sql:8:		版面：查數易-->信貸額概況-->借貸過期次數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_OverdueCnt.sql:9:		Remark:獲取一個戶口在一年內每個月借貸過期的次數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCounterChipTranV2.sql:8:		版面:轉碼-->櫃數表-->本更存卡數/本更電投存卡數 popup等
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantSet.sql:9:	版面:	即出佣金設定
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantSet.sql:10:	Remark: 保存數據	@SaveData function 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditTranPresetByRowID.sql:9:	 版面: 代理臨時批額記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCreditIsDirectAccExpire.sql:8:		版面: 直接授信批額過期報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCommentSituationByAgent.sql:6:		版面: CRM Dashboard -> 投訴，意見，戶口跟進事件 概況
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_MthEndDtlList.sql:8: 版面: OP#23173 Agent 個人化設定Dtl->agent 月結
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenalty_ByRowID.sql:7:	版面：罰息調整管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollowMovement_ByRowID.sql:8:版面:新代理跟進管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_PointSetMstList.sql:8: 版面: OP#23173 積分期限設定管理 (master) List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdIOU_CreditDay_Rate.sql:8:		版面: 罰息設定管理 > 應用借貸天數及息率
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingConditionLst.sql:10:		版面: 會計-->分紅比例設定表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTran.sql:8:		版面：消費-->欠前消費管理, 月結-->積分累數管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SMSOperateCustStatus.sql:7:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_SMSOperateCustStatus.sql:8:	Remark:  @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMthEndInfo.sql:8:		版面：月結-->月結出糧總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMthEndInfo.sql:53:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCommDrink.sql:640:	-- Remark: @pIncludeBFDrink And @pIncludeExp use for @pAGentCodeIn is not empty 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessBFTranTransfer.sql:8:		版面:月結-->調整積分管理-->Dtl的新增/修改/刪除
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingBatchGuidByTranNo.sql:10:		版面:一條龍管理修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCenterSourceHistory_RollingCard.sql:8:		版面:一條龍管理 --> 一條龍管理修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfo.sql:8:	  版面：日曆Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOpeCapitalByMonthly.sql:10:	版面:	股東個人交貨月報表(Summary),股東個人交貨月報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOpeCapitalByMonthly.sql:11:	Remark: 用於初始化數據時讀取RollsMary_Operate 的Table: mLookUp,mAgent,mCustomer,mCurrency; @ExportExcelReport, function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetExpTranCard.sql:8:/*版面: 消費管理, 卡消費管理*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetApiAuthDone_ReferGuid.sql:17:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeWinLossComp.sql:7:	版面:	營運系統-->上/下數報表,營運系統-->股東上/下數報表 & 營運系統-->公司上/下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeWinLossComp.sql:8:	Remark: 用於讀於RollsMary_Operate 的Table: mLookUp,mAgent,mCustomer,mCurrency, @ExportPDFReport,@ExportExcelReport function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeWinLossComp.sql:65:    --mCustomer  --20170526  Task #32100 營運客人可以都儲存到Rollsmary_operate db
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetOperateTranDtl_PLACE.sql:10:	版面:	營運確認
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetOperateTranDtl_PLACE.sql:11:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCompany @ function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessSettleItemDrinkSet.sql:7:	版面: 股東組食津設定表, 股東組食津設定記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummaryCredit_UpLvl_V2_Marco.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_IOUPenalty_V2.sql:7:		版面:查數易-->信貸額概況V2顯示罰息明細
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_IOUPenalty_V2.sql:8:		Remark:參考sp:GetAgentSummaryCredit_UpLvl_V2
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetRptOperateCapitalByMonthly.sql:379:    --- ** Remark: 食貨剎數只計負數，不用包括正數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis.sql:11:		版面:市場系統-->客戶數據分析
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDCommFollow.sql:8:	版面:報表 MD報表 業績歸屬報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranInForPlaceByCageV2.sql:8:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLoss_PLACE.sql:7:	版面：場面app, 場面->新增客人/修改客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetIOUTranSource_ByGuid.sql:10:	版面: 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_SettleInstantMstDtlList.sql:7:/*版面: OP#23173 即出條件Master Dtl  List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:7:		版面:場面-->場面管理, 報表-->場面管理 (輸嬴數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:8:		Remark: 報表-->場面管理(輸嬴數) 目前界面上還沒有，代碼已經存在
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:277:		ISNULL(draft.wStatus,cwt.wStatus) AS wIpadStatus,		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranByComp.sql:336:	LEFT JOIN dbo.eCustWinLossDtl_Draft AS draft		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTripSMSMsgFromTrace.sql:8:		版面：根據eTripSMSTrace獲取完整的SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOperate.sql:7:	版面: R#60323,OP#30418 報表 --> 營運系統 -->營運報表 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_RptOperate.sql:8:	Remark: 初始化數據及SaveData時用於讀於RollsMary_Operate 的Table: mAgent, mUsrfunction
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.CheckAgentIsCategoryInActiveWhiteList.sql:8:		版面: 戶口管理-->編輯/新增戶口
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.CheckAgentIsCategoryInActiveWhiteList.sql:11:		Remark:OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPlaceNotifyTran.sql:7:	版面:	現金確認資料報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingCenterSourceHistoryICR_RollingCard.sql:7:		版面:一條龍管理 --> 一條龍管理修改 --> PopupRollingCenterICRViewModel
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUN_GetAgent.sql:8:		版面：當Rollsmary 新增/修改/刪除 某一個戶口/戶口資料時, 會直接經下面API射data去一熊後台
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUN_GetAgent.sql:9:		Remark:新版太陽城apps 將取代現有的API - https://sunapps.suncity-group.com/account.php?r=CustomerData/CustomerInformation ;
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessTelebetTran.sql:7:	版面: 客人轉碼確認, API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDBusinessAmt.sql:7:	版面:	報表->MD業績報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDBusinessAmt.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccQueFormDataByDate.sql:9:		版面:	滿意度及問卷調查表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccQueFormDataByDate.sql:10:		Remark:		
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptSpecialMarker.sql:12:	版面:	報表->轉碼系統->營運借貸報表->借貸現況表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptSpecialMarker.sql:13:	Remark:  		@ExportExcelReport @ExportPDFReport  function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSpecialIOUTran_ByRowIDOutStanding.sql:9:	版面: 綜合理財, 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRemittanceTranList.sql:7:	版面: 匯款交易 報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRemittanceTranList.sql:15:		版面：其他-> 匯款管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountingSummary.sql:7:	--版面：會計報表>會計總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_MthEndMstDtl.sql:7:/*版面: OP#23173 月結Master Dtl 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.CheckBindingOperateRefNo.sql:15:		版面:貸款-->營運貸款管理Dtl, 貸款-->貸款管理-->綜合借貸, 貸款-->營運貸款管理-->綜合借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.CheckBindingOperateRefNo.sql:16:		Remark: 這個sp會涉及到Operate 分db,修改的時候需要注意
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SUN_GetAgent.sql:8:		版面：當Rollsmary 新增/修改/刪除 某一個戶口/戶口資料時, 會直接經下面API射data去一熊後台
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SUN_GetAgent.sql:9:		Remark:新版太陽城apps 將取代現有的API - https://sunapps.suncity-group.com/account.php?r=CustomerData/CustomerInformation ;
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPrintoutAlignLst.sql:8:	版面： 列印
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveIdentity_ByTranNo.sql:10:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_ByAgentCode.sql:8:		版面: WebApiInfo	, ref 0, 無地方用now 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsEasyBetFundOut.sql:7:		版面: API 好E投離場 (加Queue Process gen)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBlackListByIDNoInEmployeeBlackList.sql:8:	版面: 黑名單管理-新增員工黑名單 系統檢查新增的證件號碼是否已經存在於員工黑名單中(中止的紀錄不用檢查)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetWynnPointByAgent.sql:7:		版面: 特批永利積分通用設定管理  永利通用積分 永利不通用積分
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:8:		版面: Ipad 拖動客人入座
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:9:		Remark: 枱內拖動或枱號間拖動
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:39:		--Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 20171016
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:77:			wSeatType VARCHAR(5),--Task #38389 場面app修改ver3_修改sp(增加移到企位的功能)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:89:			-------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 begin ----------------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:144:			-------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 end ----------------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:214:									cwlt.wSeatType = ds.wSeatType --Task #38389 場面app修改ver3_修改sp(增加移到企位的功能)  
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:219:    						---Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:263:									cwlt.wSeatType = ds.wSeatType --Task #38389 場面app修改ver3_修改sp(增加移到企位的功能) 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:311:				------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 begin----------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetFloorPlanSeat.sql:345:				------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 end----------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetBPlayComm.sql:14:		版面:B數管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Report.sql:8:	版面:報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Report.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetCounterBalAuditV2.sql:9:		版面: 第三更 帳房日結表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentAuthAccessLst.sql:8:		版面：戶口-->戶口列表-->新增授權人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingIncomeLstByGrp.sql:9:		版面: 薪金調整表管理 (集團數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDAgentFollowMovementV2.sql:8:	版面:新代理跟進管理 Update
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.SupportTools_CloneAgentLineV2.sql:8:版面: OP#35573 複製某Agent的下線到新的上線
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Mark.sql:69:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Mark.sql:73:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustomerChipTranForCounter.sql:8:		版面：轉碼-->櫃數表-->電投客人存卡總數/電投客人取卡總數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_FreezeDtl.sql:7:	--版面：查數易-->信貸額概況V2-->凍結 金額 popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRemittanceTran.sql:58:			版面：其他-> 匯款管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUContractNo.sql:9:		版面: 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptBPlayWinLossCust.sql:9:		版面:報表-->上下數報表-->B數上下數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentTripList_Month_MDD.sql:8:		版面：市場部-->客戶跟進及追蹤-->客戶旅途追蹤-->右邊ListView
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcs.sql:7:版面:  寫入QueProcs的處理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcs.sql:1387:			--2018-04-26版面：R#47842,Rollex 開戶SMS 轉用寫落Queue 由MARY 去GEN
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessSettleItemSetVersion.sql:8:		版面：用於個人化ON/OFF AgentProfileSet的 wEnableAppsSettle 觸發去keep Version
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateTranDtl.sql:7:	版面:	營運管理,營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_OperateTranDtl.sql:8:	Remark: 初始化數據及SaveData時用於讀於RollsMary_Operate 的Table: mAgent, mUsr,mCustomer,mCurrency,mCompany, @GetOperateTranDtl,@ActionOperate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetTargetRolling.sql:8:	--版面：會計報表>會計總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenalty_Grp_FirstRow_Marker.sql:94:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentExists.sql:8:	 版面: 修改戶口
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCompSummaryTotal.sql:8:		版面: 轉碼-->櫃數表-->公司總數, 轉碼-->營運櫃數表-->公司總數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptExpTranDtl.sql:8:		版面:報表-->轉碼系統-->消費報表-->消費明細報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentLock.sql:7:		版面:二次授權報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentIdentityLst.sql:10:	版面: 查數易 > 客戶分類
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentIdentityLst.sql:11:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetShiftUser_SameOperate.sql:7:		版面：跟單員工List- 新增跟單員工(撞貨)  Get
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetShiftUser_SameOperate.sql:8:		Remark:  從spq.GetShiftUser_SameOperate傳入@pXML,過濾非本場地(當@pType='PLACE')或場地所在組別(當@pType='OPERATE')外的跟單員工.
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetExpTranCard_ByRowID.sql:8:		版面: 消費-->消費管理, 消費-->卡消費管理, 消費-->SUNPOS消費管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTranForTable.sql:8:	版面： Ipad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTranForTable.sql:16:	@pSeatType		VARCHAR(5),	 --Task #38389 場面app修改ver3_修改sp(增加移到企位的功能) 20171011
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentRemarkHis.sql:9:		版面:	戶口->戶口備註管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentRemarkHis.sql:10:		Remark:			@LoadData function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPlaceNotifyTranMDLst.sql:7:	版面:		場面管理->客戶接待確認
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPlaceNotifyTranMDLst.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDVIPAgentFollowAction.sql:7:	版面:新代理跟進管理Dtl Update
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTran.sql:1101:				------------Task #35630 日誌log2017年7月26日 begin-----------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTran.sql:1279:				------------Task #35630 日誌log2017年7月26日 end-----------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentSpecialCreateRemind.sql:8:		版面：2018-07-23 OP#20576,會計開戶條件，特批開戶不達標提醒
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_RegionSetGroup.sql:8:	版面: OP#23173 月結master ->Filter時用到的 區域 &  場地 Group
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SetTelebetFundOut_V2.sql:8:		版面:電投記錄管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTran_Base_GroupIOU.sql:9:	版面: 綜合理財, 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetRptTelebetAgentWalletTran.sql:7:		版面：報表-->錢包出入數（SCM）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentIsCreateQualified.sql:7:	Remark:2018-07-23 OP#20576,會計開戶條件，普通開戶
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeCapitalByMonthly.sql:7:	版面:	股東個人交貨月報表(Summary),股東個人交貨月報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeCapitalByMonthly.sql:8:	Remark: 用於初始化數據時讀取RollsMary_Operate 的Table: mLookUp,mAgent,mCustomer,mCurrency; @ExportExcelReport, function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_RptOpeCapitalByMonthly.sql:65:    --mCustomer --20170526 Task #32100 營運客人可以都儲存到Rollsmary_operate db
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotesDtlHist.sql:7:		版面:	場面管理->客戶接待確認->MD駐場接觸;MD原跟進接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptJ11J12V2.sql:8:	版面: 報表->J11及J12博彩佣金報表V2 OP#31884,11及J12博彩佣金報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Top_Marker.sql:10:		版面:市場系統-->客戶數據分析-->TOP借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentAuthAccess.sql:8:	 版面: 版面：戶口-->戶口列表-->新增授權人-->Save 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControl_CapitalTran_Dtl.sql:7:		版面：暫時沒有用到的地方
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetAgentDailySum.sql:7:		版面：R#52773,OP#23490,[SP] 每日電投總結(代理戶口), 用QUEUE 發 （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SC_SetResetOTP.sql:21:		版面：RollsMary.WebAPI.SC > SC_SetResetOTP
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spzChangeAgentLine.sql:7:	-- Remark: don't use this directly, use util.spzChangeAgentLine_All instead (more checking before process)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spzChangeAgentLine.sql:9:		版面: Agent轉線Util (Detail)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.TG_SetRequestID.sql:20:		版面：RollsMary.WebAPI.TG > SetRequestID
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommissionSummary.sql:7:		版面:	出糧管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommissionSummary.sql:8:		Remark:	查詢[本地出],[澳門出]  		@LoadCommissionSummary   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMonthlyInterest.sql:7:		版面: 月息派發管理 (Save)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_UpLvl_V3.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetIOUPenalty_Dtl_PO.sql:9:		版面: 罰息計算及生成 (普通) Sql Agent Schedule Generate (00:15)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_SetExt_EOperateTranInsertUpdate.sql:7:		版面:營運管理保存
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_SetExt_EOperateTranInsertUpdate.sql:8:		Remark:RollsMary_Operate中的mLookUp不用了，用回RollMary的mLookUp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentLevelInfo.sql:8:		版面:		 戶口身份級別報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentLevelInfo.sql:9:		Remark:		
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSIntroduceFollowStaffTemplateType.sql:8:		版面：1.市場部-->代理跟進管理 加 主跟進人 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSunPosExpTranList.sql:8:		版面：查數易-->SUNPOS消費
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSunPosExpTranList.sql:10:		Remark: OP#39200,新會機SunPos消費, 參考sp:GetAgentCardInfo
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_GetRptFollower.sql:8:	版面:	報表->轉碼系統->跟單人報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.OP_GetValue_GetRptFollower.sql:9:	Remark: 用於獲取magent,mLookUp,mCompany 		@ExportExcelReport   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessCustExternalRoll.sql:7:	版面: 客人轉碼確認, API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.MaskingUATData.sql:9:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUN_SetTransferCentreV2.sql:30:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_UpdateClient.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_UpdateClient.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCustWinLossTranByComp.sql:7:		版面:場面-->場面管理, 報表-->場面管理 (輸嬴數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCustWinLossTranByComp.sql:8:		Remark: 報表-->場面管理(輸嬴數) 目前界面上還沒有，代碼已經存在
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCustWinLossTranByComp.sql:258:		ISNULL(draft.wStatus,cwt.wStatus) AS wIpadStatus,		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetCustWinLossTranByComp.sql:315:	LEFT JOIN dbo.eCustWinLossDtl_Draft AS draft		--	Task #38388 場面app修改ver3_場面List (RollsMary) 加上IPAD狀態 20171011
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.LIMO_SetProcessTrainOperation.sql:9:		版面：Sync LIMO的車務信息到RollsMary，用於市場部的客戶追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgentFollow.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:8:		版面: 股東個人交貨月報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:9:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptOperateCapitalByMonthly.sql:469:    --- ** Remark: 食貨剎數只計負數，不用包括正數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptRollingShare_Mark.sql:7:		版面:報表-->轉碼報表-->股東轉碼報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossIPadTableAmt.sql:6:/*  版面：	ipad場面平面圖->交接
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossIPadTableAmt.sql:7:	Remark: 	參考 [spq].[GetFloorPlan]  ISNULL(@pIsShowCustInTable,0) = 1 獲取台號客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Jay.sql:69:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Jay.sql:73:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentContactByAgent.sql:6:		版面: CRM Dashboard -> 客戶接觸/禮遇 Pie Chart
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlMarkerSum.sql:9:	版面: 信貸監控v2
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSAgentCreditLabel.sql:10:		 版面: 查數易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrCapitalTran.sql:8:			版面: EMI > 員工月息單管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrCapitalTran.sql:9:			Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrCapitalTran.sql:401:								  OR a.wViewGrp = @pLineGrp		--20170526 Task #32101 EMI Menu 處理  wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummaryCredit_UpLvl_V3_Marco.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrDepositWithdrawRequest.sql:7:		版面:	員工存/取要求
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrDepositWithdrawRequest.sql:8:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrDepositWithdrawRequest.sql:25:	@pLineGrp	NVARCHAR(10),		--20170526 Task #32101 EMI Menu 處理  wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrDepositWithdrawRequest.sql:157:						AND (@pLineGrp = '' OR mu.wLineGrp = @pLineGrp)		--20170526 Task #32101 EMI Menu 處理  wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCard.sql:7:	版面： 會員卡管理 & BTM Visa卡管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_SMS.sql:8:	版面: SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_SMS.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetStaffFollowDtl.sql:9:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Product.sql:11:		版面:市場系統-->客戶數據分析-->產品CHART
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_MthEndList.sql:8: 版面:戶口個人化設定管理 List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCompTable.sql:7:	版面:		場面管理->客人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCustWinLossTranList.sql:8:		版面:查數易-->最近輸贏數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetSCMv3_BPlayExchange.sql:11:		版面: B數管理,交易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestDtl.sql:9:			版面: 查數易 --> 認證 --> IVR認證
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestDtl.sql:10:			Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlMarkerSummary.sql:11:		版面: 信貸監控v2, 信貸監控v3 Popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetShiftUserLst.sql:7:	版面：系統->當值員工管理 / 營運當值員工管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetShiftUserLst.sql:8:	Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRolling_Offline.sql:7:	/*版面:轉碼管理,轉碼管理,即出*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRolling_Offline.sql:20:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetQueProcs.sql:7:	版面：Queue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessAgentAccountType.sql:8:	 版面： 查數易->手動編輯會籍->保存
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantRollingV3.sql:10:		版面:即出V3 - 轉碼數List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollTranDtl.sql:8:	/*版面:轉碼管理,賬房轉碼*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSEasyBetAgentDailyCustLst.sql:7:		Remark: R#54663,OP#23490,[SP] 好E投戶口日結 SMS (代理戶口) （聯盟E城）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAdviceLst.sql:6:		版面: CRM Dashboard -> 需求/意見 Grid
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollowMovementDtl_ByDept.sql:8:版面:新代理跟進管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.ExecuteQueProcs.sql:7:		版面: Execute Queue Process
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.spzChangeAgentLine_All.sql:9:		版面: Agent轉線Util (Header)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOutstandingBFPointListByAgent_Settlement.sql:8:		版面: 積分累數記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCustWinLoss.sql:11:	/*版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentTypeLabelElite.sql:7:	 版面:新查數易- [尊華會]獲取Agent類別Label
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentLabelByAgentFilter.sql:8:	 版面: 查數易, 信貸V2, 信貸V3, Remark Popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtlForCounter.sql:7:	版面：轉碼-->營運櫃數表-->轉碼總數等,帳房日結表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateRollTranDtlOperate.sql:12:	  版面:轉碼-->帳房轉碼-->左邊List的修改,轉碼-->轉碼管理-->左邊List的修改
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateRollTranDtlOperate.sql:13:	  Remark:為RollsMary的sp:UpdateRollTranDtlOperate獲取有關RollsMary_Operate的數據
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMthEndCurrList.sql:8:		版面: 查數易 --> 積分概況, [spa].[SetMthEndInfo]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDV4WinLossInfo.sql:12:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentLabel.sql:7:	 版面: 查數易, 信貸V2, 信貸V3, Remark Popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDAgentFollowMovementDtl.sql:7:	版面:新代理跟進管理Dtl Update
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRemittanceTranList.sql:7:	版面: 匯款交易 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRemittanceTranList.sql:27:		版面：其他-> 匯款管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetIOUPenalty_Grp.sql:85:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_BAmountByCurrCode.sql:9:	  版面: 查數易存卡pop	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstantCardSetLst.sql:10:		版面:即出卡管理 Get Data
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentCreditPreset.sql:7:		版面:報表->借貸批額->代理臨時批額報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCreditControl.sql:7:		版面: 信用監控列表, 追數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccountingShareExpByComp.sql:8:		版面: 會計>各項攤分表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_ChipTran_Dtl.sql:7:	版面：查數易-->集團概況-->存卡popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Core.sql:8:	版面:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Core.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgent_UpLvl.sql:16:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_SetCustomer.sql:8:		版面:	運營管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.OP_SetCustomer.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDContactNotes.sql:8:		版面:	場面管理->客戶接待確認->MD駐場接觸;MD原跟進接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessMDContactNotes.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.LIMO_SetProcessLimoOrder.sql:9:		版面：Sync LIMO的車務信息到RollsMary，用於市場部的客戶追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMonthlyInterestGoal.sql:8:		版面: 月息達標
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFExpense.sql:217:	-- Remark: Need to show the record if the 'C' at @pYearMth (e.wLastSettleDate >= spg.wEndDate)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.GenAgentSpecialCreateSMS.sql:7:		版面:2018-07-23 OP#20576,會計開戶條件，特批開戶SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetChangeUpdatedQuickTranRequest.sql:8:		版面: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetChangeUpdatedQuickTranRequest.sql:9:		Remark　： Task #35629 RollsMary auto refresh 20170728
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_Dtl_V3.sql:10:		版面: 查數易,綜合借貨,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreExchange.sql:26:		版面:一條龍-交易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_ForAgentDataRpt.sql:105:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetPenaltyCentre.sql:7:	版面:	月結->罰息調整管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetPenaltyCentre.sql:8:	Remark:  		@SaveData  function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCreditLabel.sql:8:		 版面: 查數易 Label
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTran_ByRowID.sql:7:		版面:月結-->積分累數管理,消費-->欠前消費管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRove.sql:24:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSalary_SettleTranIOUSpecialComm.sql:8:	  版面：
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSalary_SettleTranIOUSpecialComm.sql:11:	  Remark: 月結出糧總表-->列印出糧總報表、列印預視出糧總報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRoveIdentity.sql:22:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetChipTranDtlTelebet.sql:8:		版面: Flow
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentAccountTypeTranV2.sql:140:					--2019-10-11 R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS, 注意：手動改變層級是不需要發的
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSMSIntroduceFollowStaff.sql:8:		版面：1.市場部-->代理跟進管理 加 主跟進人
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetWalletCustFundOut.sql:7:版面:  call api: telebetFundOut 或者 call sp: [telb].[SCMv3_ActionEasybetExchange] 後發SMS  
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebetWalletCustFundOut.sql:8:Remark: R#54743, OP#23490, [API+SP] 電投戶口至代理錢包,  
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentCommDrinkInstant.sql:746:	-- Remark: @pIncludeBFDrink And @pIncludeExp use for @pAGentCodeIn is not empty 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoListByTrip.sql:7:	版面：市場部 -> 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoListByTrip.sql:8:	Remark:根據查數易的戶口，查日曆的某月
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetIOUPenalty_Dtl.sql:8:		版面: 罰息計算及生成 Sql Agent Schedule Generate (03:00)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_test.sql:72:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_test.sql:76:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.CalcChipTranInterest.sql:31:		Remark:2020-03-09 fixed存款回贈報表因為有同事拿wLocaiontGrp去拿wLocaionName,每次都call sp出不到，又因為這份報表沒有分Lang，所直接取
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetRolling.sql:8:	/*版面:轉碼管理,轉碼管理,即出*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetRolling.sql:19:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsEasyBetExchange.sql:7:		版面: API 好E投離場 (加Queue Process gen)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDBossPhoto_ByAgentCodeIn.sql:7:		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreChipI_Withdraw.sql:9:		版面:一條龍- 提單 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetBFTranTransfer.sql:8:		版面:月結-->積分調整管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDTeamTargetInfo.sql:7:		版面: 其他-->市場部代理管理-->目標
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:8:		版面:  場面管理->客人管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:130:		-------------------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 part1 begin ------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:182:		-------------------------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 part1 end ------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:231:		-----------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 20171016 part2 begin-----------------	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateCustWinLossRemark_CopyAll.sql:258:		-----------Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 20171016 part2 end-----------------
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMonthlyInterest.sql:9:			版面: 月息派發管理 (??)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTable.sql:7:  版面：貴賓房配置管理 ->貴賓廳
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentrePoker.sql:8:		版面:一條龍- Poker
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCounterRollingCheckOut.sql:8:		版面:帳房轉碼-離場 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.FixFloorPlanData.sql:8:   版面：Fix場面平面圖座位有重複或缺少的Data
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlMaxCreditMarker.sql:9:		版面:信貸V2 半年內每月最高峰總簽大數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPlaceCust.sql:7:	版面:		報表->場面客人報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptPlaceCust.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoList.sql:7:	版面：查數易CRM - >日曆List
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCalendarInfoList.sql:8:	Remark:根據查數易的戶口，查日曆的某月
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.GamblerUsedRollingEndDtV4.sql:7:版面:   OP#32175, OP#34846, OP#35589 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新, 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/util.GamblerUsedRollingEndDtV4.sql:48:	版面: 用於計算尊華會升降級  OP#32175, OP#34381,OP#35589
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummaryCredit_Dtl_V2.sql:10:		版面: 查數易,綜合借貨,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_Marco.sql:72:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_Marco.sql:76:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveIdentity_ByTranNoWithDoc.sql:10:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSettleTranIOUSpecialComm.sql:10:  Remark: 有參考了SP [spq].[GetSettleTranSummary_Report] 糧單總表 & [spq].[GetRptMarker_Report] 借貸現況表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAgentLevelLst_ByAgentCodeIn.sql:9:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetAgentLevelLst_ByAgentCodeIn.sql:10:	Remark: 營運Send SMS時找到AgentLevel的信息, @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetRptJ11J12.sql:13:	版面: 報表->J11及J12博彩佣金報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollTranDtlByTranNo_CheckOut.sql:11:	/*版面:賬房轉碼*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUN_SetTransferCentre.sql:29:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SetTelebetAgentAssignPoint.sql:7:	版面: API
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUTranForCounter.sql:7:		版面：轉碼-->櫃數表-->出M總數和回M總數Popup ，帳房日結表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentWinLossByYears.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptRemoteOperationLst.sql:11:		版面: 遙距指令報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetNumOfCustomers.sql:6:	--版面：會計報表>會計總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:8:		版面：Ipad場面平面圖-->交接	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:123:        --Task #44737 判斷原跟單員工是否有交數請求正在進行 --20180228
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:132:        --Task #44737 END
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:181:		---Task #35630 增加日誌log	----------begin	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossTableStaff_ShifCut.sql:348:		---Task #35630 增加日誌log	----------end
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetAgentSummaryCredit_UpLvl.sql:17:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SUNMD_GetHasActivityAgentCountByDate.sql:9:	    Remark: 參考了 sp [apiGet].[SUNMD_GetAgentActivityByDate]  根據API : GetAgentActivityByDate, 現需要一個API 做前置的取出Agent的動作, 把當日有 activity內容的戶口先get一次出來.
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_ExpTran.sql:8:		版面:查數易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spaGenSMS_RollexWelcome.sql:8:		版面：R#47842,Rollex 開戶SMS 轉用寫落Queue 由MARY 去GEN
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SCM_GetTelebetTranInfo.sql:8:  版面:WebAPI-> SCM
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentAccountTypeTranV4.sql:8:	    版面：保存級別升降記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentAccountTypeTranV4.sql:226:						--2019-10-11 R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS, 注意：手動改變層級是不需要發的
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveList.sql:8:		版面：戶口 --> 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDCreditAgentInfo.sql:7:		版面: 其他-->市場部代理管理Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDCreditAgentInfo.sql:455:		--不需要分頁 20170905  Task #37040 市場部代理管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptEasyBetDailyInfoSCMv3.sql:8:	版面：報表->E城->日結報表(E城)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsSpecialSMS.sql:7:		版面: 會計每日SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptBusinessRollingHeader.sql:21:		版面: 業績報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTeamList_Marketing.sql:8:		版面: 市場部->新代理跟進編輯
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTeamList_Marketing.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMthEnd.sql:8:		版面: 出糧下線細數表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRollingCentreExchangeV2.sql:25:		版面:一條龍-交易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetChipCurrCode_ByLocation.sql:8:     版面: 佣金设定V2,新增get下拉貨幣，OP#29498
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetSMSOperateCustWinDouble.sql:7:		版面：OP#38774,營運SMS - 客上2倍SMS報數
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetSMSOperateCustWinDouble.sql:8:		Remark: 初始化數據用於讀於RollsMary的Table: mAgent, mSysTable
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsCheckIfNeedRemindComp.sql:7:		Remark: R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRolling.sql:8:	/*版面:轉碼管理,轉碼管理,即出*/
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRolling.sql:19:		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRate_BPlay.sql:250:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestDtlByRid.sql:8:  版面: IVR-->綜合借貸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIVRActionVerifyRequestDtlByRid.sql:9:  Remark: OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_ExpTran_ByExpCategory.sql:8:		版面:查數易  分區消費歷史
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetStaffAgentFollow.sql:9:		版面: 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCommRate.sql:165:			Remark: Need to Exclude IOUBonus when get wagentCodeIn+wRollTypeCode having sum(wRollRatio)<>0 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.UpdateSysRetryProcess.sql:7:		版面:RollsMary.SysRetryProcess
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetExpTran_Dtl.sql:8:		版面：查數易-->消費-->會員卡消費額popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_CapitalTran_Dtl.sql:7:			版面：查数易-->集團概況-->凍結存款popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetIOUPenaltySetList.sql:9:		版面: 罰息設定管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentSummary_RollingMonthLst.sql:8:		版面:查數易-->轉碼概況-->戶口有轉碼月份
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SC_SetVerifyAllPass.sql:17:		版面：RollsMary.WebAPI.SC > SetVerifyAllPass
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateLocationGrpLst.sql:8:	版面:當值員工記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateLocationGrpLst.sql:9:	Remark: 用於查詢場地組別列表 		@Preload   function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetAgentSummary.sql:58:	-- Remark: if location is macau, then need to include foreign Penalty (in HKD)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotesDtl.sql:7:		版面:	場面管理->客戶接待確認->MD駐場接觸;MD原跟進接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMDContactNotesDtl.sql:8:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCounterBalAuditV2.sql:8:		版面: 第三更 帳房日結表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetForeignTranDtlV2.sql:8:		版面:	海外管理,海外管理->海外記錄,海外管理->詳情
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetForeignTranDtlV2.sql:9:		Remark:	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTrip_ByRowID.sql:9:		版面：行程管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetTable_Maroon.sql:7:		版面: 場面ipad, 顯示所有枱編號 ([房號] + [枱號] + [使用狀態])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetDocumentByRefRid_MDD.sql:6:	版面:CRM Dashboard > 戶口文件
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessExpTran.sql:8:	    版面：消費-卡消費管理-記錄保存
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Thomas.sql:72:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo_Thomas.sql:76:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSunPosExpTranSummaryByAgentCage.sql:8:		版面：查數易-->SUNPOS消費-->消費額popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSunPosExpTranSummaryByAgentCage.sql:10:		Remark: OP#39200,新會機SunPos消費, 參考sp:GetExpTranSummaryByAgentCage
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetUsrSMSGroupBySMSType.sql:8:	版面:	營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetUsrSMSGroupBySMSType.sql:9:	Remark: 營運Send SMS時找到SMS 有管理層的信息, @SetTransferSMS_Operate function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetTelebetFundOut.sql:8:		版面:電投記錄管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRoveDtlList.sql:13:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesByRollTranNo.sql:7:	版面:	場面管理->客戶接待確認界面->MD駐場接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDContactNotesByRollTranNo.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SupportTools_CloneAgentLine.sql:8:版面: OP#35573 複製某Agent的下線到新的上線
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPitTranTable.sql:7:		版面: 場面ipad, 顯示所有枱編號 ([房號] + [枱號] + [使用狀態])
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentNegativeStore.sql:8:		版面:	可負數戶口報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAgentNegativeStore.sql:9:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleTranPokerComm_Report.sql:8:	   版面: OP#31645 [Poker] 糧單 ->Poker糧單明細
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetBPlayExchange.sql:13:		版面: B數管理,交易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgent_StoreCard.sql:12:		版面：匯款記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentIdentityLst.sql:10:	版面: 查數易 > 客戶分類
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentIdentityLst.sql:11:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetBFTranOutstanding_ByAgentCodeIn.sql:7:		版面：信貸-->信貸監控V2-->欠消費poup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMD_AgentDataAnalysis_V2_Top_Contact.sql:10:		版面:市場系統-->客戶數據分析-->TOP接觸
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleTranDtl_Report.sql:8:	版面: 糧單	
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.spqGetMthEndInfo.sql:69:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleInstant_ChipTranGuid.sql:8:		版面: 代理跟進管理, 代理跟進記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlOverCreditMarker.sql:9:		版面:信貸V2, 半年內簽過額
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSysTable_ByItemCode.sql:9:	版面:	''
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSysTable_ByItemCode.sql:10:	Remark:	暫時沒有用到，因為已經將營運用到的[dbo].[mSysTable] copy到RollsMary_Operate db
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAppointmentNotice.sql:7:		版面: 信貸通報機制 login Popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetSMSOperateTableHis.sql:7:	版面:	OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetValue_GetSMSOperateTableHis.sql:8:	Remark: 初始化數據用於讀於RollsMary的Table: mAgent, mUsr, mCurrency, mCompany, mFollow
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetExpenseDtl_EXP.sql:8:    版面：查數易--積分概況 -- 消費/卡消費 popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetApiAuthDone.sql:17:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9.sql:7:		版面: Agent Dtl，新開戶代理及股東下線（4-9層）需要判斷上線是否有VIP跟進人跟進
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetIOUPenaltySet.sql:9:	  版面：MARY - 月結-罰息設定管理-保存
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptSpecialMarkerTran.sql:12:		版面: 借貸提存表(營運/海外)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrList.sql:7:	版面：用戶管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsEasyBetSettle.sql:7:		版面: 月結出糧總表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.RecalTelebetAgentWalletBal.sql:212:		--update data to telb.eTelebetAgentWalletBal  注意：需要先update 再 Insert，不然的話會重複update
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetRoveTran.sql:19:		版面：戶口 > 巨額報表管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentContact.sql:8:		版面: 代理聯絡記錄
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDWinLossMthDtl.sql:8:	版面: 報表->MD殺數報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptMDWinLossMthDtl.sql:9:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetMthEndInfo_201509Ver.sql:67:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControlAgentListByFilterSet.sql:12:		版面:信貸-->集團信貸Lst
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/uoa.spqGetUoBFExpense.sql:31:	-- Remark: Need to show the record if the 'C' at @pYearMth (e.wLastSettleDate >= spg.wEndDate)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossRemark.sql:10:	  版面：場面管理Dtl->本金備注, IPad場面->本金備注, IPAD抄錶->買碼
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetCustWinLossRemark.sql:11:	  Remark:IPAD抄錶->買碼要加多一條Record入錶紙table
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptFreezePenaltySettle.sql:12:	版面:	凍M拆息歸還報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptFreezePenaltySettle.sql:13:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsDaily_S01_IOUOverdue100Days.sql:7:		版面：需要用job去call,每日早上8點call一次
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetQueProcsDaily_S01_IOUOverdue100Days.sql:8:		Remark: OP#36540,OP#34339 這個需要每天check 一次所有的戶口, 如果欠M單 >= 100 天跟上次SyncLog對比不一致, 每天早上 8點 sync 過去一次
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessIVRActionVerifyRequest.sql:8:		版面: 查數易 --> 認證 --> IVR認證
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetProcessIVRActionVerifyRequest.sql:9:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentExpCredit.sql:7:	版面:	消費->消費批額管理;
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentExpCredit.sql:8:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GenOperateDailySMS.sql:8:	版面:	營運每日訊息表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GenOperateDailySMS.sql:9:	Remark: 生成短信提示, @OnGenSMSData function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptFreezePenaltyStatus.sql:11:		版面:	凍M拆息現況報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetAgentWalletTranByRowID.sql:9:		版面: 電投 - > 好易投錢包管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetTelebetAgentWalletTranByRowID.sql:10:		Remark: 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentLabel.sql:13:	 版面: 查數易, 信貸V2, 信貸V3, Remark Popup
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSTelebeAgentBuyPoint.sql:7:版面: 電投買點SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.LIMO_SetTrainOperationLocation.sql:9:		版面：Sync LIMO的車務信息到RollsMary，用於市場部的客戶追蹤
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetApiAuthLog.sql:16:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetRollingCentreExchange.sql:21:		版面:一條龍-交易
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.TG_SetExpTransfer.sql:27:		版面：RollsMary.WebAPI.TG > SetExpTransfer
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetSMS.sql:7:	版面:	SMS查詢(營運)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.Op_GetValue_GetSMS.sql:8:	Remark: 用於讀於RollsMary_Operate 的Table: mAgent, mUsr, @GetSMS function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMthEndInfo.sql:69:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetMthEndInfo.sql:73:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccQueFormDataByDateV2.sql:9:		版面:	滿意度及問卷調查表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptAccQueFormDataByDateV2.sql:10:		Remark:		
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetTelebetFundOut.sql:8:		版面:電投記錄管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrChipCapitalBal.sql:8:		版面: 員工存款/利息金額結餘
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrChipCapitalBal.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrChipCapitalBal.sql:17:	@pLineGrp		NVARCHAR(10),		-- Task #32101 EMI Menu 處理  wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetUsrChipCapitalBal.sql:121:						AND (@pLineGrp = '' OR mu.wLineGrp = @pLineGrp)		-- Task #32101 EMI Menu 處理  wLineGrp
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSettlePeriodByYearMth.sql:7:	版面:	股東個人交貨月報表, 股東個人交貨月報表(Summary)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.OP_GetSettlePeriodByYearMth.sql:8:	Remark:	營運報表從RollsMary取得Data
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Rolling.sql:8:	版面:轉碼Menu
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSysTable_ByItemCode_Rolling.sql:9:	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptBusinessRollingSum.sql:7:		版面: 業績報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptBusinessRollingSum.sql:8:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentTypeLabelEliteList.sql:7:	 版面:新查數易- [尊華會]獲取Agent類別Label
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateRefNo_SetTransferCentre.sql:10:		版面:綜合理財,綜合借貸,月結出佣,B數結算,RollBack,月息派發
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetAgentSummaryCredit_UpLvl_V3_Backup.sql:9:		版面: 查數易,綜合借貸,信貸監控,SMS
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPlaceExcludeLineGrp.sql:8:		版面：場面管理,報表:場面客人報表, 上/下數 > 場面管理,場面管理 (輸嬴數)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetPlaceExcludeLineGrp.sql:9:		Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRptCreditControlLabel.sql:8:		版面： 信貸監控標籤報表
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleTranComplexLst_HKD.sql:52:		版面：出糧管理、綜合出糧管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetCreditControl_AllIOUTrace.sql:7:      -- Remark: this sp include IOU, 營運, 海外 Transcation flow (借 and 還)
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.GetFloorPlan.sql:7:	版面：場面平面圖， Ipad場面平面圖
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstantV2.sql:113:					->	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetSettleInstantV2.sql:5408:	--	Remark: card expense = [BF Card Expense + Current Card Expense]
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.GetSMSTelebetAgentWallet.sql:7:		版面：好E投錢包SMS（R#46126,OP#17393）
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/dbo.spqGetAgentSummaryCredit.sql:11:	Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiGet.SC_GetRequest.sql:13:		版面：RollsMary.WebAPI.SC > GetRequest
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentPointExpSummary.sql:61:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAgentPointExpSummary.sql:65:		Other Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollowMovement.sql:10:版面:新代理跟進管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateTranDtlPhotoLst.sql:9:		版面:		營運管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetOperateTranDtlPhotoLst.sql:10:		Remark:		加載圖片		@LoadOpTranDtlPhoto,  function
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSSunPeopleEasyBetFundOut.sql:7:版面:  call api: telebetFundOut 或者 api telebetExit後call sp: [telb].[SCMv3_ActionEasybetExchange] 後發SMS   
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/telb.SCMv3_GetSMSSunPeopleEasyBetFundOut.sql:8:Remark: R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(退點) 
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetSettleTran.sql:30:		版面：出糧管理、綜合出糧管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetMDAgentFollowMovementDtl.sql:8:版面:新代理跟進管理Dtl
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetGroupMarkerTrade.sql:8:		版面：月結-> 外團結算
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/apiSet.SUN_SetTransferCentre_bak.sql:17:		版面：RollsMary.WebAPI.TG > SetTransferCentre
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetProfileAgent_MthEndDtl.sql:8: 版面: OP#23173 Agent 個人化設定Dtl 取是否有下線預設, Agent信息等
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetExpTran.sql:9:	   版面：消費-卡消費管理-記錄保存
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetRollingByTranNo.sql:8:		版面:PitPad Get Rolling
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spq.GetAccountingMiscLst.sql:10:		版面: 會計什項管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/spa.SetAgentFollowInfoByDate.sql:10:		版面: MD週期跟進管理
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Marco.sql:69:		轉碼 Remark:
+/root/rollsmary-wpf/DB-Source Control/RollsmaryDB/Stored Procedures/test.SetMthEndInfo_Marco.sql:73:		Other Remark:

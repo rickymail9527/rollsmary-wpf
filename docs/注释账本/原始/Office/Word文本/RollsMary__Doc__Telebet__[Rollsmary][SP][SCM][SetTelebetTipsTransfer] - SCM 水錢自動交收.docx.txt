@@ -1,0 +1,164 @@
+Procedure: [SUNERP]
+.[
+spa].[
+SetTelebetTipsTransfer
+] 
+Database
+: [
+SUNERP]
+Schema:
+ [spa]
+Name
+:
+ 
+[
+SetTelebetTipsTransfer
+]
+Description: Schedule a ‘
+水錢
+’
+ calculation
+ 
+job
+ for monthly
+About
+ 
+[SCM]
+[v3]
+ 
+太陽城
+水錢
+按月份
+自動
+入數
+自動計算每月水錢，以取代人手利用報表
+ 
+– 
+水
+錢
+(E
+城報表
+)
+數據然後
+入帳
+Input / O
+utput
+#
+M
+ode
+Parameter
+Data Type
+Default 
+Value
+N
+ote
+1
+In
+@
+PitYear
+VARCHAR(4)
+2
+In
+@
+PitMonth
+VARCHAR(2)
+3
+In
+@
+CurrCode
+VARCHAR(3)
+4
+In
+@Ratio
+NUMERIC(18,4)
+5
+In
+@
+pTestMode
+INT
+0
+ 0: Normal(Non-Test)
+, 1: Unit Test
+, 2: Scenario Test
+6
+In
+@
+pNonceToken
+VARCHAR(64)
+7
+O
+utput
+@
+pErrCode
+INT
+0
+8
+O
+utput
+@
+pErrMsg
+NVARCHAR(200)
+System flow
+Test Case
+Input
+Ou
+t
+put
+R
+eference
+Name 
+:
+水錢
+(E
+城
+)
+報表
+P
+a
+th
+:
+報表
+ ->
+ E
+城
+ -
+ >
+水錢
+(E
+城
+)
+報表
+E
+x
+port excel data
+ 
+T
+able 
+–
+ 
+[SUNERP]
+.[
+dbo
+].
+[
+TelebetTipsTransfer_Log
+]
+Sample Data
+Database
+[Table]
+Select * from 
+sunerp.dbo.TelebetTipsTransfer_Log
+[Stored Procedures]
+[SUNERP]
+.[
+spa].[
+SetTelebetTipsTransfer_Log
+]
+[SUNERP]
+.[
+spa].[
+SetTelebetTipsTransfer
+] 
+[SUNERP]
+.[
+spa].[SetTelebetTipsTransfer_PART2]

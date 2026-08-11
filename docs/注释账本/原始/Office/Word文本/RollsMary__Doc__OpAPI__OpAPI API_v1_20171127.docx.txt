@@ -1,0 +1,178 @@
+1.
+1
+   
+Get
+OpsCustBlackListInfo
+Get
+Customer
+Profile
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+Ap
+iOpAPI
+/{version_id}/
+GetOpsCustBlackListInfo
+Parameter(s)
+version_id
+v1  (current version no.)
+AgentCodeIn
+戶口
+CustName
+客人名稱
+/別名
+Return
+Data
+CustList
+客人記錄
+[array]
+AgentCodeIn
+戶口
+ [array]
+AgentDisplay
+戶口顯示內容
+ [array]
+CustomerID
+客人
+ID
+ [array]
+CustCName
+客人名稱
+ [array]
+PhotoList
+圖片記錄
+ [array]
+Photo
+圖片
+[array]
+BetTranList
+投注記錄
+[array]
+Index
+投注記錄序號
+ [array]
+RefNo
+營運單號
+ [array]
+Capital
+本金
+ [array]
+Date
+日期
+ [array]
+WinLoss
+上下數
+ [array]
+Rolling
+轉碼
+ [array]
+Multiply
+總佔成
+ [array]
+OccupiedRatio
+佔成公司的佔成
+ [array]
+wSuccess
+Result status
+wMsg
+Return message
+wMachineName
+Example
+Request URI:
+http://
+{api_domain}
+/Api
+OpAPI
+/
+v1
+/
+GetOpsCustBlackListInfo
+/
+Param:
+{
+  
+    "
+AgentCodeIn
+": "
+1000049452
+",
+"
+CustName
+": "
+test_1_new_10
+"
+}
+-------------------------------------------------
+Return:
+{
+    "
+CustList
+": [
+        {
+            
+"
+AgentCodeIn
+": "
+1000049452
+",
+            "
+AgentDisplay
+": "
+(AA) 001組 9002
+",
+            "CustomerID": 10000000010638,
+            "
+CustCName
+": "
+TEST_1_new_10
+"
+}
+],
+“PhotoList”
+:[
+   {
+     "Photo":"/9j/4AAQSkZJRg..............ABAQI4Ok8M//Z"
+   }
+],
+“BetTranList”
+:[
+   {
+     "Index":1,
+     "RefNo":"YTA100313",
+     "Capital":0.0000,
+     "Date":"2017-05-31T09:09:06.9924141",
+     "WinLoss":112000.0000,
+     "Rolling":111000.0000,
+     "Multiply":33.0000,
+     "OccupiedRatio":"test_管理層, 前海_y, 測試4各11%/24"
+   },
+    {
+     "Index":2,
+     "RefNo":"YTA100314",
+     "Capital":0.0000,
+     "Date":"2017-05-31T09:48:08.2551094",
+     "WinLoss":113000.0000,
+     "Rolling":111000.0000,
+     "Multiply":33.0000,
+     "OccupiedRatio":"test_管理層, 前海_y, 測試4各11%/24"
+   },
+   {
+     "Index":3,
+     "RefNo":"YTA100316",
+     "Capital":0.0000,
+     "Date":"2017-05-31T10:53:59.0607734",
+     "WinLoss":115000.0000,
+     "Rolling":111000.0000,
+     "Multiply":11.0000,
+     "OccupiedRatio":"測試4 11%/24"
+   }
+],
+    "wSuccess": true,
+    "wMsg": "",
+    "wMachineName": "ACS-PC031"
+}

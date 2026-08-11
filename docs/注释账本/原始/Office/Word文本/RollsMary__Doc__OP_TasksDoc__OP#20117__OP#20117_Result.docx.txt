@@ -1,0 +1,17 @@
+OP#
+20117
+, 
+GetAgentInHouseSummary
+加
+Parameter&Return "type"
+ 
+B
+ranch: 
+[
+Master
+]
+效果如下：
+1.23  Get Agent In House Summary (
+戶口動態
+)
+http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummary?pData={"agent_codein":"1000010180","date":null,"company_no":0,"cage_codein":"","type": "All"}

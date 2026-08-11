@@ -1,0 +1,65 @@
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/Converters/ActionTypeWidthConverter.cs:17:                //5個文字
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/Model/FunctionRowItemModel.cs:92:        /// 展開或不展開Tree
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/Model/FunctionRowItemModel.cs:101:        /// 是否有Tree(ROOT下面，並且包括Sub Function才顯示Tree)
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/Model/FunctionRowItemModel.cs:112:        /// IsHasExpend  &  !IsHiddenSubTree 才顯示Tree圖標
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/Model/FunctionRowItemModel.cs:121:        /// 整個權限是否需要顯示Tree的圖標, From RoleDtlViewModel 屬性
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/View/ShiftUserDtlView.xaml.cs:5:    /// 系統 > 權限管理 dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/View/UsrDtlView.xaml.cs:5:    /// 系統>用戶管理 dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/View/RoleLstView.xaml.cs:5:    /// 系統 > 權限管理 
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/View/ShiftAuthDtlView.xaml.cs:5:    /// 系統 > 權限管理 dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/View/RoleDtlView.xaml.cs:5:    /// 系統 > 權限管理 dtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/View/UsrLstView.xaml.cs:5:    /// 系統>用戶管理 
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/CompanyGPSViewModel.cs:242:            //以下是測試單條記錄顯示地圖
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/CompanyGPSViewModel.cs:537:                // 恢復顯示舊數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/CompanyGPSViewModel.cs:570:                //判斷是否存在重複的坐標數據
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/InActiveAgentWhiteListDtlViewModel.cs:205:            //R#43700 OP#16359 [好e投]1.設定好E投 [特批M戶口] 20180206 if (AgentCategoryType == "COMP_ACC") {
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:23:        //所有角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:25:        //去掉已選角色後的角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:27:        //RoleFunction，用於初始化FunctionItemList
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:33:        //從頁面過來的,當增加一個角色時，從這裏複製
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:35:        //所有角色，包括刪除後的，用於更新數據庫
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:37:        //已選擇角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleFunctionItemViewModel.cs:39:        //已選角色列
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/AgentCategoryDtlViewModel.cs:189:            //R#43700 OP#16359 [好e投]1.設定好E投 [特批M戶口] 20180206 if (AgentCategoryType == "COMP_ACC") {
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/AgentCategoryLstViewModel.cs:198:                SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/TeamTargetSettingViewModel.cs:196:            // 部門, 小組, 組員
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/TeamMemberByUsrDtlViewModel.cs:19:    /// CRM > 基本管理 > 員工組別管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:25:        //Current Action，從RoleDtl傳過來
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:31:        //FunctionRow，從RoleDtl傳過來
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:34:        //所有角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:36:        //去掉已選角色後的角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:39:        //RoleFunction，用於初始化FunctionItemList，以及刪除的(即wActionStatus="A")
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:42:        //增加權限，或去掉刪除的
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:114:            //取得從RoleDtl傳過來的參數
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:119:            //Action動作
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:121:            //權限
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:140:            //所有角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleActionItemViewModel.cs:153:            //已經選擇的角色
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:39:        /// IsHasTree的，是否Hidden Sub tree，即不顯示Tree的圖標
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:43:        /// 是否默認展開Tree
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:51:        //是否初始化SearchPanel的Data
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:161:                //新增
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:165:                    //修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:316:            //2019-12-13 OP#35774, 權限加停用,有用戶使用情況下不能停用
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/RoleDtlViewModel.cs:788:                        //隱藏Tree的條件，將隱藏部分放到pTreeRootRow
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/InActiveAgentWhiteListLstViewModel.cs:200:                SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/TeamMemberLstViewModel.cs:19:    /// CRM > 基本管理 > 部門組別管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/SysSMSLstViewModel.cs:201:                SetBaseRp _rtn = await _repository.SetSysTable(_SetData, 'U');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/SpecialDiscountAgentCategoryLstViewModel.cs:210:                SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/MonitorPhotoDtlViewModel.cs:189:                //上傳新圖片之後更改wRefRID,用此來標識照片是否修改過
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/DeviceLstViewModel.cs:138:            //Message Box 句子不同因此不執行base.Before_DelCommand()
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/DeviceLstViewModel.cs:161:                //不用分頁，舊版沒有分頁
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/UsrDtlViewModel.cs:150:                // 最少一個數字, 一個大楷, 一個細楷 (6-10位)
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/UsrDtlViewModel.cs:211:            SetChkAuthStaffCard(); //2020-03-05 OP#36757,權限修改加二次授權
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/UsrDtlViewModel.cs:280:                        wDept = "",//OP#35668 開新戶預設部門空白
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/UsrDtlViewModel.cs:551:                    //    ShowMessage(DialogType.Caution, "本代理不能開多於一張主卡");
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/UsrDtlViewModel.cs:590:                    //    ShowMessage(DialogType.Caution, "本代理不能開多於一張主卡");
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/ShiftUserDtlViewModel.cs:458:            DateTime? _loopEndDateTime = ((DateTime)_UcDateTimePeriodVM.wToTime);//Task #26556 營運跟單人新修改
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/ShiftUserDtlViewModel.cs:593:                    RaisePropertyChanged("GetShiftUserResult");//有可能先load完OperateTranDtl
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/TeamMemberByUsrLstViewModel.cs:20:    /// CRM > 基本管理 > 員工組別管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/SysTableLstViewModel.cs:195:                SetBaseRp _rtn = await _repository.SetSysTable(_SetData, 'U');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/ShiftUserLstViewModel.cs:46:                //營運當值員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/ShiftUserLstViewModel.cs:52:                //當值員工
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/ShiftUserLstViewModel.cs:242:                //不顯示公司，顯示場地組別
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/TeamMemberDtlViewModel.cs:19:    /// CRM > 基本管理 > 部門組別管理
+/root/rollsmary-wpf/RollsMary/RollsMary.Master/ViewModel/SpecialAgentCategoryLstViewModel.cs:205:                SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好

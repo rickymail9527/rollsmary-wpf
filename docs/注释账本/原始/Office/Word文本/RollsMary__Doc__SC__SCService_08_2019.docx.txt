@@ -1,0 +1,4599 @@
+SunFinance:
+1. 
+輸入隨機四位
+IVR
+密碼
+ + 
+驗證碼
+- 
+個人化設定
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/5bf50ba303298f5a1d719ada
+1.1.1 SetRequestID for SET_NOTIFY_DATE
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_NOTIFY_DATE
+guid
+G
+uid
+AgentProfile_NotifyBeforeDueDate_Data
+AgentCodeIn
+agentcodein
+NotifyDay
+貸款到期前通知
+(
+天
+)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000010020",
+    "sys_source": "SUN",
+    "sys_function": "SET_NOTIFY_DATE",
+    "guid": "20181217190430107157441"
+"AgentProfile_NotifyBeforeDueDate_Data":[
+{
+"AgentCodeIn":"1000010020",
+"NotifyDay":5       
+}
+ ]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000664139,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-5-6",
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC117"
+}
+1.1.2 SetRequestID for SET_DNAGENT_PROFILE
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_DNAGENT_PROFILE
+guid
+G
+uid
+AgentProfile_DnAgentProfile_Data
+AgentCodeIn
+UseDefaultSet
+下線預設條件
+(Y/N: Y
+預設
+; N
+個人
+,
+即下線自己設置
+)
+CallBeforeIOU
+貸款必須電話通知
+(Y/N)
+CreditAmt
+貸款批額
+(
+金額
+)
+CreditDay
+免息天期
+(
+天
+)
+NotifyRollingCash
+接收現金出碼
+SMS(Y/N)
+ReceivePromoSMS
+收公司推廣訊息
+(Y/N)
+AllowChipInvoice
+帳房暫存
+(Y/N)
+AllowWithdrawWin
+提取贏錢
+(Y/N)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000010020",
+    "sys_source": "SUN",
+    "sys_function": "SET_DNAGENT_PROFILE",
+    "guid": "20181217190430107157441"
+"AgentProfile_DnAgentProfile_Data":[
+{
+    "AgentCodeIn" : "1000010030",
+    "UseDefaultSet" : "N",
+    "CallBeforeIOU" : "Y",
+    "CreditAmt" : 30000,
+    "CreditDay" : 20,
+    "NotifyRollingCash" : "Y",
+    "ReceivePromoSMS" : "Y",
+    "AllowChipInvoice" : "N",
+    "AllowWithdrawWin" : "Y"
+}
+ ]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000664139,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-5-6",
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC117"
+}
+1.1.3 SetRequestID for SET_OVERDUE_APPROVAL
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_OVERDUE_APPROVAL
+guid
+G
+uid
+AgentProfile_OverdueApproval_Data
+AgentCodeIn
+agentcodein
+EnableOverdueApproval
+下線過期貸款批示
+(Y/N)
+ConditionOverdueDay
+貸款過期天數多于
+(
+天
+)
+ConditionOverAmout
+貸款金額多于
+(
+金額
+)
+ApproveRolling
+出碼開工
+(Y/N)
+ApproveWithdrawal
+取款
+/
+轉賬
+(Y/N)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000010020",
+    "sys_source": "SUN",
+    "sys_function": "SET_OVERDUE_APPROVAL",
+    "guid": "20181217190430107157441"
+"AgentProfile_OverdueApproval_Data":[
+{
+    "AgentCodeIn" : "1000010030",
+    "EnableOverdueApproval" : "Y",
+    "ConditionOverdueDay" : 10,
+    "ConditionOverAmout" : 20000,
+    "ApproveRolling" : "Y",
+    "ApproveWithdrawal" : "Y"
+}
+]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000664139,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-5-6",
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC117"
+}
+1.1.4 SetRequestID for SET_DNAGENT_DEFAULT_SET
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_DNAGENT_DEFAULT_SET
+guid
+G
+uid
+AgentProfile_DefaultSet_Data
+AgentCodeIn
+agentcodein
+CallBeforeIOU
+貸款必須電話通知
+NotifyRollingCash
+接收現金出碼
+SMS
+ReceivePromoSMS
+收公司推廣訊息
+AllowChipInvoice
+帳房暫存
+AllowWithdrawWin
+提取贏錢
+CreditAmt
+貸款批額
+(
+金額
+)
+CreditDay
+免息天期
+(
+天
+)
+MthEndComm
+抽取佣金
+(
+每十萬
+)
+MthEndSharePoint
+給予共通積分
+(
+每十萬
+)
+MthEndNoSharePoint
+給予不共通積分
+(
+每十萬
+)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000010020",
+    "sys_source": "SUN",
+    "sys_function": "SET_DNAGENT_DEFAULT_SET",
+    "guid": "20181217190430107157441"
+"AgentProfile_DefaultSet_Data":[
+{
+    "AgentCodeIn" : "1000010030",
+    "CallBeforeIOU" : "Y",
+    "NotifyRollingCash" : "Y",
+    "ReceivePromoSMS" : "Y",
+    "AllowChipInvoice" : "N",
+    "AllowWithdrawWin" : "Y",
+    "CreditAmt" : 30000,
+    "CreditDay" : 20,
+    "MthEndComm" : 100,
+    "MthEndSharePoint" : 10,
+    "MthEndNoSharePoint" : 10
+}
+ ]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000664139,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-5-6",
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC117"
+}
+1.1.5 SetRequestID for SET_AGENT_CALL_PERIOD
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AGENT_CALL_PERIOD
+guid
+G
+uid
+AgentProfile_CallPeriod_Data
+CallPeriodRID
+接收電話時段
+RowID,
+新增時為
+0
+AgentCodeIn
+代理
+AuthAgentCodeIn
+授權人戶口
+TelStatus
+電話狀態
+(A/T, A:ON, T:OFF)
+RecStatus
+記錄狀態
+(A/T, A:
+新增
+/
+修改
+, T:
+刪除
+)
+UsrSMSTelRID
+授權人電話
+RowID
+WeekDayList
+星期幾
+ 0,1,2,3,4,5,6 : 0
+星期日
+,1
+星期一
+,2
+星期二
+... ...
+StartTime
+開始時段
+EndTime
+結束時段
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000010020",
+    "sys_source": "SUN",
+    "sys_function": "SET_AGENT_CALL_PERIOD",
+    "guid": "20181217190430107157441"
+"AgentProfile_CallPeriod_Data":[
+{
+"CallPeriodRID":0,
+"AgentCodeIn" : "1000010180",
+"AuthAgentCodeIn" : "1000010130",
+"TelStatus" : "A",
+"RecStatus" : "A",
+"UsrSMSTelRID" : 100020,
+"WeekDayList" : "1,2,3,4,5",
+"StartTime" : "09:00",
+"EndTime" : "18:00"
+},{
+"CallPeriodRID":100200001,
+"AgentCodeIn" : "1000010180",
+"AuthAgentCodeIn" : "1000010150",
+"TelStatus" : "T",
+"RecStatus" : "A",
+"UsrSMSTelRID" : 100021,
+"WeekDayList" : "1,2,3,4,5",
+"StartTime" : "18:00",
+"EndTime" : "22:00"
+},{
+"CallPeriodRID": 100200002,
+"AgentCodeIn" : "1000010180",
+"AuthAgentCodeIn" : "1000010170",
+"TelStatus" : "A",
+"RecStatus" : "T",
+"UsrSMSTelRID" : 100021,
+"WeekDayList" : "1,2,3,4,5",
+"StartTime" : "18:00",
+"EndTime" : "22:00"
+}
+ ]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000664139,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-5-6",
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC117"
+}
+1.1.6 SetRequestID for SET_AGENT_CUST_CREDIT
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AGENT_CUST_CREDIT
+guid
+G
+uid
+AgentProfile_AgentCustCredit_Data
+AgentCodeIn
+agentcodein
+LocationGrp
+地區
+CustomerRID
+客人
+RowID
+CustCreditAmount
+客人貸款批額度
+(
+金額
+)
+ExpiryDate
+批額期限
+(
+日期
+)
+IsDelete
+是否刪除
+ Y/N
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000010020",
+    "sys_source": "SUN",
+    "sys_function": "SET_AGENT_CUST_CREDIT",
+    "guid": "20181217190430107157441"
+,
+"AgentProfile_AgentCustCredit_Data":[
+{
+"A
+ge
+ntCodeIn" : "1000010030",
+"LocationGrp" : "All",
+"CustomerRID" : 3000010001,
+"CustCreditAmount" : 20000,
+"ExpiryDate"  :  "2018-12-20T00:00:00.0000000+08:00",
+"IsDelete"    : "N"
+}
+]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000664139,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-5-6",
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC117"
+}
+1.1.
+7
+ SetRequestIDforSET_AG_OVERDUE_MARKER_SET
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_OVERDUE_MARKER_SET
+guid
+G
+uid
+AgentProfile_OverdueMarkerSet_Data
+A
+gentCodeIn
+A
+gentCodeIn
+I
+sOverdueMarkerNotify
+下線過期出碼通知
+( Y/N)
+I
+OUOverdueDay
+貸款過期天數多於
+(
+天
+)
+OverIOUAmt
+貸款金額多於
+(
+金額
+)
+I
+sChipBNotify
+存取款通知
+( Y/N)
+I
+sReturnIOUNotify
+出回
+M
+通知
+ ( Y/N)
+I
+sCashInRolling
+現金入場通知
+ (Y/N)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_OVERDUE_MARKER_SET",
+ "guid": "
+0012
+"
+,
+ "
+AgentProfile_OverdueMarkerSet_Data
+":[ {
+"agentCodeIn" : "1000010180",
+"isOverdueMarkerNotify" : "Y",
+"iOUOverdueDay" : 12,
+"OverIOUAmt" : 123,
+"isChipBNotify" : "Y",
+"isReturnIOUNotify" : "Y",
+"isCashInRolling": "Y" }  ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+8
+SetRequestIDforSET_AG_CONDITION_SET
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_CONDITION_SET
+guid
+G
+uid
+AgentProfile_ConditionSet_Data
+A
+gentCodeIn
+A
+gentCodeIn
+M
+arkerReturnDay
+回
+M
+數期
+I
+sMappingAssistantContact
+配對助手接觸
+(Y/N)
+I
+sReceiveCashCheckInSMS
+接收現金開
+工
+信息
+(Y/N)
+I
+sReceivePromoSMS
+收公司推廣訊息
+(Y/N)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_CONDITION_SET",
+ "guid": "
+0012
+"
+,
+ "
+AgentProfile_ConditionSet_Data":[ { 
+"
+A
+gentCodeIn": "1000012222",
+ "
+M
+arkerReturnDay": 20,
+"
+I
+sMappingAssistantContact": "Y",
+"
+I
+sReceiveCashCheckInSMS": "Y",
+"
+I
+sReceivePromoSMS": "Y" }  ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+9
+ SetRequestID forSET_AG_COMMSET
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_COMMSET
+guid
+G
+uid
+AgentProfile_CommSet_Data
+A
+gentCodeIn
+A
+gentCodeIn
+P
+rofileTranType
+户口設定类型（
+I/D,I=
+自己
+,D=
+下線預設
+)
+R
+ollTypeGroup
+佣金類型
+(CAPTITAL/CASH/IOU,  CAPTITAL=
+股本
+, CASH=
+現金
+,IOU=
+簽碼
+)
+U
+seAdvanced
+基本或進階（
+Y/N
+）
+C
+ommRateNextMonth
+下月佣金
+(
+每
+10
+萬
+)
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_COMMSET",
+ "guid": "
+0012
+"
+,
+"AgentProfile_CommSet_Data":[ { 
+"
+A
+gentCodeIn"    : "1000010180",
+"
+P
+rofileTranType" : "
+I
+",
+"
+C
+ommList":[   {
+"
+R
+ollTypeGroup":"CAPTITAL",
+"
+U
+seAdvanced":"N",
+"
+C
+ommRateNextMonth":200 },
+ { "
+R
+ollTypeGroup":"CASH",
+"
+U
+seAdvanced":"N",
+"
+C
+ommRateNextMonth":200  },
+{ "
+R
+ollTypeGroup":"
+IOU
+",
+"
+U
+seAdvanced":"Y",
+"
+C
+ommRateNextMonth":200} ]
+}  ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+10
+ SetRequestID forSET_AG_COMMSET_LOCATION
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_COMMSET_LOCATION
+guid
+G
+uid
+AgentProfile_CommSetLocation_Data
+A
+gentCodeIn
+A
+gentCodeIn
+profileTranType
+户口設定类型（
+I/D,I=
+自己
+,D=
+下線預設
+)
+R
+ollTypeGroup
+佣金類型
+(CAPTITAL/CASH/IOU,  CAPTITAL=
+股本
+, CASH=
+現金
+,IOU=
+簽碼
+)
+U
+seAdvanced
+基本或進階（
+Y/N
+）
+L
+ocationGrp
+地區
+U
+seAdvancedLoc
+基本或進階（
+Y/N
+）
+C
+ommRateNextMonth
+下
+月佣金
+(
+每
+10
+萬
+)
+H
+avePoint
+是否有積分（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_COMMSET_LOCATION",
+ "guid": "
+0012
+"
+,
+ "
+AgentProfile_CommSetLocation_Data":[ {
+ "agentCodeIn"    : "1000010180",
+"
+P
+rofileTranType" : "
+I
+",
+"
+R
+ollTypeGroup":"CAPTITAL",
+"
+U
+seAdvanced":"Y",
+"
+C
+ommList":[ { 
+"
+L
+ocationGrp":"mac
+01
+",
+"
+U
+seAdvancedLoc":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"Y"  },
+ { "
+L
+ocationGrp":"philip02",
+"
+U
+seAdvancedLoc":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"Y"},
+{ "
+L
+ocationGrp":"kor01",
+"
+U
+seAdvancedLoc":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"N" }] 
+}  ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": 
+"E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+11
+ SetRequestIDforSET_AG_COMMSET_COMP
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_COMMSET_COMP
+guid
+G
+uid
+AgentProfile_CommSetComp_Data
+A
+gentCodeIn
+A
+gentCodeIn
+P
+rofileTranType
+户口設定类型（
+I/D,I=
+自己
+,D=
+下線預設
+)
+R
+ollTypeGroup
+佣金類型
+(CAPTITAL/CASH/IOU,  CAPTITAL=
+股本
+, CASH=
+現金
+,IOU=
+簽碼
+)
+U
+seAdvanced
+基本或進階（
+Y/N
+）
+L
+ocationGrp
+地區
+C
+ompNo
+公司
+C
+ageCodeIn
+場地
+U
+seAdvancedComp
+基本或進階（
+Y/N
+）
+C
+ommRateNextMonth
+下
+月佣金
+(
+每
+10
+萬
+)
+H
+avePoint
+是否有積分（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_COMMSET_COMP",
+ "guid": "
+0012
+"
+,
+ "AgentProfile_CommSetComp_Data":[ { 
+"
+A
+gentCodeIn"    : "1000010180",
+" 
+P
+rofileTranType " : "
+I
+",
+"
+R
+ollTypeGroup":"CAPTITAL",
+"
+U
+seAdvanced":"Y",
+"
+L
+ocationGrp":"mac
+01
+",
+"
+C
+ommList":[ { "
+C
+ompNo ":
+10
+,
+"
+C
+ageCodeIn" : “0”,
+"
+U
+seAdvancedComp":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"Y"  },
+{ "
+C
+ompNo ":
+23
+,
+"
+C
+ageCodeIn" : "2300000001",
+"
+U
+seAdvancedComp":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"Y"},
+ { "
+C
+ompNo ":
+34
+,
+"
+C
+ageCodeIn" : "
+34
+0000001",
+"
+U
+seAdvancedComp":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"
+Y
+" }] 
+}  ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+12
+SetRequestID forSET_AG_COMMSET_CURRCODE
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_COMMSET_CURRCODE
+guid
+G
+uid
+AgentProfile_CommSetCurrCode_Data
+A
+gentCodeIn
+A
+gentCodeIn
+P
+rofileTranType
+户口設定类型（
+I/D,I=
+自己
+,D=
+下線預設
+)
+R
+ollTypeGroup
+佣金類型
+(CAPTITAL/CASH/IOU,  CAPTITAL=
+股本
+, CASH=
+現金
+,IOU=
+簽碼
+)
+U
+seAdvanced
+基本或進階（
+Y/N
+）
+C
+ompNo
+公司
+C
+ageCodeIn
+場地
+C
+urrCode
+貨幣
+U
+seAdvancedComp
+基本或進階（
+Y/N
+）
+C
+ommRateNextMonth
+下月佣金
+(
+每
+10
+萬
+)
+H
+avePoint
+是否有積分（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_COMMSET_CURRCODE",
+ "guid": "
+0012
+"
+,
+ "
+AgentProfile_CommSetCurrCode_Data":[ {
+ "
+A
+gentCodeIn"    : "1000010180",
+" 
+P
+rofileTranType " : "
+I
+",
+"
+R
+ollTypeGroup":"CAPTITAL",
+"
+U
+seAdvanced":"Y",
+"
+C
+ompNo ":
+10
+,
+"
+C
+ageCodeIn" : "0",
+"
+C
+ommList":[ { " 
+C
+urrCode":"HKD",
+"
+U
+seAdvancedCurrCode":"Y",
+"
+C
+ommRateNextMonth":200,
+"
+H
+avePoint":"Y"   }] 
+}  ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+13
+ SetRequestID forSET_AG_BPLAYRATIO
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_BPLAYRATIO
+guid
+G
+uid
+AgentProfile_BPlayRatio _Data
+A
+gentCodeIn
+A
+gentCodeIn
+p
+rofileTranType
+户口設定类型（
+I/D,I=
+自己
+,D=
+下線預設
+)
+U
+seAdvanced
+基本或進階（
+Y/N
+）
+L
+ocationGrp
+地區
+U
+seAdvancedLoc
+基本或進階（
+Y/N
+）
+C
+anBPlayMaxRatio
+最高佔成（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_BPLAYRATIO",
+ "guid": "
+0012
+"
+,
+ "AgentProfile_BPlayRatio_Data":[ { 
+"
+A
+gentCodeIn"    : "1000010180",
+" 
+P
+rofileTranType " : "
+I
+",
+"
+U
+seAdvanced":"Y",
+"
+C
+ommList":[ { 
+"
+L
+ocationGrp":"mac
+01
+",
+"
+U
+seAdvancedLoc":"Y",
+"
+C
+anBPlayMaxRatio":"Y" },
+{  "
+L
+ocationGrp":"philip02",
+"
+U
+seAdvancedLoc":"Y",
+"
+C
+anBPlayMaxRatio":"Y" },
+ {  "
+L
+ocationGrp":"kor01",
+"
+U
+seAdvancedLoc":"Y",
+"
+C
+anBPlayMaxRatio":"N"    } ]
+ } ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+14
+SetRequestID forSET_AG_BPLAYRATIO_COMP
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_BPLAYRATIO_COMP
+guid
+G
+uid
+AgentProfile_BPlayRatioComp_Data
+A
+gentCodeIn
+A
+gentCodeIn
+P
+rofileTranType
+户口設定类型（
+I/D,I=
+自己
+,D=
+下線預設
+)
+U
+seAdvanced
+基本或進階（
+Y/N
+）
+L
+ocationGrp
+地區
+U
+seAdvancedLoc
+基本或進階（
+Y/N
+）
+C
+anBPlayMaxRatio
+最高佔成（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_BPLAYRATIO_COMP",
+ "guid": "
+0012
+"
+,
+ "AgentProfile_BPlayRatioComp_Data":[ { 
+"
+A
+gentCodeIn"    : "1000010180",
+" 
+P
+rofileTranType " : "
+I
+",
+"
+L
+ocationGrp":"mac
+01
+",
+"
+U
+seAdvanced":"Y",
+"
+C
+ommList":[ { 
+"
+C
+ompNo":10,
+"
+C
+ageCodeIn":”0”,
+ " 
+U
+seAdvancedComp ":"Y",
+"
+C
+anBPlayMaxRatio":"Y" },
+{  "
+C
+ompNo":23,
+"
+C
+ageCodeIn":"230000001",
+"
+U
+seAdvancedComp ":"Y",
+"
+C
+anBPlayMaxRatio":"Y" } ]
+ } ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+15
+SetRequestID forSET_AG_SELF_CONDITIONSET
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_SELF_CONDITIONSET
+guid
+G
+uid
+AgentProfile_SelfConditionSet_Data
+A
+gentCodeIn
+A
+gentCodeIn
+I
+sDefaultSetting
+下線戶口預設條件（
+Y/N
+）
+I
+sBeforeMarkerNotify
+出碼必須電話通知（
+Y/N  SELT
+時
+, Y
+用上線的
+,  N
+用自己的）
+I
+sMappingAssistantContact
+配對助手接觸（
+Y/N
+）
+I
+sChipIOrCashNotify
+離場存單
+/
+取現通知（
+Y/N
+）（只有本戶能
+Set
+）
+I
+sReceiveCashCheckInSMS
+接收現金開工信息（
+Y/N
+）
+I
+sReceivePromoSMS
+接收公司推廣訊息（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_SELF_CONDITIONSET",
+ "guid": "
+0012
+"
+,
+"AgentProfile_SelfConditionSet_Data":[ {  
+"agentCodeIn" : "1000010180",
+"
+I
+sDefaultSetting" : "Y",
+"
+I
+sBeforeMarkerNotify" : "Y",
+"
+I
+sMappingAssistantContact" : "Y",
+"
+I
+sChipIOrCashNotify" : "Y",
+"
+I
+sReceiveCashCheckInSMS" : "Y",
+"
+I
+sReceivePromoSMS" : "Y" } ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+16
+SetRequestID forSET_AG_DOWN_CONDITIONSET
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_DOWN_CONDITIONSET
+guid
+G
+uid
+AgentProfile_DownConditionSet_Data
+A
+gentCodeIn
+A
+gentCodeIn
+I
+sDefaultSetting
+下線戶口預設條件（
+Y/N
+）
+I
+sBeforeMarkerNotify
+出碼必須電話通知（
+Y/N  SELT
+時
+, Y
+用上線的
+,  N
+用自己的）
+CreditAmt
+|
+批額
+(
+有待審批就取待審批
+/
+審批過就取已審批的
+) 
+（萬）
+|
+C
+reditStatus
+批額狀態（
+O
+待審批
+, C
+已完成
+,  R 
+拒絕）
+I
+sHoldCredit
+停用批額（
+Y/N
+）
+M
+arkerReturnDay
+出
+M
+數期（天）
+I
+sMappingAssistantContact
+配對助手接觸（
+Y/N
+）
+I
+sChipIOrCashNotify
+離場存單
+/
+取現通知（
+Y/N
+）（只有本戶能
+Set
+）
+I
+sReceiveCashCheckInSMS
+接收現金開工信息（
+Y/N
+）
+I
+sReceivePromoSMS
+接收公司推廣訊息（
+Y/N
+）
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_DOWN_CONDITIONSET",
+ "guid": "
+0012
+"
+,
+"AgentProfile_DownConditionSet_Data":[ { 
+"
+A
+gentCodeIn" : "1000010180",
+"
+I
+sDefaultSetting" : "Y",
+"
+I
+sBeforeMarkerNotify" : "Y",
+"
+CreditAmt
+" : 400,
+"
+C
+reditStatus" : "O",
+"
+I
+sHoldCredit" : "N",
+"
+M
+arkerReturnDay" : 12,
+"
+I
+sMappingAssistantContact" : "Y",
+  "
+I
+sChipIOrCashNotify" : "Y",
+ "
+I
+sReceiveCashCheckInSMS" : "Y",
+"
+I
+sReceivePromoSMS" : "Y"
+ } ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+17
+SetRequestID for
+ 
+SET_AG_HOLD_CHIP_TRAN
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_HOLD_CHIP_TRAN
+guid
+G
+uid
+AgentProfile_HoldChipTran_Data
+A
+gentCodeIn
+A
+gentCodeIn
+H
+oldType
+類型
+(
+CHIPB
+)
+E
+xpiryType
+期限
+(ONETIME 
+一次性
+/LONGTERM 
+長期
+)
+E
+xpiryDate
+到期日期
+CurrCode
+貨幣
+H
+oldChipAmt
+凍結金額
+LoginAgentCodeIn
+登入戶口
+(
+股東
+/
+授權人
+)
+,
+用於
+找對應
+凍結存款人
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_HOLD_CHIP_TRAN",
+ "guid": "
+0012
+"
+,
+ "
+AgentProfile_HoldChipTran_Data":[ { 
+  "
+A
+gentCodeIn" : "1000010181",
+"
+H
+oldType" : "CHIPB",
+"
+E
+xpiryType" : "ONETIME",
+"
+E
+xpiryDate" : "2019
+-
+11
+-
+30",
+"
+C
+urrCode":"CNY",
+"
+H
+oldChipAmt":20,
+ "
+LoginAgentCodeIn
+":"1000010181"
+} ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+18
+ SetRequestID forSET_AG_CANCEL_HOLD
+_
+CHIP
+_
+TRAN
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_CANCEL_HOLD
+_
+CHIP
+_
+TRAN
+guid
+G
+uid
+AgentProfile_CancelHoldChipTran_Data
+RowID
+RowID
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "SET_AG_CANCEL_HOLD
+_
+CHIP
+_
+TRAN",
+ "guid": "
+0012
+"
+,
+"AgentProfile_CancelHoldChipTran_Data":[ { "
+ RowID
+ " : "200001" } ]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+1
+9
+ SetRequestID for
+ SET_AG_ENABLE_APPS_SETTING
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_ENABLE_APPS_SETTING
+guid
+G
+uid
+AgentProfile_
+EnableAppsSetting_Data
+AgentCodeIn
+AgentCodeIn
+EnableAppsSetting
+是否可在
+APP
+進行修改
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "
+SET_AG_ENABLE_APPS_SETTING
+",
+ "guid": "
+0012
+"
+,
+"
+AgentProfile_EnableAppsSetting_Data
+":[ 
+  {
+  "AgentCodeIn": "1000010181",
+ "EnableAppsSetting": "N"  }
+]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+1.1.
+20
+ SetRequestID
+for
+SET_AG_
+CREADIT_SET
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AG_CRE
+DIT_SET
+guid
+G
+uid
+AgentProfile_
+CreditSet
+_Data
+AgentCodeIn
+AgentCodeIn
+CurrCode
+貨幣
+C
+reditAmt
+Temp
+批額
+CreditStatus
+批額狀態
+Return
+RequestID
+Request ID
+w
+MsgNo
+Message No.
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService 
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+body:{
+ "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+"agentcodein": "1000010020",
+ "sys_source": "SUN",
+ "sys_function": "
+SET_AG_CRE
+DIT_SET
+",
+ "guid": "
+0012
+"
+,
+"
+AgentProfile_CreditSet_Data
+":[ 
+  {
+"AgentCodeIn": "1000010181",
+"List":[{
+"CurrCode": "HKD",   
+"CreditAmt
+Temp
+": 422,
+"CreditStatus":"O" },
+{
+"CurrCode": "USD",   
+"CreditAmt
+Temp
+": 322,
+"CreditStatus":"O"
+}]
+}
+]
+} 
+-------------------------------------------------
+Return:
+ {
+    "RequestID": 990000000110
+01
+,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+"wSuccess": true,
+    "sctoken": "E8d41BP2cAgcp7thjCtHRQgWXXAtTAOO6Zo++9MEOetMwOkJtgLEsEYQ2kaD8QOhe8NsJ0RmgS+PrUPOrn/YugSTaok9EOyJ0Jqosym7/IE41ErzdlgiUSlhq+Bsf9FIvmizJjBmjT/Gv+CwR+xufELGxmYv30iwNjMAmmyd+Au8D2HMsRHrO0+b1E4EmoQV7PNgDs3RasP8b13MlI4pRSVAm5V0nRzUg4usd4u8jxd5+Gb3yV5D/NjdGnJ62M6qGXKzSi78nuiAroHZUBqDZa4xNZi1n4lwvAW8nl8C6NbF4zhiq29X8If6cB9fn/q0NyuqBt1ulzP8KOwF+IuVkA==",
+    "wMsg": "Success",
+    "wMachineName": "ACS-
+PC007
+"
+}
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+nNfe8L8zvuY2dovzixkgVpSCmvfdCThyVd5VZVlvpFh/U3MsZng8V4exJLuOx5RmNg05f5RkFduQJw3AWjA4gx4UyzV0nrbCTS8gFp+O05tAjirRHZx50QY5FECAX9P3eaOPG6QO390ZgVHvw8pGrLhepMFkYaKJM2c7gXShXBLxFvSpKOhkb8ffDK8jlZRxeRnAu0k9znbcxRFqJbGOeN0bry+dT11WYy7TUAsVF2vjm54pKqxeV1Ak08oXXXtnEob6nKmtfBS+xegfdZOJ03EYGHRqUSZQ031UUOP9BJC6wqjxF1b/vcBWvFbXAK9ZS53XUwakbnxziWCpMZq9Sw==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=nNfe8L8zvuY2dovzixkgVpSCmvfdCThyVd5VZVlvpFh/U3MsZng8V4exJLuOx5RmNg05f5RkFduQJw3AWjA4gx4UyzV0nrbCTS8gFp+O05tAjirRHZx50QY5FECAX9P3eaOPG6QO390ZgVHvw8pGrLhepMFkYaKJM2c7gXShXBLxFvSpKOhkb8ffDK8jlZRxeRnAu0k9znbcxRFqJbGOeN0bry+dT11WYy7TUAsVF2vjm54pKqxeV1Ak08oXXXtnEob6nKmtfBS+xegfdZOJ03EYGHRqUSZQ031UUOP9BJC6wqjxF1b/vcBWvFbXAK9ZS53XUwakbnxziWCpMZq9Sw==
+- BTM QR code
+消費
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/5bcd9e4deb1a0419244e3025
+1.2a. GetAgentQRCode for QR_EXPENSE
+GetAgentQRCode
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}
+/apiSUN/v1/GetAgentQRCode/
+{data}
+Parameter(s)
+version_id
+v
+1  (current version no.)
+SUN_QR_EXPENSE _Data
+wAgentCodeIn
+agentcodein
+Return
+QR_code
+QR_code
+Example
+Request URI:
+http://{api_domain}/apiSUN/v1/GetAgentQRCode/?pData={"agent_codein":"1000010180"}
+Return:
+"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"
+1.2b SetRequestID for QR_EXPENSE
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUN
+sys_function
+QR_EXPENSE
+guid
+G
+uid
+D
+ial_code
+Dial Code
+tel
+T
+elephone no.
+BTM_SubmitExpense_Data
+agent_codein
+agentcodein
+btm_card_no
+123456
+currency
+貨幣
+a
+mount
+消費金額
+-
+正數為扣消費
+-
+負數為回贈
+tx_type
+I
+pos_position
+exp_remarks
+備註
+Token
+Decoded QRCODE
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService
+wMsgNo
+Message No.
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+{
+ "license_key":"cc944270-fa49-404b-b602-1473f6e117dd",
+ "sys_source":"SUN",
+ "sys_function":"QR_EXPENSE",
+ "agentcodein":"1000010180",
+ "agentcodein_auth":"",
+ "dial_code":"852",
+ "tel":"66663300",
+ "guid":"BTM12345898",
+ "BTM_SubmitExpense_Data":[
+{
+agent_codein:"1000010180",
+btm_card_no:"123456",
+currency:"HKD",
+amount:"1220",
+tx_type:"I",
+pos_position:"",
+exp_remarks:"Test 1",
+token"``a-mz3joh-epe/7-ow-e-bc-o-okz-f1-xa-o-iom-zklg-y-u-n-u-w1ra56-m-obou+-c-v-t9-y-c-v-o8jzne-pga-bp-h-q-b-i8-u-w0-c5y6k-y4nxv2vci-u-kjv-t-e-r4-d2vp-d-zpd17s-m-x-ik-gj-o-t1-d4-w-c-titm-yt-xu``z"
+}
+ ]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000010376,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-4-5",
+    "sctoken": "PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==
+2. 
+輸入隨機四位
+IVR
+密碼
+ + 
+動態密碼
+- 
+轉賬
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/5c10c28da72ae0af70a4dce6
+2.1 SetRequestID for SETTRANSFERCENTRE 
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+/{data}
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUN
+sys_function
+SETTRANSFER
+CENTRE
+guid
+G
+uid
+dial_code
+Dial Code
+tel
+T
+elephone no.
+SUN_SetTransferCentre_Data
+wAgentCodeIn
+agentcodein
+w
+CName
+Agent Name
+wCurrCode
+貨幣
+wAmount
+金額
+Sub_Data
+w
+AgentCodeIn
+Agent Code In
+w
+CName
+Name
+wCurrCode
+Currency
+w
+Amuont
+金額
+Return
+wRequestID
+Request ID
+sctoken
+Token for calling
+ SCService
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/V1/SetRequestIDV2
+Body:
+{"license_key":"cc944270-fa49-404b-b602-1473f6e117dd",
+,
+ "sys_source":"SUN",
+ "sys_function":"SETTRANSFERCENTR
+E
+",
+ "agentcodein":"1000010180",
+ "agentcodein_auth":"1000044076", 
+ "dial_code":"852",
+ "tel":"66663300",
+ "guid":"0010",
+ "SUN_SetTransferCentre_Data":[
+  {"wAgentCodeIn":"1000010180",
+  "wCName":"
+周焯华
+",
+  "wCurrCode":"HKD",  "wAmount":10000,  "Sub_Data":[
+   {"wAgentCodeIn":"1000010291",
+  "wCName":"
+施閩
+",
+   "wCurrCode":"HKD",   "wAmount":10000   }   ]   }  ]
+}
+============
+Return:
+{
+    "RequestID": 99000000010374,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+    "sctoken": "N0+yJEFx5XuqvpOtEOYpJ9175Vo2g1aSJ6CUec0MNW/82jlQPefWMNcWX88tuuVixqykeXB2yH2GfKpKMRABCWFmlJBqNhRq/NdEGWjeKwhyxCCOV6+/yXgBuvIJpK+x7j9Iuvo6fND49xjIfnZqoumzEAfnFl7OndguHAVvGMUxiVK42ar+l2s/l46JGnFDskbmkfhQPHpb2s55wM8+K3Rn7F/BOw26lnii6684pjdmZPz+5Y7KmLu/Q6NUDmbDwlVR0JEBIz0RzVFgFgYLgncxXupLyGInxoV2+eREl/2dIxHJq0HudUnwnV71TMIMkEGPe9A0e2bMrunVASMJEQ==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+N0+yJEFx5XuqvpOtEOYpJ9175Vo2g1aSJ6CUec0MNW/82jlQPefWMNcWX88tuuVixqykeXB2yH2GfKpKMRABCWFmlJBqNhRq/NdEGWjeKwhyxCCOV6+/yXgBuvIJpK+x7j9Iuvo6fND49xjIfnZqoumzEAfnFl7OndguHAVvGMUxiVK42ar+l2s/l46JGnFDskbmkfhQPHpb2s55wM8+K3Rn7F/BOw26lnii6684pjdmZPz+5Y7KmLu/Q6NUDmbDwlVR0JEBIz0RzVFgFgYLgncxXupLyGInxoV2+eREl/2dIxHJq0HudUnwnV71TMIMkEGPe9A0e2bMrunVASMJEQ==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=N0+yJEFx5XuqvpOtEOYpJ9175Vo2g1aSJ6CUec0MNW/82jlQPefWMNcWX88tuuVixqykeXB2yH2GfKpKMRABCWFmlJBqNhRq/NdEGWjeKwhyxCCOV6+/yXgBuvIJpK+x7j9Iuvo6fND49xjIfnZqoumzEAfnFl7OndguHAVvGMUxiVK42ar+l2s/l46JGnFDskbmkfhQPHpb2s55wM8+K3Rn7F/BOw26lnii6684pjdmZPz+5Y7KmLu/Q6NUDmbDwlVR0JEBIz0RzVFgFgYLgncxXupLyGInxoV2+eREl/2dIxHJq0HudUnwnV71TMIMkEGPe9A0e2bMrunVASMJEQ==
+- 
+設置授權人
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/5c10c2617eda90245b2e70f4
+2.2  SetRequestID for SET_AUTH_ACCESS
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AUTH_ACCESS
+guid
+G
+uid
+SetAuthAccess_Data
+AgentCodeInAuth
+授權人編號
+Lst
+wType
+授權
+AU_COMM 
+(
+取佣
+)
+AU_STORE 
+(
+取存碼
+)
+AU_ROOM 
+(
+房
+)
+AU_TICKET
+ (
+機票
+)
+AU_BOAT
+ (
+船
+)
+AU_FLIGHT
+ (
+直升機
+)
+AU_SHOW_TICKET
+ (
+門票
+)
+AU_SHOPPING
+ (
+購物
+)
+AU_PRIVATE_PLANE_BOOKING
+ (
+私人飛機
+)
+AU_YACHT
+ (
+遊艇
+)
+AU_WALLET  
+(
+錢包消
+費)
+wValue
+授權狀況
+ (Y/N)
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/V1/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000048718",
+    "sys_source": "SUN",
+    "sys_function": "SETAUTH",
+    "guid": "20181217190430107157444",
+"SetAuthAccess_Data":[{
+    "Lst": [
+        {"wType": "AU_TICKET","wValue":"Y"},
+        {"wType": "AU_FLIGHT", "wValue": "Y"},
+        {"wType": "AU_SHOW_TICKET", "wValue": "Y"}
+    ],
+    "AgentCodeInAuth": "5000030232"
+}]
+}
+Return:
+{
+    "RequestID": 99000000010375,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-3-6",
+    "sctoken": "OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==
+2.3  SetRequestID for SET_AGENT_AUTH
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+sys_function
+SET_AGENT_AUTH
+guid
+G
+uid
+SetAgentAuth_Data
+pAgentCodeIn
+戶口編號
+pName
+姓名
+pAgentType
+身份
+ (
+如
+A
+p
+ps 
+授
+權
+人
+)
+pAuthIdentity
+pTelCode
+區號
+(
+可多個電
+話
+)
+pTel
+電
+話
+號碼
+(
+可多個電
+話
+)
+pIdCardType
+證件類型
+pIdCardNo
+證件
+N
+o
+pIdCardPhoto
+戶口
+ID Photo
+Lst
+wType
+授權
+AU_COMM 
+(
+取佣
+)
+AU_STORE 
+(
+取存碼
+)
+AU_ROOM 
+(
+房
+)
+AU_TICKET
+ (
+機票
+)
+AU_BOAT
+ (
+船
+)
+AU_FLIGHT
+ (
+直升機
+)
+AU_SHOW_TICKET
+ (
+門票
+)
+AU_SHOPPING
+ (
+購物
+)
+AU_PRIVATE_PLANE_BOOKING
+ (
+私人飛機
+)
+AU_YACHT
+ (
+遊艇
+)
+AU_WALLET  
+(
+錢包消
+費)
+wValue
+授權狀況
+ (Y/N)
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/V1/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000048718",
+    "sys_source": "SUN",
+    "sys_function": "SETAUTH",
+    "guid": "20181217190430107157444",
+"
+SetAgentAuth_Data":[{
+    "Lst": [
+        {"wType": "AU_TICKET","wValue":"Y"},
+        {"wType": "AU_FLIGHT", "wValue": "Y"},
+        {"wType": "AU_SHOW_TICKET", "wValue": "Y"}
+    ],
+    "pAgentCodeIn": "4000029818",
+    "pName": "HongAlex_20181224",
+    "pAgentType": "AUTH",
+    "pAuthIdentity": "APPSAUTH",
+    "pTel_code": "852,86",
+    "pTel": "12345678,878945612",
+    "pIdCardType": "ID",
+    "pIdCardNo": "Alex",
+    "pIdCardPhoto": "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"
+}]
+}
+Return:
+{
+    "RequestID": 99000000010375,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-3-6",
+    "sctoken": "OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aX
+Ylhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==
+- 
+密碼認證
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/59193e959408711fa19629e5
+Mary to SunFinance 
+API #
+1.1 SetIVRAction
+Service
+Beary
+API
+{host}/
+suncitygroup/
+apiSunApps/SetIVRAction/
+测试环境
+Host
+：
+http://10.201.102.36:8888/suncitygroup/apiSunApps/SetIVRAction
+正式环境
+Host
+：
+http://sunappapi01.suncity-group.com:7047/
+or
+http://sunappapi02.suncity-group.com:6306/
+Method
+POST 
+Format
+json
+Header
+"Accept": "application/vnd.suncitygroup.v1.0+json"
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / Suncity Apps)
+request_id
+Rollsmary Request ID
+GUID
+1d1bef19-af87-47c3-a570-b038d23bbc4e
+agent_codein
+Rollsmary wAgentcodeIn
+SMS_number
+8 digit SMS number to display on SMS and Suncity Apps for matching
+action
+“R” = RESET
+(APPS現時不會有)
+“C” = CHANGE
+(即A
+pps 
+的重設)
+“P” = PARTIAL VERIFICATION
+verify_digits 
+optional field; required when “action”=”P”
+,
+ “
+R
+”
+,
+ “
+C
+”
+format {0}-{1}-{2}
+-{3}
+ separate by “-“
+e.g. 1-4-5
+-6
+ (first, fourth, fifth
+, sixth
+ digit of the password)
+Tel_code
+12
+Tel
+1234
+sctoken
+uXHz5iPt/2VVG+GM15/Y4wysyB0BjBbAwprw7nStetMddMOiFlp5NcCf3+RGa4NA9fsDZr6V512nfZ7bYsDklvnLK2+boRL7U9G5XppWPlMc1w+L/zvBwVZjTyAybMr5wmzRRGDB0sptZSrM51o41nJ/jUwiSeS//cLXkQp7RrQ5X3OeKdecCHf8XXhAI5OOMufZQfXKOaEuLb/bXv7WFLwIMtc97/WyxVesHOJt0XCDbSv20YpZKnhvdf+4/VP8P4k7oMzfDzq
+XmkSJLaBDGwvpo421UN8sdGdRVWKPQcs4fL6rNaC617qZbzzcQmDnzU6iHrBM0BxpDLs98SkJnw==
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+Example
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth
+?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+uXHz5iPt/2VVG+GM15/Y4wysyB0BjBbAwprw7nStetMddMOiFlp5NcCf3+RGa4NA9fsDZr6V512nfZ7bYsDklvnLK2+boRL7U9G5XppWPlMc1w+L/zvBwVZjTyAybMr5wmzRRGDB0sptZSrM51o41nJ/jUwiSeS//cLXkQp7RrQ5X3OeKdecCHf8XXhAI5OOMufZQfXKOaEuLb/bXv7WFLwIMtc97/WyxVesHOJt0XCDbSv20YpZKnhvdf+4/VP8P4k7oMzfDzqXmkSJLaBDGwvpo421UN8sdGdRVWKPQcs4fL6rNaC617qZbzzcQmDnzU6iHrBM0BxpDLs98SkJnw==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/Auth?lang_code=zh-TW&sctoken=AFuZBMaEL1lBJKeDj2RRxtmrzTIUWgTJS8%2BT64xGRd1%2Fn2r06gHkzdLK0RQxUu99mfjgl006amEPIlygMQimelz99gEmklhgrP%2BT%2BvZtXqHM5lUDQGyzkT%2B2uYV1YGNwPKuTYKj6HbCFvbZckxaSNE17TuFWZ%2FXT1TLCbvilzZHj%2B5VBgKVp7lmdd49xftG5UkAz8EwboC83pfDmoI5Arh8ZRa2b6Lik8KWkfa9MDJU1aSSEbpYq1VEscl8qmyLGxTWxMz5fnlUfix3Sz%2FBQVNYT1DWjlVqy3xYwxHpWEoT9DxloHLf8jyJfBUUikRBiTMMlrGtrm3e3Gk1x8JXgdA%3D%3D
+- 
+重設密碼認證
+ (
+完整密碼
+)
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/5a25ff5e90a23fc65ff90223
+Mary to SunFinance 
+API #
+SetIVRAction 
+Service
+Beary
+API
+{host}/
+suncitygroup/
+apiSunApps/SetIVRAction/
+测试环境
+Host
+：
+http://10.201.102.36:8888/suncitygroup/apiSunApps/SetIVRAction
+正式环境
+Host
+：
+http://sunappapi01.suncity-group.com:7047/
+or
+http://sunappapi02.suncity-group.com:6306/
+Method
+POST 
+Format
+json
+Header
+"Accept": "application/vnd.suncitygroup.v1.0+json"
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / Suncity Apps)
+request_id
+Rollsmary Request ID
+GUID
+1d1bef19-af87-47c3-a570-b038d23bbc4e
+agent_codein
+Rollsmary wAgentcodeIn
+SMS_number
+8 digit SMS number to display on SMS and Suncity Apps for matching
+action
+“R” = RESET 
+(APPS現時不會有)
+“C” = CHANGE
+(即A
+pps 
+的重設)
+“P” = PARTIAL VERIFICATION
+verify_digits 
+optional field; required when “action”=”P”
+,
+ “
+R
+”
+,
+ “
+C
+”
+format {0}-{1}-{2}
+-{3}
+ separate by “-“
+e.g. 1-4-5
+-6
+ (first, fourth, fifth
+, sixth
+ digit of the password)
+Tel_code
+12
+Tel
+1234
+sctoken
+uXHz5iPt/2VVG+GM15/Y4wysyB0BjBbAwprw7nStetMddMOiFlp5NcCf3+RGa4NA9fsDZr6V512nfZ7bYsDklvnLK2+boRL7U9G5XppWPlMc1w+L/zvBwVZjTyAybMr5wmzRRGDB0sptZSrM51o41nJ/jUwiSeS//cLXkQp7RrQ5X3OeKdecCHf8XXhAI5OOMufZQfXKOaEuLb/bXv7WFLwIMtc97/WyxVesHOJt0XCDbSv20YpZKnhvdf+4/VP8P4k7oMzfDzqXmkSJLaBDGwvpo421UN8sdGdRVWKPQcs4fL6rNaC617qZbzzcQmDnzU6iHrBM0BxpDLs98SkJnw==
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+uXHz5iPt/2VVG+GM15/Y4wysyB0BjBbAwprw7nStetMddMOiFlp5NcCf3+RGa4NA9fsDZr6V512nfZ7bYsDklvnLK2+boRL7U9G5XppWPlMc1w+L/zvBwVZjTyAybMr5wmzRRGDB0sptZSrM51o41nJ/jUwiSeS//cLXkQp7RrQ5X3OeKdecCHf8XXhAI5OOMufZQfXKOaEuLb/bXv7WFLwIMtc97/WyxVesHOJt0XCDbSv20YpZKnhvdf+4/VP8P4k7oMzfDzqXmkSJLaBDGwvpo421UN8sdGdRVWKPQcs4fL6rNaC617qZbzzcQmDnzU6iHrBM0BxpDLs98SkJnw==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/Auth?lang_code=zh-TW&sctoken=AFuZBMaEL1lBJKeDj2RRxtmrzTIUWgTJS8%2BT64xGRd1%2Fn2r06gHkzdLK0RQxUu99mfjgl006amEPIlygMQimelz99gEmklhgrP%2BT%2BvZtXqHM5lUDQGyzkT%2B2uYV1YGNwPKuTYKj6HbCFvbZckxaSNE17TuFWZ%2FXT1TLCbvilzZHj%2B5VBgKVp7lmdd49xftG5UkAz8EwboC83pfDmoI5Arh8ZRa2b6Lik8KWkfa9MDJU1aSSEbpYq1VEscl8qmyLGxTWxMz5fnlUfix3Sz%2FBQVNYT1DWjlVqy3xYwxHpWEoT9DxloHLf8jyJfBUUikRBiTMMlrGtrm3e3Gk1x8JXgdA%3D%3D
+- 
+修改密碼認證
+ (
+隨機四位
++
+完整密碼
+)
+https://app.zeplin.io/project/5847da46f66a175f7d5265a6/screen/5a25ff62c25bad02410d112f
+Mary to SunFinance 
+API #
+SetIVRAction 
+Service
+Beary
+API
+{host}/
+suncitygroup/
+apiSunApps/SetIVRAction/
+测试环境
+Host
+：
+http://10.201.102.36:8888/suncitygroup/apiSunApps/SetIVRAction
+正式环境
+Host
+：
+http://sunappapi01.suncity-group.com:7047/
+or
+http://sunappapi02.suncity-group.com:6306/
+Method
+POST 
+Format
+json
+Header
+"Accept": "application/vnd.suncitygroup.v1.0+json"
+Parameter(s)
+token
+unique token for different source (e.g. Rollsmary / Suncity Apps)
+request_id
+Rollsmary Request ID
+GUID
+1d1bef19-af87-47c3-a570-b038d23bbc4e
+agent_codein
+Rollsmary wAgentcodeIn
+SMS_number
+8 digit SMS number to display on SMS and Suncity Apps for matching
+action
+“R” = RESET 
+(APPS現時不會有)
+“C” = CHANGE 
+(即A
+pps 
+的重設)
+“P” = PARTIAL VERIFICATION
+verify_digits 
+optional field; required when “action”=”P”
+,
+ “
+R
+”
+,
+ “
+C
+”
+format {0}-{1}-{2}
+-{3}
+ separate by “-“
+e.g. 1-4-5
+-6
+ (first, fourth, fifth
+, sixth
+ digit of the password)
+Tel_code
+12
+Tel
+1234
+sctoken
+uXHz5iPt/2VVG+GM15/Y4wysyB0BjBbAwprw7nStetMddMOiFlp5NcCf3+RGa4NA9fs
+DZr6V512nfZ7bYsDklvnLK2+boRL7U9G5XppWPlMc1w+L/zvBwVZjTyAybMr5wmzRRGDB0sptZSrM51o41nJ/jUwiSeS//cLXkQp7RrQ5X3OeKdecCHf8XXhAI5OOMufZQfXKOaEuLb/bXv7WFLwIMtc97/WyxVesHOJt0XCDbSv20YpZKnhvdf+4/VP8P4k7oMzfDzqXmkSJLaBDGwvpo421UN8sdGdRVWKPQcs4fL6rNaC617qZbzzcQmDnzU6iHrBM0BxpDLs98SkJnw==
+Return
+code
+“01” = SUCCESS
+“02” = ERROR
+message
+Error message when code = “02”
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+uXHz5iPt/2VVG+GM15/Y4wysyB0BjBbAwprw7nStetMddMOiFlp5NcCf3+RGa4NA9fsDZr6V512nfZ7bYsDklvnLK2+boRL7U9G5XppWPlMc1w+L/zvBwVZjTyAybMr5wmzRRGDB0sptZSrM51o41nJ/jUwiSeS//cLXkQp7RrQ5X3OeKdecCHf8XXhAI5OOMufZQfXKOaEuLb/bXv7WFLwIMtc97/WyxVesHOJt0XCDbSv20YpZKnhvdf+4/VP8P4k7oMzfDzqXmkSJLaBDGwvpo421UN8sdGdRVWKPQcs4fL6rNaC617qZbzzcQmDnzU6iHrBM0BxpDLs98SkJnw==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/Auth?lang_code=zh-TW&sctoken=AFuZBMaEL1lBJKeDj2RRxtmrzTIUWgTJS8%2BT64xGRd1%2Fn2r06gHkzdLK0RQxUu99mfjgl006amEPIlygMQimelz99gEmklhgrP%2BT%2BvZtXqHM5lUDQGyzkT%2B2uYV1YGNwPKuTYKj6HbCFvbZckxaSNE17TuFWZ%2FXT1TLCbvilzZHj%2B5VBgKVp7lmdd49xftG5UkAz8EwboC83pfDmoI5Arh8ZRa2b6Lik8KWkfa9MDJU1aSSEbpYq1VEscl8qmyLGxTWxMz5fnlUfix3Sz%2FBQVNYT1DWjlVqy3xYwxHpWEoT9DxloHLf8jyJfBUUikRBiTMMlrGtrm3e3Gk1x8JXgdA%3D%3D
+SunTrip:
+1. 
+輸入隨機四位
+IVR
+密碼
+ + 
+動態密碼
+- 
+設置授權人
+https://app.zeplin.io/project/59229c3c3a986c4162523adc/screen/5c1322d817aa3f246750ee6f
+ SetRequestID for SETAUTH
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+sys_source
+SUN
+TRIP
+sys_function
+SETAUTH
+guid
+G
+uid
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/V1/SetRequestIDV2
+body:
+{
+    "license_key": "cc944270-fa49-404b-b602-1473f6e117dd",
+    "agentcodein": "1000048718",
+    "sys_source": "SUNTRIP",
+    "sys_function": "SETAUTH",
+    "guid": "20181217190430107157444"
+}
+Return:
+{
+    "RequestID": 99000000010375,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-3-6",
+    "sctoken": "OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunTrip to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=OhoRKW6XnmCx0wqz12q/SK/Z7Nm9HxAED7/Qh3qPtjUqTTyaErXBdA/rq+UOOC453uZ2Gmb5kvs3Ois0lnw+UW0aXYlhaw3K4XjLWB0LRUOFNaxI/V1SKiiv9Az8kV90c1h6QdBERmQYaXWXyqNqcxHZIeAEy9cQ//jbpCpY/NlCbr16meAlbnl5euXG+dpIGczrKKMBd4JsUON1LMQjOvcozz9XiGOH4nDcJcmczwSgHxfj0wAtoEfV7HNV0H++xUVT0Obtx9NaGE6UvZlwMsL5l9bz74zXMBDrX573XTWWgv2JKSxKcRlV1nxMazjPSMDQY8JJYpApBooIlJ5+iA==
+2. 
+輸入隨機四位
+IVR
+密碼
+ + 
+驗證碼
+- BTM QR code
+消費
+https://app.zeplin.io/project/59229c3c3a986c4162523adc/screen/5bce8c3825d7094aacbde2cd
+GetAgentQRCode  for QR_EXPENSE
+GetAgentQRCode
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}
+/apiSUN/v1/GetAgentQRCode/
+{data}
+Parameter(s)
+version_id
+v
+1  (current version no.)
+SUN_QR_EXPENSE _Data
+wAgentCodeIn
+agentcodein
+Return
+QR_code
+QR_code
+Example
+Request URI:
+http://{api_domain}/apiSUN/v1/GetAgentQRCode/?pData={"agent_codein":"1000010180"}
+Return:
+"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"
+SetRequestID for QR_EXPENSE
+Set
+RequestID
+Method
+POST
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUN
+sys_function
+QR_EXPENSE
+guid
+G
+uid
+D
+ial_code
+Dial Code
+tel
+T
+elephone no.
+BTM_SubmitExpense_Data
+agent_codein
+agentcodein
+btm_card_no
+123456
+currency
+貨幣
+a
+mount
+消費金額
+-
+正數為扣消費
+-
+負數為回贈
+tx_type
+I
+pos_position
+exp_remarks
+備註
+Token
+Decoded QRCODE
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+sctoken
+Token for calling
+ SCService
+wMsgNo
+Message No.
+wSuccess
+T
+rue/false
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http://{api_domain}/ApiSC/{version_id}/SetRequestIDV2
+{
+ "license_key":"cc944270-fa49-404b-b602-1473f6e117dd",
+ "sys_source":"SUNTRIP",
+ "sys_function":"QR_EXPENSE",
+ "agentcodein":"1000010180",
+ "agentcodein_auth":"",
+ "dial_code":"852",
+ "tel":"66663300",
+ "guid":"BTM12345898",
+ "BTM_SubmitExpense_Data":[
+{
+agent_codein:"1000010180",
+btm_card_no:"123456",
+currency:"HKD",
+amount:"1220",
+tx_type:"I",
+pos_position:"",
+exp_remarks:"Test 1",
+token"``a-mz3joh-epe/7-ow-e-bc-o-okz-f1-xa-o-iom-zklg-y-u-n-u-w1ra56-m-obou+-c-v-t9-y-c-v-o8jzne-pga-bp-h-q-b-i8-u-w0-c5y6k-y4nxv2vci-u-kjv-t-e-r4-d2vp-d-zpd17s-m-x-ik-gj-o-t1-d4-w-c-titm-yt-xu``z"
+}
+ ]
+}
+-------------------------------------------------
+Return:
+{
+    "RequestID": 99000000010376,
+    "wMsgNo": 0,
+    "verify_digits": "1-2-4-5",
+    "sctoken": "PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunTrip to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==
+3. 
+驗證碼
+- 
+存卡支付
+- 
+戶口消費
+ (
+即積分
+, 
+佣金支付
+)
+https://app.zeplin.io/project/59229c3c3a986c4162523adc/screen/5c170f6617aa3f246762899e
+SetRequestID for 
+SYNC_EXPENSE
+_V2
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+json
+Request URL (http/https)
+http://
+{api_domain}/api
+SC
+/
+{version_id}
+/
+Set
+RequestID
+/{data}
+Parameter(s)
+version_id
+v1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+Set
+RequestID
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+SUNTRIP
+sys_function
+SYNC_EXPENSE
+_V2
+guid
+G
+uid
+dial_code
+Dial Code
+tel
+T
+elephone no.
+SunTrip_SyncExpense_Data
+acsRowId
+Rollsmary 
+相關記錄的惟一碼
+0, 
+視為新增記錄
+非
+0, 
+視為修改記
+錄
+dataSource
+資料來源
+ SUNTRIP/SUNTRAVEL
+compNo
+消費場
+館
+agentCodeIn
+戶口內部編
+號
+customerName
+消費客人姓
+名
+debitDate
+扣數日
+期
+expenseDatetime
+消費日
+期
+type
+消費類型
+, 
+只能是以下其一
+LIMO
+HOTEL
+PLANE
+HELICOPTER
+PRIVATE PLANE
+SHOW
+RESTAURANT
+FERRY
+YACHT
+LEADING
+PICKUP
+TOUR GUIDE
+VISA
+PACKAGE
+unit
+數
+量
+unitPrice
+單
+價
+voucherNo
+單號碼
+referenceNo
+必需提供
+,
+參照編號
+, 
+用於兩個系統對
+數
+, 
+修改記錄的話必需提供並與
+acsRowId
+脗合
+debitAmount
+需要扣除戶口的金
+額
+expenseAmount
+消費金
+額
+remark
+備
+註
+expCategory
+消費分類
+, 
+只能是以下其一
+DINE
+ENTERTAINMENT
+OTHER
+SHOPPING
+STAY
+TRAVEL
+Return
+wRequestID
+Request ID
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/ApiSC/V1/SetRequestIDV2
+body:
+{
+ "license_key":"cc944270-fa49-404b-b602-1473f6e117dd",
+ "sys_source":"
+SUNTRIP
+",
+ "sys_function":"
+SYNC_EXPENSE
+_V2
+",
+ "agentcodein":"1000048718",
+ "agentcodein_auth":"1000048720",
+  "dial_code":"852",
+ "tel":"66663300",
+ "guid":"00002", 
+ "SunTrip_SyncExpense_Data":[
+  {
+ "acsRowId": 0,
+"dataSource": "SUNTRIP",
+"compNo": 10,
+"agentCodeIn": "123456789",
+"customerName": "Chen Siu Siu",
+"debitDate": "2018-03-01",
+"expenseDatetime": "2018-03-01 12:34:56",
+"type": "HELICOPTER",
+"unit": 2,
+"unitPrice": 1000,
+"
+voucherNo
+": "
+135748
+",
+"referenceNo": "suntripOrderNo eg. 10000000123",
+"debitAmount": 2000,
+"expenseAmount": 2000,
+"remark": "[
+確認
+] 2018-03-01 
+直昇機票由澳門港澳碼頭
+>
+香港上環碼頭
+ 2
+張
+, 
+客人
+ : 
+陳小小
+, 
+陳小明
+",
+"expCategory": "TRAVEL"
+  }
+  ]  
+}
+Return:
+"data" : 
+{
+"w
+RequestID
+": 
+12345
+,
+"w
+MsgNo
+": 
+0
+,"sctoken":"PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g=="    "wSuccess": true,    "wMsg": "Success",
+    "wMachineName": "
+xxxxxx
+"
+} 
+SunTrip to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=PX6JtgyiOPFEmq2aQisQu0XMxJFMjK4cqO2xgE2YS8nbnWoZkAfkOOoQ9gzpOGHv0ESQHEx+2cFL1dowLXVm/JkND2Y8o4HkbDPEU94qhIKtzD9fta0Mpou9XZtSvXU4UqvzjH6HzyVgugKI7Cb/3Mtc3HBaKFCu3XJe3bk9cEYVMYHxQ9CFJ8DBQOZyCuNPLklbR8hhXr+0VOPsU9S+0l57/YOyD/OnSL280mP79d/eOwKIIqT7SgjNVOiTf/DMGhl0GgOH3ZNXQ4860kn42Q6wU/8VUzc7ab+JpiKjY19Ll0IQsPZeZe/gPk/WKTM0MelFvr45atmphpZwO1J80g==
+TG:
+驗證碼
+戶口消費
+ (
+即積分
+, 
+佣金支付
+)
+SetRequestID for SETEXPTRANSFER
+Set
+RequestID
+Method
+P
+ost
+Parameter/return  format
+JSON
+Request URL (http/https)
+http://
+{api_domain}/
+A
+pi
+SC
+/
+{version_id}
+/
+Set
+RequestID
+V2
+/{data}
+Parameter(s)
+version_id
+V
+1  (current version no.)
+license_key
+cc944270-fa49-404b-b602-1473f6e117dd
+a
+gent
+c
+ode
+i
+n
+Agent
+agentcodein_auth
+Authorizer
+sys_source
+TG
+sys_function
+SETEXPTRANSFER
+guid
+G
+uid
+dial_code
+Dial Code
+tel
+T
+elephone no.
+TG_SetExpTransfer_Data 
+wAgentCodeIn
+agentcodein
+w
+CName
+Agent Name
+wCurrCode
+貨幣
+wAmount
+金額
+wCompNo
+場館編號
+D
+efault 10
+wDesc
+備註
+wGUID
+GUID
+Return
+wRequestID
+Request ID
+sctoken
+Token for calling
+ SCService
+verify_digits
+verify_digits
+wMsgNo
+Message No.
+wSuccess
+T
+rue/
+F
+alse
+wMsg
+Return message
+wMachine
+Name
+IIS name
+Example
+Request URI:
+http:/
+{api_domain}
+/
+ApiSC/V1/SetRequestIDV2
+Body:
+={"license_key":"9cca66dc-7539-40b0-b2e2-e980c5402a5e",  
+"agentcodein":"9000013335", 
+"agentcodein_auth":"1000035769", "sys_source":"TG", "sys_function":"SETEXPTRANSFER", "guid":"1521"  ,
+"dial_code":"852", "tel":"66663300",
+"TG_SetExpTransfer_Data":[{"wAgentCodeIn":"9000013335","wAmount":"1","wCurrCode":"HKD","wCompNo":"10","wDesc":"Testing","wGUID":"1521"}]}
+============
+Return:
+{
+    "RequestID": 99000000010374,
+    "wMsgNo": 0,
+    "verify_digits": "2-3-4-6",
+    "sctoken": "N0+yJEFx5XuqvpOtEOYpJ9175Vo2g1aSJ6CUec0MNW/82jlQPefWMNcWX88tuuVixqykeXB2yH2GfKpKMRABCWFmlJBqNhRq/NdEGWjeKwhyxCCOV6+/yXgBuvIJpK+x7j9Iuvo6fND49xjIfnZqoumzEAfnFl7OndguHAVvGMUxiVK42ar+l2s/l46JGnFDskbmkfhQPHpb2s55wM8+K3Rn7F/BOw26lnii6684pjdmZPz+5Y7KmLu/Q6NUDmbDwlVR0JEBIz0RzVFgFgYLgncxXupLyGInxoV2+eREl/2dIxHJq0HudUnwnV71TMIMkEGPe9A0e2bMrunVASMJEQ==",
+    "wSuccess": true,
+    "wMsg": "Success",
+    "wMachineName": "ACS-PC115"
+}
+SunFinance to SCService
+UAT
+Service
+ACS
+web
+{host}:8920/Auth?
+测试环境
+Host
+：
+http://10.201.80.11:8920/Auth?
+Parameter(s)
+lang_code
+"zh-TW"
+"zh-CN"
+"en-US"
+"ja-JP"
+"ko-KR"
+"th-TH"
+sctoken
+N0+yJEFx5XuqvpOtEOYpJ9175Vo2g1aSJ6CUec0MNW/82jlQPefWMNcWX88tuuVixqykeXB2yH2GfKpKMRABCWFmlJBqNhRq/NdEGWjeKwhyxCCOV6+/yXgBuvIJpK+x7j9Iuvo6fND49xjIfnZqoumzEAfnFl7OndguHAVvGMUxiVK42ar+l2s/l46JGnFDskbmkfhQPHpb2s55wM8+K3Rn7F/BOw26lnii6684pjdmZPz+5Y7KmLu/Q6NUDmbDwlVR0JEBIz0RzVFgFgYLgncxXupLyGInxoV2+eREl/2dIxHJq0HudUnwnV71TMIMkEGPe9A0e2bMrunVASMJEQ==
+successURL
+failURL
+notifyURL
+sample
+http://localhost:8920/ Auth?lang_code=zh-TW&sctoken=N0+yJEFx5XuqvpOtEOYpJ9175Vo2g1aSJ6CUec0MNW/82jlQPefWMNcWX88tuuVixqykeXB2yH2GfKpKMRABCWFmlJBqNhRq/NdEGWjeKwhyxCCOV6+/yXgBuvIJpK+x7j9Iuvo6fND49xjIfnZqoumzEAfnFl7OndguHAVvGMUxiVK42ar+l2s/l46JGnFDskbmkfhQPHpb2s55wM8+K3Rn7F/BOw26lnii6684pjdmZPz+5Y7KmLu/Q6NUDmbDwlVR0JEBIz0RzVFgFgYLgncxXupLyGInxoV2+eREl/2dIxHJq0HudUnwnV71TMIMkEGPe9A0e2bMrunVASMJEQ==

@@ -1,0 +1,1052 @@
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:93:        /// 用於Active Report 裏面Log and throw exception(@Data.Infos.Report.At.....Report.cs) 
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:102:        /// 用於Excel Report 裏面Log and throw exception(@Data.Infos.Report.Ex ....Report.cs) 
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:183:        /// 使用Token 的时候同时会更新其中的时间
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:198:        //            //臨時去掉
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:218:        /// 獲取 pLength 長度的隨機數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:235:                // 以16进制格式输出
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:297:        /// 獲取遠程 http 內容
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:322:                    //Utils.WriteEvtLog(SysMsgType.ERROR.ToString(), _pPostStr, new Exception(_pCreateUrl), "");//观察数据用，要去掉
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:362:        /// 產生隨機密碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:364:        /// <param name="passwordLen">密碼長度</param>
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:365:        /// <param name="passwordType">使用數字/字符. DIGITAL,CHAR</param>
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:380:                randomNum = random.Next(randomTmp.Length); //Next(int maxValue)  返回 大于等于零且小于 maxValue 的 32 位带符号整数
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:387:        /// 使用的時候判斷是否需要輸入密碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:399:        /// 標準化Xml的命名，如果Array，則等于"/List/Item"，如果是一般的table，則等於"/Item"
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:432:        /// 使用 VB 的replace 方法進行字符串的不區分大小寫的替換功能
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:434:        /// <param name="Expression">原字符串表達式</param>
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:435:        /// <param name="Find">需要被替換的字符串</param>
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:437:        /// <param name="Start">開始查找的位置，默認為 1</param>
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:438:        /// <param name="Count">查找的字符串長度，默認為 -1</param>
+/root/rollsmary-wpf/RollsMary/CRM.Data/Helpers/AcsUtils.cs:786:        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:125:                var _success = false; // 是否成功獲取Redis緩存
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:135:                    // 循環獲取鎖
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:137:                        // 緩存Value
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:145:                                // 如果緩存時間大於獲取時間，直接返回緩存，否則Call SP重新獲取
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:153:                        // 緩存沒有值或者太舊，重新獲取
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:170:                        // 不等待鎖，直接返回
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:174:                        // 等待超時返回
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:191:        // 把SetBookingResult的幾個時間字符串轉換成DateTime（時區問題）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:202:        // 把SetPassengerDetailsResult的時間字符串轉換成DateTime（時區問題）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:1415:            // 把日期/时间转换成字符串，否则会出现时区问题
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:3285:        // Get每日房間配置計算總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:3296:        // 部門酒店訂房日誌
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Booking/BookingInfo.cs:3772:        //退存卡
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1300:                                //删除新增但又被删除的记录
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1322:                                        //移除 新增但又被刪除的記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1328:                                        //移除 新增的item，但DtlRefId沒有更新到的
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1335:                                        if (item.wStockSalesDtlRid < 9999) {//如果是新增的 則要設置refID
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1420:                                //移除 新增但又被刪除的記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1442:                                        //移除 新增但又被刪除的記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1448:                                        //移除 新增的item，DtlRefId  沒有更新到的
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1455:                                        if (item.wStockMovementDtlRid < 9999) {//如果是新增的 則要設置refID
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1538:                                // 移除新增但又被删除的记录
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1560:                                    //移除新增但又被删除的记录
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1562:                                        ////移除新增但又被删除的记录
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1568:                                        ////移除 新增的item，DtlRefId  沒有更新到的
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Inventory/InventoryInfo.cs:1575:                                        if (item.wStockAdjustmentDtlRid < 9999) {//如果是新增的 則要設置refID
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:45:                    // 一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:47:                    // 提貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:63:                    // 銷售單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:65:                    // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:67:                    // 出貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:69:                    // 扣數服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:71:                    // 提貨/一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:73:                    // 借貨記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:75:                    // 借貨備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:77:                    // 提貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:79:                    // 扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:81:                    // 付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:83:                    // 類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:85:                    // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:87:                    // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:89:                    // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:91:                    // 成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:93:                    // 總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:95:                    // 單價
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:97:                    // 總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:99:                    // 銷售同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:101:                    // 銷售時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:103:                    // 銷售狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:105:                    // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:107:                    // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:109:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:111:                    // 送客原因
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:147:                    // 銷售單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:150:                    // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:153:                    // 出貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:156:                    // 扣數服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:159:                    // 提貨/一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:162:                    // 借貨記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:165:                    // 借貨備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:168:                    // 提貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:171:                    // 扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:174:                    // 付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:177:                    // 類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:180:                    // 總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:183:                    // 總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:186:                    // 銷售同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:189:                    // 銷售時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:192:                    // 銷售狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:195:                    // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:198:                    // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:201:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:205:                    // 貨品
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:207:                        // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:209:                        // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:211:                        // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:213:                        // 成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockSalesReport.cs:215:                        // 單價
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:51:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:53:                    //編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:55:                    //戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:57:                    //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:59:                    //接收投訴部門名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:61:                    //接收投訴人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:63:                    //接收地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:65:                    //種類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:67:                    //來源
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:69:                    //投訴部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:71:                    //投訴人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:73:                    //投訴場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:75:                    //投訴詳情
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:77:                    //投訴狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:79:                    //跟進員工
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:81:                    //跟進員工編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:83:                    //更新時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:85:                    //經手人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ComplaintReport.cs:88:                    ws.Rows[row].Style.WrapText = true; // 自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:27:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:29:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:31:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:33:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:35:                //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:37:                //船票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:39:                //船票艙等
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:41:                //船票狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:43:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:45:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:48:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:93:                    //預訂編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:95:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:97:                    //扣數櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:99:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:101:                    //船票種類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:103:                    //船票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:105:                    //船票艙等
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/FerryAllotmentTicketReport.cs:107:                    //船票狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ServiceCounterLogReport.cs:45:                    //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ServiceCounterLogReport.cs:47:                    //預訂日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ServiceCounterLogReport.cs:54:                    //預訂日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ServiceCounterLogReport.cs:61:                    //類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/ServiceCounterLogReport.cs:73:                        //Execl 绘画
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:52:                    // 開始日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:54:                    // 結束日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:56:                    // 戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:58:                    // 戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:60:                    // 節目名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:62:                    // 節目類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:64:                    // 節目副類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:66:                    // 回覆
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:68:                    // 邀請人數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:70:                    // 確認出席人數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:72:                    // 實際出席人數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:74:                    // 出席比率
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:76:                    // 收費
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:78:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:80:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:82:                    // 更新時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:84:                    // 經手人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CorpEventReport.cs:87:                    ws.Rows[row].Style.WrapText = true; // 自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:59:                        // 日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:63:                        // 酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:67:                        // 大床
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:71:                        // 雙床
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:75:                        // 套房1
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:79:                        // 套房2
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:83:                        // 套房3
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomSummaryReport.cs:87:                        // 房間數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:27:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:29:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:31:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:33:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:35:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:37:                //扣數場館地區
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:39:                //酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:41:                //是否外館房
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:43:                //入住狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:45:                //預訂日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:47:                //預訂日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:50:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:96:                    //房間預訂編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:98:                    //扣數地區
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:100:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:102:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:104:                    //預訂日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:106:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:108:                    //扣數戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:110:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:112:                    //使用戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:114:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:116:                    //是否外館房
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:118:                    //地區
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:120:                    //酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:122:                    //房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:124:                    //配額名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:126:                    //是否續房
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:128:                    //貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:130:                    //房間價格
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:132:                    //成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:134:                    //入住日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:136:                    //退房日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:138:                    //房號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:140:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:142:                    //總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:144:                    //狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/HotelCheckInReport.cs:146:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:45:                    // 一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:47:                    // 提貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:65:                    // 出貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:67:                    // 入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:69:                    // 訂貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:71:                    // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:73:                    // 批量號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:75:                    // 類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:77:                    // 類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:79:                    // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:81:                    // 有效期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:83:                    // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:85:                    // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:87:                    // 每件成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:89:                    // 成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:91:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:93:                    // 轉倉狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:95:                    // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:97:                    // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:99:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:128:                    // 出貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:131:                    // 入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:134:                    // 訂貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:137:                    // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:140:                    // 採購類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:143:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:146:                    // 轉倉狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:149:                    // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:152:                    // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:155:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:159:                    // 貨品
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:163:                        // 批量號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:165:                        // 類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:167:                        // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:169:                        // 有效期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:171:                        // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:173:                        // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:175:                        // 每件成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockMovementReport.cs:177:                        // 成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:37:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:39:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:41:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:43:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:45:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:47:                //要求服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:49:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:51:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:53:                //消费类型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:56:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:101:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:103:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:105:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:107:                    //要求櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:109:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:111:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:113:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:115:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:117:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:119:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:121:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:123:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:125:                    //消費類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:127:                    //消費副類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:129:                    //消費單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:131:                    //餐廳名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:133:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:135:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:137:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:139:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:141:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:143:                    //相關訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdditionalExpensesReport.cs:145:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:51:                    //意見需求編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:53:                    //狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:55:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:57:                    //主旨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:59:                    //戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:61:                    //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:63:                    //類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:65:                    //副類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:67:                    //優先處理
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:69:                    //內容
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:71:                    //收集部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:73:                    //收集員工
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:75:                    //最近跟進時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:77:                    //跟進員工（跟工作日誌 --> 相關員工）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:79:                    //跟進員工號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:81:                    //收集時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:83:                    //已處理跟進時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/AdviceReport.cs:86:                    ws.Rows[row].Style.WrapText = true; // 自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:27:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:29:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:31:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:33:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:35:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:37:                //消費券類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:39:                //消費券狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:41:                //消費券編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:43:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:45:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:48:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:93:                    //預訂編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:95:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:97:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:99:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:101:                    //其他消費單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:103:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:105:                    //消費券類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:107:                    //消費券編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:109:                    //消費券票價
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/VoucherReport.cs:111:                    //狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:140:                // 匯出所有預訂
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:147:                    // 多線程分開匯出指定預訂
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:260:                // 2019-01-02： CRM_IM的db部署在另外一台服務器，不可以直接這樣取數據，要在code再call CRM_IM的sp取數據
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:293:        /// 特別事件派房報表
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:320:        /// 部門酒店訂房入住期間轉碼報表
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:346:        /// OP#32072，部门酒店房額報表
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:558:        /// 積分買賣記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:602:        /// 成交記錄
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:645:        /// 節目管理報表
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/Share/ExcelReportInfo.cs:666:        /// 滿足度報表
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:33:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:35:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:37:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:39:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:41:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:43:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:45:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:48:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:91:                    //預訂類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:93:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:95:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:97:                    //扣數場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:99:                    //要求場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:101:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:103:                    //扣數戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:105:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:107:                    //使用戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:109:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:111:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:113:                    //單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:115:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:117:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:119:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:121:                    //總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:123:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:125:                    //數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:127:                    //航線
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:129:                    //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:131:                    //酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:133:                    //明細
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:135:                    //客人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:137:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:139:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:141:                    //相關訂務
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:143:                    //取消原因
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:145:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:147:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:149:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:151:                    //確認戶主/授權人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:153:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:155:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:157:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:159:                    //黑卡
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:161:                    //旅遊套票
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:163:                    //消費分類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:165:                    //ORDER數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:167:                    //按金
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingHeliReport.cs:169:                    //建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:33:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:35:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:37:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:39:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:41:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:43:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:45:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:48:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:91:                    //預訂類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:93:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:95:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:97:                    //扣數場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:99:                    //要求場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:101:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:103:                    //扣數戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:105:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:107:                    //使用戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:109:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:111:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:113:                    //單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:115:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:117:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:119:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:121:                    //總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:123:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:125:                    //數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:127:                    //航線
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:129:                    //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:131:                    //酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:133:                    //明細
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:135:                    //客人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:137:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:139:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:141:                    //相關訂務
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:143:                    //取消原因
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:145:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:147:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:149:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:151:                    //確認戶主/授權人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:153:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:155:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:157:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:159:                    //黑卡
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:161:                    //旅遊套票
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:163:                    //消費分類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:165:                    //ORDER數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:167:                    //按金
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckFlightBookingExpenseReport.cs:169:                    //創建日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:35:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:37:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:39:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:41:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:43:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:45:                //要求服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:47:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:49:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:52:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:96:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:98:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:100:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:102:                    //要求櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:104:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:106:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:108:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:110:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:112:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:114:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:116:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:118:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:120:                    //單號/確認號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:122:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:124:                    //航班編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:126:                    //出發地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:128:                    //目的地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:130:                    //航班時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:132:                    //人數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:134:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:136:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:138:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:140:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:142:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:144:                    //相關套票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingCheckInServiceReport.cs:146:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:35:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:37:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:39:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:41:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:43:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:45:                //要求服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:47:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:49:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:52:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:96:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:98:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:100:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:102:                    //要求櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:104:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:106:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:108:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:110:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:112:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:114:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:116:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:118:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:120:                    //單號/確認號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:122:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:124:                    //航班編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:126:                    //出發地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:128:                    //目的地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:130:                    //航班時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:132:                    //人數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:134:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:136:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:138:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:140:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:142:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:144:                    //相關套票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPickupReport.cs:146:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/RequestModels/Global/BaseListRt.cs:11:        /// 排序方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/RequestModels/Global/BaseListRt.cs:17:        /// 分頁的頁碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/RequestModels/Global/BaseListRt.cs:25:        /// 分頁中一頁的行數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:39:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:41:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:43:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:45:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:47:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:49:                //要求服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:51:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:53:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:55:                //供應商類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:57:                //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:60:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:107:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:109:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:111:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:113:                    //要求櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:115:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:117:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:119:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:121:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:123:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:125:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:127:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:129:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:131:                    //預訂類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:133:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:135:                    //單號/確認號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:137:                    //航班時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:139:                    //出發地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:141:                    //目的地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:143:                    //確認人數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:145:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:147:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:149:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:151:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:153:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:155:                    //相關套票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingPrivatePlaneReport.cs:157:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:55:                    //要求日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:57:                    //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:59:                    //戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:61:                    //交易類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:63:                    //積分類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:65:                    //要求折讓(%)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:67:                    //目標數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:69:                    //已成交量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:71:                    //餘額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:73:                    //要求期限
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:75:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:77:                    //跟單員工
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:79:                    //交易狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:81:                    //積分買賣記錄RowID
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:84:                    sheet.Rows[LstRow].Style.WrapText = true;//自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:90:                    //交易時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:92:                    //交易類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:94:                    //賣出戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:96:                    //戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:98:                    //買入戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:100:                    //戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:102:                    //積分類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:104:                    //貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:106:                    //交易數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:108:                    //要求折讓(%)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:110:                    //交易金額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:112:                    //收益
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:114:                    //付款狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:116:                    //付款時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:118:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:120:                    //負責人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:122:                    //成交狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:124:                    //積分買賣記錄ID
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PointsTrandingReport.cs:127:                    itemsheet.Rows[iteLstmRow].Style.WrapText = true;//自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:49:                        // 調整時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:54:                        // 倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:59:                        // 成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:64:                        // 批核人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:69:                        // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:74:                        // 調整狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:79:                        // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:84:                        // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:89:                        // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:96:                            // 訂貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:98:                            // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:100:                            // 類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:102:                            // 類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:104:                            // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:106:                            // 有效期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:108:                            // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:110:                            // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/StockAdjustmentReport.cs:112:                            // 每件成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:37:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:39:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:41:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:43:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:45:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:47:                //要求服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:49:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:51:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:53:                //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:55:                //門票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:58:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:104:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:106:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:108:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:110:                    //要求櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:112:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:114:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:116:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:118:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:120:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:122:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:124:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:126:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:128:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:130:                    //單號/確認號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:132:                    //表演名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:134:                    //附加節目名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:136:                    //日期/時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:138:                    //票數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:140:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:142:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:144:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:146:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:148:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:150:                    //相關套票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingShowTicketReport.cs:152:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:51:                    //服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:53:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:55:                    //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:57:                    //部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:59:                    //員工名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:61:                    //收禮人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:63:                    //類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:65:                    //副類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:67:                    //貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:69:                    //金額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:71:                    //成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:73:                    //送客原因
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:75:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:77:                    //已接收
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:79:                    //狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:81:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:83:                    //更新時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:85:                    //經手人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/GiftReport.cs:89:                    ws.Rows[row].Style.WrapText = true; // 自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:61:                    //戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:63:                    //戶口姓名
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:65:                    //身份
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:67:                    //訂單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:69:                    //原需求酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:71:                    //原需求房型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:73:                    //原需求數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:75:                    //落實酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:77:                    //落實床型數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:79:                    //落實需求數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:81:                    //續房
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:83:                    //訂單建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:85:                    //場館需求時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:87:                    //排隊時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:89:                    //CS確認時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:91:                    //CS更正時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:93:                    //訂單完成日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:95:                    //回覆需時
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:97:                    //完成需時
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomProgressReport.cs:99:                    //五粒數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:37:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:39:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:41:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:43:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:45:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:47:                //要求服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:49:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:51:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:53:                //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:55:                //航線
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:58:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:104:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:106:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:108:                    //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:110:                    //要求櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:112:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:114:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:116:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:118:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:120:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:122:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:124:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:126:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:128:                    //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:130:                    //單號/確認號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:132:                    //航線
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:134:                    //航班時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:136:                    //艙等
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:138:                    //票價
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:140:                    //票數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:142:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:144:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:146:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:148:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:150:                    //取票
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:152:                    //取票地點
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:154:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:156:                    //相關套票編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingFerryReport.cs:158:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:118:                // 表頭
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:124:                    // 日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:133:                    // 入住酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:143:                    // 房數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:152:                    // 轉碼場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:162:                    // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:171:                    // 轉碼數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:185:                // 期間轉碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:195:                // 期間房數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:203:                // 期間轉碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:212:                // 期間殺數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:220:                // 期間總轉碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:229:                // 期間房數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:237:                    // 戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:240:                        // 扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:242:                        // 扣數戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:244:                        // 戶口身份/級別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:262:                            // 入住酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:266:                            // 房數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:274:                                // 轉碼場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:276:                                // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:278:                                // 轉碼數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:282:                            // 轉碼場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:285:                            // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:288:                            // 轉碼數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:311:                    // 期間轉碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:319:                    // 期間殺數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:327:                    // 期間殺數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomRollingReport.cs:335:                    // 期間房數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:51:                    //工作日誌編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:53:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:55:                    //服務櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:57:                    //部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:59:                    //員工名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:61:                    //员工號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:63:                    //戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:65:                    //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:67:                    //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:69:                    //駐場
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:71:                    //類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:73:                    //副類別
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:75:                    //業務內容
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:77:                    //工作日誌狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:79:                    //相關人員名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:81:                    //相關人員號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:83:                    //經手日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:85:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/TaskSheetReport.cs:88:                    ws.Rows[row].Style.WrapText = true; // 自動換行
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:45:                    // 一般銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:47:                    // 提貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:63:                    // 採購單Rowid(ePurchaseDtl.RowID)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:65:                    // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:67:                    // 客人訂貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:69:                    // 訂貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:71:                    // 送客戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:73:                    // 供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:75:                    // 采购種類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:77:                    // 货品類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:79:                    // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:81:                    // 有效期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:83:                    // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:85:                    // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:87:                    // 每件成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:89:                    // 總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:91:                    // 採購狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:93:                    // 收貨日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:95:                    // 落單服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:97:                    // 入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:99:                    // 現存倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:101:                    // 存放位置
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:103:                    // 到期日
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:105:                    // 存貨狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:107:                    // 通知狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:109:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:111:                    // 處理備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:113:                    // 貨品狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:115:                    // 未到貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:117:                    // 在庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:119:                    // 已調整
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:121:                    // 已銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:123:                    // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:125:                    // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:127:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:161:                    // 批次號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:164:                    // 客人訂貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:167:                    // 訂貨戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:170:                    // 送客戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:173:                    // 供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:176:                    // 采购種類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:179:                    // 總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:182:                    // 收貨日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:185:                    // 落單服務櫃台
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:188:                    // 入貨倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:191:                    // 現存倉庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:194:                    // 存放位置
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:197:                    // 到期日
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:200:                    // 存貨狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:203:                    // 通知狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:206:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:210:                    // 貨品
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:212:                        // 採購單Rowid(ePurchaseDtl.RowID)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:214:                        // 货品類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:216:                        // 產品名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:218:                        // 有效期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:220:                        // 數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:222:                        // 貨幣
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:224:                        // 每件成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:226:                        // 採購狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:228:                        // 處理備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:230:                        // 貨品狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:232:                        // 未到貨
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:234:                        // 在庫
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:236:                        // 已調整
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:238:                        // 已銷售
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:240:                        // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:242:                        // 修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/PurchaseReport.cs:244:                        // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:33:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:35:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:37:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:39:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:41:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:43:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:45:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:48:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:91:                    //預訂類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:93:                    //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:95:                    //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:97:                    //扣數場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:99:                    //要求場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:101:                    //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:103:                    //扣數戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:105:                    //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:107:                    //使用戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:109:                    //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:111:                    //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:113:                    //單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:115:                    //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:117:                    //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:119:                    //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:121:                    //總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:123:                    //日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:125:                    //數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:127:                    //航線
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:129:                    //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:131:                    //酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:133:                    //明細
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:135:                    //客人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:137:                    //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:139:                    //備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:141:                    //相關訂務
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:143:                    //取消原因
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:145:                    //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:147:                    //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:149:                    //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:151:                    //確認戶主/授權人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:153:                    //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:155:                    //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:157:                    //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:159:                    //黑卡
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:161:                    //旅遊套票
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:163:                    //消費分類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:165:                    //ORDER數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:167:                    //按金
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/BookingAirTicketReport.cs:169:                    //創建日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/SUNCRM_DeptRoomSummaryReport.cs:108:                // 酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/SUNCRM_DeptRoomSummaryReport.cs:227:                // 總數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:37:                //報表類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:39:                //語言
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:41:                //場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:43:                //戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:45:                //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:47:                //扣數櫃檯
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:49:                //預訂類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:51:                //扣數日期開始
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:53:                //扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:56:                //扣數日期開始不能大於扣數日期結束
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:124:                        //預訂類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:126:                        //訂單編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:128:                        //扣數日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:130:                        //扣數場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:132:                        //要求場館
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:134:                        //扣數戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:136:                        //扣數戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:138:                        //使用戶口
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:140:                        //使用戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:142:                        //供應商
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:144:                        //付款方式
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:146:                        //單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:148:                        //現金單號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:150:                        //總值
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:152:                        //消費額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:154:                        //總成本
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:156:                        //日期(自動換行)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:159:                        //數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:161:                        //航線(自動換行)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:164:                        //船票類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:166:                        //酒店
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:168:                        //明細(自動換行)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:171:                        //客人(自動換行)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:174:                        //客人(英文)(自動換行)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:177:                        //訂單狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:179:                        //備註(自動換行)
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:182:                        //相關訂務
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:184:                        //取消原因
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:186:                        //跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:188:                        //跟進同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:190:                        //代訂人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:192:                        //確認戶主/授權人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:194:                        //活動代碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:196:                        //要求部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:198:                        //要求同事
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:200:                        // 要求同事ID
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:202:                        //黑卡
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:204:                        //旅遊套票
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:206:                        //消費分類
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:208:                        //ORDER數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:210:                        //按金
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/CheckBookingExpenseReport.cs:212:                        //創建日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingLeadingByTravelPkgRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:36:                        // 通過Main Record補填Sub Record的戶口身份（Sub Record不需要重複取，它們都是一樣的）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:78:                // 從邊一行開始寫數據（Excel模板Header行數）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:86:                    // 合併【狀態】單元格
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:93:                    // 戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:95:                    // 戶口名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:97:                    // 戶口身份
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:99:                    // 需求編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:101:                    // 建立時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:103:                    // 酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:105:                    // 房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:107:                    // 大床房型數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:109:                    // 雙床房型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:111:                    // 套房1數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:113:                    // 套房2數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:115:                    // 套房3數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:117:                    // 房間數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:119:                    // 入住天數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:121:                    // 入住日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:123:                    // 退房日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:125:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:128:                    // 跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:130:                    // 跟進人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:132:                    // 要求人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:134:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:136:                    // 完成/批核/需求數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:138:                    // 金額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:140:                    // 最後修改人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:142:                    // 最後修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:144:                    // 訂房對話
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:163:                            // 建立日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:165:                            // 酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:167:                            // 房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:169:                            // 大床房數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:171:                            // 雙床房數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:173:                            // 套房1數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:175:                            // 套房2數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:177:                            // 套房3數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:179:                            // 房間數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:181:                            // 入住天數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:183:                            // 入住日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:185:                            // 退房日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:187:                            // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:190:                            // 跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:192:                            // 跟進人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:194:                            // 要求人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:196:                            // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:198:                            // 金額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:200:                            // 已批核
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:202:                            // 部門狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:218:                // 從邊一行開始寫數據（Excel模板Header行數）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:223:                    // 戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:225:                    // 戶口姓名
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:227:                    // 戶口身份
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:229:                    // 需求編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:231:                    //建立時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:233:                    // 酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:235:                    // 房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:237:                    // 大床房數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:239:                    // 雙床房數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:241:                    // 套房1數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:243:                    // 套房2數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:245:                    // 套房3數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:247:                    // 房間數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:249:                    // 入住天數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:251:                    // 入住日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:253:                    // 退房日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:255:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:257:                    // 跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:259:                    // 跟進人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:261:                    // 要求人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:263:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:265:                    // 完成/批核/需求數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:267:                    // 金額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:269:                    // 最後修改人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:271:                    // 最後修改日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:281:                // 從邊一行開始寫數據（Excel模板Header行數）
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:286:                    // 戶口號碼
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:288:                    // 戶口姓名
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:290:                    // 戶口身份
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:292:                    // 需求編號
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:294:                    //建立時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:296:                    // 酒店名稱
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:298:                    // 房間類型
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:300:                    // 大床房數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:302:                    // 雙床房數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:304:                    // 套房1數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:306:                    // 套房2數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:308:                    // 套房3數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:310:                    // 房間數量
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:312:                    // 入住天數
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:314:                    // 入住日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:316:                    // 退房日期
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:318:                    // 備註
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:320:                    // 跟進部門
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:322:                    // 跟進人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:324:                    // 要求人
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:326:                    // 狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:328:                    // 金額
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:330:                    // 已批核
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:332:                    // 部門狀態
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:334:                    //最後修改時間
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:346:                _ws.Cells[row, i].Value = _ws.Cells[copyRow, i].Value; // 文字
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:347:                _ws.Cells[row, i].Style.Font = _ws.Cells[copyRow, i].Style.Font; // 字體
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:348:                _ws.Cells[row, i].Style.FillPattern = _ws.Cells[copyRow, i].Style.FillPattern; // 背景色
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:349:                _ws.Cells[row, i].Style.HorizontalAlignment = _ws.Cells[copyRow, i].Style.HorizontalAlignment; // 水平居中
+/root/rollsmary-wpf/RollsMary/CRM.Data/Infos/Report/ExcelReport/DeptRequestRoomReport.cs:350:                _ws.Cells[row, i].Style.VerticalAlignment = _ws.Cells[copyRow, i].Style.VerticalAlignment; // 垂直居中
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingLeadingByBookingRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/SetHotelRequestResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingVisaByTravelPkgRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingCheckInServiceByBookingRidResult .cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetVisaCollectionResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingCheckInServiceByTravelPkgRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingFerryResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingPickUpByTravelPkgRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetAirticketDetailsByOrderNoResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/SetTicketCollectionResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/SetVisaCollectionResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetPrivatePlaneRouteDtlLstResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingRestaurantResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingTourGuideResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingVisaByBookingRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Marketing/GetContactTranResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingShowResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingCheckInServiceResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingTravelPackageResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingFerryByBookingRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingVisaResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingHotelResult.cs:11:        // 輔助 Update 部門酒店訂房 eDeptRespRoom.wBookingRid = eBookingHotel.wBookingRid
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingLeadingResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingPickUpByBookingRidResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/SetPrivatePlaneRouteDtlResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/GetBookingPickUpResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
+/root/rollsmary-wpf/RollsMary/CRM.Data/Extend/Booking/SetBookingResult.cs:5:        //擴展這個 用於將日期裝換成string類型 解決時區問題
